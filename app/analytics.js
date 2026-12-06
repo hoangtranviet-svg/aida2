@@ -19,7 +19,7 @@ export const STRATEGIES = {
 export function mastery(attempts) {
   // điểm nắm vững theo mục tiêu: trung bình có trọng số, lần làm gần nhất nặng hơn
   const by = {};
-  attempts.slice().sort((a, b) => a.ts - b.ts).forEach(a => { (by[a.o] ||= []).push(a.correct ? 1 : 0); });
+  attempts.filter(a => a.o).sort((a, b) => a.ts - b.ts).forEach(a => { (by[a.o] ||= []).push(a.correct ? 1 : 0); });
   const out = {};
   for (const [o, arr] of Object.entries(by)) {
     const last = arr.slice(-6); let w = 0, s = 0; last.forEach((v, i) => { const k = 1 + i * .5; w += k; s += v * k; });
