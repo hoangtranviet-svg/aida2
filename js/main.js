@@ -8,11 +8,11 @@ import { MOD } from './core/qbank.js';
 const NAV = {
   gv: [
     ['Lớp học', [['gv-tong-quan', 'Tổng quan', 'home'], ['gv-lop', 'Lớp & học sinh', 'users'], ['gv-mo-dun', 'Mô-đun & lịch mở', 'unlock'], ['gv-bang-tin', 'Bảng tin', 'megaphone']]],
-    ['Dạy học', [['gv-bai-giang', 'Bài giảng', 'slides'], ['on-thi-hsg', 'Ôn thi HSG', 'flame'], ['gv-ngan-hang', 'Ngân hàng câu hỏi', 'bank'], ['gv-tao-de', 'Tạo đề tự động', 'wand']]],
+    ['Dạy học', [['gv-bai-giang', 'Bài giảng', 'slides'], ['on-thi-hsg', 'Ôn thi HSG', 'flame'], ['hoc-lieu-11', 'Học liệu Địa 11', 'globe'], ['gv-ngan-hang', 'Ngân hàng câu hỏi', 'bank'], ['gv-tao-de', 'Tạo đề tự động', 'wand']]],
     ['Đánh giá', [['gv-kiem-tra', 'Kiểm tra & chấm', 'grade'], ['gv-phan-tich', 'Phân tích bài kiểm tra', 'chart'], ['gv-thoi-quen', 'Thói quen & lỗi sai', 'pulse'], ['gv-nhan-xet', 'Nhận xét học sinh', 'comment'], ['gv-bao-cao', 'Báo cáo & xuất điểm', 'download']]],
   ],
   hs: [
-    ['Học tập', [['hs-tien-trinh', 'Tiến trình của em', 'target'], ['hs-viec-can-lam', 'Việc cần làm', 'todo'], ['hs-lo-trinh', 'Lộ trình mô-đun', 'route'], ['hs-bai-giang', 'Bài giảng', 'slides'], ['on-thi-hsg', 'Ôn thi HSG', 'flame']]],
+    ['Học tập', [['hs-tien-trinh', 'Tiến trình của em', 'target'], ['hs-viec-can-lam', 'Việc cần làm', 'todo'], ['hs-lo-trinh', 'Lộ trình mô-đun', 'route'], ['hs-bai-giang', 'Bài giảng', 'slides'], ['hoc-lieu-11', 'Học liệu Địa 11', 'globe'], ['on-thi-hsg', 'Ôn thi HSG', 'flame']]],
     ['Đánh giá', [['hs-kiem-tra', 'Kiểm tra', 'test'], ['hs-ket-qua', 'Kết quả & nhận xét', 'chart'], ['hs-goi-y', 'Gợi ý cách học', 'spark']]],
     ['Lớp', [['hs-bang-tin', 'Bảng tin', 'megaphone']]],
   ],
@@ -26,7 +26,7 @@ const VIEWS = {
   'gv-kiem-tra': () => import('./views/gv-tests.js' + VQ), 'gv-phan-tich': () => import('./views/gv-analysis.js' + VQ), 'gv-thoi-quen': () => import('./views/gv-habits.js' + VQ), 'gv-nhan-xet': () => import('./views/gv-comments.js' + VQ), 'gv-bao-cao': () => import('./views/gv-reports.js' + VQ),
   'hs-tien-trinh': () => import('./views/hs-progress.js' + VQ), 'hs-viec-can-lam': () => import('./views/hs-todo.js' + VQ), 'hs-lo-trinh': () => import('./views/hs-path.js' + VQ), 'hs-bai-giang': () => import('./views/slides.js' + VQ),
   'hs-kiem-tra': () => import('./views/hs-tests.js' + VQ), 'hs-ket-qua': () => import('./views/hs-results.js' + VQ), 'hs-goi-y': () => import('./views/hs-advice.js' + VQ), 'hs-bang-tin': () => import('./views/board.js' + VQ),
-  'hs-hoc': () => import('./views/hs-study.js' + VQ), 'hs-lam-bai': () => import('./views/hs-exam.js' + VQ), 'cai-dat': () => import('./views/settings.js' + VQ), 'on-thi-hsg': () => import('./views/hsg.js' + VQ),
+  'hs-hoc': () => import('./views/hs-study.js' + VQ), 'hs-lam-bai': () => import('./views/hs-exam.js' + VQ), 'cai-dat': () => import('./views/settings.js' + VQ), 'on-thi-hsg': () => import('./views/hsg.js' + VQ), 'hoc-lieu-11': () => import('./views/hl11.js' + VQ),
 };
 const PUBLIC = ['gioi-thieu', 'dang-nhap', 'dang-ki'];
 const FOCUS = ['hs-hoc', 'hs-lam-bai'];
