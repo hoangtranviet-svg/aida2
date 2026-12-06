@@ -6,7 +6,7 @@ import { ic } from '../core/icons.js';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 10: 'Địa lí 10', 11: 'Địa lí 11' };
-const READY = [10]; // khối đã có dữ liệu
+const READY = [10, 11]; // khối đã có dữ liệu
 const cache = {};
 const load = g => (cache[g] ||= fetch(`hsg/${g}.json?v=${V}`).then(r => { if (!r.ok) throw new Error('Chưa có dữ liệu ôn thi khối ' + g); return r.json(); }));
 
@@ -59,7 +59,7 @@ export default {
     }
     function qCard(q, k) {
       const r = M[q.id]; const open = gv ? showAns : !!r; const tp = TYPE[q.type];
-      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${q.tn ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${q.q}</div>`;
+      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${q.tn ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${q.q}</div>${chartOf(q.q)}`;
       let body = '';
       if (q.tn) {
         body = `<div class="hsg-opts">${Object.entries(q.opts).map(([L, t]) => { const cls = open ? (L === q.key ? 'ok' : r?.ch === L ? 'no' : '') : ''; return `<button class="hsg-opt ${cls}" data-q="${q.id}" data-ch="${L}" ${open ? 'disabled' : ''}><b>${L}</b><span>${esc(t)}</span></button>`; }).join('')}</div>
@@ -88,9 +88,10 @@ export default {
           ${x.yccd.length ? `<details class="hsg-tip"><summary>${ic('target')} Yêu cầu cần đạt</summary><ul>${x.yccd.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
           <div class="hsg-keys"><div class="hsg-keys-h">${ic('flame')} Ý chính cần nhớ</div><ol>${x.keys.map(t => `<li>${t}</li>`).join('')}</ol></div></div>
         ${fig ? `<figure class="card hsg-figc"><div class="hsg-ans-h">${ic('layers')} Hình minh hoạ: ${esc(fig.t)}</div>${fig.svg()}<figcaption>${esc(fig.cap)}</figcaption></figure>` : ''}
-        ${x.labs.length ? `<div class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="hsg-ans-h" style="margin:0">${ic('cube')} Mô hình 3D để quan sát</div><div class="seg" id="labs">${x.labs.map((l, i) => `<button data-lab="${l}" class="${i === 0 ? 'on' : ''}">${esc(LABN[l] || 'Mô hình ' + l)}</button>`).join('')}</div></div>
-          <div class="hsg-lab" id="labbox"><button class="btn" id="labgo">${ic('play')} Mở mô hình 3D</button><span class="muted" style="font-size:12.5px">Xoay, phóng to, bấm vào từng bộ phận để xem giải thích.</span></div></div>` : ''}
-        <details class="card hsg-know"><summary><b>${ic('book')} Kiến thức cơ bản và chuyên sâu</b><span class="muted" style="font-size:12.5px"> · bấm để mở</span></summary><div class="hsg-rich">${x.know}</div></details>
+        ${x.map ? `<figure class="card hsg-figc"><div class="hsg-ans-h">${ic('map')} Bản đồ: ${esc(x.map.t)}</div>${x.map.svg}<figcaption>Bản đồ vẽ từ dữ liệu Natural Earth 1:50m. Rê chuột (hoặc chạm) vào một nước để xem tên.</figcaption></figure>` : ''}
+        ${mats(x).length ? `<div class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="hsg-ans-h" style="margin:0">${ic(x.labs.length ? 'cube' : 'slides')} ${x.labs.length ? 'Mô hình 3D để quan sát' : 'Bài giảng minh hoạ'}</div><div class="seg" id="labs">${mats(x).map(([url, n], i) => `<button data-lab="${esc(url)}" class="${i === 0 ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>
+          <div class="hsg-lab" id="labbox"><button class="btn" id="labgo">${ic('play')} Mở ${x.labs.length ? 'mô hình 3D' : 'bài giảng'}</button><span class="muted" style="font-size:12.5px">${x.labs.length ? 'Xoay, phóng to, bấm vào từng bộ phận để xem giải thích.' : 'Xem lại bài giảng có bản đồ, biểu đồ, hình minh hoạ.'}</span></div></div>` : ''}
+        ${x.know ? `<details class="card hsg-know"><summary><b>${ic('book')} Kiến thức cơ bản và chuyên sâu</b><span class="muted" style="font-size:12.5px"> · bấm để mở</span></summary><div class="hsg-rich">${x.know}</div></details>` : ''}
         <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px"><h3 style="margin:0">Câu hỏi và đáp án mẫu (${x.qs.length} câu)</h3>
           <div class="seg" id="flt">${[['all', 'Tất cả'], ['tl', 'Tự luận'], ['tn', 'Trắc nghiệm'], ...(gv ? [] : [['todo', 'Chưa làm']])].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${t}</button>`).join('')}</div>
           ${gv ? `<button class="btn sm" id="tgl">${showAns ? ic('eye') + ' Ẩn đáp án (trình chiếu)' : ic('eye') + ' Hiện đáp án'}</button>` : ''}</div>
@@ -110,7 +111,7 @@ export default {
       $('[data-act="guide"]', el).onclick = () => modal({ title: 'Các dạng câu hỏi HSG và cách trả lời', wide: true, body: `<div class="hsg-rich">${data.guide || '<p>Đang cập nhật.</p>'}</div>` });
       $('#tgl', el) && ($('#tgl', el).onclick = () => { showAns = !showAns; paint(true); });
       const labs = $('#labs', el); let lab = labs?.querySelector('button')?.dataset.lab;
-      const openLab = () => { $('#labbox', el).innerHTML = `<iframe src="lab.html?embed=1#${lab}" title="Mô hình 3D" loading="lazy" allow="fullscreen"></iframe>`; };
+      const openLab = () => { $('#labbox', el).innerHTML = `<iframe src="${lab}" title="Học liệu minh hoạ" loading="lazy" allow="fullscreen"></iframe>`; };
       labs && $$('button', labs).forEach(b => (b.onclick = () => { lab = b.dataset.lab; $$('button', labs).forEach(o => o.classList.toggle('on', o === b)); if ($('#labbox iframe', el)) openLab(); }));
       $('#labgo', el) && ($('#labgo', el).onclick = openLab);
       // trắc nghiệm
@@ -134,6 +135,35 @@ export default {
     return () => {};
   },
 };
+const mats = x => [...(x.labs || []).map(l => ['lab.html?embed=1#' + l, LABN[l] || 'Mô hình ' + l]), ...(x.decks || []).map(d => ['deck.html?embed=1#' + d, DECKN[d] || 'Bài giảng'])];
+const DECKN = { '11-09': 'Bài 9 – Liên minh châu Âu', '11-11': 'Bài 11 – Đông Nam Á' };
+
+// Vẽ biểu đồ minh hoạ từ bảng số liệu trong câu hỏi (cột ghép; cơ cấu % → cột chồng 100%)
+const PAL = ['#1f6f7d', '#e0782a', '#f2b632', '#5fb0a0', '#8e6bbf', '#c0392b'];
+const num = t => { const v = parseFloat(String(t).replace(/\s/g, '').replace(/\./g, '').replace(',', '.')); return isNaN(v) ? null : v; };
+function chartOf(html) {
+  if (!html.includes('<table')) return '';
+  const box = document.createElement('div'); box.innerHTML = html; const tb = box.querySelector('table'); if (!tb) return '';
+  const rows = [...tb.querySelectorAll('tr')].map(r => [...r.children].map(c => c.textContent.replace(/\s+/g, ' ').trim())).filter(r => r.some(Boolean));
+  if (rows.length < 2) return '';
+  const head = rows[0].slice(1); let series = rows.slice(1).map(r => ({ n: r[0], v: r.slice(1).map(num) })).filter(s => s.v.filter(v => v != null).length >= Math.max(2, head.length - 1));
+  if (!series.length || !head.length || series.length > 6 || head.length > 12) return '';
+  // bảng xoay (năm theo hàng): nếu số cột dữ liệu ít hơn số hàng và tiêu đề hàng là năm → giữ nguyên, vẫn vẽ theo cột
+  const title = (tb.previousElementSibling?.textContent || box.querySelector('strong')?.textContent || '').replace(/\s+/g, ' ').trim();
+  const pctMode = /%|cơ cấu|tỉ trọng/i.test(title) && head.every((_, j) => { const s = series.reduce((a, x) => a + (x.v[j] || 0), 0); return s > 95 && s < 105; });
+  const W = 640, H = 300, L = 54, R = 14, T = 18, B = 46; const pw = W - L - R, ph = H - T - B; const gw = pw / head.length;
+  const max = pctMode ? 100 : (m => { const p = 10 ** Math.floor(Math.log10(m)); const f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; })(Math.max(...series.flatMap(x => x.v.filter(v => v != null))) * 1.08 || 1);
+  const y = v => T + ph - v / max * ph; let g = '';
+  for (let k = 0; k <= 5; k++) { const v = max / 5 * k; g += `<path d="M${L} ${y(v)}H${W - R}" stroke="#e6e1d3"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#7a7464">${(Math.round(v * 10) / 10).toLocaleString('vi-VN')}</text>`; }
+  head.forEach((h, j) => {
+    const x0 = L + gw * j;
+    if (pctMode) { let acc = 0; series.forEach((s, i) => { const v = s.v[j] || 0; g += `<rect x="${x0 + gw * .2}" y="${y(acc + v)}" width="${gw * .6}" height="${y(acc) - y(acc + v)}" fill="${PAL[i]}"><title>${esc(s.n)}: ${String(s.v[j]).replace('.', ',')}</title></rect>`; acc += v; }); }
+    else { const bw = gw * .78 / series.length; series.forEach((s, i) => { const v = s.v[j]; if (v == null) return; g += `<rect x="${x0 + gw * .11 + bw * i}" y="${y(Math.max(0, v))}" width="${bw - 2}" height="${Math.abs(y(0) - y(v))}" rx="2" fill="${PAL[i]}"><title>${esc(s.n)}: ${String(v).replace('.', ',')}</title></rect>`; }); }
+    g += `<text x="${x0 + gw / 2}" y="${H - B + 18}" text-anchor="middle" font-size="11.5" fill="#26323a">${esc(h).slice(0, 18)}</text>`;
+  });
+  const leg = series.map((s, i) => `<span><i style="background:${PAL[i]}"></i>${esc(s.n)}</span>`).join('');
+  return `<details class="hsg-tip hsg-chart"><summary>${ic('chart')} Biểu đồ minh hoạ vẽ từ bảng số liệu${pctMode ? ' (cột chồng 100%)' : ''}</summary><svg viewBox="0 0 ${W} ${H}" class="hsg-fig">${g}<path d="M${L} ${y(0)}H${W - R}" stroke="#9a937f"/></svg><div class="hsg-leg">${leg}</div><div class="muted" style="font-size:12px">Biểu đồ chỉ để em hình dung số liệu – khi đi thi cần tự chọn dạng biểu đồ phù hợp với yêu cầu đề bài.</div></details>`;
+}
 const LABN = { '02': 'Phương pháp bản đồ', '03': 'GPS, bản đồ số', '04': 'Hình thành Trái Đất', '05': 'Chuyển động Trái Đất', '06': 'Kiến tạo mảng', '07': 'Nội lực, ngoại lực', '08': 'Động đất, núi lửa',
   '09': 'Khí quyển', '10': 'Đới khí hậu', '11': 'Nước trên lục địa', '12': 'Nước biển', '13': 'Chế độ nước sông Hồng', '14': 'Đất', '15': 'Sinh quyển', '16': 'Phân bố đất, sinh vật', '17': 'Vỏ địa lí', '18': 'Địa đới, phi địa đới',
   '19': 'Dân số', '20': 'Phân bố dân cư, đô thị', '21': 'Nguồn lực', '22': 'GDP, GNI', '23': 'Nhân tố nông nghiệp', '24': 'Ngành nông nghiệp', '25': 'Lâm nghiệp, thuỷ sản', '26': 'Tổ chức lãnh thổ NN', '27': 'Sản lượng lương thực',
