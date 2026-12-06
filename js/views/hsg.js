@@ -1,7 +1,7 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
 import * as D from '../core/data.js';
-import { $, $$, esc, toast, store, modal, dfull, rel } from '../core/util.js';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js';
 import { ic } from '../core/icons.js';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
@@ -40,7 +40,7 @@ export default {
     const done = un => un.qs.filter(q => M[q.id]).length;
     const hsAns = qid => (c?.attempts || []).filter(a => a.kind === 'hsg' && a.qid === qid).sort((a, b) => b.ts - a.ts);
     const unitIdx = Math.max(0, data.units.findIndex(x => x.id === params.u));
-    let ui = unitIdx, filter = params.f || 'all', showAns = gv;
+    let ui = unitIdx, filter = params.f || 'all', showAns = gv, mode = params.m === 'exam' && gv ? 'exam' : 'learn';
 
     function head() {
       const n = Object.keys(M).filter(k => k.startsWith(g + '-')).length;
@@ -48,7 +48,7 @@ export default {
         <span class="eyebrow">Ôn thi học sinh giỏi · ${GRADES[g]}</span><h2 style="margin:0">Kiến thức trọng tâm và ${total} câu hỏi có đáp án mẫu</h2>
         <p class="muted" style="margin:0;font-size:13.5px">${gv ? 'Thầy cô xem được đáp án mẫu và bài làm của từng học sinh.' : 'Em viết bài làm (hoặc chọn đáp án) rồi bấm <b>Nộp</b> thì mới mở được đáp án mẫu. Đối chiếu và tự chấm để biết mình còn thiếu ý nào.'}</p></div>
         <div class="row" style="gap:8px">${Object.entries(GRADES).map(([k, n]) => `<button class="btn ${+k === g ? 'pri' : ''}" data-g="${k}" ${READY.includes(+k) ? '' : 'disabled title="Đang biên soạn"'}>${n}${READY.includes(+k) ? '' : ' (sắp có)'}</button>`).join('')}
-          <button class="btn" data-act="guide">${ic('book')} Các dạng câu hỏi & cách trả lời</button></div></div>
+          <button class="btn" data-act="guide">${ic('book')} Các dạng câu hỏi & cách trả lời</button>${gv ? `<button class="btn ${mode === 'exam' ? 'pri' : ''}" data-act="exam">${ic('wand')} Soạn đề HSG</button>` : ''}</div></div>
         ${gv ? '' : `<div class="prog" style="margin-top:14px"><i style="width:${(n / total * 100).toFixed(1)}%"></i></div><div class="muted" style="font-size:12.5px;margin-top:6px">Em đã làm <b>${n}</b>/${total} câu</div>`}</div>`;
     }
     function side() {
@@ -59,7 +59,7 @@ export default {
     }
     function qCard(q, k) {
       const r = M[q.id]; const open = gv ? showAns : !!r; const tp = TYPE[q.type];
-      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${q.tn ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${q.q}</div>${chartOf(q.q)}`;
+      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${q.tn ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${q.q}</div>${chartOf(q.q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
       let body = '';
       if (q.tn) {
         body = `<div class="hsg-opts">${Object.entries(q.opts).map(([L, t]) => { const cls = open ? (L === q.key ? 'ok' : r?.ch === L ? 'no' : '') : ''; return `<button class="hsg-opt ${cls}" data-q="${q.id}" data-ch="${L}" ${open ? 'disabled' : ''}><b>${L}</b><span>${esc(t)}</span></button>`; }).join('')}</div>
@@ -88,6 +88,7 @@ export default {
           ${x.yccd.length ? `<details class="hsg-tip"><summary>${ic('target')} Yêu cầu cần đạt</summary><ul>${x.yccd.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
           <div class="hsg-keys"><div class="hsg-keys-h">${ic('flame')} Ý chính cần nhớ</div><ol>${x.keys.map(t => `<li>${t}</li>`).join('')}</ol></div></div>
         ${fig ? `<figure class="card hsg-figc"><div class="hsg-ans-h">${ic('layers')} Hình minh hoạ: ${esc(fig.t)}</div>${fig.svg()}<figcaption>${esc(fig.cap)}</figcaption></figure>` : ''}
+        ${(x.imgs || []).length ? `<div class="card"><div class="hsg-ans-h">${ic('eye')} Hình ảnh minh hoạ</div><div class="hsg-imgs">${x.imgs.map(m => `<figure><a href="${CF}File:${encodeURIComponent(m.f)}" target="_blank" rel="noopener"><img src="${CF}Special:FilePath/${encodeURIComponent(m.f)}?width=960" alt="${esc(m.cap)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${esc(m.cap)}<span>Ảnh: ${esc(m.by || 'xem trang tệp')} · Wikimedia Commons</span></figcaption></figure>`).join('')}</div></div>` : ''}
         ${x.map ? `<figure class="card hsg-figc"><div class="hsg-ans-h">${ic('map')} Bản đồ: ${esc(x.map.t)}</div>${x.map.svg}<figcaption>Bản đồ vẽ từ dữ liệu Natural Earth 1:50m. Rê chuột (hoặc chạm) vào một nước để xem tên.</figcaption></figure>` : ''}
         ${mats(x).length ? `<div class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="hsg-ans-h" style="margin:0">${ic(x.labs.length ? 'cube' : 'slides')} ${x.labs.length ? 'Mô hình 3D để quan sát' : 'Bài giảng minh hoạ'}</div><div class="seg" id="labs">${mats(x).map(([url, n], i) => `<button data-lab="${esc(url)}" class="${i === 0 ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>
           <div class="hsg-lab" id="labbox"><button class="btn" id="labgo">${ic('play')} Mở ${x.labs.length ? 'mô hình 3D' : 'bài giảng'}</button><span class="muted" style="font-size:12.5px">${x.labs.length ? 'Xoay, phóng to, bấm vào từng bộ phận để xem giải thích.' : 'Xem lại bài giảng có bản đồ, biểu đồ, hình minh hoạ.'}</span></div></div>` : ''}
@@ -100,14 +101,16 @@ export default {
     }
     function paint(keepScroll) {
       const y = scrollY;
-      el.innerHTML = head() + `<div class="hsg-grid">${side()}<div id="hsgMain">${unit()}</div></div>`;
+      el.innerHTML = head() + (mode === 'exam' ? examView() : `<div class="hsg-grid">${side()}<div id="hsgMain">${unit()}</div></div>`);
       if (keepScroll) scrollTo(0, y);
       wire();
     }
     function wire() {
-      $$('[data-g]', el).forEach(b => (b.onclick = () => ctx.go('on-thi-hsg', { g: +b.dataset.g })));
+      $$('[data-g]', el).forEach(b => (b.onclick = () => ctx.go('on-thi-hsg', { g: +b.dataset.g, m: mode })));
       $$('[data-u]', el).forEach(b => (b.onclick = () => { ui = +b.dataset.u; filter = 'all'; Object.assign(ctx.params, { u: data.units[ui].id, f: 'all', g }); paint(); scrollTo({ top: 0 }); }));
       $$('#flt button', el).forEach(b => (b.onclick = () => { filter = b.dataset.f; ctx.params.f = filter; paint(true); }));
+      $('[data-act="exam"]', el) && ($('[data-act="exam"]', el).onclick = () => { mode = mode === 'exam' ? 'learn' : 'exam'; ctx.params.m = mode; paint(); scrollTo({ top: 0 }); });
+      if (mode === 'exam') { wireExam(); return; }
       $('[data-act="guide"]', el).onclick = () => modal({ title: 'Các dạng câu hỏi HSG và cách trả lời', wide: true, body: `<div class="hsg-rich">${data.guide || '<p>Đang cập nhật.</p>'}</div>` });
       $('#tgl', el) && ($('#tgl', el).onclick = () => { showAns = !showAns; paint(true); });
       const labs = $('#labs', el); let lab = labs?.querySelector('button')?.dataset.lab;
@@ -126,6 +129,84 @@ export default {
       $$('[data-self]', el).forEach(b => (b.onclick = () => { const q = findQ(b.dataset.q); save(q, { ...M[q.id], self: b.dataset.self }); paint(true); }));
       $$('[data-redo]', el).forEach(b => (b.onclick = () => { const q = findQ(b.dataset.redo); store.set(KEY + '-draft-' + q.id, M[q.id]?.t || ''); const S = store.get(KEY) || {}; S[q.id] = { redo: Date.now() }; store.set(KEY, S); M = mine(); paint(true); }));
     }
+    // ================= SOẠN ĐỀ HSG TỰ ĐỘNG =================
+    const EX = ctx.params.ex ||= { units: [data.units[ui].id], tl: 5, tn: 0, kn: true, time: 180, total: 20, pick: null, seed: 1 };
+    const pool = () => data.units.filter(x => EX.units.includes(x.id));
+    const shuffle = (a, r) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const rng = sd => () => ((sd = Math.imul(sd ^ (sd >>> 15), 2246822507) ^ Math.imul(sd ^ (sd >>> 13), 3266489909), (sd ^= sd >>> 16) >>> 0) / 4294967296);
+    function makeExam() {
+      const r = rng(EX.seed * 7919 + EX.units.length); const U = pool(); if (!U.length) return { tl: [], tn: [] };
+      const TL = U.map(x => shuffle(x.qs.filter(q => !q.tn && q.type !== 7), r)); const KN = shuffle(U.flatMap(x => x.qs.filter(q => q.type === 7)), r);
+      const out = []; const types = new Set(); let k = 0, guard = 0;
+      const nTL = EX.tl - (EX.kn && KN.length ? 1 : 0);
+      while (out.length < nTL && guard++ < 999) { const L = TL[k++ % TL.length]; if (!L.length) { if (TL.every(a => !a.length)) break; continue; }
+        const i = L.findIndex(q => !types.has(q.type)); const q = L.splice(i >= 0 ? i : 0, 1)[0]; types.add(q.type); if (types.size >= 6) types.clear(); out.push(q); }
+      if (EX.kn && KN.length) out.push(KN[0]);
+      const tn = shuffle(U.flatMap(x => x.qs.filter(q => q.tn)), r).slice(0, EX.tn);
+      return { tl: out, tn };
+    }
+    const vn = v => String(Math.round(v * 100) / 100).replace('.', ',');
+    function points(ex) {
+      const tnPts = ex.tn.length * 0.25; const rest = EX.total - tnPts; const n = ex.tl.length; if (!n) return [];
+      const unit = 0.5; const base = Math.floor(rest / n / unit) * unit; const pts = ex.tl.map(() => base); let left = Math.round((rest - base * n) / unit);
+      for (let i = 0; left > 0; i = (i + 1) % n, left--) pts[i] += unit; return pts;
+    }
+    // chia điểm cho các ý lớn trong đáp án mẫu (bội số 0,25)
+    function scored(ans, p) {
+      const box = document.createElement('div'); box.innerHTML = ans;
+      let items = [...box.querySelectorAll(':scope > p.y1')]; if (!items.length) items = [...box.querySelectorAll(':scope > ul > li')]; if (!items.length) items = [...box.children];
+      if (!items.length) return ans; const q = Math.round(p * 4); const each = Math.floor(q / items.length); let extra = q - each * items.length;
+      items.forEach((it, i) => { const v = (each + (extra > 0 ? 1 : 0)) / 4; if (extra > 0) extra--; it.insertAdjacentHTML('beforeend', ` <b class="hsg-pt">(${vn(v)} đ)</b>`); });
+      return box.innerHTML;
+    }
+    const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+    function examDoc(ex, withKey) {
+      const P = points(ex); const name = data.units.length && GRADES[g];
+      let h = `<div class="hsg-paper"><table class="hsg-hd"><tr><td><b>SỞ GIÁO DỤC VÀ ĐÀO TẠO</b><br>…………………………</td><td><b>KÌ THI CHỌN HỌC SINH GIỎI</b><br><b>MÔN: ${name.toUpperCase()}</b><br><i>Thời gian làm bài: ${EX.time} phút (không kể thời gian phát đề)</i></td></tr></table>
+        <p class="hsg-note"><i>Đề thi gồm ${ex.tl.length} câu tự luận${ex.tn.length ? ` và ${ex.tn.length} câu trắc nghiệm` : ''} · Tổng ${vn(EX.total)} điểm · Phạm vi: ${esc(pool().map(x => x.title).join('; '))}</i></p>`;
+      if (ex.tn.length) h += `<h3>PHẦN TRẮC NGHIỆM (${vn(ex.tn.length * 0.25)} điểm)</h3>` + ex.tn.map((q, i) => `<div class="hsg-eq"><b>Câu ${i + 1}.</b> ${q.q.replace(/^<p>|<\/p>$/g, '')}<div class="hsg-eo">${Object.entries(q.opts).map(([L, t]) => `<span><b>${L}.</b> ${esc(t)}</span>`).join('')}</div></div>`).join('');
+      h += `<h3>${ex.tn.length ? 'PHẦN TỰ LUẬN' : ''}</h3>` + ex.tl.map((q, i) => `<div class="hsg-eq" data-i="${i}"><b>Câu ${ROM[i]} (${vn(P[i])} điểm).</b> ${q.q}${withKey === 'edit' ? `<button class="btn sm hsg-swap" data-swap="${i}">${ic('shuffle')} Đổi câu khác</button>` : ''}</div>`).join('') + `<p class="hsg-end">———— HẾT ————</p><p class="hsg-note"><i>Thí sinh không được sử dụng tài liệu (trừ Atlat Địa lí Việt Nam nếu được phép). Cán bộ coi thi không giải thích gì thêm.</i></p>`;
+      if (withKey === true || withKey === 'edit') {
+        h += `<div class="hsg-break"></div><h2 style="text-align:center">HƯỚNG DẪN CHẤM</h2>`;
+        if (ex.tn.length) h += `<h3>Trắc nghiệm (mỗi câu đúng 0,25 điểm)</h3><p>${ex.tn.map((q, i) => `<b>${i + 1}</b>–${q.key}`).join(' · ')}</p>`;
+        h += ex.tl.map((q, i) => `<div class="hsg-ek"><h4>Câu ${ROM[i]} (${vn(P[i])} điểm)</h4><div class="hsg-ans">${scored(q.ans, P[i])}</div></div>`).join('');
+        h += `<p class="hsg-note"><i>Thí sinh có cách trình bày khác nhưng đúng, đủ ý vẫn cho điểm tối đa. Điểm toàn bài không làm tròn.</i></p>`;
+      }
+      return h + '</div>';
+    }
+    let EXQ = null;
+    function examView() {
+      if (!EXQ) EXQ = makeExam();
+      let last = -1;
+      const units = data.units.map(x => { const ch = x.ch !== last ? `<div class="hsg-ch">${esc(data.chapters[x.ch])}</div>` : ''; last = x.ch; return ch + `<label class="hsg-ck"><input type="checkbox" value="${x.id}" ${EX.units.includes(x.id) ? 'checked' : ''}><span>${esc(x.title)}</span><small>${x.qs.length}</small></label>`; }).join('');
+      return `<div class="hsg-grid"><div class="card hsg-side" style="padding:14px"><div class="hsg-ans-h">${ic('layers')} Chọn bài đưa vào đề</div><div class="row" style="gap:6px;margin-bottom:6px"><button class="btn sm" data-all="1">Chọn tất cả</button><button class="btn sm" data-all="0">Bỏ chọn</button></div>${units}</div>
+        <div class="stack" style="gap:16px;min-width:0"><div class="card"><div class="hsg-ans-h">${ic('settings')} Cấu hình đề</div>
+          <div class="hsg-cfg"><label class="field"><span>Số câu tự luận</span><input class="inp" type="number" min="1" max="10" id="xTl" value="${EX.tl}"></label>
+          <label class="field"><span>Số câu trắc nghiệm</span><input class="inp" type="number" min="0" max="40" id="xTn" value="${EX.tn}"></label>
+          <label class="field"><span>Thời gian (phút)</span><input class="inp" type="number" min="30" max="240" id="xTime" value="${EX.time}"></label>
+          <label class="field"><span>Tổng điểm</span><input class="inp" type="number" min="10" max="20" id="xTot" value="${EX.total}"></label>
+          <label class="hsg-ck" style="align-self:end"><input type="checkbox" id="xKn" ${EX.kn ? 'checked' : ''}><span>Có 1 câu kĩ năng (bảng số liệu, biểu đồ)</span></label></div>
+          <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" id="xGen">${ic('wand')} Tạo đề mới</button><button class="btn" id="xPrint">${ic('file')} In / lưu PDF đề thi</button><button class="btn" id="xPrintK">${ic('file')} In đề + hướng dẫn chấm</button><button class="btn" id="xWord">${ic('word')} Tải file Word</button></div>
+          <p class="muted" style="font-size:12.5px;margin:10px 0 0">Đề được chọn ngẫu nhiên từ ngân hàng câu hỏi của các bài đã tích, ưu tiên đủ các dạng câu hỏi HSG (so sánh, giải thích, mối quan hệ, quy luật, kĩ năng…). Điểm từng câu và từng ý trong hướng dẫn chấm được chia tự động – thầy cô có thể chỉnh trong file Word.</p></div>
+          ${EXQ.tl.length ? examDoc(EXQ, 'edit') : `<div class="empty">${ic('alert')}<b>Hãy chọn ít nhất một bài</b></div>`}</div></div>`;
+    }
+    function wireExam() {
+      const upd = () => { EX.units = $$('.hsg-ck input[value]', el).filter(i => i.checked).map(i => i.value); EX.tl = Math.max(1, Math.min(10, +$('#xTl', el).value || 5)); EX.tn = Math.max(0, Math.min(40, +$('#xTn', el).value || 0)); EX.time = +$('#xTime', el).value || 180; EX.total = +$('#xTot', el).value || 20; EX.kn = $('#xKn', el).checked; };
+      $$('.hsg-ck input[value]', el).forEach(i => (i.onchange = () => { upd(); EXQ = null; paint(true); }));
+      $$('[data-all]', el).forEach(b => (b.onclick = () => { EX.units = b.dataset.all === '1' ? data.units.map(x => x.id) : []; EXQ = null; paint(true); }));
+      ['#xTl', '#xTn', '#xTime', '#xTot', '#xKn'].forEach(id => ($(id, el).onchange = () => { upd(); EXQ = null; paint(true); }));
+      $('#xGen', el).onclick = () => { upd(); EX.seed++; EXQ = null; paint(true); toast('Đã tạo đề mới', 'check'); };
+      $$('[data-swap]', el).forEach(b => (b.onclick = () => {
+        const i = +b.dataset.swap; const cur0 = EXQ.tl[i]; const used = new Set(EXQ.tl.map(q => q.id));
+        const cand = pool().flatMap(x => x.qs).filter(q => !q.tn && !used.has(q.id) && (cur0.type === 7 ? q.type === 7 : q.type !== 7));
+        if (!cand.length) { toast('Không còn câu khác phù hợp trong các bài đã chọn', 'alert'); return; }
+        EXQ.tl[i] = cand[Math.floor(Math.random() * cand.length)]; paint(true);
+      }));
+      const doc = key => `<!doctype html><html><head><meta charset="utf-8"><title>De thi HSG ${GRADES[g]}</title><style>${PRINT_CSS}</style></head><body>${examDoc(EXQ, key)}</body></html>`;
+      const pr = key => { const w = open('', '_blank'); if (!w) { toast('Trình duyệt chặn cửa sổ mới – cho phép pop-up rồi thử lại', 'alert'); return; } w.document.write(doc(key)); w.document.close(); setTimeout(() => w.print(), 400); };
+      $('#xPrint', el).onclick = () => pr(false); $('#xPrintK', el).onclick = () => pr(true);
+      $('#xWord', el).onclick = () => saveFile(`De_thi_HSG_${GRADES[g].replace(/\s/g, '_')}.doc`, new Blob(['\ufeff' + doc(true).replace('<html>', '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">')], { type: 'application/msword' }));
+    }
     const findQ = id => data.units.flatMap(x => x.qs).find(q => q.id === id);
     function save(q, r) {
       const rec = { ...r, ts: Date.now() }; M[q.id] = rec; const S = store.get(KEY) || {}; S[q.id] = rec; store.set(KEY, S);
@@ -135,6 +216,13 @@ export default {
     return () => {};
   },
 };
+const CF = 'https://commons.wikimedia.org/wiki/';
+const PRINT_CSS = `body{font-family:'Times New Roman',serif;font-size:14pt;line-height:1.45;margin:2cm}h2,h3,h4{margin:14px 0 6px}h3{font-size:14pt}h4{font-size:13.5pt}
+.hsg-hd{width:100%;border-collapse:collapse;text-align:center;margin-bottom:8px}.hsg-hd td{vertical-align:top;padding:4px;width:50%}
+.hsg-eq{margin:10px 0}.hsg-eq p{margin:3px 0}.hsg-eo{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;margin-top:4px}.hsg-swap{display:none}
+table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #444;padding:3px 7px;font-size:12.5pt}.hsg-hd td{border:0}
+.hsg-ans p.y0{font-weight:bold;margin-top:8px}.hsg-ans p.y1::before{content:"- "}.hsg-ans p.y2{padding-left:18px}.hsg-ans p.y2::before{content:"+ "}.hsg-ans p{margin:3px 0}
+.hsg-pt{color:#b00}.hsg-end{text-align:center;font-weight:bold;margin-top:16px}.hsg-note{font-size:12.5pt}.hsg-break{page-break-before:always}`;
 const mats = x => [...(x.labs || []).map(l => ['lab.html?embed=1#' + l, LABN[l] || 'Mô hình ' + l]), ...(x.decks || []).map(d => ['deck.html?embed=1#' + d, DECKN[d] || 'Bài giảng'])];
 const DECKN = { '11-09': 'Bài 9 – Liên minh châu Âu', '11-11': 'Bài 11 – Đông Nam Á' };
 

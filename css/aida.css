@@ -598,3 +598,23 @@ details[open]>summary::before{content:"▾ "}
 .hsg-ans li::marker{color:var(--good)}
 .hsg-leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin:6px 0}
 .hsg-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hsg-imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hsg-imgs figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.hsg-imgs img{width:100%;height:240px;object-fit:cover;border-radius:12px;background:var(--sunk);display:block}
+.hsg-imgs figcaption{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.hsg-imgs figcaption span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.hsg-fixed{display:inline-flex;gap:6px;align-items:center;margin-top:6px;font-size:12px;color:var(--good);background:var(--good-soft);padding:3px 10px;border-radius:999px}
+.hsg-fixed svg{width:13px;height:13px}
+.hsg-ck{display:flex;gap:8px;align-items:flex-start;padding:6px 6px;border-radius:8px;font-size:13px;cursor:pointer}
+.hsg-ck:hover{background:var(--sunk)} .hsg-ck span{flex:1} .hsg-ck small{color:var(--muted);font-family:var(--mono)}
+.hsg-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.hsg-paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:30px 36px;font-family:'Times New Roman',Georgia,serif;font-size:16px;line-height:1.55}
+.hsg-paper h2,.hsg-paper h3,.hsg-paper h4{font-family:'Times New Roman',Georgia,serif;color:#111}
+.hsg-hd{width:100%;text-align:center;margin-bottom:6px} .hsg-hd td{vertical-align:top;width:50%;padding:4px}
+.hsg-eq{margin:12px 0;position:relative} .hsg-eq p{margin:3px 0} .hsg-eo{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;margin-top:4px}
+.hsg-swap{margin-top:6px;font-family:var(--body)}
+.hsg-paper table:not(.hsg-hd){border-collapse:collapse;margin:6px 0} .hsg-paper td,.hsg-paper th{border:1px solid #999;padding:3px 7px} .hsg-hd td{border:0!important}
+.hsg-end{text-align:center;font-weight:700;margin-top:14px} .hsg-note{font-size:14px;color:#444}
+.hsg-break{border-top:2px dashed #bbb;margin:26px 0 10px}
+.hsg-paper .hsg-ans{color:#111;background:#f5f8f3}
+.hsg-pt{color:#b3261e;white-space:nowrap}
