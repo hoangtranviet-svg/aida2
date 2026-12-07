@@ -1,0 +1,1782 @@
+{
+"b1_1": {
+"title": "GNI/người, cơ cấu GDP và HDI của một số nước năm 2020",
+"src": "Ngân hàng Thế giới và Liên hợp quốc, 2022",
+"page": 6,
+"cols": [
+"GNI/người (USD)",
+"Nông nghiệp, lâm nghiệp và thuỷ sản",
+"Công nghiệp và xây dựng",
+"Dịch vụ",
+"Thuế sản phẩm trừ trợ cấp sản phẩm",
+"HDI"
+],
+"rows": [
+[
+"Đức",
+47520,
+0.7,
+26.5,
+63.3,
+9.5,
+0.944
+],
+[
+"Hoa Kỳ",
+64140,
+1.1,
+18.4,
+80.1,
+0.4,
+0.92
+],
+[
+"Nhật Bản",
+40810,
+1.0,
+29.0,
+69.5,
+0.5,
+0.923
+],
+[
+"Bra-xin",
+7800,
+5.9,
+17.7,
+62.8,
+13.6,
+0.758
+],
+[
+"Cộng hoà Nam Phi",
+6010,
+2.5,
+23.4,
+64.6,
+9.5,
+0.727
+],
+[
+"Việt Nam",
+3390,
+12.7,
+36.7,
+41.8,
+8.8,
+0.71
+]
+]
+},
+"b1_2": {
+"title": "Quy mô GDP theo giá hiện hành và tốc độ tăng GDP của một số nước năm 2021",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 7,
+"cols": [
+"Quy mô GDP (tỉ USD)",
+"Tốc độ tăng GDP (%)"
+],
+"rows": [
+[
+"Đức",
+4259.9,
+2.6
+],
+[
+"Hoa Kỳ",
+23315.1,
+5.9
+],
+[
+"Nhật Bản",
+4940.9,
+1.7
+],
+[
+"Bra-xin",
+1609.0,
+4.6
+],
+[
+"Cộng hoà Nam Phi",
+419.0,
+4.9
+],
+[
+"Việt Nam",
+366.1,
+2.6
+]
+]
+},
+"b1_3": {
+"title": "Một số chỉ tiêu về xã hội của một số nước năm 2020",
+"src": "Liên hợp quốc, 2022",
+"page": 8,
+"cols": [
+"Tỉ lệ tăng tự nhiên (%)",
+"Dưới 15 tuổi (%)",
+"15–64 tuổi (%)",
+"65 tuổi trở lên (%)",
+"Tỉ lệ dân thành thị (%)",
+"Tuổi thọ TB (năm)",
+"Số năm đi học TB (năm)"
+],
+"rows": [
+[
+"Đức",
+-0.2,
+14.0,
+64.0,
+22.0,
+77.5,
+81.1,
+14.1
+],
+[
+"Hoa Kỳ",
+0.3,
+18.4,
+65.0,
+16.6,
+82.7,
+77.4,
+13.7
+],
+[
+"Nhật Bản",
+-0.3,
+12.4,
+59.2,
+28.4,
+91.8,
+84.7,
+13.4
+],
+[
+"Bra-xin",
+0.8,
+21.0,
+70.0,
+9.0,
+87.0,
+74.0,
+8.1
+],
+[
+"Cộng hoà Nam Phi",
+1.2,
+28.7,
+65.3,
+6.0,
+67.4,
+65.3,
+11.4
+],
+[
+"Việt Nam",
+1.0,
+23.0,
+69.0,
+8.0,
+36.8,
+75.4,
+8.4
+]
+]
+},
+"b2": {
+"title": "Trị giá xuất, nhập khẩu hàng hoá và dịch vụ toàn thế giới giai đoạn 2000 – 2020",
+"unit": "tỉ USD",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 9,
+"cols": [
+"Xuất khẩu",
+"Nhập khẩu"
+],
+"rows": [
+[
+"2000",
+8034.8,
+8003.7
+],
+[
+"2005",
+12981.0,
+12812.6
+],
+[
+"2010",
+19149.6,
+18769.3
+],
+[
+"2015",
+21280.8,
+20746.0
+],
+[
+"2019",
+24791.1,
+24348.1
+],
+[
+"2020",
+22350.6,
+21720.7
+]
+]
+},
+"h6_4": {
+"title": "Số dân và tỉ lệ tăng dân số của khu vực Mỹ La tinh giai đoạn 2000 – 2020",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 26,
+"fig": "Hình 6.4",
+"cols": [
+"Số dân (triệu người)",
+"Tỉ lệ tăng dân số (%)"
+],
+"rows": [
+[
+"2000",
+520.9,
+1.56
+],
+[
+"2010",
+589.9,
+1.19
+],
+[
+"2015",
+622.3,
+1.08
+],
+[
+"2020",
+652.3,
+0.94
+]
+]
+},
+"b6_1": {
+"title": "Cơ cấu dân số theo tuổi ở khu vực Mỹ La tinh giai đoạn 2000 – 2020",
+"unit": "%",
+"src": "Liên hợp quốc, 2022",
+"page": 28,
+"cols": [
+"Dưới 15 tuổi",
+"Từ 15 đến 64 tuổi",
+"Từ 65 tuổi trở lên"
+],
+"rows": [
+[
+"2000",
+32.2,
+62.1,
+5.7
+],
+[
+"2010",
+27.7,
+65.5,
+6.8
+],
+[
+"2015",
+25.6,
+66.6,
+7.8
+],
+[
+"2020",
+23.9,
+67.2,
+8.9
+]
+]
+},
+"b6_2": {
+"title": "Tuổi thọ trung bình và số năm đi học trung bình của người từ 25 tuổi trở lên của một số quốc gia Mỹ La tinh năm 2000 và năm 2020",
+"src": "Liên hợp quốc, 2022",
+"page": 29,
+"cols": [
+"Tuổi thọ TB 2000 (năm)",
+"Tuổi thọ TB 2020 (năm)",
+"Số năm đi học TB 2000",
+"Số năm đi học TB 2020"
+],
+"rows": [
+[
+"Ác-hen-ti-na",
+74.2,
+76.9,
+8.9,
+11.1
+],
+[
+"Bra-xin",
+69.7,
+76.2,
+5.3,
+8.1
+],
+[
+"Mê-hi-cô",
+73.6,
+75.2,
+6.7,
+9.2
+],
+[
+"Pa-na-ma",
+74.0,
+76.7,
+7.9,
+10.5
+]
+]
+},
+"b7_1": {
+"title": "Quy mô GDP và GDP/người theo giá hiện hành của một số quốc gia Mỹ La tinh năm 2000 và năm 2020",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 30,
+"cols": [
+"GDP 2000 (tỉ USD)",
+"GDP 2020 (tỉ USD)",
+"GDP/người 2000 (USD)",
+"GDP/người 2020 (USD)"
+],
+"rows": [
+[
+"Ác-hen-ti-na",
+284.2,
+385.5,
+7667,
+8496
+],
+[
+"Bra-xin",
+655.5,
+1448.6,
+3727,
+6795
+],
+[
+"Mê-hi-cô",
+707.9,
+1090.5,
+7233,
+8655
+],
+[
+"Chi-lê",
+78.3,
+252.7,
+5091,
+13095
+]
+]
+},
+"b7_2": {
+"title": "Tốc độ tăng GDP của khu vực Mỹ La tinh giai đoạn 1961 – 2020",
+"unit": "%",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 30,
+"cols": [
+"Tốc độ tăng GDP (%)"
+],
+"rows": [
+[
+"1961",
+6.2
+],
+[
+"1980",
+6.7
+],
+[
+"2000",
+3.6
+],
+[
+"2010",
+6.4
+],
+[
+"2019",
+0.7
+],
+[
+"2020",
+-6.6
+]
+]
+},
+"h7_1": {
+"title": "Cơ cấu GDP của khu vực Mỹ La tinh giai đoạn 1990 – 2020",
+"unit": "%",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 31,
+"fig": "Hình 7.1",
+"cols": [
+"Nông nghiệp, lâm nghiệp và thuỷ sản",
+"Công nghiệp và xây dựng",
+"Dịch vụ",
+"Thuế sản phẩm trừ trợ cấp sản phẩm"
+],
+"rows": [
+[
+"1990",
+8.2,
+32.4,
+54.8,
+4.6
+],
+[
+"2000",
+4.9,
+29.4,
+55.3,
+10.4
+],
+[
+"2010",
+4.7,
+29.1,
+55.7,
+10.5
+],
+[
+"2020",
+6.5,
+28.3,
+60.3,
+4.9
+]
+]
+},
+"b8_1": {
+"title": "Quy mô GDP theo giá hiện hành và tốc độ tăng GDP của Bra-xin giai đoạn 2000 – 2020",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 35,
+"cols": [
+"GDP (tỉ USD)",
+"Tốc độ tăng GDP (%)"
+],
+"rows": [
+[
+"2000",
+655.5,
+4.4
+],
+[
+"2005",
+891.6,
+3.2
+],
+[
+"2010",
+2208.9,
+7.5
+],
+[
+"2015",
+1802.2,
+-3.5
+],
+[
+"2019",
+1873.3,
+1.2
+],
+[
+"2020",
+1448.6,
+-3.9
+]
+]
+},
+"b8_2": {
+"title": "Cơ cấu GDP của Bra-xin giai đoạn 2000 – 2020",
+"unit": "%",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 36,
+"cols": [
+"Nông nghiệp, lâm nghiệp và thuỷ sản",
+"Công nghiệp và xây dựng",
+"Dịch vụ",
+"Thuế sản phẩm trừ trợ cấp sản phẩm"
+],
+"rows": [
+[
+"2000",
+4.8,
+23.0,
+58.3,
+13.9
+],
+[
+"2005",
+4.7,
+24.2,
+56.1,
+15.0
+],
+[
+"2010",
+4.1,
+23.3,
+57.6,
+15.0
+],
+[
+"2015",
+4.3,
+19.4,
+62.3,
+14.0
+],
+[
+"2019",
+4.2,
+18.8,
+63.1,
+13.9
+],
+[
+"2020",
+5.9,
+17.7,
+62.8,
+13.6
+]
+]
+},
+"b9_1": {
+"title": "Quy mô của EU qua các năm",
+"src": "Liên minh châu Âu và Ngân hàng Thế giới, 2022",
+"page": 37,
+"cols": [
+"Số thành viên (quốc gia)",
+"Số dân (triệu người)",
+"GDP (nghìn tỉ USD)"
+],
+"rows": [
+[
+"1957",
+6,
+167.0,
+1.1
+],
+[
+"1993",
+12,
+424.3,
+6.8
+],
+[
+"1995",
+15,
+426.2,
+8.3
+],
+[
+"2004",
+25,
+434.1,
+11.4
+],
+[
+"2007",
+27,
+438.5,
+14.7
+],
+[
+"2013",
+28,
+442.5,
+15.3
+],
+[
+"2021",
+27,
+447.1,
+17.2
+]
+]
+},
+"b9_2": {
+"title": "Một số chỉ số kinh tế theo giá hiện hành của các trung tâm kinh tế lớn trên thế giới năm 2021",
+"unit": "tỉ USD",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 41,
+"transpose": true,
+"cols": [
+"GDP",
+"Đầu tư ra nước ngoài",
+"Trị giá xuất khẩu hàng hoá và dịch vụ"
+],
+"rows": [
+[
+"EU",
+17177.4,
+687.1,
+8670.6
+],
+[
+"Hoa Kỳ",
+23315.1,
+421.8,
+2539.6
+],
+[
+"Trung Quốc",
+17734.1,
+128.0,
+3553.5
+],
+[
+"Nhật Bản",
+4940.9,
+149.9,
+910.5
+],
+[
+"Thế giới",
+96513.1,
+2120.2,
+27876.8
+]
+]
+},
+"b10": {
+"title": "Quy mô và tỉ lệ đóng góp của giá trị sản xuất công nghiệp Cộng hoà Liên bang Đức giai đoạn 2000 – 2021",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 44,
+"cols": [
+"Giá trị sản xuất công nghiệp (tỉ USD)",
+"Tỉ lệ đóng góp trong công nghiệp của EU (%)"
+],
+"rows": [
+[
+"2000",
+539.8,
+29.3
+],
+[
+"2005",
+750.2,
+26.0
+],
+[
+"2010",
+912.8,
+27.3
+],
+[
+"2015",
+910.2,
+29.5
+],
+[
+"2021",
+1123.8,
+28.6
+]
+]
+},
+"b11_1": {
+"title": "Quy mô, cơ cấu và tỉ lệ tăng tự nhiên của dân số khu vực Đông Nam Á giai đoạn 2000 – 2020",
+"src": "Liên hợp quốc, 2022",
+"page": 50,
+"cols": [
+"Quy mô dân số (triệu người)",
+"Dưới 15 tuổi (%)",
+"Từ 15 đến 64 tuổi (%)",
+"Từ 65 tuổi trở lên (%)",
+"Tỉ lệ tăng tự nhiên (%)"
+],
+"rows": [
+[
+"2000",
+525.0,
+31.8,
+63.3,
+4.9,
+1.6
+],
+[
+"2010",
+596.8,
+28.0,
+66.0,
+6.0,
+1.3
+],
+[
+"2020",
+668.4,
+25.2,
+67.7,
+7.1,
+1.1
+]
+]
+},
+"b11_2": {
+"title": "Tuổi thọ trung bình và số năm đi học trung bình của người từ 25 tuổi trở lên của một số nước ở khu vực Đông Nam Á và thế giới năm 2000 và năm 2020",
+"src": "Liên hợp quốc, 2022",
+"page": 52,
+"cols": [
+"Tuổi thọ TB 2000 (năm)",
+"Tuổi thọ TB 2020 (năm)",
+"Số năm đi học TB 2000",
+"Số năm đi học TB 2020"
+],
+"rows": [
+[
+"Bru-nây",
+74.1,
+74.8,
+8.3,
+9.2
+],
+[
+"Lào",
+58.4,
+68.5,
+3.9,
+5.4
+],
+[
+"Mi-an-ma",
+60.2,
+66.8,
+3.5,
+6.4
+],
+[
+"Xin-ga-po",
+79.1,
+82.9,
+9.2,
+11.9
+],
+[
+"Việt Nam",
+72.5,
+75.4,
+5.6,
+8.4
+],
+[
+"Thế giới",
+68,
+73,
+4.5,
+8.6
+]
+]
+},
+"b12_1": {
+"title": "Quy mô GDP theo giá hiện hành và tốc độ tăng GDP của khu vực Đông Nam Á và thế giới giai đoạn 2000 – 2020",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 53,
+"cols": [
+"GDP Đông Nam Á (tỉ USD)",
+"GDP Thế giới (tỉ USD)",
+"Tốc độ tăng GDP Đông Nam Á (%)",
+"Tốc độ tăng GDP Thế giới (%)"
+],
+"rows": [
+[
+"2000",
+614.7,
+33830.9,
+7.0,
+4.5
+],
+[
+"2010",
+2017.3,
+66596.0,
+7.8,
+4.5
+],
+[
+"2019",
+3314.1,
+87652.9,
+4.5,
+2.6
+],
+[
+"2020",
+3083.3,
+84906.8,
+-1.1,
+-3.3
+]
+]
+},
+"h12_1_id": {
+"title": "Cơ cấu GDP của In-đô-nê-xi-a giai đoạn 2005 – 2020",
+"unit": "%",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 54,
+"fig": "Hình 12.1",
+"cols": [
+"Nông nghiệp, lâm nghiệp và thuỷ sản",
+"Công nghiệp và xây dựng",
+"Dịch vụ",
+"Thuế sản phẩm trừ trợ cấp sản phẩm"
+],
+"rows": [
+[
+"2005",
+14.5,
+44.1,
+41.4,
+0
+],
+[
+"2010",
+13.9,
+42.8,
+40.7,
+2.6
+],
+[
+"2015",
+13.5,
+40.0,
+43.3,
+3.2
+],
+[
+"2020",
+13.7,
+38.3,
+44.4,
+3.6
+]
+]
+},
+"h12_1_vn": {
+"title": "Cơ cấu GDP của Việt Nam giai đoạn 2005 – 2020",
+"unit": "%",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 54,
+"fig": "Hình 12.1",
+"cols": [
+"Nông nghiệp, lâm nghiệp và thuỷ sản",
+"Công nghiệp và xây dựng",
+"Dịch vụ",
+"Thuế sản phẩm trừ trợ cấp sản phẩm"
+],
+"rows": [
+[
+"2005",
+19.3,
+38.1,
+42.6,
+0
+],
+[
+"2010",
+15.4,
+33.0,
+40.6,
+11.0
+],
+[
+"2015",
+14.5,
+34.3,
+42.2,
+9.0
+],
+[
+"2020",
+12.7,
+36.7,
+41.8,
+8.8
+]
+]
+},
+"b12_2": {
+"title": "Một số nông sản của khu vực Đông Nam Á và thế giới giai đoạn 2000 – 2020",
+"src": "Tổ chức Lương thực và Nông nghiệp Liên hợp quốc, 2022",
+"page": 56,
+"cols": [
+"Lúa gạo ĐNA (triệu tấn)",
+"Lúa gạo TG (triệu tấn)",
+"Cao su ĐNA (triệu tấn)",
+"Cao su TG (triệu tấn)",
+"Đàn lợn ĐNA (triệu con)",
+"Đàn lợn TG (triệu con)"
+],
+"rows": [
+[
+"2000",
+152.1,
+598.7,
+5.3,
+7.1,
+52.4,
+898.7
+],
+[
+"2010",
+196.7,
+694.5,
+8.0,
+10.8,
+72.4,
+971.1
+],
+[
+"2020",
+190.1,
+769.2,
+10.7,
+14.0,
+65.6,
+937.5
+]
+]
+},
+"b12_3": {
+"title": "Trị giá xuất, nhập khẩu hàng hoá và dịch vụ của khu vực Đông Nam Á giai đoạn 2010 – 2020",
+"unit": "tỉ USD",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 59,
+"cols": [
+"Xuất khẩu",
+"Nhập khẩu"
+],
+"rows": [
+[
+"2010",
+1244.9,
+1119.4
+],
+[
+"2015",
+1506.0,
+1381.5
+],
+[
+"2020",
+1676.3,
+1526.6
+]
+]
+},
+"b14": {
+"title": "Số lượt khách du lịch quốc tế đến và doanh thu du lịch ở khu vực Đông Nam Á giai đoạn 2005 – 2019",
+"src": "Tổ chức Du lịch Thế giới, 2022",
+"page": 66,
+"cols": [
+"Số lượt khách du lịch đến (triệu lượt người)",
+"Doanh thu du lịch (tỉ USD)"
+],
+"rows": [
+[
+"2005",
+49.3,
+33.8
+],
+[
+"2010",
+70.4,
+68.5
+],
+[
+"2015",
+104.2,
+108.5
+],
+[
+"2019",
+138.5,
+147.6
+]
+]
+},
+"b15_1": {
+"title": "Trữ lượng dầu mỏ và khí tự nhiên của một số quốc gia khu vực Tây Nam Á năm 2020",
+"src": "Tập đoàn dầu khí BP, 2022",
+"page": 70,
+"cols": [
+"Dầu mỏ (tỉ tấn)",
+"Dầu mỏ so với TG (%)",
+"Khí tự nhiên (nghìn tỉ m³)",
+"Khí tự nhiên so với TG (%)"
+],
+"rows": [
+[
+"A-rập Xê-út",
+40.9,
+17.2,
+6.0,
+3.2
+],
+[
+"I-ran",
+21.7,
+9.1,
+32.1,
+17.1
+],
+[
+"I-rắc",
+19.6,
+8.4,
+3.5,
+1.9
+],
+[
+"Cô-oét",
+14.0,
+5.9,
+1.7,
+0.9
+],
+[
+"Các TVQ A-rập Thống nhất",
+13.0,
+5.6,
+5.9,
+3.2
+],
+[
+"Ca-ta",
+2.6,
+1.5,
+24.7,
+13.1
+]
+]
+},
+"b15_2": {
+"title": "Số dân và cơ cấu dân số theo tuổi khu vực Tây Nam Á giai đoạn 2000 – 2020",
+"src": "Liên hợp quốc, 2022",
+"page": 71,
+"cols": [
+"Số dân (triệu người)",
+"Dưới 15 tuổi (%)",
+"Từ 15 đến 64 tuổi (%)",
+"Từ 65 tuổi trở lên (%)"
+],
+"rows": [
+[
+"2000",
+270.6,
+36.4,
+59.1,
+4.5
+],
+[
+"2020",
+402.5,
+28.7,
+65.6,
+5.7
+]
+]
+},
+"b15_3": {
+"title": "Tuổi thọ trung bình và số năm đi học trung bình của người từ 25 tuổi trở lên của một số quốc gia khu vực Tây Nam Á năm 2000 và năm 2020",
+"src": "Liên hợp quốc, 2022",
+"page": 73,
+"cols": [
+"Tuổi thọ TB 2000 (năm)",
+"Tuổi thọ TB 2020 (năm)",
+"Số năm đi học TB 2000",
+"Số năm đi học TB 2020"
+],
+"rows": [
+[
+"I-xra-en",
+79.8,
+82.4,
+10.6,
+13.3
+],
+[
+"Các TVQ A-rập Thống nhất",
+74.4,
+78.9,
+8.4,
+12.7
+],
+[
+"I-ran",
+69.7,
+74.8,
+8.5,
+10.6
+]
+]
+},
+"b16_1": {
+"title": "Quy mô GDP theo giá hiện hành của khu vực Tây Nam Á và thế giới giai đoạn 2000 – 2020",
+"unit": "tỉ USD",
+"src": "Ngân hàng Thế giới, 2022; (*) số liệu năm 2020 không bao gồm Xi-ri",
+"page": 74,
+"cols": [
+"Tây Nam Á",
+"Thế giới"
+],
+"rows": [
+[
+"2000",
+1083.1,
+33830.9
+],
+[
+"2010",
+3260.9,
+66596.0
+],
+[
+"2019",
+3602.4,
+87652.9
+],
+[
+"2020",
+3184.2,
+84906.8
+]
+]
+},
+"b16_2": {
+"title": "Quy mô GDP theo giá hiện hành của một số quốc gia khu vực Tây Nam Á năm 2000 và năm 2020",
+"unit": "tỉ USD",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 74,
+"cols": [
+"2000",
+"2020"
+],
+"rows": [
+[
+"A-rập Xê-út",
+189.5,
+703.4
+],
+[
+"A-déc-bai-gian",
+5.3,
+42.7
+],
+[
+"Ca-ta",
+17.7,
+144.4
+],
+[
+"Cô-oét",
+37.7,
+106.0
+],
+[
+"Gioóc-đa-ni",
+8.5,
+43.7
+],
+[
+"Gru-di-a",
+3.0,
+15.8
+],
+[
+"I-ran",
+96.2,
+239.7
+],
+[
+"I-rắc",
+48.4,
+184.4
+],
+[
+"I-xra-en",
+132.4,
+407.1
+],
+[
+"Li-băng",
+17.3,
+25.9
+],
+[
+"Ô-man",
+19.5,
+74.0
+],
+[
+"Thổ Nhĩ Kỳ",
+274.3,
+720.0
+],
+[
+"Y-ê-men",
+9.6,
+18.8
+],
+[
+"Các TVQ A-rập Thống nhất",
+104.3,
+358.8
+]
+]
+},
+"b16_3": {
+"title": "Tốc độ tăng trưởng GDP của khu vực Tây Nam Á và thế giới giai đoạn 2010 – 2020",
+"unit": "%",
+"src": "Ngân hàng Thế giới, 2022",
+"page": 75,
+"cols": [
+"Tây Nam Á",
+"Thế giới"
+],
+"rows": [
+[
+"2010",
+6.0,
+4.5
+],
+[
+"2015",
+1.1,
+3.0
+],
+[
+"2019",
+1.8,
+2.6
+],
+[
+"2020",
+-6.3,
+-3.3
+]
+]
+},
+"b17": {
+"title": "Trữ lượng và tình hình sản xuất dầu mỏ, khí tự nhiên của khu vực Tây Nam Á năm 2020",
+"src": "Tập đoàn dầu khí BP, 2022",
+"page": 79,
+"cols": [
+"Tổng trữ lượng",
+"Sản lượng khai thác",
+"Sản lượng xuất khẩu"
+],
+"rows": [
+[
+"Dầu mỏ",
+"113,2 tỉ tấn",
+"1 297,3 triệu tấn",
+"874,9 triệu tấn"
+],
+[
+"Khí tự nhiên",
+"75,8 nghìn tỉ m³",
+"686,6 tỉ m³",
+"134,6 tỉ m³"
+]
+]
+},
+"b18_1": {
+"title": "Trữ lượng một số loại khoáng sản của Hoa Kỳ năm 2020",
+"src": "Cục Khảo sát Địa chất Hoa Kỳ, 2022",
+"page": 84,
+"cols": [
+"Trữ lượng"
+],
+"rows": [
+[
+"Dầu mỏ (tỉ tấn)",
+8.2
+],
+[
+"Khí tự nhiên (nghìn tỉ m³)",
+12.6
+],
+[
+"Than đá (tỉ tấn)",
+248.9
+],
+[
+"Đồng (triệu tấn)",
+85
+],
+[
+"Chì – kẽm (triệu tấn)",
+28
+]
+]
+},
+"b19_2": {
+"title": "Cơ cấu GDP của Hoa Kỳ năm 2020",
+"src": "Ngân hàng Thế giới (trích bảng 19.2)",
+"page": 96,
+"cols": [
+"Tỉ trọng (%)"
+],
+"rows": [
+[
+"Nông, lâm nghiệp, thuỷ sản",
+0.9
+],
+[
+"Công nghiệp, xây dựng",
+18.4
+],
+[
+"Dịch vụ",
+80.1
+],
+[
+"Thuế sản phẩm trừ trợ cấp",
+0.6
+]
+]
+},
+"b18_2": {
+"title": "Một số chỉ tiêu dân cư Hoa Kỳ năm 2020",
+"src": "SGK Bài 18 – mục III",
+"page": 87,
+"cols": [
+"Giá trị"
+],
+"rows": [
+[
+"Số dân",
+"331,5 triệu người (thứ 3 thế giới)"
+],
+[
+"Mật độ dân số",
+"35 người/km²"
+],
+[
+"Tỉ lệ dân thành thị",
+"82,7%"
+],
+[
+"Đô thị lớn",
+"Niu Oóc, Lốt An-giơ-lét, Si-ca-gô, Hao-xtơn"
+]
+]
+},
+"b20_1": {
+"title": "Một số chỉ tiêu tự nhiên – dân cư Liên bang Nga",
+"src": "SGK Bài 20",
+"page": null,
+"cols": [
+"Giá trị"
+],
+"rows": [
+[
+"Diện tích",
+"khoảng 17 triệu km² (lớn nhất thế giới)"
+],
+[
+"Chiều dài đường bờ biển",
+"khoảng 37 000 km"
+],
+[
+"Số dân (2020)",
+"thứ 9 thế giới"
+],
+[
+"Tỉ lệ tăng tự nhiên (2015 – 2020)",
+"khoảng 0,05%"
+],
+[
+"Tỉ lệ từ 65 tuổi trở lên (2020)",
+"15,5%"
+],
+[
+"Mật độ dân số (2020)",
+"khoảng 9 người/km²"
+],
+[
+"Tỉ lệ dân thành thị (2020)",
+"74,8%"
+]
+]
+},
+"b21_1": {
+"title": "Cơ cấu GDP của Liên bang Nga năm 2000 và 2020",
+"src": "Ngân hàng Thế giới (bảng 21.1)",
+"page": 112,
+"cols": [
+"2000",
+"2020"
+],
+"rows": [
+[
+"Nông, lâm nghiệp, thuỷ sản",
+5.8,
+4.0
+],
+[
+"Công nghiệp, xây dựng",
+33.9,
+29.9
+],
+[
+"Dịch vụ",
+49.7,
+56.1
+],
+[
+"Thuế sản phẩm trừ trợ cấp",
+10.6,
+10.0
+]
+]
+},
+"b22_1": {
+"title": "Sản lượng dầu mỏ khai thác của Liên bang Nga giai đoạn 2000 – 2020",
+"src": "BP Statistical Review of World Energy (số liệu làm tròn – GV đối chiếu SGK)",
+"page": null,
+"cols": [
+"Dầu mỏ (triệu tấn)"
+],
+"rows": [
+[
+"2000",
+323.0
+],
+[
+"2005",
+470.0
+],
+[
+"2010",
+512.0
+],
+[
+"2015",
+541.0
+],
+[
+"2020",
+524.4
+]
+]
+},
+"b22_2": {
+"title": "Một số số liệu về dầu khí của Liên bang Nga năm 2020",
+"src": "Thông tin tham khảo Bài 22",
+"page": null,
+"cols": [
+"Dầu mỏ",
+"Khí tự nhiên"
+],
+"rows": [
+[
+"Sản lượng khai thác",
+"524,4 triệu tấn",
+"658,5 tỉ m³"
+],
+[
+"Sản lượng xuất khẩu",
+"260 triệu tấn",
+"238,1 tỉ m³"
+],
+[
+"Tỉ trọng so với thế giới",
+"khoảng 11,5% sản lượng",
+"thứ 2 thế giới về sản lượng"
+]
+]
+},
+"b23_1": {
+"title": "Một số chỉ tiêu dân cư – xã hội Nhật Bản năm 2020",
+"src": "SGK Bài 23",
+"page": null,
+"cols": [
+"Giá trị"
+],
+"rows": [
+[
+"Số dân",
+"126,2 triệu người (thứ 11 thế giới)"
+],
+[
+"Tỉ lệ gia tăng dân số",
+"-0,3%"
+],
+[
+"Mật độ dân số",
+"khoảng 338 người/km²"
+],
+[
+"Tỉ lệ dân thành thị",
+"91,8%"
+],
+[
+"Chỉ số HDI",
+"0,923 (rất cao)"
+]
+]
+},
+"b24_1": {
+"title": "Cơ cấu GDP và lao động theo ngành của Nhật Bản năm 2020",
+"src": "SGK Bài 24",
+"page": null,
+"cols": [
+"GDP (%)",
+"Lao động (%)"
+],
+"rows": [
+[
+"Nông, lâm nghiệp, thuỷ sản",
+1.0,
+3.0
+],
+[
+"Công nghiệp, xây dựng",
+29.0,
+27.0
+],
+[
+"Dịch vụ",
+69.5,
+72.9
+]
+]
+},
+"b26_1": {
+"title": "Cơ cấu dân số theo tuổi của Trung Quốc giai đoạn 1990 – 2020",
+"src": "SBT Địa lí 11 KNTT, Bài 26",
+"page": null,
+"cols": [
+"Dưới 15 tuổi",
+"Từ 15 đến 64 tuổi",
+"Từ 65 tuổi trở lên"
+],
+"rows": [
+[
+"1990",
+28.6,
+65.8,
+5.6
+],
+[
+"2000",
+24.8,
+68.4,
+6.8
+],
+[
+"2010",
+18.7,
+73.2,
+8.1
+],
+[
+"2020",
+17.0,
+70.0,
+13.0
+]
+]
+},
+"b27_1": {
+"title": "Tốc độ tăng GDP của Trung Quốc giai đoạn 1978 – 2020",
+"src": "Ngân hàng Thế giới (trích bảng 27.1)",
+"page": 147,
+"cols": [
+"Tốc độ tăng GDP (%)"
+],
+"rows": [
+[
+"1978",
+11.3
+],
+[
+"2000",
+8.5
+],
+[
+"2010",
+10.6
+],
+[
+"2019",
+6.0
+],
+[
+"2020",
+2.2
+]
+]
+},
+"b27_2": {
+"title": "Trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Trung Quốc",
+"src": "Ngân hàng Thế giới (trích bảng SGK tr.147)",
+"page": 147,
+"cols": [
+"Xuất khẩu",
+"Nhập khẩu"
+],
+"rows": [
+[
+"1978",
+6.8,
+7.6
+],
+[
+"2000",
+253.1,
+224.3
+],
+[
+"2010",
+1602.5,
+1380.1
+],
+[
+"2020",
+2727.3,
+2357.1
+]
+]
+},
+"b27_3": {
+"title": "Tỉ trọng một số sản phẩm công nghiệp của Trung Quốc so với thế giới năm 2020",
+"src": "SGK Bài 27",
+"page": null,
+"cols": [
+"% thế giới"
+],
+"rows": [
+[
+"Thép",
+56.5
+],
+[
+"Than (khoảng)",
+50.0
+],
+[
+"Ô tô (khoảng)",
+30.0
+],
+[
+"Điện (khoảng)",
+29.0
+]
+]
+},
+"b29_1": {
+"title": "Quy mô GDP và tốc độ tăng GDP của Ô-xtrây-li-a",
+"src": "Ngân hàng Thế giới",
+"page": null,
+"cols": [
+"GDP (tỉ USD)"
+],
+"rows": [
+[
+"2000",
+415.6
+],
+[
+"2015",
+1350.5
+],
+[
+"2020",
+1327.8
+]
+]
+},
+"b30_1": {
+"title": "Số dân và cơ cấu dân số theo tuổi của Cộng hoà Nam Phi năm 2000 và 2020",
+"src": "Bảng 30.2",
+"page": 158,
+"cols": [
+"2000",
+"2020"
+],
+"rows": [
+[
+"Số dân (triệu người)",
+45.0,
+59.3
+],
+[
+"Dưới 15 tuổi (%)",
+34.0,
+29.0
+],
+[
+"Từ 15 đến 64 tuổi (%)",
+62.0,
+65.0
+],
+[
+"Từ 65 tuổi trở lên (%)",
+4.0,
+6.0
+]
+]
+},
+"b31_1": {
+"title": "Trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Cộng hoà Nam Phi",
+"src": "Bảng 31.4 (trích)",
+"page": 164,
+"cols": [
+"Xuất khẩu",
+"Nhập khẩu"
+],
+"rows": [
+[
+"2000",
+37.0,
+33.1
+],
+[
+"2010",
+107.6,
+102.8
+],
+[
+"2020",
+93.2,
+78.3
+]
+]
+},
+"b31_2": {
+"title": "Cơ cấu GDP và lao động theo ngành của Cộng hoà Nam Phi năm 2020",
+"src": "SGK Bài 31",
+"page": null,
+"cols": [
+"GDP (%)",
+"Lao động (%)"
+],
+"rows": [
+[
+"Công nghiệp",
+23.4,
+25.0
+],
+[
+"Dịch vụ",
+64.6,
+72.4
+]
+]
+}
+}

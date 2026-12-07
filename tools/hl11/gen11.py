@@ -1,9 +1,9 @@
-# Sinh mô-đun Địa lí 11 (Bài 1 – 18): bài giảng web (deck/decks/11-XX.js), ngân hàng câu hỏi + YCCĐ + mã lỗi (app/bank11.js), cập nhật khung chương trình.
+# Sinh mô-đun Địa lí 11 (Bài 1 – 31): bài giảng web (deck/decks/11-XX.js), ngân hàng câu hỏi + YCCĐ + mã lỗi (app/bank11.js), cập nhật khung chương trình.
 import json, re, random, math, sys
 sys.path.insert(0, '/home/claude/hl11')
 exec(open('/home/claude/hl11/build_ex.py').read().split("CH = {")[0])   # en(), T (bảng SGK đã đổi tên), f()
 LS = []
-for part in 'abcd':
+for part in 'abcdefg':
     g = {}; exec(open(f'/home/claude/hl11/c11_{part}.py').read(), g); LS += g['L']
 LS.sort(key=lambda x: x['n'])
 MAPS = json.load(open('/home/claude/hsg/maps11.json'))
@@ -74,6 +74,13 @@ def table_html(tk):
     return (f'<table class="dtab num"><thead><tr><th></th>{"".join(f"<th>{esc(c)}</th>" for c in t["cols"])}</tr></thead><tbody>'
             + ''.join(f'<tr><td><b>{esc(r[0])}</b></td>{"".join(f"<td>{cell(v, DP[i])}</td>" for i, v in enumerate(r[1:]))}</tr>' for r in t['rows']) + '</tbody></table>'), t
 
+def SRC(t): return f'{t["src"]} · SGK tr.{t["page"]}' if t.get('page') else t['src']
+CF = 'https://commons.wikimedia.org/wiki/'
+def photo(fn, cap):
+    from urllib.parse import quote
+    return (f'<figure class="photo"><a href="{CF}File:{quote(fn)}" target="_blank" rel="noopener"><img src="{CF}Special:FilePath/{quote(fn)}?width=1100" alt="{esc(cap)}" loading="lazy" referrerpolicy="no-referrer"></a>'
+            f'<figcaption>{esc(cap)} <span>· Ảnh: Wikimedia Commons</span></figcaption></figure>')
+
 def bullets(items):
     out = []
     for x in items:
@@ -127,11 +134,15 @@ for Lx in LS:
             S.append({'kind': 'html', 'title': h, 'kicker': f'Mục tiêu {oc(o)}', 'body': f'<div class="split2"><div>{bullets(items)}</div><div class="mapfig">{svg}</div></div>', 'notes': 'Cho HS xác định trên bản đồ trước, sau đó hiện từng ý. Rê chuột vào nước để xem tên.'})
         elif typ == 'chart':
             _, tk, kind, cols, h, o = sl; svg, leg, t = chart(tk, kind, cols, h)
-            S.append({'kind': 'html', 'title': h, 'kicker': f'Đọc biểu đồ · {oc(o)}', 'body': f'<div class="chartbox">{svg}<div class="legend">{leg}</div></div>', 'src': f'{t["src"]} · SGK tr.{t["page"]}',
+            S.append({'kind': 'html', 'title': h, 'kicker': f'Đọc biểu đồ · {oc(o)}', 'body': f'<div class="chartbox">{svg}<div class="legend">{leg}</div></div>', 'src': SRC(t),
                       'notes': 'Hỏi: Biểu đồ cho thấy xu hướng gì? Giá trị lớn nhất, nhỏ nhất? Nguyên nhân?'})
         elif typ == 'table':
             _, tk, h, o = sl; tb, t = table_html(tk)
-            S.append({'kind': 'html', 'title': h, 'kicker': f'Bảng số liệu · {oc(o)}', 'body': f'<div class="tblbox">{tb}</div>', 'src': f'{t["src"]} · SGK tr.{t["page"]}', 'notes': 'Yêu cầu HS rút ra 2 – 3 nhận xét có số liệu.'})
+            S.append({'kind': 'html', 'title': h, 'kicker': f'Bảng số liệu · {oc(o)}', 'body': f'<div class="tblbox">{tb}</div>', 'src': SRC(t), 'notes': 'Yêu cầu HS rút ra 2 – 3 nhận xét có số liệu.'})
+        elif typ == 'img':
+            _, h, fn, cap, items, o = sl
+            S.append({'kind': 'html', 'title': h, 'kicker': f'Hình ảnh minh hoạ · {oc(o)}', 'body': f'<div class="split2"><div>{bullets(items)}</div><div>{photo(fn, cap)}</div></div>',
+                      'notes': 'Cho HS quan sát ảnh, mô tả điều nhìn thấy rồi liên hệ với nội dung bài.'})
         elif typ == 'html':
             _, h, html, o = sl
             S.append({'kind': 'html', 'title': h, 'kicker': f'Mục tiêu {oc(o)}', 'body': f'<div class="tblbox">{html}</div>'})
@@ -152,7 +163,7 @@ for Lx in LS:
 
 for n, d in DECKS.items():
     open(f'{REPO}/deck/decks/11-{n:02d}.js', 'w').write(f'// Bài giảng Địa lí 11 – Bài {n} (Kết nối tri thức). Sinh tự động từ nội dung SGK – chỉnh sửa trong hl11/c11_*.py rồi chạy gen11.py\nexport default {js(d)};\n')
-src = ('// Địa lí 11 (Kết nối tri thức) – Bài 1 – 18: yêu cầu cần đạt (CT GDPT 2018, mã AIDA), mã lỗi sai thường gặp, ngân hàng câu hỏi theo cấu trúc CV 7991.\n'
+src = ('// Địa lí 11 (Kết nối tri thức) – Bài 1 – 31: yêu cầu cần đạt (CT GDPT 2018, mã AIDA), mã lỗi sai thường gặp, ngân hàng câu hỏi theo cấu trúc CV 7991.\n'
        '// Sinh tự động bởi gen11.py từ nội dung SGK. Đáp án đã được xáo vị trí.\n'
        f'export const OBJ11 = {js(OBJ)};\nexport const ERR11 = {js(ERR)};\nexport const BANK11 = {js(BANK)};\n')
 open(f'{REPO}/app/bank11.js', 'w').write(src)

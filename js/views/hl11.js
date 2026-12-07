@@ -66,7 +66,7 @@ export default {
       const done = data.ex.filter(e => S.ex[e.id]?.cm?.t).length;
       return `<div class="card hsg-hero hl-hero"><div class="row" style="justify-content:space-between;gap:14px;flex-wrap:wrap"><div class="stack" style="gap:6px;min-width:0">
         <span class="eyebrow">Học liệu số · Địa lí 11 (Kết nối tri thức)</span><h2 style="margin:0">Học địa lí thế giới qua số liệu, bản đồ và tình huống</h2>
-        <p class="muted" style="margin:0;font-size:13.5px">Toàn bộ số liệu lấy từ bảng, hình trong SGK Địa lí 11. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${done}</b>/${data.ex.length} bài luyện vẽ biểu đồ.`}</p></div>
+        <p class="muted" style="margin:0;font-size:13.5px">Số liệu lấy từ bảng, hình trong SGK Địa lí 11; một số bài mở rộng dùng nguồn ghi kèm dưới bảng. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${done}</b>/${data.ex.length} bài luyện vẽ biểu đồ.`}</p></div>
         <button class="btn" data-act="skill">${ic('book')} Kĩ năng biểu đồ: chọn – vẽ – nhận xét</button></div>
         <div class="seg hl-tabs" role="tablist" style="margin-top:14px">${TABS.map(([k, t, i]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}">${ic(i)} ${t}</button>`).join('')}</div></div>`;
     }
@@ -82,7 +82,7 @@ export default {
     function table(t, cols) {
       const T = data.tables[t]; const multi = T.rows.length && T.rows[0].length > 2; const DP = T.cols.map((_, i) => Math.max(0, ...T.rows.map(r => dec(r[i + 1]))));
       return `<div class="hl-tbl"><div class="hl-tbl-h">${esc(T.title.toUpperCase())}${T.unit ? ` <span class="muted">(Đơn vị: ${esc(T.unit)})</span>` : ''}</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th>${T.cols.map((h, i) => `<th class="${cols?.includes(i) ? 'use' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map((v, i) => `<td class="num ${cols?.includes(i) ? 'use' : ''}">${cell(v, DP[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-        <div class="muted hl-src">(Nguồn: ${esc(T.src)}) · SGK Địa lí 11, trang ${T.page}${T.fig ? ' – ' + T.fig : ''}${multi ? '' : ''}</div></div>`;
+        <div class="muted hl-src">(Nguồn: ${esc(T.src)})${T.page ? ` · SGK Địa lí 11, trang ${T.page}` : ''}${T.fig ? ' – ' + T.fig : ''}${multi ? '' : ''}</div></div>`;
     }
     function steps(e, s) {
       const L = [['choose', 'Chọn dạng biểu đồ'], ...(e.proc ? [['proc', 'Xử lí số liệu']] : []), ['draw', 'Vẽ & hoàn thiện'], ['cm', 'Nhận xét, giải thích']];

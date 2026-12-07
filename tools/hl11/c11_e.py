@@ -1,0 +1,182 @@
+# Nội dung mô-đun Địa lí 11 – Bài 19 – 22 (Hoa Kỳ, Liên bang Nga)
+# Nguồn: SGK Địa lí 11 KNTT (qua tóm tắt lý thuyết/lời giải SGK trực tuyến) – GV đối chiếu lại số liệu với SGK in.
+L = []
+L.append(dict(n=19, hook='Hoa Kỳ có quy mô GDP lớn nhất thế giới suốt hơn một thế kỉ. Điều gì làm nên vị thế đó và các ngành kinh tế phân bố ra sao?',
+ goals=[('01', 'Chứng minh được Hoa Kỳ là nền kinh tế hàng đầu thế giới và giải thích được nguyên nhân.'),
+        ('02', 'Trình bày được sự phát triển và phân bố các ngành kinh tế (nông nghiệp, công nghiệp, dịch vụ) và sự phân hoá lãnh thổ kinh tế Hoa Kỳ.'),
+        ('03', 'Vẽ được biểu đồ, nhận xét số liệu về kinh tế Hoa Kỳ; đọc bản đồ kinh tế Hoa Kỳ.')],
+ err=[('1', 'Nhầm biểu hiện, nguyên nhân của nền kinh tế hàng đầu thế giới'), ('2', 'Nhầm đặc điểm, phân bố các ngành kinh tế Hoa Kỳ')],
+ slides=[
+  ('c', 'Nền kinh tế hàng đầu thế giới', [
+     '<b>Quy mô GDP lớn nhất thế giới</b>; GDP/người thuộc nhóm cao nhất (hơn <b>63 nghìn USD</b> năm 2020).',
+     'Cơ cấu kinh tế hiện đại: dịch vụ chiếm tỉ trọng rất cao; nhiều ngành công nghiệp công nghệ cao dẫn đầu thế giới; vai trò quan trọng trong G7, G20 và nhiều tổ chức quốc tế.',
+     ['Nguyên nhân', 'Vị trí thuận lợi giao lưu; tài nguyên phong phú; lao động dồi dào, trình độ cao (kể cả người nhập cư)', 'Tận dụng toàn cầu hoá; đi đầu kinh tế tri thức; sản xuất gắn chặt với nghiên cứu khoa học – công nghệ']], None, '01'),
+  ('chart', 'b19_2', 'bar', [0], 'Cơ cấu GDP của Hoa Kỳ năm 2020 (%)', '03'),
+  ('img', 'Nông nghiệp – lâm nghiệp – thuỷ sản', 'Combine_in_wheat_field.jpg', 'Thu hoạch lúa mì bằng máy gặt đập liên hợp – nền nông nghiệp quy mô lớn, cơ giới hoá cao', [
+     'Chỉ chiếm <b>0,9% GDP</b> và khoảng 1% lao động nhưng là nước <b>xuất khẩu nông sản lớn</b>; sản xuất theo trang trại, cơ giới hoá, chuyên môn hoá cao.',
+     'Phía nam Ngũ Hồ: rau, bò sữa · Đồng bằng Trung tâm: lúa mì, ngô · ven vịnh Mê-hi-cô: lúa gạo, bông, đậu tương · Đồng bằng Lớn: bò thịt.',
+     'Gỗ tròn <b>429,7 triệu m³</b> – lớn nhất thế giới; thuỷ sản khai thác 4,3 triệu tấn (thứ 6), nuôi trồng 0,5 triệu tấn.'], '02'),
+  ('c', 'Công nghiệp', [
+     'Cường quốc công nghiệp: công nghiệp và xây dựng chiếm <b>18,4% GDP</b> (2020), khoảng 10% lao động, tạo phần lớn hàng xuất khẩu.',
+     'Năng lượng: than ở A-pa-lát; dầu khí ở Tếch-dát, vịnh Mê-hi-cô, A-la-xca; sản lượng điện thứ 2 thế giới, đi đầu năng lượng tái tạo.',
+     'Ngành hiện đại: hàng không – vũ trụ (Hao-xtơn, Đa-lát, Lốt An-giơ-lét, Xít-tơn), điện tử – tin học (thung lũng Si-li-côn), hoá dầu.',
+     'Xu hướng: chuyển dịch về phía nam và ven Thái Bình Dương (<b>“Vành đai Mặt Trời”</b>); các ngành cần nhiều tri thức tăng tỉ trọng.'], None, '02'),
+  ('c', 'Dịch vụ', [
+     'Chiếm <b>80,1% GDP</b> và khoảng 80% lao động (2020).',
+     'Ngoại thương chiếm khoảng <b>10,7%</b> thương mại thế giới; đối tác lớn: Ca-na-đa, Mê-hi-cô, EU, Trung Quốc, Nhật Bản.',
+     'Giao thông hiện đại: sân bay Át-lan-ta, Si-ca-gô, Lốt An-giơ-lét, Đa-lát; đường sông hơn 41 nghìn km; cảng Niu Oóc-lin, Lốt An-giơ-lét, Hao-xtơn, Niu Oóc.',
+     'Tài chính – ngân hàng đóng góp hơn 20% GDP, Niu Oóc là trung tâm tài chính hàng đầu; du lịch năm 2019: 79,4 triệu khách (thứ 3), doanh thu 193,3 tỉ USD (thứ 1).'], None, '02'),
+  ('map', 5, 'Phân hoá lãnh thổ kinh tế', [
+     '<b>Đông Bắc</b>: phát triển sớm, công nghiệp truyền thống, tài chính – Niu Oóc, Phi-la-đen-phi-a, Bô-xtơn.',
+     '<b>Trung Tây</b>: nông nghiệp quy mô lớn, ô tô, cơ khí – Đi-troi, Si-ca-gô, Can-dát Xi-ti.',
+     '<b>Nam</b>: dầu khí, hoá dầu, hàng không – vũ trụ – Át-lan-ta, Hao-xtơn, Mai-a-mi.',
+     '<b>Tây</b>: điện tử – tin học (Si-li-côn), hàng không – Lốt An-giơ-lét, Xan Phran-xi-xcô, Xít-tơn; A-la-xca (dầu khí, lâm sản), Ha-oai (du lịch).'], '02'),
+ ],
+ mc=[
+  ('01', 'B', 'Năm 2020, GDP/người của Hoa Kỳ đạt khoảng', ['hơn 63 nghìn USD', 'hơn 10 nghìn USD', 'khoảng 30 nghìn USD', 'hơn 100 nghìn USD'], 0, '1', 'SGK: GDP/người hơn 63 nghìn USD (2020).'),
+  ('01', 'H', 'Nguyên nhân nào sau đây <b>không</b> tạo nên vị thế kinh tế hàng đầu của Hoa Kỳ?', ['Cơ cấu dân số trẻ, tỉ lệ sinh cao', 'Tài nguyên thiên nhiên phong phú', 'Lao động dồi dào, trình độ cao', 'Sản xuất gắn với nghiên cứu khoa học – công nghệ'], 0, '1', 'Hoa Kỳ có cơ cấu dân số già.'),
+  ('02', 'B', 'Vùng chuyên canh lúa mì, ngô lớn nhất của Hoa Kỳ là', ['Đồng bằng Trung tâm', 'ven vịnh Mê-hi-cô', 'phía nam Ngũ Hồ', 'ven Thái Bình Dương'], 0, '2', 'Phía nam Ngũ Hồ: rau, bò sữa; ven vịnh Mê-hi-cô: lúa gạo, bông, đậu tương.'),
+  ('02', 'H', 'Năm 2020, ngành dịch vụ chiếm khoảng bao nhiêu phần trăm GDP Hoa Kỳ?', ['80,1%', '18,4%', '56,1%', '69,5%'], 0, '2', '18,4% là công nghiệp – xây dựng Hoa Kỳ; 56,1% là dịch vụ Nga; 69,5% là dịch vụ Nhật Bản.'),
+  ('02', 'H', '“Vành đai Mặt Trời” của Hoa Kỳ là', ['vùng công nghiệp mới ở phía nam và ven Thái Bình Dương', 'vùng trồng bông ven vịnh Mê-hi-cô', 'dải đô thị Đông Bắc', 'vùng khai thác than A-pa-lát'], 0, '2', 'Công nghiệp chuyển dịch về phía nam, tây nam và ven Thái Bình Dương.'),
+  ('02', 'B', 'Trung tâm tài chính hàng đầu của Hoa Kỳ và thế giới là', ['Niu Oóc', 'Hao-xtơn', 'Đi-troi', 'Xít-tơn'], 0, '2', 'Niu Oóc – phố Uôn (Wall Street).'),
+  ('02', 'V', 'Năm 2019, Hoa Kỳ đứng đầu thế giới về chỉ tiêu du lịch nào?', ['Doanh thu du lịch quốc tế', 'Số lượt khách quốc tế', 'Số di sản UNESCO', 'Số sân bay quốc tế'], 0, '2', 'Doanh thu 193,3 tỉ USD (thứ 1); số khách 79,4 triệu (thứ 3).'),
+ ],
+ ds=('03', 'H', 'Năm 2020: nông, lâm, thuỷ sản 0,9% GDP; công nghiệp, xây dựng 18,4%; dịch vụ 80,1%; thuế sản phẩm trừ trợ cấp 0,6%. Năm 2000, dịch vụ chiếm 71,8%, thuế 3,5%.',
+     ['Dịch vụ là ngành chiếm tỉ trọng lớn nhất trong GDP Hoa Kỳ.', 'Tỉ trọng dịch vụ năm 2020 tăng 8,3 điểm % so với năm 2000.', 'Tỉ trọng nông, lâm, thuỷ sản năm 2020 lớn hơn tỉ trọng thuế sản phẩm.', 'Công nghiệp, xây dựng chiếm hơn một phần ba GDP năm 2020.'],
+     [True, True, True, False], '80,1 – 71,8 = 8,3; 0,9 > 0,6; công nghiệp chỉ 18,4% (chưa tới 1/5).'),
+ tln=('03', 'V', 'Năm 2019, Hoa Kỳ đón 79,4 triệu lượt khách quốc tế, doanh thu 193,3 tỉ USD. Tính chi tiêu bình quân của một lượt khách (USD, làm tròn đến hàng đơn vị).', '2434', 1, 'USD', '193,3 tỉ : 79,4 triệu ≈ 2 434 USD/lượt.'),
+ tu=('01', 'H', 'Chứng minh Hoa Kỳ là nền kinh tế hàng đầu thế giới và giải thích nguyên nhân.',
+     [('Biểu hiện: GDP lớn nhất, GDP/người > 63 nghìn USD; dịch vụ 80,1% GDP; ngoại thương ~10,7% TG; vai trò G7, G20.', 1.0, ['gdp', '63', 'dich vu', 'ngoai thuong']),
+      ('Nguyên nhân: vị trí, tài nguyên; lao động (nhập cư) trình độ cao; toàn cầu hoá; kinh tế tri thức, gắn khoa học – công nghệ.', 1.0, ['vi tri', 'tai nguyen', 'lao dong', 'khoa hoc'])], 'Có số liệu chứng minh.'),
+ sum=('Kinh tế Hoa Kỳ', [('Vị thế', 'GDP lớn nhất, >63 nghìn USD/người'), ('Nông nghiệp', '0,9% GDP, xuất khẩu nông sản lớn')], [('Công nghiệp', '18,4% GDP; Vành đai Mặt Trời'), ('Dịch vụ', '80,1% GDP; Niu Oóc tài chính')]),
+ links=dict(ex=['e30'], atlas='usa', hsg='11-06')))
+
+L.append(dict(n=20, hook='Liên bang Nga là quốc gia rộng lớn nhất thế giới, trải trên hai châu lục. Tự nhiên và dân cư Nga thuận lợi, khó khăn gì cho phát triển?',
+ goals=[('01', 'Phân tích được ảnh hưởng của vị trí địa lí, điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế – xã hội Liên bang Nga.'),
+        ('02', 'Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế – xã hội Liên bang Nga.'),
+        ('03', 'Sử dụng bản đồ xác định vị trí, phạm vi lãnh thổ; đọc, nhận xét số liệu về tự nhiên, dân cư Liên bang Nga.')],
+ err=[('1', 'Nhầm vị trí, địa hình, khí hậu, tài nguyên Liên bang Nga'), ('2', 'Nhầm đặc điểm dân cư, xã hội Liên bang Nga')],
+ slides=[
+  ('map', 6, 'Phạm vi lãnh thổ và vị trí địa lí', [
+     'Diện tích khoảng <b>17 triệu km²</b> – lớn nhất thế giới; gồm phần lớn đồng bằng Đông Âu, toàn bộ Bắc Á và vùng Ca-li-nin-grát tách biệt ở phía tây.',
+     'Phần đất liền từ khoảng 41°B đến 77°B; trải qua nhiều múi giờ, nhiều đới khí hậu.',
+     'Giáp <b>14 quốc gia</b>; phía bắc giáp Bắc Băng Dương, phía đông giáp Thái Bình Dương.',
+     'Thuận lợi giao thương với châu Âu – châu Á; khó khăn: khai thác lãnh thổ rộng lớn, an ninh quốc phòng.'], '01'),
+  ('c', 'Địa hình, đất, khí hậu, sông hồ', [
+     'Địa hình cao ở phía đông, thấp ở phía tây; <b>sông Ê-nít-xây</b> chia lãnh thổ thành hai phần: phía tây là đồng bằng Đông Âu, đồng bằng Tây Xi-bia; phía đông chủ yếu núi, cao nguyên. Dãy U-ran cao trung bình khoảng 1 000 m.',
+     'Đất đa dạng (đài nguyên, pốt dôn, đất đen…); hơn 40% diện tích thường xuyên có băng tuyết.',
+     'Khí hậu chủ yếu <b>ôn đới</b>; phía bắc cận cực khắc nghiệt; phía nam ôn đới hải dương, ôn đới lục địa, ôn đới gió mùa.',
+     'Nhiều sông lớn (Von-ga, Ô-bi, Ê-nít-xây, Lê-na), phần lớn chảy về phía bắc, đóng băng mùa đông; hồ Bai-can sâu nhất, nhiều nước ngọt nhất thế giới.'], None, '01'),
+  ('img', 'Rừng tai-ga – tài nguyên sinh vật', 'Ergaki,_Taiga_in_Siberia,_Dark_coniferous_forest,_Sayan_Mountains,_Russia.jpg', 'Rừng lá kim (tai-ga) ở Xi-bia', [
+     'Rừng chiếm khoảng <b>20% diện tích rừng thế giới</b> (2020); rừng lá kim (tai-ga) chiếm khoảng 60% diện tích rừng cả nước.',
+     'Phía nam Tây Xi-bia có thảo nguyên – đồng cỏ chăn nuôi; phía bắc là đài nguyên.',
+     'Cơ sở phát triển khai thác, chế biến gỗ – mặt hàng xuất khẩu chính.'], '01'),
+  ('c', 'Khoáng sản và biển', [
+     'Giàu khoáng sản năng lượng, kim loại, phi kim loại: dầu mỏ, khí tự nhiên tập trung ở <b>Tây Xi-bia</b>; than ở U-ran và phía đông.',
+     'Nhiều loại khoáng sản có ảnh hưởng lớn tới nguồn cung nguyên liệu toàn cầu, tăng vị thế của Nga.',
+     'Đường bờ biển khoảng <b>37 000 km</b> (thứ 3 thế giới); biển Ba-ren, Ca-ra, Ô-khốt… giàu hải sản, dầu khí thềm lục địa; vùng biển phía bắc đóng băng lâu.'], None, '01'),
+  ('table', 'b20_1', 'Một số chỉ tiêu tự nhiên – dân cư Liên bang Nga', '03'),
+  ('c', 'Dân cư và xã hội', [
+     'Đông dân (thứ 9 thế giới, 2020) nhưng <b>tỉ lệ tăng tự nhiên rất thấp</b> (khoảng 0,05%); dân số già (65 tuổi trở lên 15,5%), nữ nhiều hơn nam.',
+     'Hơn 100 dân tộc, người Nga chiếm trên 80%.',
+     'Mật độ thấp (khoảng 9 người/km²); khoảng 75% dân sống ở phần phía tây U-ran; Xi-bia, Viễn Đông rất thưa dân → thiếu lao động khai thác lãnh thổ.',
+     'Tỉ lệ dân thành thị 74,8%; Mát-xcơ-va, Xanh Pê-téc-bua lớn nhất. Trình độ học vấn cao, nền khoa học cơ bản phát triển.'], None, '02'),
+  ('img', 'Hồ Bai-can', 'Baikal,_Olkhon_Gate_Strait,_Lake_Baikal,_Russia.jpg', 'Hồ Bai-can (Baikal) – eo Ôn-khôn', [
+     'Hồ sâu nhất và chứa nhiều nước ngọt nhất thế giới.',
+     'Giá trị du lịch, thuỷ sản, nghiên cứu khoa học; cần bảo vệ môi trường.'], '01'),
+ ],
+ mc=[
+  ('01', 'B', 'Diện tích của Liên bang Nga khoảng', ['17 triệu km²', '9,8 triệu km²', '9,6 triệu km²', '7,7 triệu km²'], 0, '1', '9,8 triệu km² là Hoa Kỳ; 9,6 triệu km² là Trung Quốc; 7,7 triệu km² là Ô-xtrây-li-a.'),
+  ('01', 'H', 'Ranh giới tự nhiên chia lãnh thổ Liên bang Nga thành phần phía tây và phần phía đông là', ['sông Ê-nít-xây', 'sông Von-ga', 'dãy U-ran', 'sông Lê-na'], 0, '1', 'Dãy U-ran là ranh giới hai châu lục Á – Âu, còn sông Ê-nít-xây chia hai phần địa hình.'),
+  ('01', 'B', 'Dầu mỏ và khí tự nhiên của Liên bang Nga tập trung nhiều nhất ở', ['Tây Xi-bia', 'đồng bằng Đông Âu', 'Viễn Đông', 'bán đảo Ca-li-nin-grát'], 0, '1', 'Tây Xi-bia là vùng dầu khí lớn nhất.'),
+  ('01', 'H', 'Đặc điểm nào sau đây đúng với sông ngòi Liên bang Nga?', ['Nhiều sông lớn, phần lớn chảy về phía bắc, đóng băng vào mùa đông', 'Sông ngắn, dốc, chảy ra Thái Bình Dương', 'Ít sông, chủ yếu là sông nội địa', 'Sông chảy qua vùng nhiệt đới, nhiều nước quanh năm'], 0, '1', 'Ô-bi, Ê-nít-xây, Lê-na đổ ra Bắc Băng Dương.'),
+  ('02', 'H', 'Khó khăn lớn nhất về dân cư đối với khai thác vùng Xi-bia, Viễn Đông là', ['dân cư rất thưa, thiếu lao động', 'dân số trẻ, thiếu việc làm', 'tỉ lệ dân thành thị quá cao', 'tốc độ tăng dân số quá nhanh'], 0, '2', 'Khoảng 75% dân sống ở phía tây U-ran.'),
+  ('02', 'B', 'Dân tộc chiếm trên 80% dân số Liên bang Nga là', ['người Nga', 'người Tác-ta', 'người U-crai-na', 'người Ba-sơ-ki-a'], 0, '2', 'Nga có hơn 100 dân tộc, người Nga chiếm trên 80%.'),
+ ],
+ ds=('02', 'H', 'Về dân cư Liên bang Nga (2020):',
+     ['Liên bang Nga có tỉ lệ tăng dân số tự nhiên rất thấp.', 'Cơ cấu dân số của Liên bang Nga thuộc loại trẻ.', 'Phần lớn dân cư tập trung ở phía tây dãy U-ran.', 'Tỉ lệ dân thành thị của Nga thấp hơn 50%.'],
+     [True, False, True, False], 'Dân số già (65+ chiếm 15,5%); tỉ lệ dân thành thị 74,8%.'),
+ tln=('03', 'V', 'Biết số dân Liên bang Nga năm 2020 khoảng 145,9 triệu người, diện tích khoảng 17,1 triệu km². Tính mật độ dân số (người/km², làm tròn đến hàng đơn vị).', '9', 0.5, 'người/km²', '145,9 : 17,1 ≈ 8,5 → khoảng 9 người/km².'),
+ tu=('01', 'H', 'Phân tích thuận lợi và khó khăn của điều kiện tự nhiên, tài nguyên thiên nhiên đối với phát triển kinh tế Liên bang Nga.',
+     [('Thuận lợi: đồng bằng rộng, đất đen → nông nghiệp; rừng tai-ga lớn → lâm nghiệp; khoáng sản (dầu khí Tây Xi-bia, than) → công nghiệp; sông lớn → thuỷ điện; biển dài.', 1.25, ['dong bang', 'rung', 'dau khi', 'thuy dien']),
+      ('Khó khăn: khí hậu lạnh, băng tuyết >40% diện tích; địa hình phía đông hiểm trở; tài nguyên ở vùng xa xôi, khó khai thác; biển bắc đóng băng.', 0.75, ['lanh', 'bang tuyet', 'kho khai thac'])], 'Chia rõ thuận lợi – khó khăn.'),
+ sum=('Liên bang Nga', [('Lãnh thổ', '17 triệu km², 14 nước láng giềng'), ('Tự nhiên', 'Ê-nít-xây chia tây – đông; ôn đới; Bai-can')], [('Tài nguyên', 'Rừng 20% TG; dầu khí Tây Xi-bia'), ('Dân cư', 'Già, thưa, 75% ở phía tây U-ran')]),
+ links=dict(hsg='11-07')))
+
+L.append(dict(n=21, hook='Từ khủng hoảng thập niên 1990, Liên bang Nga đã phục hồi kinh tế. Những ngành nào giữ vai trò chủ đạo và phân bố ở đâu?',
+ goals=[('01', 'Trình bày được tình hình phát triển kinh tế chung của Liên bang Nga.'),
+        ('02', 'Trình bày được sự phát triển và phân bố các ngành kinh tế và một số vùng kinh tế của Liên bang Nga.'),
+        ('03', 'Vẽ được biểu đồ, nhận xét cơ cấu GDP của Liên bang Nga.')],
+ err=[('1', 'Nhầm tình hình phát triển kinh tế chung Liên bang Nga'), ('2', 'Nhầm phân bố các ngành, các vùng kinh tế Liên bang Nga')],
+ slides=[
+  ('c', 'Tình hình phát triển kinh tế', [
+     'Quy mô GDP khá lớn: năm 2020 khoảng <b>1,5 nghìn tỉ USD</b> (khoảng 1,7% GDP toàn cầu).',
+     'Tốc độ tăng trưởng <b>không ổn định</b>, chịu tác động của giá năng lượng, khủng hoảng, cấm vận, dịch bệnh.',
+     'Cơ cấu chuyển dịch theo hướng tăng tỉ trọng dịch vụ và các ngành có hàm lượng khoa học – kĩ thuật cao.'], None, '01'),
+  ('chart', 'b21_1', 'bar', [0, 1], 'Cơ cấu GDP của Liên bang Nga năm 2000 và 2020 (%)', '03'),
+  ('c', 'Nông nghiệp, lâm nghiệp, thuỷ sản', [
+     'Trồng trọt: lúa mì, lúa mạch, khoai tây, củ cải đường, hướng dương; tập trung ở <b>đồng bằng Đông Âu, phía nam Tây Xi-bia</b>; Nga trở thành nước xuất khẩu lúa mì hàng đầu thế giới.',
+     'Chăn nuôi bò, lợn, cừu trên các đồng cỏ phía nam.',
+     'Lâm nghiệp: gỗ tròn <b>217,0 triệu m³</b> (2020, thứ 4 thế giới); gỗ và sản phẩm gỗ là mặt hàng xuất khẩu chính.',
+     'Thuỷ sản: ngư trường lớn ở các biển phía bắc và Viễn Đông.'], None, '02'),
+  ('c', 'Công nghiệp', [
+     'Giữ vai trò chủ đạo; trung tâm lớn ở đồng bằng Đông Âu, U-ran, Tây Xi-bia và dọc các tuyến giao thông.',
+     '<b>Dầu mỏ, khí tự nhiên</b>: sản lượng thứ 2 thế giới (2020), tập trung ở U-ran, Tây Xi-bia; than thứ 5 thế giới (5,2%), ở Xi-bia, Viễn Đông.',
+     'Luyện kim ở Tây Xi-bia, U-ran, Trung ương; chế tạo máy, hoá chất.',
+     'Dẫn đầu thế giới về <b>hàng không – vũ trụ, quốc phòng, năng lượng nguyên tử</b>.'], None, '02'),
+  ('img', 'Dịch vụ', 'Moscow_Kremlin_from_Kamenny_bridge.jpg', 'Điện Krem-li (Kremlin), Mát-xcơ-va – trung tâm chính trị, dịch vụ, du lịch', [
+     'Giao thông vận tải phát triển: đường sắt xuyên Xi-bia, đường ống dẫn dầu khí, cảng biển, hàng không.',
+     'Ngoại thương: xuất khẩu chủ yếu dầu khí, kim loại, gỗ, lúa mì, vũ khí.',
+     'Du lịch năm 2019: <b>24,6 triệu</b> lượt khách quốc tế, doanh thu 11 tỉ USD; Mát-xcơ-va, Xanh Pê-téc-bua là hai trung tâm dịch vụ lớn nhất.'], '02'),
+  ('map', 6, 'Một số vùng kinh tế', [
+     'Liên bang Nga có <b>12 vùng kinh tế</b>.',
+     '<b>Trung ương</b> (482,3 nghìn km²): lâu đời, phát triển nhất; dệt may, hoá chất, chế tạo máy – Mát-xcơ-va.',
+     '<b>Trung tâm đất đen</b> (167 nghìn km²): nông nghiệp và công nghiệp phục vụ nông nghiệp.',
+     '<b>U-ran</b> (832,3 nghìn km²): khai khoáng, luyện kim, cơ khí – Ê-ca-tê-rin-bua · <b>Viễn Đông</b> (gần 7 triệu km²): khai khoáng, gỗ, đóng tàu, thuỷ sản – Vla-đi-vô-xtốc, Kha-ba-rốp.'], '02'),
+ ],
+ mc=[
+  ('01', 'B', 'Năm 2020, GDP của Liên bang Nga chiếm khoảng bao nhiêu phần trăm GDP toàn cầu?', ['1,7%', '17,3%', '3,8%', '25%'], 0, '1', 'GDP khoảng 1,5 nghìn tỉ USD – 1,7% thế giới. 17,3% là Trung Quốc.'),
+  ('01', 'H', 'Từ năm 2000 đến 2020, cơ cấu GDP Liên bang Nga chuyển dịch theo hướng', ['tăng tỉ trọng dịch vụ, giảm nông nghiệp và công nghiệp', 'tăng tỉ trọng công nghiệp, giảm dịch vụ', 'tăng tỉ trọng nông nghiệp', 'không thay đổi'], 0, '1', 'Dịch vụ 49,7% → 56,1%; công nghiệp 33,9% → 29,9%; nông nghiệp 5,8% → 4,0%.'),
+  ('02', 'B', 'Vùng trồng lúa mì chủ yếu của Liên bang Nga là', ['đồng bằng Đông Âu và phía nam Tây Xi-bia', 'Viễn Đông', 'phía bắc vòng cực', 'cao nguyên Trung Xi-bia'], 0, '2', 'Nơi có đất đen, khí hậu ôn hoà hơn.'),
+  ('02', 'H', 'Liên bang Nga dẫn đầu thế giới về các ngành công nghiệp', ['hàng không – vũ trụ, quốc phòng, năng lượng nguyên tử', 'dệt may, da giày', 'điện tử tiêu dùng, ô tô giá rẻ', 'chế biến cà phê, cao su'], 0, '2', 'SGK Bài 21.'),
+  ('02', 'H', 'Vùng kinh tế lâu đời và phát triển nhất của Liên bang Nga là', ['vùng Trung ương', 'vùng Viễn Đông', 'vùng U-ran', 'vùng Trung tâm đất đen'], 0, '2', 'Có thủ đô Mát-xcơ-va.'),
+  ('02', 'V', 'Vùng Viễn Đông có thế mạnh nổi bật về', ['khai khoáng, khai thác gỗ, đóng tàu, thuỷ sản', 'trồng lúa mì, chăn nuôi bò sữa', 'dệt may, hoá chất', 'du lịch biển nhiệt đới'], 0, '2', 'Giàu than, rừng; giáp Thái Bình Dương.'),
+ ],
+ ds=('03', 'V', 'Bảng 21.1 – cơ cấu GDP Liên bang Nga (%): nông, lâm, thuỷ sản 5,8 (2000) → 4,0 (2020); công nghiệp, xây dựng 33,9 → 29,9; dịch vụ 49,7 → 56,1; thuế sản phẩm 10,6 → 10,0.',
+     ['Dịch vụ luôn chiếm tỉ trọng lớn nhất.', 'Tỉ trọng công nghiệp, xây dựng tăng 4 điểm %.', 'Biểu đồ tròn là thích hợp để thể hiện cơ cấu GDP hai năm.', 'Tỉ trọng dịch vụ năm 2020 tăng 6,4 điểm % so với năm 2000.'],
+     [True, False, True, True], 'Công nghiệp giảm 4 điểm % (33,9 → 29,9).'),
+ tln=('03', 'V', 'Dựa vào bảng 21.1, tỉ trọng dịch vụ trong GDP Liên bang Nga năm 2020 tăng bao nhiêu điểm phần trăm so với năm 2000?', '6.4', 0.05, 'điểm %', '56,1 – 49,7 = 6,4.'),
+ tu=('02', 'H', 'Trình bày sự phát triển và phân bố ngành công nghiệp Liên bang Nga.',
+     [('Vai trò chủ đạo; cơ cấu đa dạng; trung tâm ở đồng bằng Đông Âu, U-ran, Tây Xi-bia.', 0.5, ['chu dao', 'u-ran', 'tay xi-bia']),
+      ('Dầu khí thứ 2 thế giới (U-ran, Tây Xi-bia); than thứ 5 (Xi-bia, Viễn Đông).', 0.75, ['dau', 'khi', 'than']),
+      ('Luyện kim, chế tạo; hàng không – vũ trụ, quốc phòng, năng lượng nguyên tử dẫn đầu.', 0.75, ['luyen kim', 'hang khong', 'quoc phong', 'nguyen tu'])], 'Nêu ngành và phân bố.'),
+ sum=('Kinh tế Liên bang Nga', [('Chung', 'GDP ~1,5 nghìn tỉ USD; dịch vụ tăng'), ('Nông nghiệp', 'Lúa mì: Đông Âu, nam Tây Xi-bia')], [('Công nghiệp', 'Dầu khí thứ 2 TG; vũ trụ, quốc phòng'), ('Vùng', '12 vùng: Trung ương, U-ran, Viễn Đông…')]),
+ links=dict(ex=['e22'], hsg='11-07')))
+
+L.append(dict(n=22, hook='Dầu mỏ và khí tự nhiên là “mạch máu” của kinh tế Nga. Sản lượng khai thác đã thay đổi thế nào?',
+ goals=[('01', 'Vẽ được biểu đồ và nhận xét về sản lượng khai thác dầu mỏ, khí tự nhiên của Liên bang Nga.'),
+        ('02', 'Nhận xét được sự phát triển của công nghiệp khai thác dầu khí Liên bang Nga.')],
+ err=[('1', 'Nhầm số liệu, xu hướng khai thác dầu khí Liên bang Nga')],
+ slides=[
+  ('c', 'Nhiệm vụ thực hành', ['1. Vẽ biểu đồ thể hiện sản lượng khai thác dầu mỏ và khí tự nhiên của Liên bang Nga giai đoạn 2000 – 2020.',
+     '2. Nhận xét sự phát triển công nghiệp khai thác dầu khí của Liên bang Nga.', 'Nguồn: thông tin trên internet, sách, báo; thông tin tham khảo trong SGK.'], None, '01'),
+  ('chart', 'b22_1', 'line', [0], 'Sản lượng dầu mỏ khai thác của Liên bang Nga (triệu tấn)', '01'),
+  ('table', 'b22_2', 'Một số số liệu về dầu khí Liên bang Nga năm 2020', '02'),
+  ('c', 'Thông tin tham khảo', [
+     'Sản lượng dầu chiếm khoảng <b>11,5%</b> thế giới, giá trị xuất khẩu khoảng 13% xuất khẩu dầu mỏ thế giới; năm 2018 là năm cao điểm.',
+     'Nga là nước sản xuất khí tự nhiên <b>thứ 2</b> thế giới, có trữ lượng khí lớn nhất, xuất khẩu khí hàng đầu.',
+     'Thị trường: Trung Quốc nhập khẩu dầu thô lớn nhất từ Nga; châu Âu nhập khối lượng đáng kể.',
+     'Đường ống <b>“Sức mạnh Xi-bia”</b> (khoảng 3 000 km) đưa khí sang Trung Quốc từ cuối năm 2019.'], 'Năm 2020 sản lượng giảm do dịch bệnh và thoả thuận cắt giảm sản lượng của OPEC+.', '02'),
+ ],
+ mc=[
+  ('02', 'B', 'Năm 2020, Liên bang Nga đứng thứ mấy thế giới về sản lượng khí tự nhiên?', ['Thứ 2', 'Thứ 1', 'Thứ 5', 'Thứ 10'], 0, '1', 'Sau Hoa Kỳ.'),
+  ('02', 'H', 'Thị trường nhập khẩu dầu thô lớn nhất của Liên bang Nga hiện nay là', ['Trung Quốc', 'Nhật Bản', 'Hoa Kỳ', 'Ô-xtrây-li-a'], 0, '1', 'Ngoài ra châu Âu nhập khối lượng đáng kể.'),
+  ('01', 'H', 'Để thể hiện sản lượng dầu mỏ (triệu tấn) và khí tự nhiên (tỉ m³) của Nga qua 5 năm, biểu đồ thích hợp nhất là', ['kết hợp cột và đường (hai trục tung)', 'tròn', 'miền', 'cột chồng 100%'], 0, '1', 'Hai đại lượng khác đơn vị, nhiều năm → biểu đồ kết hợp hai trục hoặc hai đường hai trục.'),
+ ],
+ tln=('01', 'V', 'Năm 2020, Nga khai thác 524,4 triệu tấn dầu và xuất khẩu 260 triệu tấn. Tỉ lệ dầu xuất khẩu so với khai thác là bao nhiêu phần trăm (làm tròn một chữ số thập phân)?', '49.6', 0.05, '%', '260 : 524,4 × 100 ≈ 49,6%.'),
+ tu=('02', 'V', 'Nhận xét sự phát triển của công nghiệp khai thác dầu khí Liên bang Nga.',
+     [('Sản lượng lớn, thuộc nhóm hàng đầu thế giới (dầu ~11,5% TG; khí thứ 2).', 0.75, ['11,5', 'thu 2', 'hang dau']),
+      ('Xu hướng: tăng nhanh giai đoạn 2000 – 2018, năm 2020 giảm.', 0.75, ['tang', 'giam', '2020']),
+      ('Vai trò: nguồn thu ngân sách, xuất khẩu lớn (Trung Quốc, châu Âu); tập trung ở Tây Xi-bia, U-ran.', 0.5, ['xuat khau', 'ngan sach', 'tay xi-bia'])], 'Dẫn số liệu.'),
+ sum=('Dầu khí Liên bang Nga', [('Dầu mỏ', '524,4 triệu tấn (2020), ~11,5% TG')], [('Khí', 'Thứ 2 TG, trữ lượng lớn nhất'), ('Thị trường', 'Trung Quốc, châu Âu')]),
+ links=dict(ex=['e23'], hsg='11-07')))

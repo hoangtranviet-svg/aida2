@@ -8,6 +8,16 @@ names.N.update({'I-xra-en': 'Israel', 'Gru-di-a': 'Georgia', 'A-déc-bai-gian': 
   'Ba-li': 'Bali', 'Ba-gan': 'Bagan', 'Ăng-co Vát': 'Angkor Wat', 'Băng Cốc': 'Bangkok', 'Y-an-gun': 'Yangon', 'Xi-ri': 'Syria', 'U-ru-goay': 'Uruguay', 'Pa-ra-goay': 'Paraguay',
   'Ri-át': 'Riyadh', 'Bát-đa': 'Baghdad', 'Tê-hê-ran': 'Tehran', 'Xuy-ê': 'Suez', 'Ca-xpi': 'Caspian', 'A-ráp': 'Arabian', 'Pa-le-xtin': 'Palestine', 'Ba-ranh': 'Bahrain',
   'Mi-xi-xi-pi': 'Mississippi', 'Mít-xu-ri': 'Missouri', 'Cô-lô-ra-đô': 'Colorado', 'Cô-lum-bi-a': 'Columbia', 'Ma-xcát': 'Muscat', 'Cô-pa-ca-ba-na': 'Copacabana'})
+names.N.update({'Tô-ky-ô': 'Tokyo', 'Na-gô-i-a': 'Nagoya', 'Sin-can-xen': 'Shinkansen', 'Giô-han-ne-xbua': 'Johannesburg', 'Po Ê-li-da-bét': 'Port Elizabeth', 'Đrê-ken-béc': 'Drakensberg',
+  'O-ran-giơ': 'Orange', 'Lim-pô-pô': 'Limpopo', 'A-đê-lai': 'Adelaide', 'Pớc': 'Perth', 'Hao-xtơn': 'Houston', 'Si-ca-gô': 'Chicago', 'Lốt An-giơ-lét': 'Los Angeles', 'Niu Oóc': 'New York',
+  'Xan Phran-xi-xcô': 'San Francisco', 'Át-lan-ta': 'Atlanta', 'Đi-troi': 'Detroit', 'Bô-xtơn': 'Boston', 'Phi-la-đen-phi-a': 'Philadelphia', 'Xít-tơn': 'Seattle', 'Xit-tơn': 'Seattle', 'Đa-lát': 'Dallas',
+  'Kha-ba-rốp': 'Khabarovsk', 'Ê-ca-tê-rin-bua': 'Yekaterinburg', 'Ba-ren': 'Barents', 'Ô-khốt': 'Okhotsk', 'Cư-rô-si-ô': 'Kuroshio', 'Ôi-a-si-ô': 'Oyashio', 'Si-na-nô': 'Shinano', 'Bi-oa': 'Biwa',
+  'Ca-oa-xa-ki': 'Kawasaki', 'I-ô-cô-ha-ma': 'Yokohama', 'Cô-bê': 'Kobe', 'Ky-ô-tô': 'Kyoto', 'Phu-cu-ô-ca': 'Fukuoka', 'Xáp-pô-rô': 'Sapporo', 'Na-ga-xa-ki': 'Nagasaki', 'Can-bê-ra': 'Canberra',
+  'U-lu-ru': 'Uluru', 'Can-dát Xi-ti': 'Kansas City', 'Mai-a-mi': 'Miami', 'Si-li-côn': 'Silicon', 'Niu Oóc-lin': 'New Orleans', 'Tếch-dát': 'Texas', 'Cu-si-rô': 'Kushiro', 'Mát-xu-ya-ma': 'Matsuyama',
+  'Cô-chi': 'Kochi', 'Ma-nhi-tơ-gioóc': 'Magnitogorsk', 'Vô-rô-ne-giơ': 'Voronezh', 'Đông Luân Đôn': 'East London', 'Pri-tô-ri-a': 'Pretoria', 'Ken-bơ-lây': 'Kimberley', 'Đác-uyn': 'Darwin',
+  'Ta-xma-ni-a': 'Tasmania', 'Ku-ri-lơ': 'Kuril', 'Ca-ra': 'Kara', 'Pha-ra-đây': 'Faraday', 'Kếp Tao': 'Cape Town', 'Tô-hô-cư': 'Tohoku', 'Can-tô': 'Kanto', 'Chu-bu': 'Chubu', 'Can-sai': 'Kansai',
+  'Chu-gô-cư': 'Chugoku', 'Bê-gô-rốt': 'Belgorod', 'Xmô-len': 'Smolensk', 'Iếc-cút': 'Irkutsk', 'Nô-vô-xi-biếc': 'Novosibirsk', 'Quin-xlen': 'Queensland', 'Niu Xao Uên': 'New South Wales',
+  'Vích-to-ri-a': 'Victoria', 'Mi-chi-gân': 'Michigan', 'Ca-li-phoóc-ni-a': 'California', 'Oa-sinh-tơn': 'Washington', 'Xắc-ra-men-tô': 'Sacramento', 'Ô-xa-ka': 'Osaka', 'Cư-xát-xư': 'Kusatsu', 'Ha-cô-nê': 'Hakone', 'Bép-pu': 'Beppu'})
 names.KEYS = sorted([k for k in names.N if k not in names.SKIP], key=len, reverse=True)
 names.RX = re.compile(r'(?<![\wÀ-ỹ-])(' + '|'.join(re.escape(k) for k in names.KEYS) + r')(?![\wÀ-ỹ-])(?!\s*\))')
 en = names.en
@@ -301,11 +311,131 @@ add(id='e21', bai=16, tbl='b16_3', cols=[0, 1], sgk=True, kind='line',
            'gt': ['Kinh tế phụ thuộc nhiều vào dầu khí nên chịu tác động mạnh của giá dầu thế giới không ổn định.',
                   'Bất ổn xã hội, xung đột kéo dài; năm 2020 chịu thêm tác động của dịch bệnh.']})
 
+# ---------- Bài 19 ----------
+u9 = col('b19_2', 0)
+add(id='e30', bai=19, tbl='b19_2', cols=[0], sgk=False, kind='pie',
+    task='Dựa vào bảng số liệu, vẽ biểu đồ thể hiện cơ cấu GDP của Hoa Kỳ năm 2020. Nêu nhận xét.',
+    choose={'key': 'tron', 'why': 'Thể hiện <b>cơ cấu</b> (tổng 100%) của <b>một năm</b> → một biểu đồ tròn.'},
+    chart={'pies': [{'lab': '2020', 'v': u9, 'r': 1}], 'names': rows('b19_2'), 'u': ['%'], 'title': 'Biểu đồ cơ cấu GDP của Hoa Kỳ năm 2020'},
+    model={'nx': [f'Cơ cấu GDP Hoa Kỳ thể hiện nền kinh tế phát triển trình độ cao: <b>dịch vụ chiếm tỉ trọng rất lớn</b> ({f(u9[2])}%).',
+                  f'Công nghiệp, xây dựng chiếm {f(u9[1])}%; nông, lâm nghiệp, thuỷ sản rất nhỏ ({f(u9[0])}%); thuế sản phẩm trừ trợ cấp {f(u9[3])}%.',
+                  'So với năm 2000 (dịch vụ 71,8%), tỉ trọng dịch vụ tăng 8,3 điểm %.'],
+           'gt': ['Hoa Kỳ là nền kinh tế tri thức, dịch vụ (tài chính, thương mại, du lịch, giao thông) phát triển hàng đầu thế giới.',
+                  'Nông nghiệp có năng suất cao nhưng sử dụng ít lao động và đóng góp nhỏ vào GDP.']})
+
+# ---------- Bài 21 ----------
+r0, r1 = col('b21_1', 0), col('b21_1', 1)
+add(id='e22', bai=21, tbl='b21_1', cols=[0, 1], sgk=True, kind='pie',
+    task='Dựa vào bảng 21.1, vẽ biểu đồ thể hiện cơ cấu GDP của Liên bang Nga năm 2000 và năm 2020. Nêu nhận xét.',
+    choose={'key': 'tron', 'why': '<b>Cơ cấu</b> ở <b>2 thời điểm</b>, không có số liệu tổng → vẽ 2 biểu đồ tròn có bán kính bằng nhau.'},
+    chart={'pies': [{'lab': '2000', 'v': r0, 'r': 1}, {'lab': '2020', 'v': r1, 'r': 1}], 'names': rows('b21_1'), 'u': ['%'], 'title': 'Biểu đồ cơ cấu GDP của Liên bang Nga năm 2000 và 2020'},
+    model={'nx': [f'Dịch vụ luôn chiếm tỉ trọng lớn nhất và tăng ({f(r0[2])}% → {f(r1[2])}%).',
+                  f'Công nghiệp, xây dựng giảm ({f(r0[1])}% → {f(r1[1])}%); nông, lâm nghiệp, thuỷ sản giảm ({f(r0[0])}% → {f(r1[0])}%).',
+                  f'Thuế sản phẩm trừ trợ cấp giảm nhẹ ({f(r0[3])}% → {f(r1[3])}%).'],
+           'gt': ['Cơ cấu chuyển dịch theo hướng tăng dịch vụ và các ngành có hàm lượng khoa học – kĩ thuật cao.',
+                  'Công nghiệp vẫn giữ vai trò quan trọng (dầu khí, luyện kim, quốc phòng) nhưng tỉ trọng giảm do dịch vụ phát triển nhanh hơn.']})
+
+# ---------- Bài 22 ----------
+o2 = col('b22_1', 0)
+add(id='e23', bai=22, tbl='b22_1', cols=[0], sgk=False, kind='line',
+    task='Dựa vào bảng số liệu, vẽ biểu đồ thể hiện sản lượng dầu mỏ khai thác của Liên bang Nga giai đoạn 2000 – 2020. Nhận xét sự phát triển của công nghiệp khai thác dầu.',
+    choose={'key': 'duong', 'why': 'Thể hiện <b>sự thay đổi</b> sản lượng qua <b>5 năm</b>, khoảng cách năm đều → biểu đồ đường (cũng có thể dùng cột).'},
+    chart={'x': rows('b22_1'), 'xn': yrs('b22_1'), 'series': [{'n': 'Dầu mỏ', 'v': o2, 'ax': 0, 't': 'line'}], 'u': ['triệu tấn'], 'title': 'Biểu đồ sản lượng dầu mỏ khai thác của Liên bang Nga giai đoạn 2000 – 2020'},
+    model={'nx': [f'Sản lượng dầu mỏ lớn và nhìn chung tăng: từ {f(o2[0],0)} triệu tấn (2000) lên {f(o2[-1])} triệu tấn (2020), gấp {f(o2[-1]/o2[0],2)} lần.',
+                  f'Tăng nhanh nhất giai đoạn 2000 – 2005 (+{f(o2[1]-o2[0],0)} triệu tấn); đạt cao nhất năm 2015 trong các năm của bảng ({f(o2[3],0)} triệu tấn).',
+                  'Năm 2020 sản lượng giảm.'],
+           'gt': ['Trữ lượng dầu khí lớn (Tây Xi-bia, U-ran); đầu tư công nghệ khai thác; nhu cầu xuất khẩu lớn (châu Âu, Trung Quốc).',
+                  'Năm 2020 giảm do dịch bệnh làm nhu cầu giảm và thoả thuận cắt giảm sản lượng của OPEC+.']})
+
+# ---------- Bài 24 ----------
+j1, j2 = col('b24_1', 0), col('b24_1', 1)
+add(id='e24', bai=24, tbl='b24_1', cols=[0, 1], sgk=False, kind='bar',
+    task='Vẽ biểu đồ so sánh cơ cấu GDP và cơ cấu lao động theo ngành của Nhật Bản năm 2020. Nêu nhận xét.',
+    choose={'key': 'cot', 'why': 'So sánh <b>hai cơ cấu</b> (GDP, lao động) theo <b>ba ngành</b> → biểu đồ cột ghép (mỗi ngành 2 cột). Có thể dùng 2 biểu đồ tròn nhưng khó so sánh từng ngành.'},
+    chart={'x': rows('b24_1'), 'xn': None, 'series': [{'n': 'GDP', 'v': j1, 'ax': 0, 't': 'bar'}, {'n': 'Lao động', 'v': j2, 'ax': 0, 't': 'bar'}], 'u': ['%'], 'title': 'Biểu đồ cơ cấu GDP và lao động theo ngành của Nhật Bản năm 2020'},
+    model={'nx': [f'Dịch vụ chiếm tỉ trọng lớn nhất cả về GDP ({f(j1[2])}%) và lao động ({f(j2[2])}%).',
+                  f'Công nghiệp chiếm {f(j1[1],0)}% GDP, {f(j2[1],0)}% lao động; nông nghiệp rất nhỏ ({f(j1[0],0)}% GDP, {f(j2[0],0)}% lao động).',
+                  'Nông nghiệp có tỉ trọng lao động lớn hơn tỉ trọng GDP → năng suất lao động thấp hơn các ngành khác.'],
+           'gt': ['Nhật Bản là nước công nghiệp phát triển, kinh tế dịch vụ, tri thức chiếm ưu thế.', 'Nông nghiệp quy mô nhỏ do ít đất canh tác (4/5 là đồi núi).']})
+
+# ---------- Bài 26 ----------
+c26 = [col('b26_1', i) for i in (0, 1, 2)]
+add(id='e29', bai=26, tbl='b26_1', cols=[0, 1, 2], sgk=False, kind='stack',
+    task='Vẽ biểu đồ thể hiện sự thay đổi cơ cấu dân số theo tuổi của Trung Quốc giai đoạn 1990 – 2020. Nêu nhận xét.',
+    choose={'key': 'cotchong', 'why': '<b>Cơ cấu</b> (tổng 100%) qua <b>4 năm</b> → biểu đồ cột chồng 100% (hoặc miền nếu nhiều năm hơn).'},
+    chart={'x': rows('b26_1'), 'xn': None, 'series': [{'n': 'Dưới 15 tuổi', 'v': c26[0]}, {'n': 'Từ 15 đến 64 tuổi', 'v': c26[1]}, {'n': 'Từ 65 tuổi trở lên', 'v': c26[2]}], 'u': ['%'],
+           'title': 'Biểu đồ cơ cấu dân số theo tuổi của Trung Quốc giai đoạn 1990 – 2020'},
+    model={'nx': [f'Nhóm dưới 15 tuổi giảm liên tục ({f(c26[0][0])}% → {f(c26[0][-1])}%).',
+                  f'Nhóm 15 – 64 tuổi chiếm tỉ lệ lớn nhất, tăng đến 2010 ({f(c26[1][2])}%) rồi giảm còn {f(c26[1][-1])}% năm 2020.',
+                  f'Nhóm từ 65 tuổi trở lên tăng nhanh ({f(c26[2][0])}% → {f(c26[2][-1])}%) → dân số Trung Quốc đang già hoá.'],
+           'gt': ['Chính sách dân số (kế hoạch hoá gia đình) làm tỉ lệ sinh giảm mạnh.', 'Chất lượng cuộc sống, y tế cải thiện nên tuổi thọ tăng.']})
+
+# ---------- Bài 27 ----------
+g27 = col('b27_1', 0)
+add(id='e25', bai=27, tbl='b27_1', cols=[0], sgk=True, kind='line',
+    task='Dựa vào bảng 27.1, vẽ biểu đồ thể hiện tốc độ tăng GDP của Trung Quốc giai đoạn 1978 – 2020. Nêu nhận xét.',
+    choose={'key': 'duong', 'why': '<b>Tốc độ tăng</b> qua nhiều năm → biểu đồ đường; chú ý khoảng cách năm <b>không đều</b> (1978 → 2000 là 22 năm, 2019 → 2020 là 1 năm).'},
+    chart={'x': rows('b27_1'), 'xn': yrs('b27_1'), 'series': [{'n': 'Tốc độ tăng GDP', 'v': g27, 'ax': 0, 't': 'line'}], 'u': ['%'], 'title': 'Biểu đồ tốc độ tăng GDP của Trung Quốc giai đoạn 1978 – 2020'},
+    model={'nx': ['Tốc độ tăng GDP của Trung Quốc <b>luôn ở mức cao</b> nhưng có biến động.',
+                  f'Giảm từ {f(g27[0])}% (1978) xuống {f(g27[1])}% (2000), tăng lên {f(g27[2])}% (2010), sau đó giảm còn {f(g27[3])}% (2019).',
+                  f'Năm 2020 giảm mạnh, chỉ còn {f(g27[4])}% nhưng vẫn tăng trưởng dương.'],
+           'gt': ['Cải cách, mở cửa, thu hút FDI giúp kinh tế tăng trưởng cao trong thời gian dài.', 'Quy mô kinh tế lớn dần nên tốc độ tăng chậm lại; năm 2020 chịu tác động của dịch bệnh.']})
+
+x7, n7 = col('b27_2', 0), col('b27_2', 1); c7 = [round(a - b, 1) for a, b in zip(x7, n7)]
+add(id='e26', bai=27, tbl='b27_2', cols=[0, 1], sgk=True, kind='bar',
+    task='Vẽ biểu đồ thể hiện trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Trung Quốc giai đoạn 1978 – 2020. Nhận xét sự thay đổi.',
+    choose={'key': 'cot', 'why': 'Hai chỉ tiêu <b>cùng đơn vị</b> (tỉ USD), thể hiện <b>giá trị</b> qua 4 năm → biểu đồ cột ghép.'},
+    proc={'q': 'Tính cán cân xuất nhập khẩu (xuất khẩu – nhập khẩu) của Trung Quốc.', 'f': 'Cán cân = Xuất khẩu – Nhập khẩu', 'u': 'tỉ USD', 'dp': 1, 'cells': [{'l': y, 'v': v} for y, v in zip(rows('b27_2'), c7)]},
+    chart={'x': rows('b27_2'), 'xn': yrs('b27_2'), 'series': [{'n': 'Xuất khẩu', 'v': x7, 'ax': 0, 't': 'bar'}, {'n': 'Nhập khẩu', 'v': n7, 'ax': 0, 't': 'bar'}], 'u': ['tỉ USD'],
+           'title': 'Biểu đồ trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Trung Quốc giai đoạn 1978 – 2020'},
+    model={'nx': [f'Trị giá xuất khẩu và nhập khẩu đều <b>tăng rất nhanh</b>: xuất khẩu từ {f(x7[0])} lên {f(x7[-1])} tỉ USD, nhập khẩu từ {f(n7[0])} lên {f(n7[-1])} tỉ USD.',
+                  f'Tăng mạnh nhất giai đoạn 2000 – 2010 (xuất khẩu tăng {f(x7[2]-x7[1])} tỉ USD).',
+                  f'Năm 1978 nhập siêu ({f(c7[0])} tỉ USD); từ 2000 đến 2020 xuất siêu, năm 2020 xuất siêu {f(c7[-1])} tỉ USD.'],
+           'gt': ['Chính sách cải cách, mở cửa; gia nhập WTO (2001); trở thành “công xưởng của thế giới”.', 'Thị trường nội địa lớn, nhu cầu nhập nguyên liệu, năng lượng, công nghệ cao.']})
+
+# ---------- Bài 29 ----------
+a29 = col('b29_1', 0)
+add(id='e27', bai=29, tbl='b29_1', cols=[0], sgk=False, kind='bar',
+    task='Vẽ biểu đồ thể hiện quy mô GDP của Ô-xtrây-li-a qua các năm 2000, 2015, 2020. Nêu nhận xét.',
+    choose={'key': 'cot', 'why': 'Thể hiện <b>quy mô</b> một chỉ tiêu qua ít năm → biểu đồ cột đơn; khoảng cách các cột theo đúng khoảng cách năm.'},
+    chart={'x': rows('b29_1'), 'xn': yrs('b29_1'), 'series': [{'n': 'GDP', 'v': a29, 'ax': 0, 't': 'bar'}], 'u': ['tỉ USD'], 'title': 'Biểu đồ quy mô GDP của Ô-xtrây-li-a năm 2000, 2015 và 2020'},
+    model={'nx': [f'GDP tăng nhanh giai đoạn 2000 – 2015: từ {f(a29[0])} lên {f(a29[1])} tỉ USD (gấp {f(a29[1]/a29[0],2)} lần).',
+                  f'Giai đoạn 2015 – 2020 giảm nhẹ, còn {f(a29[2])} tỉ USD.'],
+           'gt': ['Giá khoáng sản tăng, nhu cầu lớn từ châu Á (Trung Quốc) thúc đẩy xuất khẩu.', 'Giai đoạn sau giảm do biến động giá hàng hoá, tỉ giá và tác động của dịch bệnh (2020).']})
+
+# ---------- Bài 30 ----------
+z0, z1 = col('b30_1', 0), col('b30_1', 1); R30 = round(math.sqrt(z1[0] / z0[0]), 2)
+add(id='e28', bai=30, tbl='b30_1', cols=[0, 1], sgk=False, kind='pie',
+    task='Dựa vào bảng 30.2, vẽ biểu đồ thể hiện quy mô và cơ cấu dân số theo tuổi của Cộng hoà Nam Phi năm 2000 và 2020. Nêu nhận xét.',
+    choose={'key': 'tron', 'why': 'Thể hiện cả <b>quy mô</b> (số dân) và <b>cơ cấu</b> ở 2 thời điểm → 2 biểu đồ tròn có bán kính khác nhau theo √(số dân).'},
+    proc={'q': 'Tính bán kính hình tròn năm 2020 (coi R₂₀₀₀ = 1).', 'f': 'R₂₀₂₀ = √(Số dân 2020 : Số dân 2000) × R₂₀₀₀', 'u': 'lần R₂₀₀₀', 'dp': 2, 'cells': [{'l': 'R₂₀₂₀', 'v': R30}]},
+    chart={'pies': [{'lab': '2000', 'v': z0[1:], 'r': 1}, {'lab': '2020', 'v': z1[1:], 'r': R30}], 'names': ['Dưới 15 tuổi', 'Từ 15 đến 64 tuổi', 'Từ 65 tuổi trở lên'], 'u': ['%'],
+           'title': 'Biểu đồ quy mô và cơ cấu dân số theo tuổi của Cộng hoà Nam Phi năm 2000 và 2020'},
+    model={'nx': [f'Số dân tăng từ {f(z0[0])} lên {f(z1[0])} triệu người (thêm {f(z1[0]-z0[0])} triệu).',
+                  f'Cơ cấu dân số <b>trẻ</b>: nhóm dưới 15 tuổi giảm ({f(z0[1],0)}% → {f(z1[1],0)}%); nhóm 15 – 64 tuổi tăng ({f(z0[2],0)}% → {f(z1[2],0)}%), chiếm tỉ lệ lớn nhất; nhóm từ 65 tuổi trở lên tăng nhẹ ({f(z0[3],0)}% → {f(z1[3],0)}%).'],
+           'gt': ['Tỉ lệ tăng tự nhiên còn khá cao nhưng đang giảm (1,6% năm 2010 → 1,2% năm 2020).', 'Lực lượng lao động dồi dào nhưng tạo việc làm là thách thức lớn.']})
+
+# ---------- Bài 31 ----------
+x1, n1 = col('b31_1', 0), col('b31_1', 1); c1 = [round(a - b, 1) for a, b in zip(x1, n1)]
+add(id='e31', bai=31, tbl='b31_1', cols=[0, 1], sgk=True, kind='bar',
+    task='Dựa vào bảng 31.4, vẽ biểu đồ thể hiện trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Cộng hoà Nam Phi giai đoạn 2000 – 2020. Nêu nhận xét.',
+    choose={'key': 'cot', 'why': 'Hai chỉ tiêu <b>cùng đơn vị</b>, thể hiện <b>giá trị</b> qua các năm → biểu đồ cột ghép.'},
+    proc={'q': 'Tính cán cân xuất nhập khẩu của Cộng hoà Nam Phi.', 'f': 'Cán cân = Xuất khẩu – Nhập khẩu', 'u': 'tỉ USD', 'dp': 1, 'cells': [{'l': y, 'v': v} for y, v in zip(rows('b31_1'), c1)]},
+    chart={'x': rows('b31_1'), 'xn': yrs('b31_1'), 'series': [{'n': 'Xuất khẩu', 'v': x1, 'ax': 0, 't': 'bar'}, {'n': 'Nhập khẩu', 'v': n1, 'ax': 0, 't': 'bar'}], 'u': ['tỉ USD'],
+           'title': 'Biểu đồ trị giá xuất khẩu, nhập khẩu hàng hoá và dịch vụ của Cộng hoà Nam Phi giai đoạn 2000 – 2020'},
+    model={'nx': [f'Giai đoạn 2000 – 2010 xuất, nhập khẩu đều tăng nhanh (xuất khẩu {f(x1[0])} → {f(x1[1])} tỉ USD; nhập khẩu {f(n1[0])} → {f(n1[1])} tỉ USD).',
+                  f'Giai đoạn 2010 – 2020 đều giảm (xuất khẩu còn {f(x1[2])}, nhập khẩu còn {f(n1[2])} tỉ USD).',
+                  f'Các năm trong bảng đều xuất siêu; năm 2020 xuất siêu {f(c1[2])} tỉ USD.'],
+           'gt': ['Xuất khẩu dựa nhiều vào khoáng sản nên phụ thuộc giá hàng hoá thế giới.', 'Năm 2020 nhập khẩu giảm mạnh do dịch bệnh làm nhu cầu trong nước giảm.']})
+
 # số thứ tự bài trong SGK để nhóm
 CHAP = {1: 'Bài 1. Sự khác biệt về trình độ phát triển kinh tế – xã hội của các nhóm nước', 2: 'Bài 2. Toàn cầu hoá và khu vực hoá kinh tế', 6: 'Bài 6. Vị trí địa lí, điều kiện tự nhiên, dân cư, xã hội khu vực Mỹ La-tinh',
         7: 'Bài 7. Kinh tế khu vực Mỹ La-tinh', 8: 'Bài 8. Thực hành: Cộng hoà Liên bang Bra-xin', 9: 'Bài 9. Liên minh châu Âu – một liên kết kinh tế khu vực lớn', 10: 'Bài 10. Thực hành: Công nghiệp Cộng hoà Liên bang Đức',
         11: 'Bài 11. Vị trí địa lí, điều kiện tự nhiên, dân cư, xã hội khu vực Đông Nam Á', 12: 'Bài 12. Kinh tế khu vực Đông Nam Á', 14: 'Bài 14. Thực hành: Hoạt động kinh tế đối ngoại của khu vực Đông Nam Á',
-        15: 'Bài 15. Vị trí địa lí, điều kiện tự nhiên, dân cư, xã hội khu vực Tây Nam Á', 16: 'Bài 16. Kinh tế khu vực Tây Nam Á'}
+        15: 'Bài 15. Vị trí địa lí, điều kiện tự nhiên, dân cư, xã hội khu vực Tây Nam Á', 16: 'Bài 16. Kinh tế khu vực Tây Nam Á',
+        19: 'Bài 19. Kinh tế Hoa Kỳ', 21: 'Bài 21. Kinh tế Liên bang Nga', 22: 'Bài 22. Thực hành: Công nghiệp khai thác dầu khí của Liên bang Nga', 24: 'Bài 24. Kinh tế Nhật Bản',
+        26: 'Bài 26. Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Trung Quốc', 27: 'Bài 27. Kinh tế Trung Quốc', 29: 'Bài 29. Thực hành: Kinh tế Ô-xtrây-li-a',
+        30: 'Bài 30. Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Cộng hoà Nam Phi', 31: 'Bài 31. Kinh tế Cộng hoà Nam Phi'}
 CHAP = {k: en(v) for k, v in CHAP.items()}
 json.dump({'tables': T, 'ex': EX, 'chap': CHAP, 'types': CH}, open('/home/claude/hl11/ex.json', 'w'), ensure_ascii=False)
 print(len(EX), 'bài tập')

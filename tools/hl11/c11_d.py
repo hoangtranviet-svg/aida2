@@ -1,4 +1,4 @@
-# Nội dung mô-đun Địa lí 11 – Bài 15 – 18
+# Nội dung mô-đun Địa lí 11 – Bài 15 – 18 (Bài 18 đã bổ sung mục Dân cư)
 L = []
 L.append(dict(n=15, hook='Tây Nam Á nằm ở ngã ba của ba châu lục, có hoang mạc rộng lớn và trữ lượng dầu mỏ bậc nhất thế giới. Các đặc điểm đó ảnh hưởng thế nào đến phát triển kinh tế – xã hội?',
  goals=[('01', 'Phân tích được ảnh hưởng của vị trí địa lí, điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế – xã hội của khu vực Tây Nam Á.'),
@@ -96,11 +96,11 @@ L.append(dict(n=17, hook='Dầu khí đã đem lại gì cho Tây Nam Á, và v�
  sum=('Dầu khí Tây Nam Á', [('Trữ lượng', '113,2 tỉ tấn dầu; 75,8 nghìn tỉ m³ khí')], [('Khai thác', '1 297,3 triệu tấn; xuất khẩu ~67%'), ('Tổ chức', 'OPEC 1960, GCC 1981')]),
  links=dict(atlas='tna', story=True, hsg='11-05')))
 
-L.append(dict(n=18, hook='Hoa Kỳ là đất nước rộng lớn với điều kiện tự nhiên nhiều thuận lợi. Tự nhiên Hoa Kỳ có đặc điểm như thế nào?', partial=True,
+L.append(dict(n=18, hook='Hoa Kỳ là đất nước rộng lớn, được mệnh danh là “đất nước của những người nhập cư”. Tự nhiên và dân cư Hoa Kỳ có đặc điểm như thế nào?',
  goals=[('01', 'Phân tích được ảnh hưởng của vị trí địa lí, điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế – xã hội Hoa Kỳ.'),
-        ('02', 'Phân tích được tác động của đặc điểm dân cư và một số vấn đề xã hội đến phát triển kinh tế – xã hội Hoa Kỳ (đang bổ sung khi có phần SGK còn lại).'),
+        ('02', 'Phân tích được tác động của đặc điểm dân cư đến phát triển kinh tế – xã hội Hoa Kỳ.'),
         ('03', 'Sử dụng bản đồ xác định vị trí, đọc bản đồ tự nhiên Hoa Kỳ.')],
- err=[('1', 'Nhầm vị trí, địa hình, khí hậu, tài nguyên của Hoa Kỳ')],
+ err=[('1', 'Nhầm vị trí, địa hình, khí hậu, tài nguyên của Hoa Kỳ'), ('2', 'Nhầm đặc điểm dân cư, nhập cư, đô thị hoá Hoa Kỳ')],
  slides=[
   ('map', 5, 'Vị trí địa lí', ['Diện tích khoảng <b>9,8 triệu km²</b>; số dân 331,5 triệu (2020); thủ đô Oa-sinh-tơn.', 'Gồm phần trung tâm Bắc Mỹ (25°B – 49°B, 67°T – 125°T), bán đảo A-la-xca và quần đảo Ha-oai.',
      'Nằm hoàn toàn ở bán cầu Tây, cách xa các trung tâm kinh tế khác; giáp Bắc Băng Dương, Đại Tây Dương, Thái Bình Dương; giáp Ca-na-đa, Mê-hi-cô.',
@@ -112,6 +112,15 @@ L.append(dict(n=18, hook='Hoa Kỳ là đất nước rộng lớn với điều
      'Sông lớn: Mi-xi-xi-pi, Mít-xu-ri, Cô-lô-ra-đô, Cô-lum-bi-a; Ngũ Hồ (~245 000 km²).', 'Rừng 309,8 triệu ha (7,6% thế giới, 2020).',
      'Khoáng sản phong phú bậc nhất: năng lượng ở đông bắc và ven vịnh Mê-hi-cô; kim loại đen phía nam Ngũ Hồ; kim loại màu phía tây.'], None, '01'),
   ('table', 'b18_1', 'Trữ lượng một số loại khoáng sản của Hoa Kỳ năm 2020', '03'),
+  ('c', 'Dân cư: quy mô, cơ cấu, nhập cư', [
+     'Đông dân thứ <b>3 thế giới</b>: 331,5 triệu người (2020) → nguồn lao động và thị trường tiêu thụ lớn.',
+     '<b>Cơ cấu dân số già</b>: tỉ lệ người từ 65 tuổi trở lên tăng → chi phí y tế, phúc lợi xã hội lớn; tỉ lệ người trong độ tuổi lao động vẫn cao.',
+     ['Đất nước của người nhập cư', 'Người Anh-điêng là cư dân bản địa; thế kỉ XVII người châu Âu đến định cư, sau đó người châu Phi bị đưa sang làm việc ở đồn điền', 'Nửa sau thế kỉ XIX người châu Á đến; thế kỉ XX người nhập cư từ khắp thế giới'],
+     'Tác động: văn hoá đa dạng; người nhập cư mang lại lao động trình độ cao, giàu kinh nghiệm; nhưng gây khó khăn cho quản lí xã hội.'], None, '02'),
+  ('img', 'Phân bố dân cư và đô thị hoá', 'Lower_Manhattan_Skyline_March_2023.jpg', 'Khu Hạ Manhattan, Niu Oóc (New York) – siêu đô thị lớn nhất Hoa Kỳ', [
+     'Mật độ trung bình thấp: <b>35 người/km²</b> (2020); phân bố không đều – đông ở các bang ven biển, nhất là ven Đại Tây Dương; thưa ở nội địa, vùng núi phía tây.',
+     'Đô thị hoá cao: <b>82,7%</b> dân thành thị (2020); dân cư chủ yếu sống ở vùng ngoại ô, đô thị vệ tinh.',
+     'Đô thị lớn: Niu Oóc, Lốt An-giơ-lét, Si-ca-gô, Hao-xtơn.'], '02'),
  ],
  mc=[
   ('01', 'B', 'Lãnh thổ Hoa Kỳ gồm', ['phần trung tâm Bắc Mỹ, bán đảo A-la-xca và quần đảo Ha-oai', 'toàn bộ lục địa Bắc Mỹ', 'phần trung tâm Bắc Mỹ và Mê-hi-cô', 'bán đảo A-la-xca và Ca-na-đa'], 0, '1', 'SGK trang 81.'),
@@ -119,6 +128,10 @@ L.append(dict(n=18, hook='Hoa Kỳ là đất nước rộng lớn với điều
   ('01', 'H', 'Vùng thuận lợi nhất cho phát triển nông nghiệp và cư trú ở phần trung tâm Hoa Kỳ là', ['các đồng bằng ở giữa (Trung tâm, Lớn, ven vịnh Mê-hi-cô)', 'hệ thống núi Coóc-đi-e', 'bán đảo A-la-xca', 'các bồn địa, hoang mạc phía tây'], 0, '1', 'Đất đen, phù sa, địa hình bằng phẳng.'),
   ('01', 'H', 'Khí hậu phần lãnh thổ phía nam Hoa Kỳ chủ yếu thuộc đới', ['cận nhiệt', 'ôn đới', 'cận cực', 'xích đạo'], 0, '1', 'Phía bắc ôn đới, phía nam cận nhiệt; A-la-xca cận cực; Ha-oai nhiệt đới.'),
   ('01', 'B', 'Hệ thống 5 hồ ở biên giới Hoa Kỳ – Ca-na-đa có tổng diện tích khoảng', ['245 000 km²', '8 300 km²', '24 500 km²', '2,45 triệu km²'], 0, '1', 'Vùng Ngũ Hồ khoảng 245 000 km².'),
+  ('02', 'B', 'Năm 2020, Hoa Kỳ đứng thứ mấy thế giới về số dân?', ['Thứ 3', 'Thứ 1', 'Thứ 2', 'Thứ 9'], 0, '2', '331,5 triệu người, sau Trung Quốc và Ấn Độ.'),
+  ('02', 'H', 'Hoa Kỳ được mệnh danh là “đất nước của những người nhập cư” vì', ['dân cư có nguồn gốc từ khắp các châu lục đến định cư qua nhiều thế kỉ', 'người Anh-điêng chiếm phần lớn dân số', 'tỉ lệ sinh rất cao', 'dân cư tập trung ở nội địa'], 0, '2', 'Người châu Âu (XVII), châu Phi, châu Á (cuối XIX) và khắp thế giới (XX).'),
+  ('02', 'H', 'Dân cư Hoa Kỳ tập trung đông nhất ở', ['các bang ven biển, nhất là ven Đại Tây Dương', 'vùng núi Coóc-đi-e', 'các bang nội địa phía tây', 'bán đảo A-la-xca'], 0, '2', 'Mật độ trung bình chỉ 35 người/km².'),
+  ('02', 'V', 'Đặc điểm nào sau đây đúng với đô thị hoá ở Hoa Kỳ?', ['Tỉ lệ dân thành thị cao (82,7%), dân sống chủ yếu ở ngoại ô và đô thị vệ tinh', 'Tỉ lệ dân thành thị dưới 50%', 'Dân tập trung chủ yếu ở trung tâm các đô thị lớn', 'Không có siêu đô thị'], 0, '2', 'SGK Bài 18 – mục III.3.'),
  ],
  ds=('01', 'H', 'Về vị trí địa lí Hoa Kỳ:',
      ['Hoa Kỳ nằm hoàn toàn ở bán cầu Tây.', 'Hoa Kỳ tiếp giáp ba đại dương: Bắc Băng Dương, Đại Tây Dương, Thái Bình Dương.', 'Hoa Kỳ nằm gần các trung tâm kinh tế lớn khác của thế giới.', 'Vị trí thuận lợi cho phát triển tổng hợp kinh tế biển.'],
@@ -127,5 +140,5 @@ L.append(dict(n=18, hook='Hoa Kỳ là đất nước rộng lớn với điều
  tu=('01', 'H', 'Phân tích thuận lợi và khó khăn của vị trí địa lí đối với phát triển kinh tế – xã hội Hoa Kỳ.',
      [('Lãnh thổ rộng, phân hoá → kinh tế đa dạng.', 0.5, ['rong lon', 'phan hoa', 'da dang']), ('Giáp ba đại dương → kinh tế biển, giao lưu với Đông Á, Tây Âu.', 0.75, ['dai duong', 'kinh te bien', 'giao luu']),
       ('Giáp Ca-na-đa, Mê-hi-cô: tài nguyên, thị trường lớn; nằm cách xa trung tâm kinh tế khác (ít bị chiến tranh tàn phá nhưng xa thị trường).', 0.75, ['ca-na-da', 'me-hi-co', 'thi truong', 'cach xa'])], 'Thuận lợi kèm khó khăn.'),
- sum=('Tự nhiên Hoa Kỳ', [('Vị trí', '9,8 triệu km², 3 đại dương'), ('Địa hình', 'Tây Coóc-đi-e · giữa đồng bằng · đông A-pa-lát')], [('Khí hậu', 'Ôn đới, cận nhiệt; nhiều thiên tai'), ('Tài nguyên', 'Ngũ Hồ, rừng 7,6% TG, khoáng sản')]),
+ sum=('Hoa Kỳ: tự nhiên và dân cư', [('Vị trí', '9,8 triệu km², 3 đại dương'), ('Địa hình', 'Tây Coóc-đi-e · giữa đồng bằng · đông A-pa-lát'), ('Tài nguyên', 'Ngũ Hồ, rừng 7,6% TG, khoáng sản')], [('Dân số', '331,5 triệu, thứ 3 TG, già hoá'), ('Nhập cư', 'Đa chủng tộc, văn hoá đa dạng'), ('Đô thị', '82,7% thành thị; 35 người/km²')]),
  links=dict(ex=['e01'], atlas='usa', hsg='11-06')))
