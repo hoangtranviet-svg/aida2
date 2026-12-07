@@ -1,6 +1,6 @@
 // HS · Học mô-đun: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
 import * as D from '../core/data.js';
-import { $, esc, toast } from '../core/util.js';
+import { $, $$, esc, toast } from '../core/util.js';
 import { ic } from '../core/icons.js';
 import { allQ, MOD, ERR, OBJ, matOf } from '../core/qbank.js';
 import { moduleProgress } from '../core/insight.js';
@@ -8,6 +8,18 @@ import { statePill, objChip, L } from './parts.js';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
+// học liệu liên quan của mô-đun lớp 11 (Phòng số liệu, Atlas, mô phỏng, bản đồ kể chuyện, ôn HSG)
+function links(m) {
+  const L = m.links; if (!L) return '';
+  const b = (route, p, icon, t) => `<button class="btn sm" data-go="${route}" data-p='${JSON.stringify(p)}'>${ic(icon)} ${t}</button>`;
+  const out = [];
+  if (L.ex?.length) out.push(b('hoc-lieu-11', { t: 'lab', e: L.ex[0] }, 'chart', `Luyện vẽ biểu đồ (${L.ex.length} bài)`));
+  if (L.atlas) out.push(b('hoc-lieu-11', L.atlas === 'inc' ? { t: 'atlas' } : { t: 'atlas', r: L.atlas }, 'globe', 'Atlas số'));
+  if (L.sim) out.push(b('hoc-lieu-11', { t: 'sim' }, 'target', 'Mô phỏng ra quyết định'));
+  if (L.story) out.push(b('hoc-lieu-11', { t: 'story' }, 'map', 'Bản đồ kể chuyện'));
+  if (L.hsg) out.push(b('on-thi-hsg', { g: 11, u: L.hsg }, 'flame', 'Ôn thi HSG'));
+  return out.length ? `<div class="row" style="gap:8px;flex-wrap:wrap;margin:4px 2px 0"><span class="muted" style="font-size:12.5px">Học liệu liên quan:</span>${out.join('')}</div>` : '';
+}
 export default {
   title: p => p.o ? 'Luyện tập cải thiện' : (MOD[p.code] ? `${MOD[p.code].bai}: ${MOD[p.code].title}` : 'Học mô-đun'),
   onData: (why, local, p) => why.type === 'module' && why.code === p.code && why.state === 'locked',
@@ -21,9 +33,10 @@ export default {
     el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="back">${ic('arrowL')} ${p.o ? 'Việc cần làm' : 'Lộ trình'}</button>${statePill(st)}<span class="mono muted" style="font-size:12px">${code}</span>
       ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
       <div class="study${pool.length ? '' : ' solo'}"><div>${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" src="${mat.url}" allow="fullscreen"></iframe>
-        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : `<div class="empty">${ic('book')}<b>Bài này chưa có học liệu số</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>
+        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>${links(m)}` : (m.links ? links(m) : '') + `<div class="empty">${ic('book')}<b>Bài này chưa có học liệu số</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>
         ${pool.length || p.o ? '<div class="card qpanel" id="quiz"></div>' : ''}</div>`;
     $('#back').onclick = () => ctx.go(p.o ? 'hs-viec-can-lam' : 'hs-lo-trinh');
+    $$('[data-go]', el).forEach(b => (b.onclick = () => ctx.go(b.dataset.go, JSON.parse(b.dataset.p))));
     D.act.logEvent({ m: code, type: 'module_open', payload: { from: p.o ? 'remedy' : 'path' } });
     const onMsg = e => { const d = e.data; if (!d || d.source !== 'aida-lab') return; D.act.logEvent({ m: d.module || code, type: d.type, payload: d.payload || {}, ts: d.ts || Date.now() }); };
     addEventListener('message', onMsg);

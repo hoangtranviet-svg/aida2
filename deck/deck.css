@@ -160,3 +160,23 @@ body.present .reveal{display:inline-block}
 /* trang ảnh (bài giảng chuyển từ PowerPoint) */
 .slide img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;user-select:none}
 #bar a.btn{text-decoration:none}
+
+/* ===== bài giảng Địa lí 11 sinh tự động ===== */
+ul.b.dense{gap:14px}ul.b.dense>li{font-size:25px;line-height:1.4}ul.b.dense>li::before{top:12px}ul.b.dense>li>ul{font-size:22px}
+.col1{display:flex;flex-direction:column;gap:22px;min-height:0}
+.dyk{background:var(--accent-soft);border-left:6px solid var(--accent);border-radius:12px;padding:14px 20px;font-size:21px;line-height:1.45;color:#3b2a20}
+.dyk b{color:var(--accent)}
+.split2{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;min-height:0;align-items:start}
+.mapfig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;min-height:0}
+.mapfig svg{width:100%;height:auto;max-height:640px;display:block}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:flex;flex-direction:column;min-height:0}
+.chartbox svg.chart{width:100%;height:auto;max-height:600px}
+.chart .g{stroke:#e5e8e6}.chart .g.z{stroke:#55636d}.chart .a{stroke:#55636d;stroke-width:1.5}
+.chart .ax{font-size:19px;fill:var(--muted)}.chart .xl{font-size:20px;fill:var(--ink);font-weight:600}.chart .vl{font-size:18px;font-weight:700;fill:var(--ink)}
+.tblbox{min-height:0;overflow:auto}
+.dtab{border-collapse:collapse;width:100%;font-size:22px;background:var(--card);border-radius:14px;overflow:hidden}
+.dtab th{background:var(--teal);color:#fff;text-align:left;padding:12px 14px;font-size:19px;font-weight:600;vertical-align:bottom}
+.dtab td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.dtab.num td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.dtab tr:nth-child(even) td{background:#f6f7f4}
+p.lead{font-size:30px;line-height:1.45;color:#33434e}

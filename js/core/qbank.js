@@ -1,5 +1,6 @@
 // Ngân hàng câu hỏi hợp nhất + chấm điểm + sinh đề theo ma trận (CV 7991)
-import { BANK, ERR, MODULES as M10 } from '../../app/bank.js';
+import { BANK, ERR as ERR10, MODULES as M10 } from '../../app/bank.js';
+import { BANK11, ERR11 } from '../../app/bank11.js';
 import { MODULES_11, MODULES_12, OBJ_11_12, GRADES } from '../../app/curriculum.js';
 import { EXTRA, LEVEL, LEVEL_NAME, TYPE_NAME } from '../../app/bank2.js';
 import { OBJ as OBJ10, CHAP } from '../../app/objectives.js';
@@ -9,12 +10,13 @@ const MODULES = M10.map(m => ({ ...m, grade: 10 }));
 export const ALL_MODULES = [...MODULES, ...MODULES_11, ...MODULES_12];
 export const modsOf = (g = 10) => { const k = [11, 12].includes(+g) ? +g : 10; return ALL_MODULES.filter(m => m.grade === k); };
 const OBJ = { ...OBJ10, ...OBJ_11_12 };
+const ERR = { ...ERR10, ...ERR11 };
 // địa chỉ học liệu của một mô-đun (mô hình 3D hoặc bài giảng slide); null nếu chưa có
 export const matOf = m => m?.lab ? { kind: '3d', url: 'lab.html#' + m.lab, name: 'mô hình 3D' } : m?.deck ? { kind: 'deck', url: 'deck.html?embed=1#' + m.deck, name: 'bài giảng' } : null;
 export { ERR, MODULES, LEVEL_NAME, TYPE_NAME, OBJ, CHAP, GRADES };
 
 export const MOD = Object.fromEntries(ALL_MODULES.map(m => [m.code, m]));
-const BASE = [...BANK.map(q => ({ ...q, t: 'mc', lv: LEVEL[q.id], src: 'bank' })), ...EXTRA.map(q => ({ ...q, src: 'bank' }))];
+const BASE = [...BANK.map(q => ({ ...q, t: 'mc', lv: LEVEL[q.id], src: 'bank' })), ...EXTRA.map(q => ({ ...q, src: 'bank' })), ...BANK11.map(q => ({ ...q, src: 'bank' }))];
 
 let cacheKey = null, cache = null;
 // Danh sách câu hỏi của một lớp = ngân hàng chung + câu GV tự thêm, áp mức độ GV chỉnh

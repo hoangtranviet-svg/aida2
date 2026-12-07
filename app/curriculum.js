@@ -1,3 +1,4 @@
+import { OBJ11 } from './bank11.js';
 // Khung chương trình Địa lí 11 và 12 – SGK Kết nối tri thức với cuộc sống (NXB Giáo dục Việt Nam)
 // Mỗi bài là một mô-đun. Học liệu: 'deck' = bài giảng slide trên web, 'lab' = mô hình 3D; chưa có thì để trống.
 // tt17: ghi chú điều chỉnh theo Thông tư 17/2025/TT-BGDĐT (sửa đổi CT GDPT 2018) – cần đối chiếu văn bản gốc.
@@ -84,12 +85,15 @@ const L12 = [
   [35, 'Thực hành: Tìm hiểu địa lí địa phương', P5, T17('Tìm hiểu theo đơn vị hành chính cấp tỉnh.')],
 ];
 
-const build = (g, L) => L.map(([n, title, chap, x = {}]) => ({ code: `DL${g}.B${String(n).padStart(2, '0')}`, grade: g, bai: `Bài ${n}`, title, chap, lab: null, deck: null, ...x }));
+// Bài 1 – 18 lớp 11: bài giảng web + liên kết học liệu (sinh bởi gen11.py)
+const X11 = {"1": {"deck": "11-01", "links": {"ex": ["e01", "e02"], "atlas": "inc", "hsg": "11-01"}}, "2": {"deck": "11-02", "links": {"ex": ["e03"], "hsg": "11-01"}}, "3": {"deck": "11-03", "links": {"ex": ["e03"]}}, "4": {"deck": "11-04", "links": {"hsg": "11-01"}}, "5": {"deck": "11-05"}, "6": {"deck": "11-06", "links": {"ex": ["e04", "e05"], "atlas": "mlt", "hsg": "11-02"}}, "7": {"deck": "11-07", "links": {"ex": ["e06", "e07"], "atlas": "mlt", "hsg": "11-02"}}, "8": {"deck": "11-08", "links": {"ex": ["e08", "e09"], "atlas": "mlt", "hsg": "11-02"}}, "9": {"links": {"ex": ["e10", "e11"], "atlas": "eu", "hsg": "11-03"}}, "10": {"deck": "11-10", "links": {"ex": ["e12"], "atlas": "eu", "hsg": "11-03"}}, "11": {"links": {"ex": ["e13", "e14"], "atlas": "dna", "hsg": "11-04"}}, "12": {"deck": "11-12", "links": {"ex": ["e15", "e16", "e17"], "atlas": "dna", "sim": true, "hsg": "11-04"}}, "13": {"deck": "11-13", "links": {"atlas": "dna", "sim": true, "hsg": "11-04"}}, "14": {"deck": "11-14", "links": {"ex": ["e18", "e19"], "atlas": "dna", "hsg": "11-04"}}, "15": {"deck": "11-15", "links": {"ex": ["e20"], "atlas": "tna", "story": true, "hsg": "11-05"}}, "16": {"deck": "11-16", "links": {"ex": ["e21"], "atlas": "tna", "story": true, "hsg": "11-05"}}, "17": {"deck": "11-17", "links": {"atlas": "tna", "story": true, "hsg": "11-05"}}, "18": {"deck": "11-18", "links": {"ex": ["e01"], "atlas": "usa", "hsg": "11-06"}}};
+const build = (g, L) => L.map(([n, title, chap, x = {}]) => ({ code: `DL${g}.B${String(n).padStart(2, '0')}`, grade: g, bai: `Bài ${n}`, title, chap, lab: null, deck: null, ...x, ...(g === 11 ? X11[n] || {} : {}) }));
 export const MODULES_11 = build(11, L11);
 export const MODULES_12 = build(12, L12);
 
 // Yêu cầu cần đạt (CT GDPT 2018) – đang mã hoá dần theo từng bài khi có học liệu
 export const OBJ_11_12 = {
+  ...OBJ11,
   'DL11.11.01': 'Phân tích được ảnh hưởng của vị trí địa lí, điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế – xã hội của khu vực Đông Nam Á.',
   'DL11.11.02': 'Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế – xã hội của khu vực Đông Nam Á.',
   'DL11.11.03': 'Sử dụng được bản đồ để xác định vị trí, phạm vi lãnh thổ và các quốc gia của khu vực Đông Nam Á.',

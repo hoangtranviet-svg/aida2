@@ -12,7 +12,7 @@ export default {
   title: 'Ngân hàng câu hỏi',
   onData: why => why.type === 'bank',
   render(el, ctx) {
-    const c = D.cls(); const Q = allQ(c);
+    const c = D.cls(); const G = c?.grade || 10; const Q = allQ(c).filter(q => (MOD[q.m]?.grade || 10) === G);
     const count = (t, lv) => Q.filter(q => (!t || q.t === t) && (!lv || q.lv === lv)).length;
     el.innerHTML = `<div class="lead"><p>${Q.length} câu hỏi gắn mã mục tiêu và mức độ, đủ 4 dạng của Công văn 7991. Câu thầy cô tự thêm chỉ dùng trong lớp này. Có thể chỉnh lại mức độ từng câu.</p>
       <div class="acts"><button class="btn" id="tpl">${ic('excel')} Tải mẫu Excel</button><button class="btn" id="imp">${ic('upload')} Nhập từ Excel</button><button class="btn pri" id="add">${ic('plus')} Thêm câu hỏi</button></div></div>
