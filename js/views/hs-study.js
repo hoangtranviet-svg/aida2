@@ -10,9 +10,10 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 // học liệu lớp 11 tích hợp ngay trong mô-đun: HS vừa xem bài giảng vừa làm bài tập biểu đồ / Atlas / mô phỏng / bản đồ kể chuyện
 const ACTS = m => { const L = m.links || {}; return [L.ex?.length && ['lab', `Luyện vẽ biểu đồ (${L.ex.length})`, 'chart'], L.atlas && ['atlas', 'Atlas số', 'globe'], L.sim && ['sim', 'Mô phỏng ra quyết định', 'target'], L.story && ['story', 'Bản đồ kể chuyện', 'map']].filter(Boolean); };
+const TD = m => (m.tdecks || []).map(([id, lb]) => [`td:${id}`, `Bài giảng của thầy · ${lb.split(' – ')[0]}`, 'slides', lb]);
 function tabs(m, mat) {
-  const A = ACTS(m); if (!A.length) return '';
-  return `<div class="seg mod-tabs" role="tablist" style="margin-bottom:10px;flex-wrap:wrap">${mat ? `<button class="on" data-act-tab="mat" role="tab">${ic(mat.kind === 'deck' ? 'slides' : 'cube')} ${mat.kind === 'deck' ? 'Bài giảng' : 'Mô hình 3D'}</button>` : ''}${A.map(([k, t, i], n) => `<button data-act-tab="${k}" role="tab" class="${!mat && n === 0 ? 'on' : ''}">${ic(i)} ${t}</button>`).join('')}</div>`;
+  const A = ACTS(m), T = TD(m); if (!A.length && !T.length) return '';
+  return `<div class="seg mod-tabs" role="tablist" style="margin-bottom:10px;flex-wrap:wrap">${mat ? `<button class="on" data-act-tab="mat" role="tab">${ic(mat.kind === 'deck' ? 'slides' : 'cube')} ${mat.kind === 'deck' ? (T.length ? 'Bài giảng AIDA' : 'Bài giảng') : 'Mô hình 3D'}</button>` : ''}${T.map(([k, t, i, lb]) => `<button data-act-tab="${k}" role="tab" title="${esc(lb)}">${ic(i)} ${esc(t)}</button>`).join('')}${A.map(([k, t, i], n) => `<button data-act-tab="${k}" role="tab" class="${!mat && n === 0 ? 'on' : ''}">${ic(i)} ${t}</button>`).join('')}</div>`;
 }
 const hsgBtn = m => m.links?.hsg ? `<div class="row" style="gap:8px;margin:6px 2px 0"><span class="muted" style="font-size:12.5px">Ôn sâu hơn:</span><button class="btn sm" data-go="on-thi-hsg" data-p='${JSON.stringify({ g: 11, u: m.links.hsg })}'>${ic('flame')} Ôn thi HSG phần này</button></div>` : '';
 export default {
@@ -26,7 +27,7 @@ export default {
     if (st === 'locked' && !p.o) { el.innerHTML = `<div class="empty">${ic('lock')}<b>Mô-đun đang khoá</b><span>Thầy/cô sẽ mở mô-đun này theo lịch học.</span><a class="btn" href="#hs-lo-trinh">Về lộ trình</a></div>`; return; }
     const pool = allQ(c).filter(q => q.t === 'mc' && (p.o ? q.o === p.o : q.m === code)); const mat = matOf(m);
     el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="back">${ic('arrowL')} ${p.o ? 'Việc cần làm' : 'Lộ trình'}</button>${statePill(st)}<span class="mono muted" style="font-size:12px">${code}</span>
-      ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
+      ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" id="fullLink" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
       <div class="study${pool.length ? '' : ' solo'}"><div style="min-width:0">${tabs(m, mat)}<div id="actPane" hidden></div><div id="matPane">${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" src="${mat.url}" allow="fullscreen"></iframe>
         <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>Bài này chưa có học liệu số</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>${hsgBtn(m)}</div>
         ${pool.length || p.o ? '<div class="card qpanel" id="quiz"></div>' : ''}</div>`;
@@ -36,7 +37,13 @@ export default {
     const showAct = async k => {
       $$('[data-act-tab]', el).forEach(b => b.classList.toggle('on', b.dataset.actTab === k));
       const mp = $('#matPane', el), ap = $('#actPane', el); if (!ap) return;
-      if (k === 'mat') { mp.hidden = false; ap.hidden = true; return; }
+      if (k === 'mat' || k.startsWith('td:')) {
+        mp.hidden = false; ap.hidden = true; const fr = $('#lab', el); const url = k === 'mat' ? mat.url : `deck.html?embed=1&d=${k.slice(3)}#${k.slice(3)}`;
+        if (fr && fr.getAttribute('src') !== url) fr.setAttribute('src', url);
+        const fl = $('#fullLink', el); if (fl) fl.href = url.replace('embed=1&', '').replace('?embed=1', '');
+        if (k !== 'mat') D.act.logEvent({ m: code, type: 'activity_open', payload: { kind: 'teacher_deck', deck: k.slice(3) } });
+        return;
+      }
       mp.hidden = true; ap.hidden = false; ap.innerHTML = `<div class="empty">${ic('book')}<b>Đang mở học liệu…</b></div>`;
       const L = m.links; const P = { embed: true, t: k, only: L.ex || [], e: L.ex?.[0], r: L.atlas && L.atlas !== 'inc' ? L.atlas : null,
         onDone: (ex, score) => D.act.logEvent({ m: code, type: 'activity_done', payload: { kind: 'chart', ex, score } }) };

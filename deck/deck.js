@@ -40,6 +40,7 @@ export async function runDeck(id) {
   // ---------- điều hướng ----------
   const frags = i => [...els[i].querySelectorAll('.frag')];
   function show(i, f = 0) {
+    document.querySelectorAll('video.vid').forEach(v => { v.pause(); });
     cur = Math.max(0, Math.min(N - 1, i)); frag = f;
     els.forEach((el, k) => el.classList.toggle('on', k === cur));
     frags(cur).forEach((x, k) => x.classList.toggle('shown', !present || k < frag));
@@ -96,7 +97,7 @@ export async function runDeck(id) {
 const head = s => `${s.kicker ? `<div class="s-kick">${s.kicker}</div>` : ''}${s.title ? `<h2 class="s-h">${s.title}</h2>` : ''}`;
 const bullets = (b, frag = true) => `<ul class="b">${b.map(x => Array.isArray(x) ? `<li class="${frag ? 'frag' : ''}">${x[0]}<ul>${x.slice(1).map(y => `<li>${y}</li>`).join('')}</ul></li>` : `<li class="${frag ? 'frag' : ''}">${x}</li>`).join('')}</ul>`;
 const KIND = {
-  img: (s, i) => `<img class="full" src="${s.src}" alt="${esc(s.alt || '')}" ${i > 2 ? 'loading="lazy"' : ''} draggable="false">`,
+  img: (s, i) => `<img class="full" src="${s.src}" alt="${esc(s.alt || '')}" ${i > 2 ? 'loading="lazy"' : ''} draggable="false">${s.video ? `<button class="vbtn" type="button" onclick="const v=this.nextElementSibling;v.hidden=false;this.hidden=true;v.play()">▶ Xem video</button><video class="vid" src="${s.video}" controls preload="none" playsinline hidden></video>` : ''}`,
   cover: (s, i, d) => `${s.art || ''}<div class="in"><div class="s-kick">${s.kicker || ''}</div><h1>${s.title}</h1><div class="sub">${s.sub || ''}</div></div><div class="meta">${s.meta || ''}</div>`,
   goals: s => `<div class="in">${head(s)}<div class="s-body">${bullets(s.items, false)}${s.codes ? `<div style="align-self:end">${s.codes.map(c => `<span class="tag">${c}</span>`).join('')}</div>` : ''}</div></div>`,
   content: s => `<div class="in">${head(s)}<div class="s-body ${s.fig ? (s.layout || 'split') : ''}"><div>${s.bullets ? bullets(s.bullets) : ''}${s.after || ''}</div>${s.fig ? `<div style="min-height:0;display:flex;flex-direction:column">${s.fig}</div>` : ''}</div></div>`,
