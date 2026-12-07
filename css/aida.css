@@ -704,3 +704,9 @@ details[open]>summary::before{content:"▾ "}
 .hl-q{margin-bottom:12px}.hl-q p{margin:0 0 4px}.hsg-opt.sel{border-color:var(--ocean);background:var(--ocean-soft)}
 .hl-guide h4{margin:14px 0 6px}
 @media (max-width:1000px){.hl-atlas,.hl-story{grid-template-columns:1fr}.hl-prof,.hl-story-map{position:static;max-height:none}.hl-ev{grid-template-columns:1fr}}
+/* học liệu 11 nhúng trong trang mô-đun */
+[hidden]{display:none!important}
+.mod-tabs button{display:inline-flex;align-items:center;gap:6px}
+.study #actPane .hl-atlas,.study #actPane .hl-story{grid-template-columns:1fr}
+.study #actPane .hl-prof,.study #actPane .hl-story-map{position:static;max-height:none}
+.study #actPane .hl-ev{grid-template-columns:1fr}

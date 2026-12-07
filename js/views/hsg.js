@@ -28,7 +28,12 @@ export default {
   onData: (why, local) => (why.type === 'attempt' && !local) || why.type === 'switch',
   async render(el, ctx, params) {
     const u = D.me(); const c = D.cls(); const gv = u.role === 'gv';
-    const g = READY.includes(+params.g) ? +params.g : READY.includes(c?.grade) ? c.grade : 10;
+    // HS chỉ ôn HSG đúng khối lớp mình đang học; GV xem được mọi khối
+    if (!gv) {
+      if (!c) { el.innerHTML = `<div class="empty">${ic('users')}<b>Em chưa vào lớp nào</b><span>Vào lớp bằng mã lớp thầy/cô cung cấp để ôn thi HSG theo khối của mình.</span></div>`; return; }
+      if (!READY.includes(c.grade)) { el.innerHTML = `<div class="empty">${ic('book')}<b>Chưa có tài liệu ôn thi HSG ${esc(GRADES[c.grade] || 'khối ' + c.grade)}</b><span>Mỗi lớp chỉ ôn đúng khối của mình. Tài liệu khối này đang được biên soạn.</span></div>`; return; }
+    }
+    const g = !gv ? c.grade : READY.includes(+params.g) ? +params.g : READY.includes(c?.grade) ? c.grade : 10;
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tải tài liệu ôn thi…</b></div>`;
     const { FIGS } = await import('./hsg-figs.js' + (V ? '?v=' + V : ''));
     let data; try { data = await load(g); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
@@ -47,7 +52,7 @@ export default {
       return `<div class="card hsg-hero"><div class="row" style="justify-content:space-between;gap:14px;flex-wrap:wrap"><div class="stack" style="gap:6px;min-width:0">
         <span class="eyebrow">Ôn thi học sinh giỏi · ${GRADES[g]}</span><h2 style="margin:0">Kiến thức trọng tâm và ${total} câu hỏi có đáp án mẫu</h2>
         <p class="muted" style="margin:0;font-size:13.5px">${gv ? 'Thầy cô xem được đáp án mẫu và bài làm của từng học sinh.' : 'Em viết bài làm (hoặc chọn đáp án) rồi bấm <b>Nộp</b> thì mới mở được đáp án mẫu. Đối chiếu và tự chấm để biết mình còn thiếu ý nào.'}</p></div>
-        <div class="row" style="gap:8px">${Object.entries(GRADES).map(([k, n]) => `<button class="btn ${+k === g ? 'pri' : ''}" data-g="${k}" ${READY.includes(+k) ? '' : 'disabled title="Đang biên soạn"'}>${n}${READY.includes(+k) ? '' : ' (sắp có)'}</button>`).join('')}
+        <div class="row" style="gap:8px">${gv ? Object.entries(GRADES).map(([k, n]) => `<button class="btn ${+k === g ? 'pri' : ''}" data-g="${k}" ${READY.includes(+k) ? '' : 'disabled title="Đang biên soạn"'}>${n}${READY.includes(+k) ? '' : ' (sắp có)'}</button>`).join('') : `<span class="pill p-open plain">${esc(GRADES[g])}</span>`}
           <button class="btn" data-act="guide">${ic('book')} Các dạng câu hỏi & cách trả lời</button>${gv ? `<button class="btn ${mode === 'exam' ? 'pri' : ''}" data-act="exam">${ic('wand')} Soạn đề HSG</button>` : ''}</div></div>
         ${gv ? '' : `<div class="prog" style="margin-top:14px"><i style="width:${(n / total * 100).toFixed(1)}%"></i></div><div class="muted" style="font-size:12.5px;margin-top:6px">Em đã làm <b>${n}</b>/${total} câu</div>`}</div>`;
     }

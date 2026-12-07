@@ -40,6 +40,9 @@ export default {
   onData: (why, local) => (why.type === 'attempt' && !local) || why.type === 'switch',
   async render(el, ctx, params) {
     const u = D.me(); const c = D.cls(); const gv = u.role === 'gv';
+    // embed: nhúng vào trang học mô-đun (hs-study) – chỉ các bài tập của mô-đun, không có khung trang
+    const embed = !!params.embed; const ONLY = embed && params.only?.length ? params.only : null;
+    if (!gv && !embed && c?.grade !== 11) { el.innerHTML = `<div class="empty">${ic('globe')}<b>Học liệu dành cho học sinh lớp 11</b><span>Mỗi lớp học đúng học liệu của khối mình. Lớp của em đang học chương trình khối ${c?.grade || 10}.</span></div>`; return; }
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tải học liệu…</b></div>`;
     let data, CH; try { [data, CH] = await Promise.all([load(), import('./hl11-chart.js' + (V ? '?v=' + V : ''))]); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
     const KEY = 'aida2-hl11-' + u.uid;
@@ -50,13 +53,16 @@ export default {
     const send = (ex, score, extra = {}) => { const st = ex === 'sim' ? S.sim : ex === 'story' ? S.story : S.ex[ex]; st.ts = Date.now(); save(); if (c && !gv) D.act.addAttempt({ kind: 'hl11', ex, score, st: JSON.parse(JSON.stringify(st)), ...extra }); };
     const EXI = Object.fromEntries(data.ex.map(e => [e.id, e]));
     let tab = TABS.some(t => t[0] === params.t) ? params.t : 'lab';
-    let cur = EXI[params.e] ? params.e : data.ex[0].id;
+    const EXL = ONLY ? data.ex.filter(e => ONLY.includes(e.id)) : data.ex;
+    let cur = EXI[params.e] ? params.e : EXL[0].id;
     let showAns = gv;
     let region = params.r || null, layer = 'reg';
     let chartCtl = null;
     const go = p => Object.assign(ctx.params, p);
 
+    const top0 = () => { if (!embed) scrollTo({ top: 0 }); else el.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     function head() {
+      if (embed) return '';
       const done = data.ex.filter(e => S.ex[e.id]?.cm?.t).length;
       return `<div class="card hsg-hero hl-hero"><div class="row" style="justify-content:space-between;gap:14px;flex-wrap:wrap"><div class="stack" style="gap:6px;min-width:0">
         <span class="eyebrow">Học liệu số · Địa lí 11 (Kết nối tri thức)</span><h2 style="margin:0">Học địa lí thế giới qua số liệu, bản đồ và tình huống</h2>
@@ -121,8 +127,8 @@ export default {
         <div class="row" style="justify-content:space-between;gap:8px;margin-top:8px"><span class="muted hsg-cnt" style="font-size:12px">Viết ít nhất ${MIN} kí tự để nộp</span><button class="btn pri" data-act="csub" disabled>${ic('lock')} Nộp & mở nhận xét mẫu</button></div>` : `
         <div class="hsg-mine"><div class="hsg-ans-h">${ic('pen')} Nhận xét của em</div><div class="hsg-mine-t">${esc(cm.t).replace(/\n/g, '<br>')}</div></div>${modelBox(e)}
         <div class="row hsg-self" style="gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap"><span class="muted" style="font-size:12.5px">Đối chiếu với nhận xét mẫu, em tự đánh giá:</span>${Object.entries(SELF).map(([k, [t]]) => `<button class="btn sm ${cm.self === k ? 'pri' : ''}" data-self="${k}">${t}</button>`).join('')}<button class="btn sm" data-act="redo" style="margin-left:auto">${ic('repeat')} Làm lại cả bài</button></div>`}</section>`);
-      const i = data.ex.findIndex(x => x.id === cur);
-      return top + html + blocks.join('') + `<div class="row" style="justify-content:space-between">${i > 0 ? `<button class="btn" data-ex="${data.ex[i - 1].id}">${ic('chevL')} Bài trước</button>` : '<span></span>'}${i < data.ex.length - 1 ? `<button class="btn pri" data-ex="${data.ex[i + 1].id}">Bài sau ${ic('chevR')}</button>` : ''}</div>`;
+      const i = EXL.findIndex(x => x.id === cur);
+      return top + html + blocks.join('') + `<div class="row" style="justify-content:space-between">${i > 0 ? `<button class="btn" data-ex="${EXL[i - 1].id}">${ic('chevL')} Bài trước</button>` : '<span></span>'}${i < EXL.length - 1 ? `<button class="btn pri" data-ex="${EXL[i + 1].id}">Bài sau ${ic('chevR')}</button>` : ''}</div>`;
     }
     const typeIcon = k => `<svg viewBox="0 0 40 28" class="hl-ti" aria-hidden="true">${{ cot: '<rect x="6" y="12" width="6" height="14"/><rect x="17" y="5" width="6" height="21"/><rect x="28" y="9" width="6" height="17"/>', cotchong: '<rect x="7" y="4" width="8" height="10" opacity=".5"/><rect x="7" y="14" width="8" height="12"/><rect x="24" y="4" width="8" height="6" opacity=".5"/><rect x="24" y="10" width="8" height="16"/>', duong: '<polyline points="4,22 14,14 24,17 36,5" fill="none" stroke-width="2.5"/>', tron: '<circle cx="20" cy="14" r="11" opacity=".45"/><path d="M20 14 L20 3 A11 11 0 0 1 30 19 Z"/>', mien: '<polygon points="4,26 4,14 18,10 36,12 36,26" opacity=".45"/><polygon points="4,26 4,20 18,17 36,21 36,26"/>', kethop: '<rect x="6" y="12" width="6" height="14" opacity=".55"/><rect x="17" y="8" width="6" height="18" opacity=".55"/><rect x="28" y="14" width="6" height="12" opacity=".55"/><polyline points="9,8 20,13 31,4" fill="none" stroke-width="2.5"/>' }[k]}</svg>`;
     function drawHelp(e) {
@@ -223,21 +229,22 @@ export default {
     function paint(keep) {
       const y = scrollY; chartCtl = null;
       const gvBar = gv && (tab === 'lab' || tab === 'sim') ? `<div class="row" style="justify-content:flex-end;margin:-4px 0 0"><button class="btn sm" id="tgl">${ic('eye')} ${showAns ? 'Chuyển sang giao diện học sinh (trình chiếu)' : 'Hiện đáp án và kết quả lớp'}</button></div>` : '';
-      const body = tab === 'lab' ? `<div class="hsg-grid">${labSide()}<div id="hlMain" class="stack" style="gap:16px;min-width:0">${gvBar}${exView()}</div></div>` : tab === 'atlas' ? atlasView() : tab === 'sim' ? `<div class="stack" style="gap:16px;max-width:980px">${gvBar}${simView()}</div>` : storyView();
+      const chips = () => `<div class="row hl-exchips" style="gap:6px;flex-wrap:wrap">${EXL.map((e, k) => { const s = S.ex[e.id]; const sc = s?.cm?.t ? scoreOf(e, s) : null; return `<button class="btn sm ${e.id === cur ? 'pri' : ''}" data-ex="${e.id}">${k + 1}. ${esc(shortTask(e).slice(0, 70))}${sc != null ? ` · ${fmt(sc, 1)}đ` : ''}</button>`; }).join('')}</div>`;
+      const body = tab === 'lab' && embed ? `<div class="stack" style="gap:14px;min-width:0">${chips()}${exView()}</div>` : tab === 'lab' ? `<div class="hsg-grid">${labSide()}<div id="hlMain" class="stack" style="gap:16px;min-width:0">${gvBar}${exView()}</div></div>` : tab === 'atlas' ? atlasView() : tab === 'sim' ? `<div class="stack" style="gap:16px;max-width:980px">${gvBar}${simView()}</div>` : storyView();
       el.innerHTML = head() + body;
       if (keep) scrollTo(0, y);
       wire();
     }
     function wire() {
-      $$('[data-tab]', el).forEach(b => (b.onclick = () => { tab = b.dataset.tab; go({ t: tab }); paint(); scrollTo({ top: 0 }); }));
-      $('[data-act="skill"]', el).onclick = skillGuide;
+      $$('[data-tab]', el).forEach(b => (b.onclick = () => { tab = b.dataset.tab; go({ t: tab }); paint(); top0(); }));
+      $('[data-act="skill"]', el) && ($('[data-act="skill"]', el).onclick = skillGuide);
       $('#tgl', el) && ($('#tgl', el).onclick = () => { showAns = !showAns; paint(true); });
-      $$('[data-goex]', el).forEach(b => (b.onclick = () => { cur = b.dataset.goex; tab = 'lab'; go({ t: 'lab', e: cur }); paint(); scrollTo({ top: 0 }); }));
+      $$('[data-goex]', el).forEach(b => (b.onclick = () => { cur = b.dataset.goex; tab = 'lab'; go({ t: 'lab', e: cur }); paint(); top0(); }));
       if (tab === 'lab') wireLab(); else if (tab === 'atlas') wireAtlas(); else if (tab === 'sim') wireSim(); else wireStory();
     }
     function wireLab() {
       const e = EXI[cur]; const s = S.ex[cur];
-      $$('[data-ex]', el).forEach(b => (b.onclick = () => { cur = b.dataset.ex; go({ e: cur }); paint(); scrollTo({ top: 0 }); }));
+      $$('[data-ex]', el).forEach(b => (b.onclick = () => { cur = b.dataset.ex; go({ e: cur }); paint(); top0(); }));
       const board = $('#board', el);
       if (board && gv && showAns) { const st = { tog: {} }; const ctl = CH.mountChart(board, e, st); ctl.reveal(); return; }
       $$('[data-type]', el).forEach(b => (b.onclick = () => { s.choose ||= { tries: [] }; if (s.choose.tries.includes(b.dataset.type)) return; s.choose.tries.push(b.dataset.type); if (b.dataset.type === e.choose.key) s.choose.ok = true; save(); paint(true); }));
@@ -272,7 +279,7 @@ export default {
       if (ta) { const btn = $('[data-act="csub"]', el), cnt = $('.hsg-cnt', el);
         const upd = () => { const n = ta.value.trim().length; btn.disabled = n < MIN; btn.innerHTML = (n < MIN ? ic('lock') : ic('check')) + ' Nộp & mở nhận xét mẫu'; cnt.textContent = n < MIN ? `Viết thêm ${MIN - n} kí tự để nộp` : `${n} kí tự`; };
         ta.oninput = () => { store.set(KEY + '-draft-' + cur, ta.value); upd(); }; upd();
-        btn.onclick = () => { s.cm = { t: ta.value.trim().slice(0, 4000) }; store.set(KEY + '-draft-' + cur, ''); send(cur, scoreOf(e, s)); paint(true); $('#st-cm', el)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+        btn.onclick = () => { s.cm = { t: ta.value.trim().slice(0, 4000) }; store.set(KEY + '-draft-' + cur, ''); send(cur, scoreOf(e, s)); params.onDone?.(cur, scoreOf(e, s)); paint(true); $('#st-cm', el)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       }
       $$('[data-self]', el).forEach(b => (b.onclick = () => { s.cm.self = b.dataset.self; send(cur, scoreOf(e, s)); toast(`Điểm bài luyện: ${fmt(scoreOf(e, s), 1)}/10`, 'check'); paint(true); }));
       $('[data-act="redo"]', el) && ($('[data-act="redo"]', el).onclick = () => { S.ex[cur] = {}; save(); paint(); });
@@ -292,7 +299,7 @@ export default {
       $$('[data-loc]', el).forEach(b => (b.onclick = () => { (s.ans[r.id] ||= {}).loc = b.dataset.loc; save(); paint(true); }));
       $$('[data-ev]', el).forEach(b => (b.onclick = () => { const a = (s.ans[r.id] ||= {}); a.ev ||= []; const k = b.dataset.ev; a.ev = a.ev.includes(k) ? a.ev.filter(x => x !== k) : [...a.ev, k].slice(-2); save(); paint(true); }));
       $('[data-act="simgo"]', el) && ($('[data-act="simgo"]', el).onclick = () => { const a = s.ans[r.id]; const lp = r.opts.find(o => o[0] === a.loc)?.[1] || 0; const ep = a.ev.filter(k => r.good.includes(k)).length; a.pts = lp + ep; a.done = true; save(); paint(true); });
-      $('[data-act="simnext"]', el) && ($('[data-act="simnext"]', el).onclick = () => { s.i = i + 1; if (s.i >= M.rounds.length) { const t = M.rounds.reduce((x, rr) => x + (s.ans[rr.id]?.pts || 0), 0); send('sim', Math.round(t / (M.rounds.length * 4) * 100) / 10); } else save(); paint(); scrollTo({ top: 0 }); });
+      $('[data-act="simnext"]', el) && ($('[data-act="simnext"]', el).onclick = () => { s.i = i + 1; if (s.i >= M.rounds.length) { const t = M.rounds.reduce((x, rr) => x + (s.ans[rr.id]?.pts || 0), 0); send('sim', Math.round(t / (M.rounds.length * 4) * 100) / 10); } else save(); paint(); top0(); });
       $('[data-act="simredo"]', el) && ($('[data-act="simredo"]', el).onclick = () => { S.sim = {}; save(); paint(); });
     }
     function wireStory() {

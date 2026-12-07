@@ -8,18 +8,13 @@ import { statePill, objChip, L } from './parts.js';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// học liệu liên quan của mô-đun lớp 11 (Phòng số liệu, Atlas, mô phỏng, bản đồ kể chuyện, ôn HSG)
-function links(m) {
-  const L = m.links; if (!L) return '';
-  const b = (route, p, icon, t) => `<button class="btn sm" data-go="${route}" data-p='${JSON.stringify(p)}'>${ic(icon)} ${t}</button>`;
-  const out = [];
-  if (L.ex?.length) out.push(b('hoc-lieu-11', { t: 'lab', e: L.ex[0] }, 'chart', `Luyện vẽ biểu đồ (${L.ex.length} bài)`));
-  if (L.atlas) out.push(b('hoc-lieu-11', L.atlas === 'inc' ? { t: 'atlas' } : { t: 'atlas', r: L.atlas }, 'globe', 'Atlas số'));
-  if (L.sim) out.push(b('hoc-lieu-11', { t: 'sim' }, 'target', 'Mô phỏng ra quyết định'));
-  if (L.story) out.push(b('hoc-lieu-11', { t: 'story' }, 'map', 'Bản đồ kể chuyện'));
-  if (L.hsg) out.push(b('on-thi-hsg', { g: 11, u: L.hsg }, 'flame', 'Ôn thi HSG'));
-  return out.length ? `<div class="row" style="gap:8px;flex-wrap:wrap;margin:4px 2px 0"><span class="muted" style="font-size:12.5px">Học liệu liên quan:</span>${out.join('')}</div>` : '';
+// học liệu lớp 11 tích hợp ngay trong mô-đun: HS vừa xem bài giảng vừa làm bài tập biểu đồ / Atlas / mô phỏng / bản đồ kể chuyện
+const ACTS = m => { const L = m.links || {}; return [L.ex?.length && ['lab', `Luyện vẽ biểu đồ (${L.ex.length})`, 'chart'], L.atlas && ['atlas', 'Atlas số', 'globe'], L.sim && ['sim', 'Mô phỏng ra quyết định', 'target'], L.story && ['story', 'Bản đồ kể chuyện', 'map']].filter(Boolean); };
+function tabs(m, mat) {
+  const A = ACTS(m); if (!A.length) return '';
+  return `<div class="seg mod-tabs" role="tablist" style="margin-bottom:10px;flex-wrap:wrap">${mat ? `<button class="on" data-act-tab="mat" role="tab">${ic(mat.kind === 'deck' ? 'slides' : 'cube')} ${mat.kind === 'deck' ? 'Bài giảng' : 'Mô hình 3D'}</button>` : ''}${A.map(([k, t, i], n) => `<button data-act-tab="${k}" role="tab" class="${!mat && n === 0 ? 'on' : ''}">${ic(i)} ${t}</button>`).join('')}</div>`;
 }
+const hsgBtn = m => m.links?.hsg ? `<div class="row" style="gap:8px;margin:6px 2px 0"><span class="muted" style="font-size:12.5px">Ôn sâu hơn:</span><button class="btn sm" data-go="on-thi-hsg" data-p='${JSON.stringify({ g: 11, u: m.links.hsg })}'>${ic('flame')} Ôn thi HSG phần này</button></div>` : '';
 export default {
   title: p => p.o ? 'Luyện tập cải thiện' : (MOD[p.code] ? `${MOD[p.code].bai}: ${MOD[p.code].title}` : 'Học mô-đun'),
   onData: (why, local, p) => why.type === 'module' && why.code === p.code && why.state === 'locked',
@@ -32,11 +27,25 @@ export default {
     const pool = allQ(c).filter(q => q.t === 'mc' && (p.o ? q.o === p.o : q.m === code)); const mat = matOf(m);
     el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="back">${ic('arrowL')} ${p.o ? 'Việc cần làm' : 'Lộ trình'}</button>${statePill(st)}<span class="mono muted" style="font-size:12px">${code}</span>
       ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
-      <div class="study${pool.length ? '' : ' solo'}"><div>${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" src="${mat.url}" allow="fullscreen"></iframe>
-        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>${links(m)}` : (m.links ? links(m) : '') + `<div class="empty">${ic('book')}<b>Bài này chưa có học liệu số</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>
+      <div class="study${pool.length ? '' : ' solo'}"><div style="min-width:0">${tabs(m, mat)}<div id="actPane" hidden></div><div id="matPane">${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" src="${mat.url}" allow="fullscreen"></iframe>
+        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>Bài này chưa có học liệu số</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>${hsgBtn(m)}</div>
         ${pool.length || p.o ? '<div class="card qpanel" id="quiz"></div>' : ''}</div>`;
     $('#back').onclick = () => ctx.go(p.o ? 'hs-viec-can-lam' : 'hs-lo-trinh');
     $$('[data-go]', el).forEach(b => (b.onclick = () => ctx.go(b.dataset.go, JSON.parse(b.dataset.p))));
+    // chuyển giữa bài giảng và các hoạt động học liệu (giữ nguyên trạng thái bài giảng trong khung)
+    const showAct = async k => {
+      $$('[data-act-tab]', el).forEach(b => b.classList.toggle('on', b.dataset.actTab === k));
+      const mp = $('#matPane', el), ap = $('#actPane', el); if (!ap) return;
+      if (k === 'mat') { mp.hidden = false; ap.hidden = true; return; }
+      mp.hidden = true; ap.hidden = false; ap.innerHTML = `<div class="empty">${ic('book')}<b>Đang mở học liệu…</b></div>`;
+      const L = m.links; const P = { embed: true, t: k, only: L.ex || [], e: L.ex?.[0], r: L.atlas && L.atlas !== 'inc' ? L.atlas : null,
+        onDone: (ex, score) => D.act.logEvent({ m: code, type: 'activity_done', payload: { kind: 'chart', ex, score } }) };
+      D.act.logEvent({ m: code, type: 'activity_open', payload: { kind: k } });
+      const V = (await import('./hl11.js' + (new URL(import.meta.url).search || ''))).default;
+      await V.render(ap, { params: P, go: (r, p) => ctx.go(r, p) }, P);
+    };
+    $$('[data-act-tab]', el).forEach(b => (b.onclick = () => showAct(b.dataset.actTab)));
+    if (!mat && ACTS(m).length) showAct(ACTS(m)[0][0]);
     D.act.logEvent({ m: code, type: 'module_open', payload: { from: p.o ? 'remedy' : 'path' } });
     const onMsg = e => { const d = e.data; if (!d || d.source !== 'aida-lab') return; D.act.logEvent({ m: d.module || code, type: d.type, payload: d.payload || {}, ts: d.ts || Date.now() }); };
     addEventListener('message', onMsg);
