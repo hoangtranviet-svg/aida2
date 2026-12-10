@@ -132,7 +132,7 @@ function paintShell(u) {
 // Dải nhắc thời hạn: đang dùng thử, sắp hết hạn
 function accBar(u, a) {
   if (cur.route === 'gia-han') return '';
-  if (a.state === 'trial') return `<div class="acc-bar">${ic('clock')}<span><b>Đang dùng thử</b> · còn ${leftText(a.left)}. Bản dùng thử mở các phần cơ bản${u.role === 'gv' ? ' và lớp mẫu' : ''}.</span><a class="btn sm" href="#gia-han">Đăng kí ngay ${ic('arrowR')}</a></div>`;
+  if (a.state === 'trial') return `<div class="acc-bar">${ic('clock')}<span><b>Đang dùng thử</b> · còn ${leftText(a.left)}. ${u.role === 'gv' ? 'Bản dùng thử mở các phần cơ bản và lớp mẫu.' : 'Em xem được toàn bộ nội dung khối của mình.'}</span><a class="btn sm" href="#gia-han">Đăng kí ngay ${ic('arrowR')}</a></div>`;
   if (a.state === 'active' && a.soon) return `<div class="acc-bar">${ic('clock')}<span><b>Tài khoản sắp hết hạn</b> · dùng được đến hết ngày ${lastDay(a.until)} (còn ${leftText(a.left)}).</span><a class="btn sm" href="#gia-han">Gia hạn ${ic('arrowR')}</a></div>`;
   return '';
 }

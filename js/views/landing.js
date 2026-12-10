@@ -63,7 +63,7 @@ export default {
     <section class="band" id="bang-gia">
       <span class="eyebrow">Bảng giá</span>
       <h2 style="margin-top:8px">Dùng thử miễn phí 48 giờ, rồi chọn gói phù hợp</h2>
-      <p class="sub">Đăng kí là dùng thử ngay: học sinh học các mô-đun 3D và Ôn thi học sinh giỏi; giáo viên dùng phần cơ bản với lớp mẫu. Gói tháng hoặc năm mở toàn bộ tính năng.</p>
+      <p class="sub">Đăng kí là dùng thử ngay: học sinh xem toàn bộ nội dung khối của mình (mô-đun 3D, bài giảng, Học liệu, Ôn thi học sinh giỏi); giáo viên dùng phần cơ bản với lớp mẫu. Gói tháng hoặc năm mở toàn bộ tính năng.</p>
       <div class="price-grid">${[['gv', 'Giáo viên', 'Tạo lớp, mở mô-đun, ra đề, chấm và phân tích bài kiểm tra, nhận xét, báo cáo phụ huynh'], ['hs', 'Học sinh', 'Toàn bộ mô-đun 3D, Học liệu, bài giảng, kiểm tra trực tuyến, kết quả và gợi ý cách học']].map(([k, t, d]) => `<div class="price-card"><h3>${t}</h3><p class="muted" style="margin:0">${d}</p>
         <div class="price-row"><span>1 tháng</span><b>${vnd(PRICES[k].thang)}</b></div>
         <div class="price-row"><span>1 năm <small>· tiết kiệm ${vnd(PRICES[k].thang * 12 - PRICES[k].nam)}</small></span><b>${vnd(PRICES[k].nam)}</b></div></div>`).join('')}</div>

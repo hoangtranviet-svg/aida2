@@ -17,7 +17,8 @@ export const ZALO = { phone: '0355551546', url: 'https://zalo.me/0355551546' };
 
 // Mục được dùng khi đang dùng thử (những mục khác hiện ổ khoá)
 export const TRIAL_ROUTES = {
-  hs: ['hs-tien-trinh', 'hs-viec-can-lam', 'hs-lo-trinh', 'hs-hoc', 'on-thi-hsg', 'hs-bang-tin'],
+  // học sinh: toàn bộ nội dung đúng khối của lớp mình (mô-đun 3D, bài giảng, học liệu, ôn thi HSG); kiểm tra, kết quả, gợi ý có trong bản đầy đủ
+  hs: ['hs-tien-trinh', 'hs-viec-can-lam', 'hs-lo-trinh', 'hs-hoc', 'hs-bai-giang', 'hoc-lieu-11', 'on-thi-hsg', 'hs-bang-tin'],
   gv: ['gv-tong-quan', 'gv-lop', 'gv-mo-dun', 'gv-bang-tin', 'on-thi-hsg', 'gv-theo-doi-hsg'],
 };
 // Mục luôn vào được, kể cả khi hết hạn

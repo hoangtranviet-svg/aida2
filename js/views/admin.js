@@ -33,7 +33,7 @@ export default {
     if (q) { const s = q.toLowerCase(); list = list.filter(x => (x.u.name || '').toLowerCase().includes(s) || (x.u.email || '').toLowerCase().includes(s)); }
     for (const id of [...sel]) if (!U.some(x => x.u.uid === id)) sel.delete(id);
 
-    el.innerHTML = `<div class="lead"><p>Mỗi tài khoản mới được dùng thử 48 giờ (học sinh: mô-đun và Ôn thi HSG; giáo viên: phần cơ bản và lớp mẫu). Hết hạn, tài khoản chỉ vào được trang Gia hạn cho đến khi được cấp thời hạn ở đây.</p></div>
+    el.innerHTML = `<div class="lead"><p>Mỗi tài khoản mới được dùng thử 48 giờ (học sinh: toàn bộ nội dung khối của mình – mô-đun, bài giảng, Học liệu, Ôn thi HSG; giáo viên: phần cơ bản và lớp mẫu). Hết hạn, tài khoản chỉ vào được trang Gia hạn cho đến khi được cấp thời hạn ở đây.</p></div>
       <div class="kpis">
         <div class="kpi"><span class="k">Tài khoản</span><span class="v num">${U.length}</span><span class="d">${U.filter(x => x.u.role === 'gv').length} giáo viên · ${U.filter(x => x.u.role === 'hs').length} học sinh</span></div>
         <div class="kpi"><span class="k">Đang dùng thử</span><span class="v num">${cnt('trial')}</span><span class="d">${cnt('off')} tài khoản đã hết hạn</span></div>
