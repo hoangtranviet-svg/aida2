@@ -3,6 +3,7 @@ import * as D from './core/data.js';
 import { $, $$, esc, toast, initTips, getSample, store, initials } from './core/util.js';
 import { ic, LOGO } from './core/icons.js';
 import { MOD } from './core/qbank.js';
+import { enter } from './core/motion.js';
 
 // ---------- menu theo vai trò ----------
 const NAV = {
@@ -77,7 +78,7 @@ async function renderView(first = false) {
   const top = $('.top .crumb h1'); if (top && v.title) top.textContent = typeof v.title === 'function' ? v.title(cur.params) : v.title;
   try { const r = await v.render(cur.el, ctx, cur.params); if (typeof r === 'function') cur.cleanup = r; }
   catch (e) { console.error(e); cur.el.innerHTML = `<div class="empty">${ic('alert')}<b>Không mở được trang này</b><span>${esc(e.message)}</span></div>`; }
-  if (first) scrollTo(0, 0);
+  if (first) { scrollTo(0, 0); if (!v.bare) enter(cur.el); }
   paintBadges();
 }
 

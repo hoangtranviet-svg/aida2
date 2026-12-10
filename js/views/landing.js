@@ -3,6 +3,7 @@ import { $ } from '../core/util.js';
 import { ic, LOGO } from '../core/icons.js';
 import { MODULES, allQ } from '../core/qbank.js';
 import { mountGlobe } from '../core/globe.js';
+import { reveal } from '../core/motion.js';
 import * as D from '../core/data.js';
 
 export default {
@@ -17,7 +18,11 @@ export default {
     <section class="hero">
       <div>
         <span class="eyebrow">Địa lí 10 · Chương trình GDPT 2018 · Kết nối tri thức</span>
-        <h1 style="margin-top:14px">Nhìn thấy <span class="o">Trái Đất</span> chuyển động. <span class="s">Hiểu vì sao</span> mình sai.</h1>
+        <figure class="hero-q">
+          <span class="qm" aria-hidden="true">“</span>
+          <blockquote><h1><span class="w" style="--i:0">Giáo</span> <span class="w" style="--i:1">dục</span> <span class="w" style="--i:2">là</span> <span class="hl"><span class="w" style="--i:3">vũ</span> <span class="w" style="--i:4">khí</span> <span class="w" style="--i:5">mạnh</span> <span class="w" style="--i:6">nhất</span></span> <span class="w" style="--i:7">mà</span> <span class="w" style="--i:8">con</span> <span class="w" style="--i:9">người</span> <span class="w" style="--i:10">có</span> <span class="w" style="--i:11">thể</span> <span class="w" style="--i:12">sử</span> <span class="w" style="--i:13">dụng</span> <span class="w" style="--i:14">để</span> <span class="w" style="--i:15">thay</span> <span class="w" style="--i:16">đổi</span> <span class="w" style="--i:17">cả</span> <span class="w" style="--i:18">thế</span> <span class="w" style="--i:19">giới.</span></h1></blockquote>
+          <figcaption><b>Nelson Mandela</b> (Nen-xơn Man-đê-la)<span>Tổng thống Nam Phi 1994 – 1999</span></figcaption>
+        </figure>
         <p class="big">AIDA 2.0 là lớp học số cho môn Địa lí: học sinh khám phá ${MODULES.length} mô hình 3D theo mô-đun thầy cô mở, luyện tập theo từng mã mục tiêu, và nhận gợi ý cách học từ chính thói quen, lỗi sai của mình.</p>
         <div class="ctas"><a class="btn sun lg" href="#${u ? '' : 'dang-nhap'}">${ic('play')} Dùng thử ngay</a><a class="btn lg" href="#dang-ki">${ic('users')} Tạo lớp cho giáo viên</a></div>
         <div class="proof"><div><b class="num">${MODULES.length}</b><span>mô-đun 3D có chuyển động</span></div><div><b class="num">318</b><span>mục tiêu được mã hoá</span></div><div><b class="num">${allQ(null).length}</b><span>câu hỏi theo CV 7991</span></div></div>
@@ -61,6 +66,8 @@ export default {
     </section>
     <footer class="foot">AIDA 2.0 · Trần Việt Hoàng</footer></div>`;
     el.querySelectorAll('[data-to]').forEach(a => (a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: 'smooth' }); }));
-    return mountGlobe($('#globe'), { markers: [{ lat: 21, lon: 105.8 }, { lat: 10.8, lon: 106.7 }], zoom: 3.05, speed: .09 });
+    const stopR = reveal(el, '.band > h2, .band > p.sub, .band > .eyebrow, .feat > .card, .flow > div, .mods > .mod');
+    const stopG = mountGlobe($('#globe'), { markers: [{ lat: 21, lon: 105.8 }, { lat: 10.8, lon: 106.7 }], zoom: 3.05, speed: .09 });
+    return () => { stopR(); Promise.resolve(stopG).then(f => typeof f === 'function' && f()).catch(() => {}); };
   },
 };
