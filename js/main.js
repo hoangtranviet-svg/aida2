@@ -4,6 +4,7 @@ import { $, $$, esc, toast, initTips, getSample, store, initials } from './core/
 import { ic, LOGO } from './core/icons.js';
 import { MOD } from './core/qbank.js';
 import { enter } from './core/motion.js';
+import { access, routeAllowed, leftText, lastDay } from './core/access.js';
 
 // ---------- menu theo vai trò ----------
 const NAV = {
@@ -21,7 +22,7 @@ const NAV = {
 // phiên bản (từ index.html) để trình duyệt tải lại màn hình mới sau mỗi lần cập nhật
 const VQ = (v => v ? '?v=' + v : '')(new URL(import.meta.url).searchParams.get('v'));
 const VIEWS = {
-  'gioi-thieu': () => import('./views/landing.js' + VQ), 'dang-nhap': () => import('./views/auth.js' + VQ), 'dang-ki': () => import('./views/auth.js' + VQ), 'bat-dau': () => import('./views/auth.js' + VQ), 'cho-duyet': () => import('./views/auth.js' + VQ), 'quan-tri': () => import('./views/admin.js' + VQ), 'quan-tri-gv': () => import('./views/admin-gv.js' + VQ),
+  'gioi-thieu': () => import('./views/landing.js' + VQ), 'dang-nhap': () => import('./views/auth.js' + VQ), 'dang-ki': () => import('./views/auth.js' + VQ), 'bat-dau': () => import('./views/auth.js' + VQ), 'cho-duyet': () => import('./views/auth.js' + VQ), 'quan-tri': () => import('./views/admin.js' + VQ), 'gia-han': () => import('./views/renew.js' + VQ), 'quan-tri-gv': () => import('./views/admin-gv.js' + VQ),
   'gv-tong-quan': () => import('./views/gv-overview.js' + VQ), 'gv-lop': () => import('./views/gv-class.js' + VQ), 'gv-mo-dun': () => import('./views/gv-modules.js' + VQ), 'gv-bang-tin': () => import('./views/board.js' + VQ),
   'gv-bai-giang': () => import('./views/slides.js' + VQ), 'gv-ngan-hang': () => import('./views/gv-bank.js' + VQ), 'gv-tao-de': () => import('./views/gv-testgen.js' + VQ),
   'gv-kiem-tra': () => import('./views/gv-tests.js' + VQ), 'gv-phan-tich': () => import('./views/gv-analysis.js' + VQ), 'gv-thoi-quen': () => import('./views/gv-habits.js' + VQ), 'gv-nhan-xet': () => import('./views/gv-comments.js' + VQ), 'gv-bao-cao': () => import('./views/gv-reports.js' + VQ),
@@ -40,6 +41,7 @@ export const ctx = {
   get params() { return cur.params; },
   refresh() { renderView(); },
   badges() { paintBadges(); },
+  navTitle(r) { for (const k of Object.keys(NAV)) for (const [, items] of NAV[k]) { const it = items.find(i => i[0] === r); if (it) return it[1]; } return ''; },
 };
 
 // ---------- giao diện sáng/tối ----------
@@ -60,9 +62,10 @@ async function render() {
   if (u && route.startsWith('gv-') && u.role !== 'gv') route = homeOf(u);
   if (u && route.startsWith('hs-') && u.role !== 'hs') route = homeOf(u);
   if (u && (route === 'quan-tri' || route === 'quan-tri-gv') && !u.isAdmin) route = homeOf(u);
-  if (u && u.role === 'gv' && !u.approved) route = 'cho-duyet';
-  else if (u && route === 'cho-duyet') route = homeOf(u);
-  if (u && !D.cls() && !PUBLIC.includes(route) && !['cai-dat', 'cho-duyet', 'quan-tri', 'quan-tri-gv'].includes(route)) route = 'bat-dau';
+  if (u && route === 'cho-duyet') route = homeOf(u);
+  // thời hạn tài khoản: hết hạn chỉ vào được trang Gia hạn; đang dùng thử thì mục ngoài phạm vi chuyển sang trang Gia hạn
+  if (u && !PUBLIC.includes(route)) { const a = access(u); if (!routeAllowed(u, route, a)) { if (a.ok && route !== 'gia-han') cur.params = { locked: route }; route = 'gia-han'; } }
+  if (u && !D.cls() && !PUBLIC.includes(route) && !['cai-dat', 'gia-han', 'quan-tri', 'quan-tri-gv'].includes(route)) route = 'bat-dau';
   if (route !== (location.hash.slice(1) || '')) history.replaceState(null, '', '#' + route);
   cur.cleanup?.(); cur.cleanup = null;
   cur.route = route;
@@ -84,16 +87,16 @@ async function renderView(first = false) {
 
 // ---------- khung ----------
 function paintShell(u) {
-  const c = D.cls(); const nav = NAV[u.role]; const focus = FOCUS.includes(cur.route);
+  const c = D.cls(); const nav = NAV[u.role]; const focus = FOCUS.includes(cur.route); const acc = access(u);
   const title = cur.view?.title ? (typeof cur.view.title === 'function' ? cur.view.title(cur.params) : cur.view.title) : '';
   const group = nav.find(([, items]) => items.some(i => i[0] === cur.route))?.[0] || '';
   root.innerHTML = `<div class="app ${focus ? 'focus' : ''}">
     <aside class="side" aria-label="Menu chính">
       <div class="side-head"><a class="logo" href="#${homeOf(u)}">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a></div>
       ${c ? `<button class="cls-card" data-act="classes" type="button"><div style="min-width:0"><div class="k">Mã lớp · ${esc(c.code)}</div><b>${esc(c.name)}</b></div><span class="chev">${ic('chevD')}</span></button>` : ''}
-      <nav class="nav">${nav.map(([g, items]) => `<div class="nav-g">${g}</div>` + items.filter(([r]) => !(u.role === 'hs' && r === 'hoc-lieu-11' && ![10, 11].includes(c?.grade))).map(([r, t, i]) => `<a href="#${r}" class="${cur.route === r ? 'on' : ''}" data-r="${r}">${ic(i)}<span>${t}</span><span class="badge" data-badge="${r}" hidden></span></a>`).join('')).join('')}
-        ${u.isAdmin ? `<div class="nav-g">Quản trị</div><a href="#quan-tri" class="${cur.route === 'quan-tri' ? 'on' : ''}" data-r="quan-tri">${ic('shield')}<span>Duyệt giáo viên</span><span class="badge" data-badge="quan-tri" hidden></span></a><a href="#quan-tri-gv" class="${cur.route === 'quan-tri-gv' ? 'on' : ''}" data-r="quan-tri-gv">${ic('users')}<span>Giáo viên & hoạt động</span></a>` : ''}
-        <div class="nav-g">Tài khoản</div><a href="#cai-dat" class="${cur.route === 'cai-dat' ? 'on' : ''}">${ic('settings')}<span>Cài đặt & dữ liệu</span></a></nav>
+      <nav class="nav">${nav.map(([g, items]) => `<div class="nav-g">${g}</div>` + items.filter(([r]) => !(u.role === 'hs' && r === 'hoc-lieu-11' && ![10, 11].includes(c?.grade))).map(([r, t, i]) => routeAllowed(u, r, acc) ? `<a href="#${r}" class="${cur.route === r ? 'on' : ''}" data-r="${r}">${ic(i)}<span>${t}</span><span class="badge" data-badge="${r}" hidden></span></a>` : `<a href="#gia-han" class="locked" data-lock="${r}" data-tip="Có trong bản đầy đủ">${ic(i)}<span>${t}</span>${ic('lock')}</a>`).join('')).join('')}
+        ${u.isAdmin ? `<div class="nav-g">Quản trị</div><a href="#quan-tri" class="${cur.route === 'quan-tri' ? 'on' : ''}" data-r="quan-tri">${ic('shield')}<span>Tài khoản & thanh toán</span><span class="badge" data-badge="quan-tri" hidden></span></a><a href="#quan-tri-gv" class="${cur.route === 'quan-tri-gv' ? 'on' : ''}" data-r="quan-tri-gv">${ic('users')}<span>Giáo viên & hoạt động</span></a>` : ''}
+        <div class="nav-g">Tài khoản</div>${acc.state === 'free' ? '' : `<a href="#gia-han" class="${cur.route === 'gia-han' ? 'on' : ''}" data-r="gia-han">${ic('key')}<span>Gia hạn tài khoản</span></a>`}<a href="#cai-dat" class="${cur.route === 'cai-dat' ? 'on' : ''}">${ic('settings')}<span>Cài đặt & dữ liệu</span></a></nav>
       <div class="side-foot"><span class="av ${u.role === 'gv' ? 'gv' : ''}">${esc(initials(u.name))}</span><div class="who"><b>${esc(u.name)}</b><span>${u.role === 'gv' ? 'Giáo viên' : 'Học sinh'}</span></div>
         <button class="icon-btn" data-act="theme" aria-label="Đổi giao diện sáng/tối" data-tip="Giao diện sáng / tối">${ic(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
         <button class="icon-btn" data-act="logout" aria-label="Đăng xuất" data-tip="Đăng xuất">${ic('logout')}</button></div>
@@ -106,11 +109,13 @@ function paintShell(u) {
         ${D.MODE === 'demo' ? `<span class="demo-chip" data-tip="Dữ liệu lưu trong trình duyệt này. Khi nối máy chủ, dữ liệu dùng chung cho cả lớp.">${ic('info')}<span>Bản chạy thử</span></span>` : ''}
         <button class="icon-btn" data-act="board" aria-label="Bảng tin">${ic('bell')}<span class="dot" data-badge="bell" hidden></span></button>
       </header>
+      ${accBar(u, acc)}
       <main id="page" class="page"></main>
     </div></div>`;
   const app = $('.app');
   app.addEventListener('click', e => {
     const a = e.target.closest('[data-act]');
+    const lk = e.target.closest('[data-lock]'); if (lk) { e.preventDefault(); app.classList.remove('nav-open'); ctx.go('gia-han', { locked: lk.dataset.lock }); return; }
     if (!a) { const ln = e.target.closest('.nav a, .logo'); if (ln) { app.classList.remove('nav-open'); if (ln.getAttribute('href') === '#' + cur.route) { e.preventDefault(); cur.params = {}; render(); } } return; }
     const k = a.dataset.act;
     if (k === 'menu') app.classList.add('nav-open');
@@ -122,6 +127,14 @@ function paintShell(u) {
     if (k === 'grade') gradeSwitch(u, +a.dataset.g);
   });
   const topEl = $('.top'); const onScroll = () => topEl.classList.toggle('scrolled', scrollY > 4); addEventListener('scroll', onScroll, { passive: true });
+}
+
+// Dải nhắc thời hạn: đang dùng thử, sắp hết hạn
+function accBar(u, a) {
+  if (cur.route === 'gia-han') return '';
+  if (a.state === 'trial') return `<div class="acc-bar">${ic('clock')}<span><b>Đang dùng thử</b> · còn ${leftText(a.left)}. Bản dùng thử mở các phần cơ bản${u.role === 'gv' ? ' và lớp mẫu' : ''}.</span><a class="btn sm" href="#gia-han">Đăng kí ngay ${ic('arrowR')}</a></div>`;
+  if (a.state === 'active' && a.soon) return `<div class="acc-bar">${ic('clock')}<span><b>Tài khoản sắp hết hạn</b> · dùng được đến hết ngày ${lastDay(a.until)} (còn ${leftText(a.left)}).</span><a class="btn sm" href="#gia-han">Gia hạn ${ic('arrowR')}</a></div>`;
+  return '';
 }
 
 // Chuyển khối 10 / 11 / 12: mở lớp thuộc khối đó (chọn nếu có nhiều lớp, gợi ý tạo lớp nếu chưa có)
@@ -149,7 +162,7 @@ async function classPicker(u, g) {
 // ---------- huy hiệu số trên menu ----------
 async function paintBadges() {
   const u = D.me(); const c = D.cls(); if (!u) return;
-  if (u.isAdmin) $$('[data-badge="quan-tri"]').forEach(b => { const n = D.teachers().filter(t => !t.approved && !t.rejected).length; b.hidden = !n; b.textContent = n; });
+  if (u.isAdmin) $$('[data-badge="quan-tri"]').forEach(b => { const n = D.payments().filter(p => p.status === 'pending').length; b.hidden = !n; b.textContent = n; });
   if (!c) return;
   const set = (k, n) => $$(`[data-badge="${k}"]`).forEach(b => { b.hidden = !n; b.textContent = n > 99 ? '99+' : n; });
   const read = c.read?.[u.uid] || 0; const unread = c.posts.filter(p => p.ts > read && p.by !== u.uid).length;
@@ -162,7 +175,8 @@ async function paintBadges() {
 D.subscribe((why, local) => {
   if (why.type === 'error') { toast(why.msg, 'alert'); return; }
   if (why.type === 'auth') { render(); return; }
-  if (why.type === 'approval') { const u0 = D.me(); if (u0 && u0.role === 'gv' && (cur.route === 'cho-duyet' || !u0.approved) || cur.route === 'quan-tri') { render(); return; } paintBadges(); return; }
+  if (why.type === 'access') { const a = access(D.me()); render(); if (!local && a.ok && a.state !== 'trial') toast(`Tài khoản đã được gia hạn đến hết ngày ${lastDay(a.until)}`, 'check'); return; }
+  if (why.type === 'approval' || why.type === 'accounts' || why.type === 'payments') { if (['quan-tri', 'quan-tri-gv', 'gia-han'].includes(cur.route)) renderView(); paintBadges(); return; }
   const u = D.me(); if (!u) return;
   if (why.type === 'reset') { location.hash = 'dang-nhap'; render(); return; }
   if (!local && u.role === 'hs' && why.cid === D.cls()?.id) {
@@ -181,4 +195,6 @@ D.subscribe((why, local) => {
 (async () => {
   try { await D.init(); } catch (e) { root.innerHTML = `<p style="padding:24px">Không khởi động được: ${esc(e.message)}</p>`; return; }
   initTips(); getSample(); render();
+  // dùng thử / hạn sử dụng có thể hết khi đang mở trang: kiểm tra lại mỗi phút
+  let last = null; setInterval(() => { const u = D.me(); if (!u) return; const a = access(u); const k = a.state + (a.soon ? 's' : ''); if (last && k !== last) render(); last = k; }, 6e4);
 })();

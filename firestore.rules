@@ -8,23 +8,42 @@ service cloud.firestore {
     function inClass(cid) { return isTeacher(cid) || isMember(cid); }
     function isAdmin() { return signedIn() && request.auth.token.email in ['hoang.tranviet@wellspring.edu.vn']; }
     function myProfile() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
-    function approvedTeacher() { return isAdmin() || (signedIn() && myProfile().role == 'gv' && myProfile().get('approved', false) == true); }
-    function sameApproval() { return request.resource.data.get('approved', false) == resource.data.get('approved', false) && request.resource.data.get('rejected', false) == resource.data.get('rejected', false); }
+    // Thời hạn tài khoản (khớp js/core/access.js): dùng thử 48 giờ kể từ lúc tạo; tài khoản tạo trước 22:30 ngày 10/12/2026 được cấp sẵn 01/6/2026 – hết 01/6/2027
+    function nowMs() { return request.time.toMillis(); }
+    function granted(p) {
+      return (p.get('accessUntil', null) != null && nowMs() >= p.get('accessFrom', 0) && nowMs() < p.get('accessUntil', 0))
+        || (p.get('accessUntil', null) == null && p.get('created', 0) < 1796916600000 && nowMs() >= 1780246800000 && nowMs() < 1811869200000);
+    }
+    function inTrial(p) { return nowMs() < p.get('created', 0) + 172800000; }
+    function paid() { return isAdmin() || (signedIn() && granted(myProfile())); }
+    function canUse() { return isAdmin() || (signedIn() && (granted(myProfile()) || inTrial(myProfile()))); }
+    function approvedTeacher() { return isAdmin() || (signedIn() && myProfile().role == 'gv' && paid()); }
+    function sameAccess() { return request.resource.data.get('accessUntil', null) == resource.data.get('accessUntil', null) && request.resource.data.get('accessFrom', null) == resource.data.get('accessFrom', null) && request.resource.data.get('created', 0) == resource.data.get('created', 0) && request.resource.data.get('approved', false) == resource.data.get('approved', false); }
     function isSample() { return request.resource.data.get('sample', false) == true; }
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create: if signedIn() && request.auth.uid == uid && ((request.resource.data.role == 'hs' && !('approved' in request.resource.data)) || (request.resource.data.role == 'gv' && (request.resource.data.get('approved', false) == false || isAdmin())));
-      allow update: if signedIn() && ((request.auth.uid == uid && request.resource.data.role == resource.data.role && sameApproval()) || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid && request.resource.data.role in ['hs', 'gv']
+        && !('accessUntil' in request.resource.data) && !('accessFrom' in request.resource.data) && !('approved' in request.resource.data)
+        && request.resource.data.created is number && request.resource.data.created > nowMs() - 3600000 && request.resource.data.created < nowMs() + 3600000;
+      allow update: if signedIn() && ((request.auth.uid == uid && request.resource.data.role == resource.data.role && sameAccess()) || isAdmin());
     }
     match /codes/{code} {
       allow get: if true;
       allow create: if signedIn() && getAfter(/databases/$(database)/documents/classes/$(request.resource.data.cid)).data.teacher == request.auth.uid;
       allow delete: if isTeacher(resource.data.cid);
     }
+    // ảnh chuyển khoản gia hạn: người dùng gửi của mình, quản trị viên xem và xác nhận
+    match /payments/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && request.resource.data.status == 'pending'
+        && request.resource.data.img is string && request.resource.data.img.size() < 900000 && request.resource.data.plan in ['thang', 'nam'];
+      allow update, delete: if isAdmin();
+    }
     match /classes/{cid} {
       allow read: if isAdmin() || (signedIn() && (resource.data.teacher == request.auth.uid || isMember(cid)));
-      allow create: if approvedTeacher() && request.resource.data.teacher == request.auth.uid;
+      // giáo viên đang dùng thử chỉ tạo được lớp mẫu
+      allow create: if request.resource.data.teacher == request.auth.uid && (approvedTeacher() || (canUse() && myProfile().role == 'gv' && request.resource.data.get('sample', false) == true));
       allow update: if isTeacher(cid) && request.resource.data.teacher == resource.data.teacher;
       allow delete: if isTeacher(cid);
       match /members/{mid} {
@@ -45,11 +64,11 @@ service cloud.firestore {
       match /gvlog/{m} { allow read: if isAdmin() || isTeacher(cid); allow write: if isTeacher(cid); }
       match /logs/{lid} {
         allow read: if isAdmin() || isTeacher(cid) || (signedIn() && resource.data.uid == request.auth.uid);
-        allow create, update: if (isMember(cid) && request.resource.data.uid == request.auth.uid && lid.matches(request.auth.uid + '_[0-9]{6}')) || (isTeacher(cid) && isSample() && lid.matches('mau[0-9]+_[0-9]{6}'));
+        allow create, update: if (isMember(cid) && canUse() && request.resource.data.uid == request.auth.uid && lid.matches(request.auth.uid + '_[0-9]{6}')) || (isTeacher(cid) && isSample() && lid.matches('mau[0-9]+_[0-9]{6}'));
       }
       match /subs/{sid} {
         allow read: if isAdmin() || isTeacher(cid) || (signedIn() && resource.data.uid == request.auth.uid);
-        allow create: if (isMember(cid) && request.resource.data.uid == request.auth.uid && sid == request.resource.data.tid + '_' + request.auth.uid) || (isTeacher(cid) && isSample());
+        allow create: if (isMember(cid) && paid() && request.resource.data.uid == request.auth.uid && sid == request.resource.data.tid + '_' + request.auth.uid) || (isTeacher(cid) && isSample());
         allow update: if (isMember(cid) && resource.data.uid == request.auth.uid && resource.data.end == null && request.resource.data.uid == request.auth.uid) || (isTeacher(cid) && request.resource.data.answers == resource.data.answers);
         allow delete: if isTeacher(cid);
       }

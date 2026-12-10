@@ -1,6 +1,7 @@
 // Lớp dữ liệu AIDA 2.0
 // Chế độ "demo": lưu trong trình duyệt (localStorage + IndexedDB), đồng bộ tức thì giữa các thẻ bằng BroadcastChannel.
 // Khi nối máy chủ (Firebase), chỉ thay phần thân các hàm trong tệp này; giao diện gọi đúng các hàm như cũ.
+import { access as accessOf } from './access.js';
 import { store, uid } from './util.js';
 import { wrapActs } from './gvlog.js';
 
@@ -40,7 +41,7 @@ export async function init(cfg, admins = []) {
 const saveSession = (keep = true) => { try { sessionStorage.setItem(SKEY, JSON.stringify(session)); } catch (e) { /* */ } if (keep) store.set(SKEY + '-keep', session); };
 
 // ---------- tài khoản ----------
-const pub = u => u && ({ uid: u.uid, name: u.name, email: u.email, role: u.role, classes: u.classes || [], created: u.created, isAdmin: isAdminEmail(u.email), approved: u.role !== 'gv' || u.approved === true || isAdminEmail(u.email), rejected: !!u.rejected });
+const pub = u => u && ({ uid: u.uid, name: u.name, email: u.email, role: u.role, classes: u.classes || [], created: u.created, accessFrom: u.accessFrom ?? null, accessUntil: u.accessUntil ?? null, lastSeen: u.lastSeen, isAdmin: isAdminEmail(u.email), approved: true, rejected: false });
 export const me = () => session && pub(db.users[session.uid]);
 export const userName = id => db.users[id]?.name || 'Không rõ';
 export const userOf = id => pub(db.users[id]);
@@ -54,7 +55,7 @@ export async function register({ name, email, password, role, code }) {
   if (findEmail(email)) throw new Error('Email này đã có tài khoản. Hãy đăng nhập.');
   let cls = null;
   if (role === 'hs') { cls = classByCode(code); if (!cls) throw new Error('Không tìm thấy lớp với mã này. Hỏi lại thầy/cô mã lớp (6 kí tự).'); }
-  const u = { uid: uid('u'), name, email, role, pw: await hash(password), classes: [], created: Date.now(), ...(role === 'gv' ? { approved: isAdminEmail(email) } : {}) };
+  const u = { uid: uid('u'), name, email, role, pw: await hash(password), classes: [], created: Date.now() };
   db.users[u.uid] = u;
   if (cls) { cls.members.push(u.uid); u.classes.push(cls.id); }
   session = { uid: u.uid, cid: cls?.id || null }; saveSession(); persist({ type: 'user' });
@@ -75,13 +76,13 @@ export const cls = () => session?.cid ? db.classes[session.cid] : null;
 export function switchClass(cid) { session.cid = cid; saveSession(); subs.forEach(f => f({ type: 'switch' }, true)); }
 export function emptyClass(o) { return { id: uid('c'), code: code6(), created: Date.now(), members: [], modules: {}, events: [], attempts: [], tests: [], subs: [], slides: [], posts: [], notes: {}, questions: [], levels: {}, ...o }; }
 export async function createClass({ name, grade = 10, year }) {
-  const u = db.users[session.uid]; if (!me().approved) throw new Error('Tài khoản giáo viên chưa được phê duyệt.'); const c = emptyClass({ name: name.trim(), grade, year: year || '2026–2027', teacher: u.uid });
+  const u = db.users[session.uid]; if (!accessOf(me()).full) throw new Error('Tài khoản dùng thử chỉ xem được lớp mẫu. Gia hạn tài khoản để tạo lớp thật.'); const c = emptyClass({ name: name.trim(), grade, year: year || '2026–2027', teacher: u.uid });
   while (classByCode(c.code)) c.code = code6();
   db.classes[c.id] = c; u.classes.push(c.id); session.cid = c.id; saveSession(); persist({ type: 'class' }); gvLog({ t: 'class', d: `tạo lớp ${c.name}` }); return c;
 }
 // lớp mẫu 10KHXH5 đầy đủ dữ liệu (học sinh mẫu đăng nhập bằng mật khẩu "hocsinh")
 export async function createSampleClass(onStep) {
-  if (!me().approved) throw new Error('Tài khoản giáo viên chưa được phê duyệt.');
+  if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
   const { buildSample } = await import('./sample.js'); const u = db.users[session.uid];
   const pre = 'm' + Math.random().toString(36).slice(2, 6); const S = buildSample({ teacher: u.uid, teacherName: u.name, prefix: pre });
   const pw = await hash('hocsinh'); const c = emptyClass({ ...S.cls, teacher: u.uid, members: S.studs.map(s => s.id) }); while (classByCode(c.code)) c.code = code6();
@@ -96,6 +97,7 @@ export async function joinClass(code) {
 }
 // GV nhập danh sách lớp: tạo sẵn tài khoản (mật khẩu ban đầu do GV phát cho HS)
 export async function addStudents(rows, password) {
+  if (!accessOf(me()).full) throw new Error('Tài khoản dùng thử chưa thêm được học sinh thật. Gia hạn tài khoản để dùng tính năng này.');
   const c = cls(); const pw = await hash(password); const made = [], skipped = [];
   for (const r of rows) {
     const email = String(r.email || '').trim().toLowerCase(); const name = String(r.name || '').trim();
@@ -171,6 +173,22 @@ export const raw = () => db;
 
 // ---------- quản trị: duyệt tài khoản giáo viên ----------
 export const teachers = () => Object.values(db.users).filter(u => u.role === 'gv').map(pub).sort((a, b) => (a.approved ? 1 : 0) - (b.approved ? 1 : 0) || b.created - a.created);
+export const allUsers = () => Object.values(db.users).map(pub).sort((a, b) => (b.created || 0) - (a.created || 0));
+export async function setAccess(id, { accessFrom, accessUntil }) {
+  if (!me()?.isAdmin) throw new Error('Chỉ quản trị viên được đặt thời hạn.');
+  const u = db.users[id]; if (!u) return; Object.assign(u, { accessFrom, accessUntil, accessBy: me().email, accessAt: Date.now() }); persist({ type: 'access', uid: id });
+}
+export const payments = () => { const all = db.payments || []; const u = me(); return (u?.isAdmin ? all : all.filter(p => p.uid === u?.uid)).slice().sort((a, b) => b.ts - a.ts); };
+export async function submitPayment({ plan, amount, img, ref }) {
+  const u = me(); (db.payments ||= []).push({ id: uid('pay'), uid: u.uid, name: u.name, email: u.email, role: u.role, plan, amount, ref, img, ts: Date.now(), status: 'pending' }); persist({ type: 'payments' });
+}
+export async function reviewPayment(id, { ok, note = '', grant = null }) {
+  if (!me()?.isAdmin) throw new Error('Chỉ quản trị viên được xác nhận.');
+  const p = (db.payments || []).find(x => x.id === id); if (!p) throw new Error('Không tìm thấy thanh toán.');
+  Object.assign(p, { status: ok ? 'ok' : 'rejected', note, reviewedAt: Date.now(), reviewedBy: me().email, ...(grant ? { grantUntil: grant.accessUntil } : {}) });
+  if (ok && grant && db.users[p.uid]) Object.assign(db.users[p.uid], grant, { accessBy: me().email, accessAt: Date.now() });
+  persist({ type: 'payments' });
+}
 export async function approveTeacher(id, ok) {
   if (!me()?.isAdmin) throw new Error('Chỉ quản trị viên được duyệt tài khoản.');
   const u = db.users[id]; if (!u) return; u.approved = !!ok; u.rejected = !ok; u.reviewedAt = Date.now(); persist({ type: 'approval', uid: id });

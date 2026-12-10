@@ -4,6 +4,7 @@ import { ic, LOGO } from '../core/icons.js';
 import { MODULES, allQ } from '../core/qbank.js';
 import { mountGlobe } from '../core/globe.js';
 import { reveal } from '../core/motion.js';
+import { PRICES, vnd } from '../core/access.js';
 import * as D from '../core/data.js';
 
 export default {
@@ -12,7 +13,7 @@ export default {
     const u = D.me();
     el.innerHTML = `<div class="land">
     <div class="land-nav"><div class="bar"><a class="logo" href="#gioi-thieu">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a>
-      <nav class="links"><a href="#gioi-thieu" data-to="tinh-nang">Tính năng</a><a href="#gioi-thieu" data-to="quy-trinh">Cách dùng</a><a href="#gioi-thieu" data-to="hoc-lieu">Học liệu 3D</a></nav>
+      <nav class="links"><a href="#gioi-thieu" data-to="tinh-nang">Tính năng</a><a href="#gioi-thieu" data-to="quy-trinh">Cách dùng</a><a href="#gioi-thieu" data-to="hoc-lieu">Học liệu 3D</a><a href="#gioi-thieu" data-to="bang-gia">Bảng giá</a></nav>
       ${u ? `<a class="btn pri" href="#">${ic('arrowR')} Vào lớp học</a>` : `<a class="btn ghost" href="#dang-nhap">Đăng nhập</a><a class="btn pri" href="#dang-ki">Đăng kí</a>`}</div></div>
 
     <section class="hero">
@@ -59,6 +60,16 @@ export default {
       </div>
     </section>
 
+    <section class="band" id="bang-gia">
+      <span class="eyebrow">Bảng giá</span>
+      <h2 style="margin-top:8px">Dùng thử miễn phí 48 giờ, rồi chọn gói phù hợp</h2>
+      <p class="sub">Đăng kí là dùng thử ngay: học sinh học các mô-đun 3D và Ôn thi học sinh giỏi; giáo viên dùng phần cơ bản với lớp mẫu. Gói tháng hoặc năm mở toàn bộ tính năng.</p>
+      <div class="price-grid">${[['gv', 'Giáo viên', 'Tạo lớp, mở mô-đun, ra đề, chấm và phân tích bài kiểm tra, nhận xét, báo cáo phụ huynh'], ['hs', 'Học sinh', 'Toàn bộ mô-đun 3D, Học liệu, bài giảng, kiểm tra trực tuyến, kết quả và gợi ý cách học']].map(([k, t, d]) => `<div class="price-card"><h3>${t}</h3><p class="muted" style="margin:0">${d}</p>
+        <div class="price-row"><span>1 tháng</span><b>${vnd(PRICES[k].thang)}</b></div>
+        <div class="price-row"><span>1 năm <small>· tiết kiệm ${vnd(PRICES[k].thang * 12 - PRICES[k].nam)}</small></span><b>${vnd(PRICES[k].nam)}</b></div></div>`).join('')}</div>
+      <div class="ctas" style="margin-top:22px"><a class="btn sun lg" href="#dang-ki">Đăng kí dùng thử ${ic('arrowR')}</a></div>
+    </section>
+
     <section class="band" id="hoc-lieu">
       <span class="eyebrow">Học liệu 3D · Phần 1 – 3 sách Địa lí 10</span>
       <h2 style="margin-top:8px">${MODULES.length} mô-đun, xếp theo chương</h2>
@@ -66,7 +77,7 @@ export default {
     </section>
     <footer class="foot">AIDA 2.0 · Trần Việt Hoàng</footer></div>`;
     el.querySelectorAll('[data-to]').forEach(a => (a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: 'smooth' }); }));
-    const stopR = reveal(el, '.band > h2, .band > p.sub, .band > .eyebrow, .feat > .card, .flow > div, .mods > .mod');
+    const stopR = reveal(el, '.band > h2, .band > p.sub, .band > .eyebrow, .feat > .card, .flow > div, .mods > .mod, .price-grid > .price-card');
     const stopG = mountGlobe($('#globe'), { markers: [{ lat: 21, lon: 105.8 }, { lat: 10.8, lon: 106.7 }], zoom: 3.05, speed: .09 });
     return () => { stopR(); Promise.resolve(stopG).then(f => typeof f === 'function' && f()).catch(() => {}); };
   },

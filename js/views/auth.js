@@ -4,6 +4,7 @@ import { $, esc, toast, initials } from '../core/util.js';
 import { ic, LOGO } from '../core/icons.js';
 import { DEMO } from '../core/seed.js';
 import { mountHero } from '../core/hero3d.js';
+import { access } from '../core/access.js';
 
 // Màn hình chờ đăng nhập: hình nền AIDA 2.0 dựng thành mô hình 3D (js/core/hero3d.js)
 const HERO = `<div class="si-hud si-top"><span>Hình 1 · Mô hình 3D Trái Đất</span><span>tâm hình <b id="hudc">13°B · 106,5°Đ</b></span></div>
@@ -61,7 +62,7 @@ const register = {
   bare: true, title: 'Đăng kí',
   render(el, ctx) {
     const stop = shell(el, 'Một lớp học, <em>một mã lớp</em>, cả năm học.', 'Giáo viên tạo lớp và nhận mã 6 kí tự. Học sinh đăng kí bằng email rồi nhập mã lớp để vào đúng lớp của mình.',
-      `<div><h2>Tạo tài khoản</h2><p class="sub">Mất chưa đến một phút.</p></div>
+      `<div><h2>Tạo tài khoản</h2><p class="sub">Dùng thử miễn phí 48 giờ ngay sau khi đăng kí.</p></div>
       <form class="stack" id="f" novalidate>
         <div class="role-pick"><label><input type="radio" name="role" value="hs" checked> <span><b>Học sinh</b><br><small class="muted">Vào lớp bằng mã</small></span></label><label><input type="radio" name="role" value="gv"> <span><b>Giáo viên</b><br><small class="muted">Tạo và quản lí lớp</small></span></label></div>
         <label class="field"><span>Họ và tên</span><input class="inp" id="name" autocomplete="name" placeholder="Nguyễn Văn An" required></label>
@@ -76,7 +77,7 @@ const register = {
     el.querySelectorAll('[name=role]').forEach(r => (r.onchange = sync));
     $('#f').onsubmit = async e => {
       e.preventDefault(); $('#err').textContent = '';
-      try { const role = el.querySelector('[name=role]:checked').value; await D.register({ name: $('#name').value, email: $('#email').value, password: $('#pw').value, role, code: $('#code').value }); toast(role === 'gv' ? 'Đã tạo tài khoản giáo viên' : 'Chào mừng em vào lớp!', 'check'); ctx.go(''); }
+      try { const role = el.querySelector('[name=role]:checked').value; await D.register({ name: $('#name').value, email: $('#email').value, password: $('#pw').value, role, code: $('#code').value }); toast(role === 'gv' ? 'Đã tạo tài khoản – thầy/cô có 48 giờ dùng thử' : 'Chào mừng em vào lớp! Em có 48 giờ dùng thử', 'check'); ctx.go(''); }
       catch (er) { $('#err').textContent = er.message; }
     };
     return stop;
@@ -89,8 +90,10 @@ const start = {
   render(el, ctx, params) {
     const u = D.me();
     if (u.role === 'gv') {
-      el.innerHTML = `<div class="card" style="max-width:560px;margin:24px auto"><div class="stack" style="gap:14px">
-        <span class="eyebrow">Bước 1</span><h2>Tạo lớp học</h2><p class="muted">Sau khi tạo, hệ thống cấp một mã lớp 6 kí tự để học sinh tự đăng kí vào lớp.</p>
+      const trial = !access(u).full;
+      el.innerHTML = `${trial ? `<div class="acc-notice" style="max-width:560px;margin:24px auto 0"><span class="eyebrow">Đang dùng thử</span><h2>Thầy/cô dùng thử với lớp mẫu</h2><p>Bản dùng thử cho xem lớp mẫu 10KHXH5 với đầy đủ dữ liệu mô phỏng. Tạo lớp thật cho học sinh có trong bản đầy đủ.</p><a class="btn" href="#gia-han">Xem bảng giá ${ic('arrowR')}</a></div>` : ''}
+      <div class="card ${trial ? 'is-locked' : ''}" style="max-width:560px;margin:24px auto"><div class="stack" style="gap:14px">
+        <span class="eyebrow">${trial ? `${ic('lock')} Có trong bản đầy đủ` : 'Bước 1'}</span><h2>Tạo lớp học</h2><p class="muted">Sau khi tạo, hệ thống cấp một mã lớp 6 kí tự để học sinh tự đăng kí vào lớp.</p>
         <label class="field"><span>Tên lớp</span><input class="inp" id="n" placeholder="Lớp 10A2"></label>
         <div class="row"><label class="field" style="flex:1"><span>Khối</span><select class="inp" id="g"><option value="10">Lớp 10 – Địa lí đại cương</option><option value="11">Lớp 11 – Địa lí KT-XH thế giới</option><option value="12">Lớp 12 – Địa lí Việt Nam</option></select></label>
         <label class="field" style="flex:1"><span>Năm học</span><input class="inp" id="y" value="2026–2027"></label></div>
@@ -106,6 +109,7 @@ const start = {
       });
       if ([10, 11, 12].includes(+params?.grade)) { $('#g').value = String(params.grade); $('#n').placeholder = 'VD: ' + params.grade + 'A1'; }
       $('#ok').onclick = async () => { const n = $('#n').value.trim(); if (n.length < 2) { $('#err').textContent = 'Nhập tên lớp.'; return; } const c = await D.createClass({ name: n, grade: +$('#g').value, year: $('#y').value }); toast(`Đã tạo ${c.name} – mã lớp ${c.code}`, 'check'); location.hash = 'gv-lop'; };
+      if (trial) el.querySelectorAll('.is-locked input, .is-locked select, .is-locked button').forEach(x => (x.disabled = true));
     } else {
       el.innerHTML = `<div class="card" style="max-width:520px;margin:24px auto"><div class="stack" style="gap:14px">
         <span class="eyebrow">Vào lớp</span><h2>Nhập mã lớp</h2><p class="muted">Mã lớp gồm 6 kí tự do thầy/cô cung cấp.</p>

@@ -13,6 +13,7 @@
 //   classes/{cid}/notes/{uid}            nhận xét của GV
 //   classes/{cid}/reads/{uid}            thời điểm đọc bảng tin
 import { wrapActs, makeBuffer } from './gvlog.js';
+import { access as accessOf } from './access.js';
 const V = '10.12.2';
 const SDK = n => `https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 let A, Au, F, app, auth, fs, CFG;
@@ -37,7 +38,7 @@ const nice = e => new Error(ERRS[e?.code] || e?.message || 'Có lỗi xảy ra.'
 
 let ADMINS = [];
 const isAdminEmail = e => ADMINS.includes(String(e || '').toLowerCase());
-let uUnsubs = []; let TEACHERS = [];
+let uUnsubs = []; let TEACHERS = []; let USERS = []; let PAYS = [];
 export async function init(cfg, admins = []) {
   CFG = cfg; ADMINS = admins.map(a => a.toLowerCase());
   [A, Au, F] = await Promise.all([import(SDK('app')), import(SDK('auth')), import(SDK('firestore'))]);
@@ -49,27 +50,43 @@ export async function init(cfg, admins = []) {
 }
 
 async function onUser(u) {
-  uidCur = u?.uid || null; detach(); C = null; user = null; classList = []; TEACHERS = [];
+  uidCur = u?.uid || null; detach(); C = null; user = null; classList = []; TEACHERS = []; USERS = []; PAYS = [];
   uUnsubs.forEach(f => { try { f(); } catch (e) { /* */ } }); uUnsubs = [];
   if (!u) return;
   const s = await F.getDoc(F.doc(fs, 'users', u.uid)).catch(() => null);
   const d = s?.exists() ? s.data() : { name: u.displayName || u.email, email: u.email, role: 'hs', classes: [] };
-  user = { uid: u.uid, name: d.name, email: d.email, role: d.role, classes: d.classes || [], created: d.created, approved: d.approved === true, rejected: !!d.rejected };
+  user = { uid: u.uid, name: d.name, email: d.email, role: d.role, classes: d.classes || [], created: d.created, accessFrom: d.accessFrom ?? null, accessUntil: d.accessUntil ?? null };
   // ghi thời điểm truy cập gần nhất (tối đa 1 lần / 20 phút) để quản trị viên theo dõi
   if (s?.exists()) { const k = 'aida2-seen-' + u.uid, last = +lsGet(k) || 0; if (Date.now() - last > 20 * 60e3) { lsSet(k, Date.now()); F.updateDoc(F.doc(fs, 'users', u.uid), { lastSeen: Date.now(), visits: F.increment(1) }).catch(() => {}); } }
-  // theo dõi trạng thái phê duyệt của chính mình (GV chờ duyệt được mở khoá ngay khi quản trị viên duyệt)
-  if (user.role === 'gv' && !isAdminEmail(user.email)) uUnsubs.push(F.onSnapshot(F.doc(fs, 'users', u.uid), s2 => { if (!s2.exists() || !user) return; const x = s2.data(); const ch = (x.approved === true) !== user.approved || !!x.rejected !== user.rejected; user.approved = x.approved === true; user.rejected = !!x.rejected; if (ch) emit({ type: 'approval' }, false); }, () => {}));
-  // quản trị viên: danh sách tài khoản giáo viên
-  if (isAdminEmail(user.email)) uUnsubs.push(F.onSnapshot(F.query(F.collection(fs, 'users'), F.where('role', '==', 'gv')), s2 => { TEACHERS = s2.docs.map(x => ({ uid: x.id, ...x.data() })); emit({ type: 'approval' }, s2.metadata.hasPendingWrites); }, e => console.warn('Không đọc được danh sách giáo viên', e.code)));
+  // theo dõi thời hạn tài khoản của chính mình (quản trị viên gia hạn thì mở khoá ngay, không cần tải lại)
+  if (!isAdminEmail(user.email)) uUnsubs.push(F.onSnapshot(F.doc(fs, 'users', u.uid), s2 => { if (!s2.exists() || !user) return; const x = s2.data(); const ch = (x.accessUntil ?? null) !== user.accessUntil || (x.accessFrom ?? null) !== user.accessFrom; user.accessFrom = x.accessFrom ?? null; user.accessUntil = x.accessUntil ?? null; if (ch) emit({ type: 'access' }, false); }, () => {}));
+  // ảnh thanh toán: của chính mình, hoặc toàn bộ nếu là quản trị viên
+  uUnsubs.push(F.onSnapshot(isAdminEmail(user.email) ? F.collection(fs, 'payments') : F.query(F.collection(fs, 'payments'), F.where('uid', '==', u.uid)), s2 => { PAYS = s2.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => b.ts - a.ts); emit({ type: 'payments' }, s2.metadata.hasPendingWrites); }, e => console.warn('Không đọc được thanh toán', e.code)));
+  // quản trị viên: toàn bộ tài khoản
+  if (isAdminEmail(user.email)) uUnsubs.push(F.onSnapshot(F.collection(fs, 'users'), s2 => { USERS = s2.docs.map(x => ({ uid: x.id, ...x.data() })); TEACHERS = USERS.filter(x => x.role === 'gv'); emit({ type: 'accounts' }, s2.metadata.hasPendingWrites); }, e => console.warn('Không đọc được danh sách tài khoản', e.code)));
   classList = (await Promise.all(user.classes.map(cid => F.getDoc(F.doc(fs, 'classes', cid)).then(x => x.exists() ? { id: cid, ...x.data() } : null).catch(() => null)))).filter(Boolean);
   const want = lsGet('aida2-fb-cid-' + u.uid); const cid = classList.find(c => c.id === want)?.id || classList[0]?.id;
   if (cid) await openClass(cid);
 }
 
 // ---------- tài khoản ----------
-const pubU = x => ({ ...x, isAdmin: isAdminEmail(x.email), approved: x.role !== 'gv' || x.approved === true || isAdminEmail(x.email), rejected: !!x.rejected });
+const pubU = x => ({ ...x, isAdmin: isAdminEmail(x.email), approved: true, rejected: false });
 export const me = () => user && pubU({ ...user, classes: classList.map(c => c.id) });
 export const teachers = () => TEACHERS.map(pubU).sort((a, b) => (a.approved ? 1 : 0) - (b.approved ? 1 : 0) || (b.created || 0) - (a.created || 0));
+export const allUsers = () => USERS.map(pubU).sort((a, b) => (b.created || 0) - (a.created || 0));
+export async function setAccess(id, { accessFrom, accessUntil }) { await F.updateDoc(F.doc(fs, 'users', id), { accessFrom, accessUntil, accessBy: user.email, accessAt: Date.now() }).catch(e => { throw new Error('Chưa lưu được thời hạn: ' + (e.code || e.message)); }); }
+export const payments = () => PAYS;
+export async function submitPayment({ plan, amount, img, ref }) {
+  const id = mkid('pay'); const d = { uid: user.uid, name: user.name, email: user.email, role: user.role, plan, amount, ref, img, ts: Date.now(), status: 'pending' };
+  await F.setDoc(F.doc(fs, 'payments', id), d).catch(e => { throw new Error('Chưa gửi được ảnh: ' + (e.code === 'permission-denied' ? 'ảnh quá lớn hoặc máy chủ chưa cập nhật quy tắc' : (e.code || e.message))); });
+}
+export async function reviewPayment(id, { ok, note = '', grant = null }) {
+  const p = PAYS.find(x => x.id === id); if (!p) throw new Error('Không tìm thấy thanh toán.');
+  const b = F.writeBatch(fs);
+  b.update(F.doc(fs, 'payments', id), { status: ok ? 'ok' : 'rejected', note, reviewedAt: Date.now(), reviewedBy: user.email, ...(grant ? { grantUntil: grant.accessUntil } : {}) });
+  if (ok && grant) b.update(F.doc(fs, 'users', p.uid), { ...grant, accessBy: user.email, accessAt: Date.now() });
+  await b.commit().catch(e => { throw new Error('Chưa lưu được: ' + (e.code || e.message)); });
+}
 export async function approveTeacher(id, ok) { await F.updateDoc(F.doc(fs, 'users', id), { approved: !!ok, rejected: !ok, reviewedAt: Date.now(), reviewedBy: user.email }).catch(e => { throw new Error('Chưa duyệt được: ' + (e.code || e.message)); }); }
 // toàn bộ lớp và hoạt động của mọi giáo viên – chỉ quản trị viên (quy tắc Firestore cũng chặn người khác)
 export async function adminOverview() {
@@ -100,7 +117,7 @@ export async function register({ name, email, password, role, code }) {
   try {
     const cr = await Au.createUserWithEmailAndPassword(auth, email, password).catch(e => { throw nice(e); });
     await Au.updateProfile(cr.user, { displayName: name }).catch(() => {});
-    await F.setDoc(F.doc(fs, 'users', cr.user.uid), { name, email, role, classes: cid ? [cid] : [], created: Date.now(), ...(role === 'gv' ? { approved: false } : {}) });
+    await F.setDoc(F.doc(fs, 'users', cr.user.uid), { name, email, role, classes: cid ? [cid] : [], created: Date.now() });
     if (cid) await F.setDoc(F.doc(fs, 'classes', cid, 'members', cr.user.uid), { name, email, code: CODE, joined: Date.now() });
     await onUser(cr.user);
   } finally { busy = false; }
@@ -128,7 +145,7 @@ export const myClasses = () => classList.map(c => c.id === C?.id ? C : { ...c, m
 export const cls = () => C;
 export async function switchClass(cid) { lsSet('aida2-fb-cid-' + uidCur, cid); await openClass(cid); emit({ type: 'switch' }, true); }
 export async function createClass({ name, grade = 10, year }) {
-  if (!me().approved) throw new Error('Tài khoản giáo viên chưa được phê duyệt.');
+  if (!accessOf(me()).full) throw new Error('Tài khoản dùng thử chỉ xem được lớp mẫu. Gia hạn tài khoản để tạo lớp thật.');
   let code = code6(); for (let i = 0; i < 5 && (await F.getDoc(F.doc(fs, 'codes', code))).exists(); i++) code = code6();
   const ref = F.doc(F.collection(fs, 'classes')); const b = F.writeBatch(fs);
   b.set(ref, { name: name.trim(), grade, year: year || '2026–2027', code, teacher: user.uid, teacherName: user.name, modules: {}, levels: {}, qv: 0, created: Date.now() });
@@ -139,7 +156,7 @@ export async function createClass({ name, grade = 10, year }) {
 }
 // Lớp mẫu 10KHXH5: ghi toàn bộ dữ liệu mô phỏng vào Firestore (học sinh mẫu không có tài khoản đăng nhập)
 export async function createSampleClass(onStep) {
-  if (!me().approved) throw new Error('Tài khoản giáo viên chưa được phê duyệt.');
+  if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
   const { buildSample } = await import('./sample.js');
   const S = buildSample({ teacher: user.uid, teacherName: user.name, prefix: 'mau' });
   let code = code6(); for (let i = 0; i < 5 && (await F.getDoc(F.doc(fs, 'codes', code))).exists(); i++) code = code6();
@@ -177,6 +194,7 @@ export async function joinClass(code) {
 }
 // GV nhập danh sách: tạo tài khoản bằng một phiên Firebase phụ để không đăng xuất GV
 export async function addStudents(rows, password) {
+  if (!accessOf(me()).full) throw new Error('Tài khoản dùng thử chưa thêm được học sinh thật. Gia hạn tài khoản để dùng tính năng này.');
   const app2 = A.initializeApp(CFG, 'them-hs-' + Date.now()); const auth2 = Au.getAuth(app2); const fs2 = F.getFirestore(app2);
   let made = 0; const skipped = [];
   for (const r of rows) {
