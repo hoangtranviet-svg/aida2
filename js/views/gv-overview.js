@@ -23,7 +23,7 @@ export default {
     const errs = Object.entries(cs.errs).sort((a, b) => b[1].n - a[1].n).slice(0, 4);
     const trend = done.filter(t => t.cat !== 'gk' || t.status !== 'draft').map(t => ({ t, a: avg(testResults(c, t).rows.filter(r => r.score10 != null).map(r => r.score10)) })).filter(x => x.a != null).sort((a, b) => (a.t.date || 0) - (b.t.date || 0));
 
-    el.innerHTML = `<div class="lead"><div><p>${esc(c.name)} · ${S.length} học sinh · năm học ${esc(c.year || '')}. Số liệu cập nhật ngay khi học sinh thao tác.</p></div>
+    el.innerHTML = `<div class="lead"><div><p>${esc(c.name)} · ${S.length} học sinh · năm học ${esc(c.year || '')}.</p></div>
       <div class="acts"><a class="btn" href="#gv-mo-dun">${ic('unlock')} Mở mô-đun</a><a class="btn pri" href="#gv-tao-de">${ic('wand')} Tạo đề kiểm tra</a></div></div>
     <div class="kpis">
       <div class="kpi"><span class="k">Học sinh hoạt động 7 ngày</span><span class="v num">${active7}<small>/${S.length}</small></span><span class="d">${pct(active7 / Math.max(1, S.length))} sĩ số</span></div>
@@ -38,11 +38,11 @@ export default {
             return `<div class="li"><span class="ic sun">${ic('cube')}</span><div class="t"><b>${m.bai}: ${esc(m.title)}</b><span>${fin} hoàn thành · ${started - fin} đang học · ${S.length - started} chưa bắt đầu · hạn ${dd(md.due)} (${rel(md.due)})</span>
               <div class="prog" style="margin-top:6px;display:flex"><i style="width:${fin / S.length * 100}%;background:var(--land)"></i><i style="width:${(started - fin) / S.length * 100}%;background:var(--ocean-2);border-radius:0"></i></div></div></div>`; }).join('')}</div>` : `<div class="empty">${ic('lock')}<b>Chưa mở mô-đun nào</b><span>Mở mô-đun đầu tiên trong mục “Mô-đun & lịch mở”.</span></div>`}
         </div>
-        <div class="card"><div class="card-h"><div><h2>Bản đồ nắm vững theo mục tiêu</h2><p>Mỗi ô là một học sinh × mục tiêu; màu đậm = nắm vững hơn. Bấm tên để xem chi tiết.</p></div></div>
+        <div class="card"><div class="card-h"><div><h2>Bản đồ nắm vững theo mục tiêu</h2><p>Ô càng đậm, em càng nắm vững mục tiêu đó. Bấm tên học sinh để xem chi tiết.</p></div></div>
           ${heatmap(c, cs)}</div>
       </div>
       <div class="stack" style="gap:16px">
-        <div class="card"><div class="card-h"><div><h2>Cần hỗ trợ</h2><p>Lí do được nêu rõ để thầy cô quyết định</p></div></div>
+        <div class="card"><div class="card-h"><div><h2>Cần hỗ trợ</h2><p>Bấm tên để xem lí do và bài làm</p></div></div>
           ${cs.support.length ? `<div class="list">${cs.support.slice(0, 7).map(s => `<button class="li" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left" data-sid="${s.id}"><span class="av sm">${esc(initials(s.name))}</span><span class="t"><b>${esc(s.name)}</b><span>${esc(s.reasons.slice(0, 2).join(' · '))}</span></span>${ic('chevR')}</button>`).join('')}</div>` : `<div class="empty">${ic('check')}<b>Không có học sinh cần chú ý</b></div>`}</div>
         <div class="card"><div class="card-h"><div><h2>Mục tiêu yếu nhất</h2><p>Theo câu luyện tập trên mô hình</p></div></div>
           <div class="stack" style="gap:9px">${weakObj.map(([o, v]) => `<div><div class="row between" style="font-size:13px"><span class="obj">${o}</span><b class="num">${pct(v)}</b></div><div class="prog" style="margin-top:5px"><i style="width:${v * 100}%;background:${v < .5 ? 'var(--bad)' : 'var(--ocean-2)'}"></i></div></div>`).join('')}</div></div>

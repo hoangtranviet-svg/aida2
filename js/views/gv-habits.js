@@ -28,7 +28,7 @@ export default {
         <div class="divider"></div><h3 style="font-size:15px;margin-bottom:8px">Chiến lược học được gợi ý</h3>
         <div class="stack" style="gap:8px">${[...new Set(Object.values(fc).map(l => l[0].f.strategy))].map(k => `<div class="note">${ic('spark')}<div><b>${esc(STRATEGIES[k].name)}</b><div style="font-size:12.5px">${esc(STRATEGIES[k].how)}</div><div class="muted" style="font-size:12px;margin-top:2px">${esc(STRATEGIES[k].why)}</div></div></div>`).join('')}</div></div>
     </div>
-    <div class="card" style="margin-top:16px"><div class="card-h"><div><h2>Lỗi sai thường gặp</h2><p>Mỗi phương án sai trong ngân hàng câu hỏi được gắn một mã lỗi; bấm để xem học sinh mắc lỗi và bước mô hình nên dạy lại</p></div></div>
+    <div class="card" style="margin-top:16px"><div class="card-h"><div><h2>Lỗi sai thường gặp</h2><p>Bấm từng lỗi để xem em nào mắc và nên dạy lại phần nào</p></div></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mã</th><th>Lỗi sai</th><th class="r">Lượt</th><th class="r">Học sinh</th><th>Dạy lại bằng mô hình</th></tr></thead><tbody>
       ${errs.map(([k, v]) => `<tr class="click" data-err="${k}"><td class="mono"><b>${k}</b></td><td>${esc(ERR[k]?.[0] || '')}</td><td class="r num">${v.n}</td><td class="r num">${v.students.size}</td><td>${ERR[k]?.[1] ? `${MOD[ERR[k][1]]?.bai} · bước ${ERR[k][2]}` : '–'}</td></tr>
         ${errOpen === k ? `<tr><td colspan="5" style="background:var(--raise)"><div class="row" style="gap:6px">${[...v.students].map(sid => `<button class="btn sm" data-sid="${sid}">${esc(D.userName(sid))}</button>`).join('')}</div></td></tr>` : ''}`).join('')}</tbody></table></div></div>`;
