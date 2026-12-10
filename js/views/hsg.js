@@ -109,6 +109,8 @@ export default {
       el.innerHTML = head() + (mode === 'exam' ? examView() : `<div class="hsg-grid">${side()}<div id="hsgMain">${unit()}</div></div>`);
       if (keepScroll) scrollTo(0, y);
       wire();
+      // ghi nhận HS đã mở bài (mỗi bài tối đa 1 lần / 30 phút) để GV theo dõi đội tuyển
+      if (!gv && c && mode === 'learn') { const un = data.units[ui].id, vk = KEY + '-v-' + un; if (Date.now() - (store.get(vk) || 0) > 18e5) { store.set(vk, Date.now()); D.act.addAttempt({ kind: 'hsgv', g, unit: un }); } }
     }
     function wire() {
       $$('[data-g]', el).forEach(b => (b.onclick = () => ctx.go('on-thi-hsg', { g: +b.dataset.g, m: mode })));

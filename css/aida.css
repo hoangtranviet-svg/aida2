@@ -718,3 +718,9 @@ details[open]>summary::before{content:"▾ "}
 .hsg-ans ul.hsg-l{margin:2px 0 6px;padding-left:22px}
 .hsg-ans ul.hsg-l ul.hsg-l{margin:2px 0;padding-left:20px;list-style:circle}
 .hsg-ans ul.hsg-l li{margin:2px 0}
+/* theo dõi HSG */
+.hsgt-heat th.c,.hsgt-heat td.c{padding:3px;text-align:center;min-width:30px}
+.hsgt-heat td:first-child{white-space:nowrap}
+.hsgt-c{width:28px;height:26px;border:0;border-radius:6px;background:var(--raise);font:600 11px var(--mono);cursor:pointer;color:inherit}
+.hsgt-c:hover{outline:2px solid var(--ink)}
+.hsgt-r{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}

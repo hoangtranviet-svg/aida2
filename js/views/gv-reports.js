@@ -47,7 +47,7 @@ export default {
       const anon = Object.fromEntries(S.map((s, i) => [s.id, 'HS' + String(i + 1).padStart(2, '0')]));
       const rows = [['ma_hs', 'thoi_gian', 'loai', 'mo_dun', 'chi_tiet', 'ma_muc_tieu', 'dung', 'ma_loi', 'thoi_gian_tra_loi_ms']];
       c.events.forEach(e => rows.push([anon[e.s] || 'khac', new Date(e.ts).toISOString(), e.type, e.m || '', JSON.stringify(e.payload || {}), '', '', '', '']));
-      c.attempts.forEach(a => rows.push(a.kind === 'hl11' ? [anon[a.s] || 'khac', new Date(a.ts).toISOString(), 'hl11', '', a.ex, '', a.score ?? '', '', ''] : a.kind === 'hsg' ? [anon[a.s] || 'khac', new Date(a.ts).toISOString(), 'hsg', a.unit || '', a.qid, '', a.ok == null ? '' : a.ok ? 1 : 0, '', ''] : [anon[a.s] || 'khac', new Date(a.ts).toISOString(), 'answer', a.m, a.q, a.o, a.correct ? 1 : 0, a.err || '', a.ms]));
+      c.attempts.forEach(a => rows.push(a.kind === 'hl11' ? [anon[a.s] || 'khac', new Date(a.ts).toISOString(), 'hl11', '', a.ex, '', a.score ?? '', '', ''] : a.kind === 'hsg' ? [anon[a.s] || 'khac', new Date(a.ts).toISOString(), 'hsg', a.unit || '', a.qid, '', a.ok == null ? '' : a.ok ? 1 : 0, '', ''] : a.kind === 'hsgv' ? [anon[a.s] || 'khac', new Date(a.ts).toISOString(), 'hsg_mo_bai', a.unit || '', '', '', '', '', ''] : [anon[a.s] || 'khac', new Date(a.ts).toISOString(), 'answer', a.m, a.q, a.o, a.correct ? 1 : 0, a.err || '', a.ms]));
       saveFile(`Nhat_ki_hoc_tap_${c.name.replace(/\s/g, '_')}.csv`, new Blob([csv(rows)], { type: 'text/csv' }));
     };
     $('#xp').onclick = () => {

@@ -36,13 +36,13 @@ export function scoreOf(e, s) {
 }
 
 export default {
-  title: 'Học liệu Địa lí 11',
+  title: 'Học liệu',
   onData: (why, local) => (why.type === 'attempt' && !local) || why.type === 'switch',
   async render(el, ctx, params) {
     const u = D.me(); const c = D.cls(); const gv = u.role === 'gv';
     // embed: nhúng vào trang học mô-đun (hs-study) – chỉ các bài tập của mô-đun, không có khung trang
     const embed = !!params.embed; const ONLY = embed && params.only?.length ? params.only : null;
-    if (!gv && !embed && c?.grade !== 11) { el.innerHTML = `<div class="empty">${ic('globe')}<b>Học liệu dành cho học sinh lớp 11</b><span>Mỗi lớp học đúng học liệu của khối mình. Lớp của em đang học chương trình khối ${c?.grade || 10}.</span></div>`; return; }
+    if (!gv && !embed && ![10, 11].includes(c?.grade)) { el.innerHTML = `<div class="empty">${ic('globe')}<b>Học liệu dành cho học sinh lớp 10 – 11</b><span>Mỗi lớp học đúng học liệu của khối mình. Lớp của em đang học chương trình khối ${c?.grade || 10}.</span></div>`; return; }
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tải học liệu…</b></div>`;
     let data, CH; try { [data, CH] = await Promise.all([load(), import('./hl11-chart.js' + (V ? '?v=' + V : ''))]); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
     const KEY = 'aida2-hl11-' + u.uid;
@@ -137,7 +137,7 @@ export default {
         area: 'Biểu đồ miền: kéo các <b>ranh giới</b> ở từng năm đến đúng giá trị <b>cộng dồn</b> (thành phần 1, rồi 1 + 2…).', pie: 'Kéo các <b>ranh giới hình quạt</b> theo vòng tròn: vẽ bắt đầu từ tia 12 giờ, theo chiều kim đồng hồ; mỗi 1% = 3,6°.' }[e.kind];
     }
     function modelBox(e) {
-      return `<div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} Nhận xét mẫu</div><p class="y0">a) Nhận xét</p>${e.model.nx.map(x => `<p class="y1">${x}</p>`).join('')}<p class="y0">b) Giải thích</p>${e.model.gt.map(x => `<p class="y1">${x}</p>`).join('')}</div>`;
+      return `<div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} Nhận xét mẫu</div><p class="y0">a) Nhận xét</p>${e.model.nx.map(x => `<p class="y1">${x}</p>`).join('')}<p class="y0">b) Giải thích</p>${e.model.gt.map(x => `<p class="y1">${x}</p>`).join('')}${e.model.tip ? `<div class="hsg-tip"><b>Lưu ý ăn điểm:</b> ${e.model.tip}</div>` : ''}</div>`;
     }
     function answerView(e) {
       return `<div class="card"><div class="hsg-ans-h">${ic('check')} Đáp án (giáo viên)</div><p><b>Dạng biểu đồ:</b> ${data.types[e.choose.key]}. ${e.choose.why}</p>
