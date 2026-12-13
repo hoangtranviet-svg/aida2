@@ -1,4 +1,4 @@
-// AIDA 2.0 – Phòng thí nghiệm 3D: bộ khung dùng chung cho mọi mô-đun
+// AIDA 2.0 – Phòng thí nghiệm 3D: bộ khung dùng chung cho mọi module
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export { THREE };
@@ -166,7 +166,7 @@ export async function runLab(def) {
       const t = tasks.find(x => x.id === taskId); if (!t || t.done) return;
       t.done = true; renderTasks(); api.toast('✓ Hoàn thành: ' + t.short);
       track('task_done', { task: taskId, ms: Date.now() - session.start });
-      if (tasks.every(x => x.done)) { setTimeout(() => api.toast('🎉 Em đã hoàn thành tất cả nhiệm vụ của mô-đun!'), 2700); track(def.sub ? 'model_complete' : 'module_complete', { ms: Date.now() - session.start }); }
+      if (tasks.every(x => x.done)) { setTimeout(() => api.toast('🎉 Em đã hoàn thành tất cả nhiệm vụ của module!'), 2700); track(def.sub ? 'model_complete' : 'module_complete', { ms: Date.now() - session.start }); }
     },
     paused: false, speed: 1,
     // hình học dùng chung
@@ -298,7 +298,7 @@ export async function runLab(def) {
     if (e.buttons) return; renderer.domElement.style.cursor = pick(e) ? 'pointer' : 'grab';
   });
 
-  // ---------- dựng cảnh của mô-đun ----------
+  // ---------- dựng cảnh của module ----------
   await def.setup(api);
   if (def.view) { camera.position.set(...def.view.pos); controls.target.set(...def.view.target); }
   renderTasks(); showTab('explore'); go(0);

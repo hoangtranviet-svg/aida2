@@ -330,7 +330,7 @@ export const BANK = [
 ];
 BANK.forEach((q, i) => { const n = BANK.slice(0, i).filter(x => x.o === q.o).length + 1; q.id = `${q.o}-Q${String(n).padStart(2, '0')}`; });
 
-// mô-đun có học liệu 3D (khớp thư viện)
+// module có học liệu 3D (khớp thư viện)
 export const MODULES = [
   ['DL10.B01', '01', 'Bài 1', 'Môn Địa lí với định hướng nghề nghiệp', 'Mở đầu'],
   ['DL10.B02', '02', 'Bài 2', 'Các phương pháp biểu hiện trên bản đồ', 'Chương 1 – Sử dụng bản đồ'],

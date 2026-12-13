@@ -39,7 +39,7 @@ function rng(seed) { let s = seed % 2147483647; if (s <= 0) s += 2147483646; ret
 const pick = (r, a) => a[Math.floor(r() * a.length)];
 const plain = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z]+/g, '');
 
-// lịch mở mô-đun (ngày so với hiện tại)
+// lịch mở module (ngày so với hiện tại)
 const SCHED = [['DL10.B01', -44, -40], ['DL10.B02', -41, -36], ['DL10.B03', -38, -33], ['DL10.B04', -35, -30], ['DL10.B05', -31, -26], ['DL10.B06', -28, -23],
   ['DL10.B07', -25, -20], ['DL10.B08', -22, -17], ['DL10.B09', -18, -12], ['DL10.B10', -14, -9], ['DL10.B11', -3, 4]];
 
@@ -58,7 +58,7 @@ export function buildSample({ now = Date.now(), teacher = 'gv01', teacherName = 
     const skill = Math.max(.35, Math.min(.95, P.skill + (s.gk - 7.5) * .04));
     SCHED.forEach(([code, o, d], mi) => {
       const md = modules[code]; const isOpen = md.state === 'open';
-      if (isOpen && rr() < (P.cram ? .8 : .45)) return; // mô-đun đang mở: nhiều em chưa bắt đầu
+      if (isOpen && rr() < (P.cram ? .8 : .45)) return; // module đang mở: nhiều em chưa bắt đầu
       if (P.skip && rr() < P.skip) return;
       const qs = BANK.filter(q => q.m === code);
       const nSess = P.sess + (rr() < .3 ? 1 : 0);
@@ -155,8 +155,8 @@ export function buildSample({ now = Date.now(), teacher = 'gv01', teacherName = 
   studs.forEach((s, si) => { notes[s.id] = { text: commentFor(s, t4, Q, si), level: null, dtb: null, by: teacher, ts: now - 2 * DAY, sample: true }; });
   const posts = [
     { id: 'mau-p3', by: teacher, ts: now - 2 * DAY, pin: true, text: 'Thầy đã công bố điểm kiểm tra giữa học kì I và gửi phiếu báo cáo học tập giữa kì cho phụ huynh. Em nào có mục tiêu dưới 50% hãy làm nhiệm vụ cải thiện trong mục “Việc cần làm” trước thứ Sáu nhé.' },
-    { id: 'mau-p2', by: teacher, ts: now - 3 * DAY, text: 'Mô-đun Bài 11 (Thuỷ quyển, nước trên lục địa) đã mở. Các em khám phá mô hình vòng tuần hoàn nước trước buổi học tới.' },
-    { id: 'mau-p1', by: teacher, ts: now - 9 * DAY, text: 'Lịch kiểm tra giữa học kì I: 45 phút, phạm vi Bài 1 – 10. Các em ôn lại các mô-đun ở chế độ Ôn tập và làm lại các câu luyện tập đã sai.' },
+    { id: 'mau-p2', by: teacher, ts: now - 3 * DAY, text: 'Module Bài 11 (Thuỷ quyển, nước trên lục địa) đã mở. Các em khám phá mô hình vòng tuần hoàn nước trước buổi học tới.' },
+    { id: 'mau-p1', by: teacher, ts: now - 9 * DAY, text: 'Lịch kiểm tra giữa học kì I: 45 phút, phạm vi Bài 1 – 10. Các em ôn lại các module ở chế độ Ôn tập và làm lại các câu luyện tập đã sai.' },
   ];
   return {
     cls: { name: SAMPLE_NAME, grade: 10, year: '2026–2027', school: 'THPT Wellspring – Mùa Xuân', teacher, teacherName, created: now - 46 * DAY, modules, levels: {}, qv: 0, sample: true },
@@ -200,13 +200,13 @@ function commentFor(s, t4, Q, si) {
   const gk = String(s.gk).replace('.', ',');
   const habit = {
     star: 'học đều đặn, chủ động khám phá đầy đủ các mô hình 3D và luôn xem lại học liệu khi làm sai',
-    steady: 'học tập đều đặn, hoàn thành đúng hạn các mô-đun được giao',
+    steady: 'học tập đều đặn, hoàn thành đúng hạn các module được giao',
     crammer: 'có ý thức hoàn thành nhiệm vụ nhưng thường dồn việc học vào sát hạn nộp',
     nightowl: 'chăm chỉ nhưng hay học sau 22 giờ, ảnh hưởng đến sự tỉnh táo khi học',
     guesser: 'làm bài luyện tập khá nhanh, nhiều câu trả lời vội chưa đọc kĩ phương án',
     misc: 'tích cực luyện tập nhưng còn lặp lại một số lỗi sai giữa các bài',
-    struggler: 'đã cố gắng tham gia nhưng chưa hoàn thành đầy đủ các mô-đun',
-    skipper: 'thường làm câu hỏi ngay mà chưa khám phá mô hình, một số mô-đun chưa hoàn thành',
+    struggler: 'đã cố gắng tham gia nhưng chưa hoàn thành đầy đủ các module',
+    skipper: 'thường làm câu hỏi ngay mà chưa khám phá mô hình, một số module chưa hoàn thành',
   }[s.prof];
   const advice = {
     star: 'Em tiếp tục phát huy, thử sức với các câu hỏi vận dụng và hỗ trợ các bạn trong nhóm học tập.',
@@ -215,7 +215,7 @@ function commentFor(s, t4, Q, si) {
     nightowl: 'Đề nghị em ưu tiên học trước 22 giờ và ngủ đủ giấc; gia đình có thể hỗ trợ em sắp xếp giờ học hợp lí.',
     guesser: 'Đề nghị em đọc kĩ cả 4 phương án, tự giải thích vì sao chọn đáp án trước khi trả lời.',
     misc: 'Đề nghị em mở lại đúng bước mô hình liên quan đến lỗi sai và tự giải thích lại hiện tượng trước khi làm bài.',
-    struggler: 'Đề nghị em hoàn thành các mô-đun còn thiếu, làm nhiệm vụ cải thiện và hỏi thầy khi chưa hiểu bài.',
+    struggler: 'Đề nghị em hoàn thành các module còn thiếu, làm nhiệm vụ cải thiện và hỏi thầy khi chưa hiểu bài.',
     skipper: 'Đề nghị em đi hết các bước khám phá trên mô hình 3D trước khi làm câu hỏi luyện tập.',
   }[s.prof];
   const lead = s.gk >= 9 ? 'Em có kết quả học tập tốt' : s.gk >= 7.5 ? 'Em có kết quả học tập khá' : s.gk >= 6 ? 'Em đạt yêu cầu về kiến thức cơ bản' : 'Kết quả học tập của em còn hạn chế';

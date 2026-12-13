@@ -1,4 +1,4 @@
-// Dữ liệu địa lí giản lược dùng chung cho các mô-đun (toạ độ [vĩ độ, kinh độ]).
+// Dữ liệu địa lí giản lược dùng chung cho các module (toạ độ [vĩ độ, kinh độ]).
 // Mức độ chính xác: phục vụ minh hoạ trên quả địa cầu cỡ nhỏ, KHÔNG dùng để đo đạc.
 
 // Ranh giới mảng chính (giản lược theo USGS “This Dynamic Earth” và mô hình PB2002 – Bird, 2003)

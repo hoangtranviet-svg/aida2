@@ -6,7 +6,7 @@ import { LAND, VN, decode } from './landmask.js';
 const R = Math.PI / 180;
 const C0 = { lat: 13, lon: 106.5 }; // tâm hình ban đầu
 
-// Tên tầng và độ cao theo SGK Địa lí 10 (KNTT) – thống nhất với mô-đun Bài 9 trong kho học liệu
+// Tên tầng và độ cao theo SGK Địa lí 10 (KNTT) – thống nhất với module Bài 9 trong kho học liệu
 export const LAYERS = [
   { r: 1.032, name: 'Tầng đối lưu', alt: '0 – 8/16 km', col: '#5ec8ff' },
   { r: 1.062, name: 'Tầng bình lưu', alt: '≈ 16 – 50 km', col: '#7f9cff' },

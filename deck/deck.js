@@ -22,7 +22,7 @@ export async function runDeck(id) {
     const msg = { source: 'aida-lab', module: def.code, lab: 'deck-' + def.id, type, payload, ts: Date.now() };
     try { if (window.parent !== window) window.parent.postMessage(msg, '*'); } catch (e) { /* */ }
   }
-  const bucket = i => Math.min(5, Math.floor(i / N * 5) + 1);   // 5 chặng – tương thích cách tính "bước" của mô-đun 3D
+  const bucket = i => Math.min(5, Math.floor(i / N * 5) + 1);   // 5 chặng – tương thích cách tính "bước" của module 3D
   const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1800); };
 
   // ---------- dựng slide ----------

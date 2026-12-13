@@ -1,4 +1,4 @@
-// Bộ dựng hình dùng chung cho các mô-đun Địa lí kinh tế – xã hội (Bài 1, 21 – 40):
+// Bộ dựng hình dùng chung cho các module Địa lí kinh tế – xã hội (Bài 1, 21 – 40):
 // cảnh mô hình thu nhỏ (diorama), biểu đồ 3D, quả địa cầu có ghim và cung nối.
 import { THREE, makeGlobe, latLonToVec3, starfield } from './core.js';
 import { earthTexture } from './earth.js';

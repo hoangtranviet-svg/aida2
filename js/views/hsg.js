@@ -5,8 +5,8 @@ import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/u
 import { ic } from '../core/icons.js';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
-const GRADES = { 10: 'Địa lí 10', 11: 'Địa lí 11' };
-const READY = [10, 11]; // khối đã có dữ liệu
+const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11' };
+const READY = [9, 10, 11]; // khối đã có dữ liệu
 const cache = {};
 const load = g => (cache[g] ||= fetch(`hsg/${g}.json?v=${V}`).then(r => { if (!r.ok) throw new Error('Chưa có dữ liệu ôn thi khối ' + g); return r.json(); }));
 
@@ -18,10 +18,13 @@ const TYPE = {
   4: ['Mối quan hệ', ['Khái quát hai đối tượng.', 'A tác động đến B (từng ý).', 'B tác động trở lại A (từng ý).', 'Kết luận: mối quan hệ qua lại, thúc đẩy/kìm hãm nhau.']],
   5: ['Giải thích (nhân quả)', ['Xác định <b>đối tượng/hiện tượng</b> cần giải thích.', 'Nêu các <b>nhân tố</b> tác động.', 'Vận dụng <b>từng nhân tố</b> để giải thích (mỗi nhân tố là một ý, có dẫn chứng).']],
   6: ['Quy luật địa lí', ['Xác định nội dung thuộc <b>quy luật nào</b>.', 'Nêu khái niệm, nguyên nhân của quy luật.', 'Trình bày biểu hiện → vận dụng để giải thích.']],
+  8: ['Đúng/Sai', ['Đọc kĩ từng nhận định a), b), c), d).', 'Đối chiếu với kiến thức hoặc số liệu, <b>tính toán kiểm tra</b> nếu cần.', 'Ghi Đúng hoặc Sai cho từng ý, kèm lí do ngắn.']],
+  9: ['Trả lời ngắn', ['Xác định <b>công thức</b> cần dùng.', 'Tính đúng <b>đơn vị</b> và làm tròn theo yêu cầu.', 'Ghi đáp số cuối cùng.']],
   7: ['Bài tập kĩ năng', ['Xử lí số liệu (ghi công thức, đơn vị).', 'Chọn/vẽ biểu đồ phù hợp (tên, chú giải, số liệu).', 'Nhận xét: khái quát → chi tiết, có số liệu dẫn chứng.', 'Giải thích nguyên nhân.']],
 };
 const SELF = { full: ['Đủ ý', 'p-good'], part: ['Thiếu ý', 'p-warn'], miss: ['Chưa đúng', 'p-bad'] };
 const MIN = 40; // số kí tự tối thiểu của bài làm tự luận
+const minOf = q => (q.type === 8 || q.type === 9 ? 1 : MIN);
 
 export default {
   title: 'Ôn thi học sinh giỏi',
@@ -68,12 +71,12 @@ export default {
       let body = '';
       if (q.tn) {
         body = `<div class="hsg-opts">${Object.entries(q.opts).map(([L, t]) => { const cls = open ? (L === q.key ? 'ok' : r?.ch === L ? 'no' : '') : ''; return `<button class="hsg-opt ${cls}" data-q="${q.id}" data-ch="${L}" ${open ? 'disabled' : ''}><b>${L}</b><span>${esc(t)}</span></button>`; }).join('')}</div>
-          ${open ? `<div class="hsg-ans tn"><b>Đáp án: ${q.key || '–'}</b>${r && !gv ? ` · em chọn ${r.ch} – ${r.ok ? 'chính xác!' : 'chưa đúng, xem lại kiến thức trọng tâm của bài.'}` : ''}</div>` : ''}`;
+          ${open ? `<div class="hsg-ans tn"><b>Đáp án: ${q.key || '–'}</b>${r && !gv ? ` · em chọn ${r.ch} – ${r.ok ? 'chính xác!' : 'chưa đúng, xem lại kiến thức trọng tâm của bài.'}` : ''}${q.exp ? `<div class="hsg-rich" style="margin-top:8px">${q.exp}</div>` : ''}</div>` : ''}`;
       } else {
         const guideBox = `<details class="hsg-tip"><summary>${ic('spark')} Dàn ý trả lời dạng “${tp[0]}”</summary><ol>${tp[1].map(x => `<li>${x}</li>`).join('')}</ol></details>`;
         if (gv) body = guideBox + (open ? `<div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} Đáp án mẫu (hướng dẫn chấm)</div>${q.ans || '<p class="muted">Tài liệu không có hướng dẫn cho câu này.</p>'}</div>` : '') + gvAnswers(q);
         else if (!r) body = guideBox + `<textarea class="inp hsg-ta" data-q="${q.id}" rows="6" placeholder="Viết bài làm của em theo dàn ý: mỗi ý một dòng, bắt đầu bằng dấu “-”…">${esc(store.get(KEY + '-draft-' + q.id) || '')}</textarea>
-          <div class="row" style="justify-content:space-between;gap:8px;margin-top:8px"><span class="muted hsg-cnt" style="font-size:12px">Viết ít nhất ${MIN} kí tự để nộp</span><button class="btn pri" data-sub="${q.id}" disabled>${ic('lock')} Nộp bài & mở đáp án mẫu</button></div>`;
+          <div class="row" style="justify-content:space-between;gap:8px;margin-top:8px"><span class="muted hsg-cnt" style="font-size:12px">${minOf(q) > 1 ? `Viết ít nhất ${minOf(q)} kí tự để nộp` : 'Ghi đáp án của em rồi bấm nộp'}</span><button class="btn pri" data-sub="${q.id}" disabled>${ic('lock')} Nộp bài & mở đáp án mẫu</button></div>`;
         else body = `<div class="hsg-mine"><div class="hsg-ans-h">${ic('pen')} Bài làm của em <span class="muted" style="font-weight:400">· ${dfull(r.ts)}</span></div><div class="hsg-mine-t">${esc(r.t || '').replace(/\n/g, '<br>')}</div></div>
           <div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} Đáp án mẫu (hướng dẫn chấm)</div>${q.ans}</div>
           <div class="row hsg-self" style="gap:8px;margin-top:10px;align-items:center"><span class="muted" style="font-size:12.5px">Em tự đánh giá:</span>${Object.entries(SELF).map(([k2, [t, p]]) => `<button class="btn sm ${r.self === k2 ? 'pri' : ''}" data-self="${k2}" data-q="${q.id}">${t}</button>`).join('')}<button class="btn sm" data-redo="${q.id}" style="margin-left:auto">${ic('repeat')} Làm lại</button></div>`;
@@ -91,17 +94,18 @@ export default {
       return `<div class="stack" style="gap:16px;min-width:0">
         <div class="card"><span class="eyebrow">${esc(data.chapters[x.ch])}</span><h2 style="margin:4px 0 10px">${esc(x.title)}</h2>
           ${x.yccd.length ? `<details class="hsg-tip"><summary>${ic('target')} Yêu cầu cần đạt</summary><ul>${x.yccd.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
-          <div class="hsg-keys"><div class="hsg-keys-h">${ic('flame')} Ý chính cần nhớ</div><ol>${x.keys.map(t => `<li>${t}</li>`).join('')}</ol></div></div>
+          ${x.keys.length ? `<div class="hsg-keys"><div class="hsg-keys-h">${ic('flame')} Ý chính cần nhớ</div><ol>${x.keys.map(t => `<li>${t}</li>`).join('')}</ol></div>` : ''}</div>
         ${fig ? `<figure class="card hsg-figc"><div class="hsg-ans-h">${ic('layers')} Hình minh hoạ: ${esc(fig.t)}</div>${fig.svg()}<figcaption>${esc(fig.cap)}</figcaption></figure>` : ''}
-        ${(x.imgs || []).length ? `<div class="card"><div class="hsg-ans-h">${ic('eye')} Hình ảnh minh hoạ</div><div class="hsg-imgs">${x.imgs.map(m => `<figure><a href="${CF}File:${encodeURIComponent(m.f)}" target="_blank" rel="noopener"><img src="${CF}Special:FilePath/${encodeURIComponent(m.f)}?width=960" alt="${esc(m.cap)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${esc(m.cap)}<span>Ảnh: ${esc(m.by || 'xem trang tệp')} · Wikimedia Commons</span></figcaption></figure>`).join('')}</div></div>` : ''}
+        ${(x.imgs || []).length ? `<div class="card"><div class="hsg-ans-h">${ic('eye')} Hình ảnh minh hoạ</div><div class="hsg-imgs">${x.imgs.map(m => m.src ? `<figure><a href="${m.src}" target="_blank" rel="noopener"><img src="${m.src}" alt="${esc(m.cap)}" loading="lazy"></a><figcaption>${esc(m.cap)}</figcaption></figure>` : `<figure><a href="${CF}File:${encodeURIComponent(m.f)}" target="_blank" rel="noopener"><img src="${CF}Special:FilePath/${encodeURIComponent(m.f)}?width=960" alt="${esc(m.cap)}" loading="lazy" referrerpolicy="no-referrer"></a><figcaption>${esc(m.cap)}<span>Ảnh: ${esc(m.by || 'xem trang tệp')} · Wikimedia Commons</span></figcaption></figure>`).join('')}</div></div>` : ''}
         ${x.map ? `<figure class="card hsg-figc"><div class="hsg-ans-h">${ic('map')} Bản đồ: ${esc(x.map.t)}</div>${x.map.svg}<figcaption>Bản đồ vẽ từ dữ liệu Natural Earth 1:50m. Rê chuột (hoặc chạm) vào một nước để xem tên.</figcaption></figure>` : ''}
         ${mats(x).length ? `<div class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="hsg-ans-h" style="margin:0">${ic(x.labs.length ? 'cube' : 'slides')} ${x.labs.length ? 'Mô hình 3D để quan sát' : 'Bài giảng minh hoạ'}</div><div class="seg" id="labs">${mats(x).map(([url, n], i) => `<button data-lab="${esc(url)}" class="${i === 0 ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>
           <div class="hsg-lab" id="labbox"><button class="btn" id="labgo">${ic('play')} Mở ${x.labs.length ? 'mô hình 3D' : 'bài giảng'}</button><span class="muted" style="font-size:12.5px">${x.labs.length ? 'Xoay, phóng to, bấm vào từng bộ phận để xem giải thích.' : 'Xem lại bài giảng có bản đồ, biểu đồ, hình minh hoạ.'}</span></div></div>` : ''}
+        ${(x.docs || []).map((d, i) => `<details class="card hsg-know" ${d.hide ? '' : 'open'}><summary><b>${ic(d.hide ? 'check' : 'book')} ${esc(d.t)}</b>${d.hide ? `<span class="muted" style="font-size:12.5px"> · ${gv ? 'bấm để mở' : 'làm bài xong rồi bấm để đối chiếu'}</span>` : ''}</summary><div class="hsg-rich">${d.html}</div></details>`).join('')}
         ${x.know ? `<details class="card hsg-know"><summary><b>${ic('book')} Kiến thức cơ bản và chuyên sâu</b><span class="muted" style="font-size:12.5px"> · bấm để mở</span></summary><div class="hsg-rich">${x.know}</div></details>` : ''}
-        <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px"><h3 style="margin:0">Câu hỏi và đáp án mẫu (${x.qs.length} câu)</h3>
+        ${x.qs.length ? `<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px"><h3 style="margin:0">Câu hỏi và đáp án mẫu (${x.qs.length} câu)</h3>
           <div class="seg" id="flt">${[['all', 'Tất cả'], ['tl', 'Tự luận'], ['tn', 'Trắc nghiệm'], ...(gv ? [] : [['todo', 'Chưa làm']])].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${t}</button>`).join('')}</div>
           ${gv ? `<button class="btn sm" id="tgl">${showAns ? ic('eye') + ' Ẩn đáp án (trình chiếu)' : ic('eye') + ' Hiện đáp án'}</button>` : ''}</div>
-        ${qs.length ? qs.map(([q, k]) => qCard(q, k)).join('') : `<div class="empty">${ic('check')}<b>Em đã làm hết câu hỏi của bài này</b></div>`}
+        ${qs.length ? qs.map(([q, k]) => qCard(q, k)).join('') : `<div class="empty">${ic('check')}<b>Em đã làm hết câu hỏi của bài này</b></div>`}` : ''}
         <div class="row" style="justify-content:space-between">${ui > 0 ? `<button class="btn" data-u="${ui - 1}">${ic('chevL')} Bài trước</button>` : '<span></span>'}${ui < data.units.length - 1 ? `<button class="btn pri" data-u="${ui + 1}">Bài sau ${ic('chevR')}</button>` : ''}</div></div>`;
     }
     function paint(keepScroll) {
@@ -130,9 +134,9 @@ export default {
       }));
       // tự luận
       $$('.hsg-ta', el).forEach(ta => { const btn = el.querySelector(`[data-sub="${ta.dataset.q}"]`); const cnt = ta.parentElement.querySelector('.hsg-cnt') || ta.nextElementSibling.querySelector('.hsg-cnt');
-        const upd = () => { const n = ta.value.trim().length; btn.disabled = n < MIN; cnt.textContent = n < MIN ? `Viết ít nhất ${MIN} kí tự để nộp (${n}/${MIN})` : `${n} kí tự – sẵn sàng nộp`; store.set(KEY + '-draft-' + ta.dataset.q, ta.value); };
+        const mn = minOf(findQ(ta.dataset.q) || {}); const upd = () => { const n = ta.value.trim().length; btn.disabled = n < mn; cnt.textContent = n < mn ? (mn > 1 ? `Viết ít nhất ${mn} kí tự để nộp (${n}/${mn})` : 'Ghi đáp án của em rồi bấm nộp') : `${n} kí tự – sẵn sàng nộp`; store.set(KEY + '-draft-' + ta.dataset.q, ta.value); };
         ta.oninput = upd; upd(); });
-      $$('[data-sub]', el).forEach(b => (b.onclick = () => { const q = findQ(b.dataset.sub); const t = el.querySelector(`.hsg-ta[data-q="${q.id}"]`).value.trim(); if (t.length < MIN) return; save(q, { t }); store.set(KEY + '-draft-' + q.id, null); toast('Đã nộp – đối chiếu với đáp án mẫu và tự đánh giá nhé', 'check'); paint(true); el.querySelector('#q-' + CSS.escape(q.id))?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+      $$('[data-sub]', el).forEach(b => (b.onclick = () => { const q = findQ(b.dataset.sub); const t = el.querySelector(`.hsg-ta[data-q="${q.id}"]`).value.trim(); if (t.length < minOf(q)) return; save(q, { t }); store.set(KEY + '-draft-' + q.id, null); toast('Đã nộp – đối chiếu với đáp án mẫu và tự đánh giá nhé', 'check'); paint(true); el.querySelector('#q-' + CSS.escape(q.id))?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
       $$('[data-self]', el).forEach(b => (b.onclick = () => { const q = findQ(b.dataset.q); save(q, { ...M[q.id], self: b.dataset.self }); paint(true); }));
       $$('[data-redo]', el).forEach(b => (b.onclick = () => { const q = findQ(b.dataset.redo); store.set(KEY + '-draft-' + q.id, M[q.id]?.t || ''); const S = store.get(KEY) || {}; S[q.id] = { redo: Date.now() }; store.set(KEY, S); M = mine(); paint(true); }));
     }

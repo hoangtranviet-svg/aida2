@@ -1,4 +1,4 @@
-// HS · Học mô-đun: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
+// HS · Học module: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
 import * as D from '../core/data.js';
 import { $, $$, esc, toast } from '../core/util.js';
 import { ic } from '../core/icons.js';
@@ -8,7 +8,7 @@ import { statePill, objChip, L } from './parts.js';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-// học liệu lớp 11 tích hợp ngay trong mô-đun: HS vừa xem bài giảng vừa làm bài tập biểu đồ / Atlas / mô phỏng / bản đồ kể chuyện
+// học liệu lớp 11 tích hợp ngay trong module: HS vừa xem bài giảng vừa làm bài tập biểu đồ / Atlas / mô phỏng / bản đồ kể chuyện
 const ACTS = m => { const L = m.links || {}; return [L.ex?.length && ['lab', `Luyện vẽ biểu đồ (${L.ex.length})`, 'chart'], L.atlas && ['atlas', 'Atlas số', 'globe'], L.sim && ['sim', 'Mô phỏng ra quyết định', 'target'], L.story && ['story', 'Bản đồ kể chuyện', 'map']].filter(Boolean); };
 const TD = m => (m.tdecks || []).map(([id, lb]) => [`td:${id}`, `Bài giảng của thầy · ${lb.split(' – ')[0]}`, 'slides', lb]);
 function tabs(m, mat) {
@@ -17,19 +17,19 @@ function tabs(m, mat) {
 }
 const hsgBtn = m => m.links?.hsg ? `<div class="row" style="gap:8px;margin:6px 2px 0"><span class="muted" style="font-size:12.5px">Ôn sâu hơn:</span><button class="btn sm" data-go="on-thi-hsg" data-p='${JSON.stringify({ g: 11, u: m.links.hsg })}'>${ic('flame')} Ôn thi HSG phần này</button></div>` : '';
 export default {
-  title: p => p.o ? 'Luyện tập cải thiện' : (MOD[p.code] ? `${MOD[p.code].bai}: ${MOD[p.code].title}` : 'Học mô-đun'),
+  title: p => p.o ? 'Luyện tập cải thiện' : (MOD[p.code] ? `${MOD[p.code].bai}: ${MOD[p.code].title}` : 'Học module'),
   onData: (why, local, p) => why.type === 'module' && why.code === p.code && why.state === 'locked',
   render(el, ctx, p) {
     const c = D.cls(); const u = D.me();
     const code = p.code || allQ(c).find(q => q.o === p.o)?.m; const m = MOD[code];
     if (!m) { ctx.go('hs-lo-trinh'); return; }
     const st = c.modules[code]?.state || 'locked';
-    if (st === 'locked' && !p.o) { el.innerHTML = `<div class="empty">${ic('lock')}<b>Mô-đun đang khoá</b><span>Thầy/cô sẽ mở mô-đun này theo lịch học.</span><a class="btn" href="#hs-lo-trinh">Về lộ trình</a></div>`; return; }
+    if (st === 'locked' && !p.o) { el.innerHTML = `<div class="empty">${ic('lock')}<b>Module đang khoá</b><span>Thầy/cô sẽ mở module này theo lịch học.</span><a class="btn" href="#hs-lo-trinh">Về lộ trình</a></div>`; return; }
     const pool = allQ(c).filter(q => q.t === 'mc' && (p.o ? q.o === p.o : q.m === code)); const mat = matOf(m);
     el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="back">${ic('arrowL')} ${p.o ? 'Việc cần làm' : 'Lộ trình'}</button>${statePill(st)}<span class="mono muted" style="font-size:12px">${code}</span>
       ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" id="fullLink" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
       <div class="study${pool.length ? '' : ' solo'}"><div style="min-width:0">${tabs(m, mat)}<div id="actPane" hidden></div><div id="matPane">${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" src="${mat.url}" allow="fullscreen"></iframe>
-        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>Bài này chưa có học liệu số</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>${hsgBtn(m)}</div>
+        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>${m.soon ? 'Nội dung module đang được cập nhật' : 'Bài này chưa có học liệu số'}</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>${hsgBtn(m)}</div>
         ${pool.length || p.o ? '<div class="card qpanel" id="quiz"></div>' : ''}</div>`;
     $('#back').onclick = () => ctx.go(p.o ? 'hs-viec-can-lam' : 'hs-lo-trinh');
     $$('[data-go]', el).forEach(b => (b.onclick = () => ctx.go(b.dataset.go, JSON.parse(b.dataset.p))));
@@ -68,8 +68,8 @@ function quiz(box, qs, opt) {
     if (i >= order.length) {
       const ok = res.filter(Boolean).length; const pr = moduleProgress(c, u.uid, opt.code);
       box.innerHTML = `<div class="stack" style="gap:12px"><span class="eyebrow">${esc(opt.title)}</span><h2 style="font-size:20px">Em đúng ${ok}/${order.length} câu ngay lần đầu</h2>
-        <div><div class="row between" style="font-size:13px"><span>Tiến độ mô-đun</span><b class="num">${Math.round(pr.pct * 100)}%</b></div><div class="prog lg" style="margin-top:6px"><i style="width:${pr.pct * 100}%"></i></div></div>
-        ${ok < order.length ? `<button class="btn pri" id="redo">${ic('repeat')} Làm lại các câu sai</button>` : `<div class="note">${ic('check')}<div>Tuyệt vời! ${opt.remedy ? 'Nhiệm vụ cải thiện sẽ được đánh dấu hoàn thành.' : 'Hãy chuyển sang mô-đun tiếp theo hoặc ôn lại sau 1–2 ngày.'}</div></div>`}
+        <div><div class="row between" style="font-size:13px"><span>Tiến độ module</span><b class="num">${Math.round(pr.pct * 100)}%</b></div><div class="prog lg" style="margin-top:6px"><i style="width:${pr.pct * 100}%"></i></div></div>
+        ${ok < order.length ? `<button class="btn pri" id="redo">${ic('repeat')} Làm lại các câu sai</button>` : `<div class="note">${ic('check')}<div>Tuyệt vời! ${opt.remedy ? 'Nhiệm vụ cải thiện sẽ được đánh dấu hoàn thành.' : 'Hãy chuyển sang module tiếp theo hoặc ôn lại sau 1–2 ngày.'}</div></div>`}
         <button class="btn" id="again">${ic('shuffle')} Luyện lại từ đầu</button></div>`;
       $('#redo', box)?.addEventListener('click', () => { order = order.filter((_, k) => !res[k]); res.length = 0; i = 0; draw(); });
       $('#again', box).onclick = () => { order = shuffle(qs); res.length = 0; i = 0; draw(); };

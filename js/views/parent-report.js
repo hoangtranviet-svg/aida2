@@ -142,7 +142,7 @@ export function pagesHTML(d) {
   const ft = `<div class="ft"><span>AIDA 2.0 · Dữ liệu từ lớp học số môn Địa lí (mô hình 3D, luyện tập, kiểm tra)</span><span>Điểm trung bình môn tạm tính theo TT 22: (TĐĐGtx + 2×ĐĐGgk) / (số ĐĐGtx + 2)</span></div>`;
   const kp = `<div class="kp"><div><span>Điểm GHK I</span><b style="color:${K.sun}">${gk ? n1(gk.score) : '–'}</b><span style="text-transform:none">${gk ? `TB lớp ${n1(CS.tAvg[gk.t.id])}` : ''}</span></div>
     <div><span>ĐTB môn (tạm tính)</span><b>${n1(gb.dtb)}</b><span style="text-transform:none;color:${lvColor};font-weight:700">${lvl ? 'Mức ' + lvl : ''}</span></div>
-    <div><span>Mô-đun đã mở</span><b>${pct(P.pctAvail)}</b><span style="text-transform:none">hoàn thành</span></div>
+    <div><span>Module đã mở</span><b>${pct(P.pctAvail)}</b><span style="text-transform:none">hoàn thành</span></div>
     <div><span>Thời gian học</span><b>${n1(d.totalMin / 60)} giờ</b><span style="text-transform:none">${d.nSess} buổi trực tuyến</span></div>
     <div><span>Số ngày học</span><b>${d.days}</b><span style="text-transform:none">${d.sum.days14} ngày trong 2 tuần qua</span></div></div>`;
   const objLine = x => `<li><span class="tag">${x.o}</span>${esc(shortObj(x.o))} <b style="color:${x.p >= .8 ? K.green : K.red}">${pct(x.p)}</b></li>`;
@@ -160,8 +160,8 @@ export function pagesHTML(d) {
       <div class="bx"><h2>Giờ học trong ngày</h2>${chartHours(d.sum.hours)}<div class="lg"><span><i style="background:${K.blue2}"></i>Trước 22 giờ</span><span><i style="background:${K.sun}"></i>Sau 22 giờ</span></div>
         <h2 style="margin-top:10px">Thời gian làm bài kiểm tra trực tuyến</h2>${chartTestTime(d.testTime)}</div></div>
     <div class="g2"><div class="bx"><h2>Quá trình nỗ lực</h2>
-        <div class="st"><div><b>${d.nAns}</b>câu luyện tập</div><div><b>${d.corrected}/${d.wrongFirst}</b>câu sai đã sửa đúng</div><div><b>${d.reviewSteps}</b>lần xem lại mô hình</div><div><b>${d.completes}</b>mô-đun hoàn thành</div><div><b>${d.tasks}</b>nhiệm vụ 3D</div><div><b>${d.rem.filter(r => r.done).length}/${d.rem.length}</b>nhiệm vụ cải thiện</div></div>
-        <b style="font-size:10.5px">Mức hoàn thành từng mô-đun</b>${modBars(P)}</div>
+        <div class="st"><div><b>${d.nAns}</b>câu luyện tập</div><div><b>${d.corrected}/${d.wrongFirst}</b>câu sai đã sửa đúng</div><div><b>${d.reviewSteps}</b>lần xem lại mô hình</div><div><b>${d.completes}</b>module hoàn thành</div><div><b>${d.tasks}</b>nhiệm vụ 3D</div><div><b>${d.rem.filter(r => r.done).length}/${d.rem.length}</b>nhiệm vụ cải thiện</div></div>
+        <b style="font-size:10.5px">Mức hoàn thành từng module</b>${modBars(P)}</div>
       <div class="bx"><h2>Thói quen học tập</h2>${flags.length ? flags.slice(0, 3).map(f => `<div style="margin-bottom:8px"><b style="color:${f.level === 'high' ? K.red : K.sun}">● ${esc(f.title)}</b><div class="muted" style="font-size:10px">${esc(f.evidence)}</div><div style="font-size:10.5px"><b>Đề xuất:</b> ${esc(STRATEGIES[f.strategy].name)} – ${esc(STRATEGIES[f.strategy].how)}</div></div>`).join('')
         : `<p style="margin:0 0 8px"><b style="color:${K.green}">● Thói quen học tốt</b><br><span style="font-size:10.5px">Em học đều đặn, khám phá mô hình trước khi luyện tập và xem lại học liệu khi làm sai. Hãy duy trì!</span></p>`}
         ${d.errTop.length ? `<div style="margin-top:4px;font-size:10.5px"><b>Lỗi sai hay gặp:</b><ul>${d.errTop.map(([k, n]) => `<li>${esc(ERR[k]?.[0] || k)} (${n} lần)</li>`).join('')}</ul></div>` : ''}</div></div>

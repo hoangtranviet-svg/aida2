@@ -24,19 +24,19 @@ export default {
     const trend = done.filter(t => t.cat !== 'gk' || t.status !== 'draft').map(t => ({ t, a: avg(testResults(c, t).rows.filter(r => r.score10 != null).map(r => r.score10)) })).filter(x => x.a != null).sort((a, b) => (a.t.date || 0) - (b.t.date || 0));
 
     el.innerHTML = `<div class="lead"><div><p>${esc(c.name)} · ${S.length} học sinh · năm học ${esc(c.year || '')}.</p></div>
-      <div class="acts"><a class="btn" href="#gv-mo-dun">${ic('unlock')} Mở mô-đun</a><a class="btn pri" href="#gv-tao-de">${ic('wand')} Tạo đề kiểm tra</a></div></div>
+      <div class="acts"><a class="btn" href="#gv-mo-dun">${ic('unlock')} Mở module</a><a class="btn pri" href="#gv-tao-de">${ic('wand')} Tạo đề kiểm tra</a></div></div>
     <div class="kpis">
       <div class="kpi"><span class="k">Học sinh hoạt động 7 ngày</span><span class="v num">${active7}<small>/${S.length}</small></span><span class="d">${pct(active7 / Math.max(1, S.length))} sĩ số</span></div>
-      <div class="kpi"><span class="k">Hoàn thành mô-đun đã mở</span><span class="v num">${pct(avgProg)}</span><span class="d">trung bình cả lớp</span></div>
+      <div class="kpi"><span class="k">Hoàn thành module đã mở</span><span class="v num">${pct(avgProg)}</span><span class="d">trung bình cả lớp</span></div>
       <div class="kpi"><span class="k">Điểm TB bài gần nhất</span><span class="v num">${n1(lastAvg)}</span><span class="d">${lastT ? esc(lastT.title) : 'Chưa có bài'}</span></div>
       <div class="kpi"><span class="k">Cần hỗ trợ</span><span class="v num">${cs.support.length}</span><span class="d">${pend ? `${pend} bài tự luận chờ chấm` : 'học sinh có dấu hiệu cần quan tâm'}</span></div>
     </div>
     <div class="grid g-main">
       <div class="stack" style="gap:16px">
-        <div class="card"><div class="card-h"><div><h2>Mô-đun đang mở</h2><p>Tiến độ của lớp trên từng mô-đun</p></div><a class="btn sm" href="#gv-mo-dun">Quản lí</a></div>
+        <div class="card"><div class="card-h"><div><h2>Module đang mở</h2><p>Tiến độ của lớp trên từng module</p></div><a class="btn sm" href="#gv-mo-dun">Quản lí</a></div>
           ${openMods.length ? `<div class="list">${openMods.map(m => { const md = c.modules[m.code]; const ps = prog.map(p => p.mods.find(x => x.code === m.code).pr); const started = ps.filter(p => p.started).length, fin = ps.filter(p => p.done).length;
             return `<div class="li"><span class="ic sun">${ic('cube')}</span><div class="t"><b>${m.bai}: ${esc(m.title)}</b><span>${fin} hoàn thành · ${started - fin} đang học · ${S.length - started} chưa bắt đầu · hạn ${dd(md.due)} (${rel(md.due)})</span>
-              <div class="prog" style="margin-top:6px;display:flex"><i style="width:${fin / S.length * 100}%;background:var(--land)"></i><i style="width:${(started - fin) / S.length * 100}%;background:var(--ocean-2);border-radius:0"></i></div></div></div>`; }).join('')}</div>` : `<div class="empty">${ic('lock')}<b>Chưa mở mô-đun nào</b><span>Mở mô-đun đầu tiên trong mục “Mô-đun & lịch mở”.</span></div>`}
+              <div class="prog" style="margin-top:6px;display:flex"><i style="width:${fin / S.length * 100}%;background:var(--land)"></i><i style="width:${(started - fin) / S.length * 100}%;background:var(--ocean-2);border-radius:0"></i></div></div></div>`; }).join('')}</div>` : `<div class="empty">${ic('lock')}<b>Chưa mở module nào</b><span>Mở module đầu tiên trong mục “Module & lịch mở”.</span></div>`}
         </div>
         <div class="card"><div class="card-h"><div><h2>Bản đồ nắm vững theo mục tiêu</h2><p>Ô càng đậm, em càng nắm vững mục tiêu đó. Bấm tên học sinh để xem chi tiết.</p></div></div>
           ${heatmap(c, cs)}</div>

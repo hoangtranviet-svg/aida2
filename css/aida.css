@@ -961,3 +961,18 @@ h1,h2,h3,h4{font-weight:500;letter-spacing:0}
 .price-row b{font:500 28px var(--display);color:var(--ocean)}
 .price-row small{color:var(--muted)}
 .price-note{margin-top:18px;color:var(--ink-2)}
+/* ===== Ôn thi vào 10 / TN THPT / Biểu đồ ôn tập ===== */
+.hsg-rich img{max-width:100%;height:auto;display:block;margin:10px auto;border:1px solid var(--line);background:#fff}
+.ot-sec h3{font:500 20px var(--display);color:var(--ocean);margin:0 0 10px}
+.ot-sec .hsg-rich blockquote{margin:6px 0 14px;padding:4px 0 4px 16px;border-left:3px solid var(--line-2)}
+.ot-sec .hsg-rich blockquote p{margin:4px 0}
+.ot-hide{border-top:3px solid var(--red)!important}
+.ot-hide>summary{cursor:pointer;list-style:none;padding:4px 0}
+.ot-hide>summary::-webkit-details-marker{display:none}
+.ot-hide[open]>summary{margin-bottom:10px}
+details.ot-a{margin:8px 0 4px;border:1px solid var(--line);background:var(--sunk);padding:6px 12px}
+details.ot-a>summary{cursor:pointer;color:var(--ocean);font-weight:600;font-size:14px}
+details.ot-a[open]{background:var(--land-soft);border-color:var(--land)}
+details.ot-a[open]>summary{margin-bottom:6px}
+.hsg-rich .tbl-wrap{margin:10px 0}
+.hsg-rich table{font-size:14px}

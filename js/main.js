@@ -9,12 +9,12 @@ import { access, routeAllowed, leftText, lastDay } from './core/access.js';
 // ---------- menu theo vai trò ----------
 const NAV = {
   gv: [
-    ['Lớp học', [['gv-tong-quan', 'Tổng quan', 'home'], ['gv-lop', 'Lớp & học sinh', 'users'], ['gv-mo-dun', 'Mô-đun & lịch mở', 'unlock'], ['gv-bang-tin', 'Bảng tin', 'megaphone']]],
-    ['Dạy học', [['gv-bai-giang', 'Bài giảng', 'slides'], ['on-thi-hsg', 'Ôn thi HSG', 'flame'], ['gv-theo-doi-hsg', 'Theo dõi HSG', 'users'], ['hoc-lieu-11', 'Học liệu', 'globe'], ['gv-ngan-hang', 'Ngân hàng câu hỏi', 'bank'], ['gv-tao-de', 'Tạo đề tự động', 'wand']]],
+    ['Lớp học', [['gv-tong-quan', 'Tổng quan', 'home'], ['gv-lop', 'Lớp & học sinh', 'users'], ['gv-mo-dun', 'Module & lịch mở', 'unlock'], ['gv-bang-tin', 'Bảng tin', 'megaphone']]],
+    ['Dạy học', [['gv-bai-giang', 'Bài giảng', 'slides'], ['on-thi-hsg', 'Ôn thi HSG', 'flame'], ['gv-theo-doi-hsg', 'Theo dõi HSG', 'users'], ['on-thi-vao-10', 'Ôn thi vào 10', 'grade'], ['on-thi-thpt', 'Ôn thi TN THPT', 'grade'], ['hoc-lieu-11', 'Học liệu', 'globe'], ['gv-ngan-hang', 'Ngân hàng câu hỏi', 'bank'], ['gv-tao-de', 'Tạo đề tự động', 'wand']]],
     ['Đánh giá', [['gv-kiem-tra', 'Kiểm tra & chấm', 'grade'], ['gv-phan-tich', 'Phân tích bài kiểm tra', 'chart'], ['gv-thoi-quen', 'Thói quen & lỗi sai', 'pulse'], ['gv-nhan-xet', 'Nhận xét học sinh', 'comment'], ['gv-bao-cao', 'Báo cáo & xuất điểm', 'download']]],
   ],
   hs: [
-    ['Học tập', [['hs-tien-trinh', 'Tiến trình của em', 'target'], ['hs-viec-can-lam', 'Việc cần làm', 'todo'], ['hs-lo-trinh', 'Lộ trình mô-đun', 'route'], ['hs-bai-giang', 'Bài giảng', 'slides'], ['hoc-lieu-11', 'Học liệu', 'globe'], ['on-thi-hsg', 'Ôn thi HSG', 'flame']]],
+    ['Học tập', [['hs-tien-trinh', 'Tiến trình của em', 'target'], ['hs-viec-can-lam', 'Việc cần làm', 'todo'], ['hs-lo-trinh', 'Lộ trình module', 'route'], ['hs-bai-giang', 'Bài giảng', 'slides'], ['hoc-lieu-11', 'Học liệu', 'globe'], ['on-thi-hsg', 'Ôn thi HSG', 'flame'], ['on-thi-vao-10', 'Ôn thi vào 10', 'grade'], ['on-thi-thpt', 'Ôn thi TN THPT', 'grade']]],
     ['Đánh giá', [['hs-kiem-tra', 'Kiểm tra', 'test'], ['hs-ket-qua', 'Kết quả & nhận xét', 'chart'], ['hs-goi-y', 'Gợi ý cách học', 'spark']]],
     ['Lớp', [['hs-bang-tin', 'Bảng tin', 'megaphone']]],
   ],
@@ -22,7 +22,7 @@ const NAV = {
 // phiên bản (từ index.html) để trình duyệt tải lại màn hình mới sau mỗi lần cập nhật
 const VQ = (v => v ? '?v=' + v : '')(new URL(import.meta.url).searchParams.get('v'));
 const VIEWS = {
-  'gioi-thieu': () => import('./views/landing.js' + VQ), 'dang-nhap': () => import('./views/auth.js' + VQ), 'dang-ki': () => import('./views/auth.js' + VQ), 'bat-dau': () => import('./views/auth.js' + VQ), 'cho-duyet': () => import('./views/auth.js' + VQ), 'quan-tri': () => import('./views/admin.js' + VQ), 'gia-han': () => import('./views/renew.js' + VQ), 'quan-tri-gv': () => import('./views/admin-gv.js' + VQ),
+  'gioi-thieu': () => import('./views/landing.js' + VQ), 'dang-nhap': () => import('./views/auth.js' + VQ), 'dang-ki': () => import('./views/auth.js' + VQ), 'bat-dau': () => import('./views/auth.js' + VQ), 'cho-duyet': () => import('./views/auth.js' + VQ), 'quan-tri': () => import('./views/admin.js' + VQ), 'gia-han': () => import('./views/renew.js' + VQ), 'on-thi-vao-10': () => import('./views/on-thi-vao10.js' + VQ), 'on-thi-thpt': () => import('./views/on-thi-thpt.js' + VQ), 'quan-tri-gv': () => import('./views/admin-gv.js' + VQ),
   'gv-tong-quan': () => import('./views/gv-overview.js' + VQ), 'gv-lop': () => import('./views/gv-class.js' + VQ), 'gv-mo-dun': () => import('./views/gv-modules.js' + VQ), 'gv-bang-tin': () => import('./views/board.js' + VQ),
   'gv-bai-giang': () => import('./views/slides.js' + VQ), 'gv-ngan-hang': () => import('./views/gv-bank.js' + VQ), 'gv-tao-de': () => import('./views/gv-testgen.js' + VQ),
   'gv-kiem-tra': () => import('./views/gv-tests.js' + VQ), 'gv-phan-tich': () => import('./views/gv-analysis.js' + VQ), 'gv-thoi-quen': () => import('./views/gv-habits.js' + VQ), 'gv-nhan-xet': () => import('./views/gv-comments.js' + VQ), 'gv-bao-cao': () => import('./views/gv-reports.js' + VQ),
@@ -94,7 +94,7 @@ function paintShell(u) {
     <aside class="side" aria-label="Menu chính">
       <div class="side-head"><a class="logo" href="#${homeOf(u)}">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a></div>
       ${c ? `<button class="cls-card" data-act="classes" type="button"><div style="min-width:0"><div class="k">Mã lớp · ${esc(c.code)}</div><b>${esc(c.name)}</b></div><span class="chev">${ic('chevD')}</span></button>` : ''}
-      <nav class="nav">${nav.map(([g, items]) => `<div class="nav-g">${g}</div>` + items.filter(([r]) => !(u.role === 'hs' && r === 'hoc-lieu-11' && ![10, 11].includes(c?.grade))).map(([r, t, i]) => routeAllowed(u, r, acc) ? `<a href="#${r}" class="${cur.route === r ? 'on' : ''}" data-r="${r}">${ic(i)}<span>${t}</span><span class="badge" data-badge="${r}" hidden></span></a>` : `<a href="#gia-han" class="locked" data-lock="${r}" data-tip="Có trong bản đầy đủ">${ic(i)}<span>${t}</span>${ic('lock')}</a>`).join('')).join('')}
+      <nav class="nav">${nav.map(([g, items]) => `<div class="nav-g">${g}</div>` + items.filter(([r]) => !(u.role === 'hs' && ((r === 'on-thi-vao-10' && c?.grade !== 9) || (r === 'on-thi-thpt' && c?.grade !== 12) || (r === 'on-thi-hsg' && c?.grade === 12)))).map(([r, t, i]) => routeAllowed(u, r, acc) ? `<a href="#${r}" class="${cur.route === r ? 'on' : ''}" data-r="${r}">${ic(i)}<span>${t}</span><span class="badge" data-badge="${r}" hidden></span></a>` : `<a href="#gia-han" class="locked" data-lock="${r}" data-tip="Có trong bản đầy đủ">${ic(i)}<span>${t}</span>${ic('lock')}</a>`).join('')).join('')}
         ${u.isAdmin ? `<div class="nav-g">Quản trị</div><a href="#quan-tri" class="${cur.route === 'quan-tri' ? 'on' : ''}" data-r="quan-tri">${ic('shield')}<span>Tài khoản & thanh toán</span><span class="badge" data-badge="quan-tri" hidden></span></a><a href="#quan-tri-gv" class="${cur.route === 'quan-tri-gv' ? 'on' : ''}" data-r="quan-tri-gv">${ic('users')}<span>Giáo viên & hoạt động</span></a>` : ''}
         <div class="nav-g">Tài khoản</div>${acc.state === 'free' ? '' : `<a href="#gia-han" class="${cur.route === 'gia-han' ? 'on' : ''}" data-r="gia-han">${ic('key')}<span>Gia hạn tài khoản</span></a>`}<a href="#cai-dat" class="${cur.route === 'cai-dat' ? 'on' : ''}">${ic('settings')}<span>Cài đặt & dữ liệu</span></a></nav>
       <div class="side-foot"><span class="av ${u.role === 'gv' ? 'gv' : ''}">${esc(initials(u.name))}</span><div class="who"><b>${esc(u.name)}</b><span>${u.role === 'gv' ? 'Giáo viên' : 'Học sinh'}</span></div>
@@ -105,7 +105,7 @@ function paintShell(u) {
     <div class="main">
       <header class="top"><button class="icon-btn menu-btn" data-act="menu" aria-label="Mở menu">${ic('menu')}</button>
         <div class="crumb"><small>${esc(group || (c ? c.name : ''))}</small><h1>${esc(title)}</h1></div>
-        ${u.role === 'gv' ? `<div class="grade-sw" role="group" aria-label="Chuyển khối lớp">${[10, 11, 12].map(g => `<button type="button" data-act="grade" data-g="${g}" class="${(c?.grade || 10) === g && c ? 'on' : ''}" aria-pressed="${(c?.grade || 10) === g && !!c}" data-tip="${g === 10 ? 'Địa lí đại cương' : g === 11 ? 'Địa lí KT-XH thế giới' : 'Địa lí Việt Nam'}">Khối ${g}</button>`).join('')}</div>` : ''}
+        ${u.role === 'gv' ? `<div class="grade-sw" role="group" aria-label="Chuyển khối lớp">${[9, 10, 11, 12].map(g => `<button type="button" data-act="grade" data-g="${g}" class="${(c?.grade || 10) === g && c ? 'on' : ''}" aria-pressed="${(c?.grade || 10) === g && !!c}" data-tip="${g === 10 ? 'Địa lí đại cương' : g === 11 ? 'Địa lí KT-XH thế giới' : 'Địa lí Việt Nam'}">Khối ${g}</button>`).join('')}</div>` : ''}
         ${D.MODE === 'demo' ? `<span class="demo-chip" data-tip="Dữ liệu lưu trong trình duyệt này. Khi nối máy chủ, dữ liệu dùng chung cho cả lớp.">${ic('info')}<span>Bản chạy thử</span></span>` : ''}
         <button class="icon-btn" data-act="board" aria-label="Bảng tin">${ic('bell')}<span class="dot" data-badge="bell" hidden></span></button>
       </header>
@@ -144,7 +144,7 @@ async function gradeSwitch(u, g) {
   if (list.length === 1) { await D.switchClass(list[0].id); render(); const { toast } = await import('./core/util.js'); toast(`Đã chuyển sang khối ${g} · ${list[0].name}`, 'check'); return; }
   if (list.length > 1) { classPicker(u, g); return; }
   const { modal } = await import('./core/util.js');
-  const m = modal({ title: `Khối ${g}`, body: `<p class="muted" style="margin:0">Thầy/cô chưa có lớp nào thuộc <b>khối ${g}</b>. Tạo một lớp khối ${g} để dùng các mô-đun, bài giảng và bài kiểm tra của khối này.</p>`,
+  const m = modal({ title: `Khối ${g}`, body: `<p class="muted" style="margin:0">Thầy/cô chưa có lớp nào thuộc <b>khối ${g}</b>. Tạo một lớp khối ${g} để dùng các module, bài giảng và bài kiểm tra của khối này.</p>`,
     foot: `<button class="btn" data-x>Để sau</button><button class="btn pri" data-new>${ic('plus')} Tạo lớp khối ${g}</button>` });
   m.el.querySelector('[data-x]').onclick = () => m.close();
   m.el.querySelector('[data-new]').onclick = () => { m.close(); ctx.go('bat-dau', { add: true, grade: g }); };
@@ -180,7 +180,7 @@ D.subscribe((why, local) => {
   const u = D.me(); if (!u) return;
   if (why.type === 'reset') { location.hash = 'dang-nhap'; render(); return; }
   if (!local && u.role === 'hs' && why.cid === D.cls()?.id) {
-    if (why.type === 'module' && why.state === 'open') { const m = MOD[why.code]; toast(`Thầy/cô vừa mở mô-đun ${m?.bai}: ${m?.title}`, 'unlock'); }
+    if (why.type === 'module' && why.state === 'open') { const m = MOD[why.code]; toast(`Thầy/cô vừa mở module ${m?.bai}: ${m?.title}`, 'unlock'); }
     if (why.type === 'test' && why.status === 'open') toast('Có bài kiểm tra mới đang mở', 'test');
     if (why.type === 'post') toast('Bảng tin lớp có thông báo mới', 'megaphone');
   }

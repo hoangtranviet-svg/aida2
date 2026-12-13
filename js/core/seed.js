@@ -92,14 +92,14 @@ export async function seedDB(hash) {
 
   c.posts.push(
     { id: 'p2', by: 'gv01', ts: now - 3 * 36e5, pin: true, text: 'Bài kiểm tra 15 phút phần Khí quyển đã mở đến 20 giờ ngày mai. Các em làm trên máy tính hoặc điện thoại, không rời khỏi trang khi đang làm bài.' },
-    { id: 'p1', by: 'gv01', ts: now - 3 * DAY, text: 'Thầy đã mở mô-đun Bài 9. Trước buổi học thứ Năm, các em khám phá mô hình 3D các tầng khí quyển và hoàn thành phần luyện tập nhé.' },
+    { id: 'p1', by: 'gv01', ts: now - 3 * DAY, text: 'Thầy đã mở module Bài 9. Trước buổi học thứ Năm, các em khám phá mô hình 3D các tầng khí quyển và hoàn thành phần luyện tập nhé.' },
   );
   c.slides.push(
     { id: 'sl-b9', title: 'Bài 9 – Khí quyển, các yếu tố khí hậu', m: 'DL10.B09', kind: 'text', by: 'gv01', ts: now - 3 * DAY, pages: [
       { k: 'DL10.04.01 · DL10.04.03', h: 'Khí quyển và các đai khí áp', ul: ['Khí quyển: lớp không khí bao quanh Trái Đất, chịu ảnh hưởng của vũ trụ, trước hết là Mặt Trời', '5 tầng: đối lưu, bình lưu, giữa, nhiệt, ngoài', 'Tầng đối lưu tập trung khoảng 80% khối lượng không khí và gần như toàn bộ hơi nước'] },
       { k: 'DL10.04.03', h: 'Vì sao có các đai áp cao, áp thấp?', ul: ['Nguyên nhân nhiệt lực: không khí nóng nở ra, bốc lên → áp thấp (xích đạo)', 'Nguyên nhân động lực: không khí giáng xuống → áp cao (cận chí tuyến)', 'Mô hình 3D: bật lớp “Hoàn lưu khí quyển” để quan sát'] },
       { k: 'DL10.04.04', h: 'Gió chính trên Trái Đất', ul: ['Gió Mậu dịch: từ áp cao cận chí tuyến về áp thấp xích đạo', 'Gió Tây ôn đới: từ áp cao cận chí tuyến về áp thấp ôn đới', 'Gió Đông cực: từ áp cao cực về áp thấp ôn đới'] },
-      { k: 'Nhiệm vụ', h: 'Trước giờ học', ul: ['Mở mô-đun Bài 9, đi hết 9 bước khám phá', 'Làm phần luyện tập; sai câu nào bấm “Xem lại bước” trên mô hình', 'Ghi 1 câu hỏi em còn thắc mắc vào vở'] },
+      { k: 'Nhiệm vụ', h: 'Trước giờ học', ul: ['Mở module Bài 9, đi hết 9 bước khám phá', 'Làm phần luyện tập; sai câu nào bấm “Xem lại bước” trên mô hình', 'Ghi 1 câu hỏi em còn thắc mắc vào vở'] },
     ] },
     { id: 'sl-b5', title: 'Bài 5 – Hệ quả các chuyển động của Trái Đất', m: 'DL10.B05', kind: 'text', by: 'gv01', ts: now - 15 * DAY, pages: [
       { k: 'DL10.02.02', h: 'Chuyển động tự quay', ul: ['Luân phiên ngày đêm', 'Giờ trên Trái Đất, đường chuyển ngày quốc tế', 'Sự lệch hướng chuyển động của các vật thể'] },

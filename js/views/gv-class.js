@@ -19,10 +19,10 @@ export default {
       <div class="card"><div class="card-h"><div><h2>${esc(c.name)}</h2><p>Khối ${c.grade} · năm học ${esc(c.year || '')}</p></div><button class="btn sm" id="rename">${ic('pen')} Đổi tên</button></div>
         <div class="row" style="gap:22px"><div><b class="num" style="font:650 28px var(--display)">${S.length}</b><div class="muted" style="font-size:12.5px">học sinh</div></div>
           <div><b class="num" style="font:650 28px var(--display)">${c.tests.length}</b><div class="muted" style="font-size:12.5px">bài kiểm tra</div></div>
-          <div><b class="num" style="font:650 28px var(--display)">${Object.values(c.modules).filter(m => m.state !== 'locked').length}</b><div class="muted" style="font-size:12.5px">mô-đun đã mở</div></div></div>
+          <div><b class="num" style="font:650 28px var(--display)">${Object.values(c.modules).filter(m => m.state !== 'locked').length}</b><div class="muted" style="font-size:12.5px">module đã mở</div></div></div>
         <div class="row" style="margin-top:14px"><button class="btn pri" id="import">${ic('upload')} Nhập danh sách lớp</button></div></div></div>
     <div class="toolbar"><div class="search">${ic('search')}<input class="inp" id="q" placeholder="Tìm học sinh"></div><span class="sp"></span><span class="muted" id="cnt"></span></div>
-    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Học sinh</th><th>Email</th><th class="r">Hoàn thành mô-đun</th><th class="r">ĐTB môn</th><th>Mức</th><th>Hoạt động gần nhất</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>`;
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Học sinh</th><th>Email</th><th class="r">Hoàn thành module</th><th class="r">ĐTB môn</th><th>Mức</th><th>Hoạt động gần nhất</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>`;
     const draw = () => {
       const list = rows.filter(r => !q || r.name.toLowerCase().includes(q) || r.email.includes(q));
       $('#cnt').textContent = `${list.length} học sinh`;

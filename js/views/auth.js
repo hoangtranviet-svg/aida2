@@ -35,7 +35,7 @@ function shell(el, title, text, form) {
 const login = {
   bare: true, title: 'Đăng nhập',
   render(el, ctx) {
-    const stop = shell(el, 'Học Địa lí bằng <em>mô hình 3D</em>, tiến bộ bằng dữ liệu của chính mình.', 'Thầy cô mở mô-đun theo lịch học, học sinh khám phá và luyện tập; hệ thống phân tích thói quen, lỗi sai để gợi ý cách học phù hợp.',
+    const stop = shell(el, 'Học Địa lí bằng <em>mô hình 3D</em>, tiến bộ bằng dữ liệu của chính mình.', 'Thầy cô mở module theo lịch học, học sinh khám phá và luyện tập; hệ thống phân tích thói quen, lỗi sai để gợi ý cách học phù hợp.',
       `<div><h2>Đăng nhập</h2><p class="sub">Chào mừng trở lại lớp học số.</p></div>
       ${D.MODE === 'demo' ? `<div class="quick"><button type="button" data-demo="gv"><b>Giáo viên mẫu</b><span>${DEMO.gv.email}</span></button><button type="button" data-demo="hs"><b>Học sinh mẫu</b><span>${DEMO.hs.email}</span></button></div>
       <div class="or">hoặc dùng tài khoản của bạn</div>` : ''}
@@ -95,7 +95,7 @@ const start = {
       <div class="card ${trial ? 'is-locked' : ''}" style="max-width:560px;margin:24px auto"><div class="stack" style="gap:14px">
         <span class="eyebrow">${trial ? `${ic('lock')} Có trong bản đầy đủ` : 'Bước 1'}</span><h2>Tạo lớp học</h2><p class="muted">Sau khi tạo, hệ thống cấp một mã lớp 6 kí tự để học sinh tự đăng kí vào lớp.</p>
         <label class="field"><span>Tên lớp</span><input class="inp" id="n" placeholder="Lớp 10A2"></label>
-        <div class="row"><label class="field" style="flex:1"><span>Khối</span><select class="inp" id="g"><option value="10">Lớp 10 – Địa lí đại cương</option><option value="11">Lớp 11 – Địa lí KT-XH thế giới</option><option value="12">Lớp 12 – Địa lí Việt Nam</option></select></label>
+        <div class="row"><label class="field" style="flex:1"><span>Khối</span><select class="inp" id="g"><option value="9">Lớp 9 – Địa lí Việt Nam (THCS)</option><option value="10" selected>Lớp 10 – Địa lí đại cương</option><option value="11">Lớp 11 – Địa lí KT-XH thế giới</option><option value="12">Lớp 12 – Địa lí Việt Nam</option></select></label>
         <label class="field" style="flex:1"><span>Năm học</span><input class="inp" id="y" value="2026–2027"></label></div>
         <div class="err-msg" id="err"></div><button class="btn pri lg" id="ok">${ic('plus')} Tạo lớp</button></div></div>
         ${D.myClasses().some(c => c.sample) ? '' : `<div class="card" style="max-width:560px;margin:0 auto 24px"><div class="stack" style="gap:10px"><span class="eyebrow">Dùng thử với dữ liệu mẫu</span><h3>Lớp mẫu 10KHXH5</h3>
@@ -107,7 +107,7 @@ const start = {
         try { await D.createSampleClass(k => { $('#sp i').style.width = Math.round(k * 100) + '%'; }); toast('Đã tạo Lớp 10KHXH5 với dữ liệu mẫu', 'check'); location.hash = 'gv-tong-quan'; }
         catch (e) { $('#serr').textContent = e.message; b.disabled = false; b.textContent = 'Thử lại'; }
       });
-      if ([10, 11, 12].includes(+params?.grade)) { $('#g').value = String(params.grade); $('#n').placeholder = 'VD: ' + params.grade + 'A1'; }
+      if ([9, 10, 11, 12].includes(+params?.grade)) { $('#g').value = String(params.grade); $('#n').placeholder = 'VD: ' + params.grade + 'A1'; }
       $('#ok').onclick = async () => { const n = $('#n').value.trim(); if (n.length < 2) { $('#err').textContent = 'Nhập tên lớp.'; return; } const c = await D.createClass({ name: n, grade: +$('#g').value, year: $('#y').value }); toast(`Đã tạo ${c.name} – mã lớp ${c.code}`, 'check'); location.hash = 'gv-lop'; };
       if (trial) el.querySelectorAll('.is-locked input, .is-locked select, .is-locked button').forEach(x => (x.disabled = true));
     } else {

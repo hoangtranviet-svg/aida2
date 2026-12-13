@@ -53,7 +53,7 @@ export default {
     $('#xp').onclick = () => {
       const d = parentReport(c, pick, D.analyticsView(c)); const u = D.userOf(pick);
       const blocks = [{ twoCol: [[{ text: 'TRƯỜNG ……………………\n' }, { text: c.name.toUpperCase(), b: true }], [{ text: 'PHIẾU THÔNG TIN HỌC TẬP\n', b: true }, { text: 'Môn Địa lí – ' + dfull(Date.now()), i: true }]] },
-        { h: 2, text: 'Học sinh: ' + u.name }, { p: `Điểm trung bình môn (tạm tính): ${n1(d.dtb)}${d.level ? ' – mức ' + d.level : ''}` }, { p: `Hoàn thành ${pct(d.P.pctAvail)} các mô-đun đã mở.` },
+        { h: 2, text: 'Học sinh: ' + u.name }, { p: `Điểm trung bình môn (tạm tính): ${n1(d.dtb)}${d.level ? ' – mức ' + d.level : ''}` }, { p: `Hoàn thành ${pct(d.P.pctAvail)} các module đã mở.` },
         { h: 3, text: 'Điểm kiểm tra' }, ...(d.gb.marks.length ? [{ table: [['Bài', 'Ngày', 'Điểm'], ...d.gb.marks.map(m => [m.t.title, dd(m.t.date), n1(m.score)])], header: true, border: true, widths: [11, 3, 3] }] : [{ p: 'Chưa có.' }]),
         { h: 3, text: 'Nhận xét của giáo viên' }, { p: d.note?.text || d.text, align: 'both' },
         { h: 3, text: 'Gia đình có thể hỗ trợ' }, ...(d.sum.flags.slice(0, 2).map(f => ({ p: '• ' + STRATEGIES[f.strategy].how }))), ...d.T.filter(t => !t.optional).slice(0, 3).map(t => ({ p: '• Nhắc em hoàn thành: ' + t.title })),

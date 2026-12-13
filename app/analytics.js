@@ -11,7 +11,7 @@ export const STRATEGIES = {
   retrieval: { name: 'Tự kiểm tra có suy nghĩ', how: 'Trước khi chọn đáp án, tự trả lời trong đầu và nói được vì sao; đọc kĩ cả 4 phương án.', why: 'Luyện truy xuất là một trong hai kĩ thuật hiệu quả nhất (Dunlosky và cộng sự, 2013).' },
   model: { name: 'Học lại bằng mô hình', how: 'Mở lại đúng bước trong mô hình 3D, thao tác và tự giải thích hiện tượng trước khi làm lại câu hỏi.', why: 'Kết hợp hình ảnh trực quan với lời giải thích (mã hoá kép) giúp sửa hiểu lầm bền vững hơn.' },
   review: { name: 'Xem lại trước khi làm lại', how: 'Khi sai, đọc phần giải thích và xem lại học liệu rồi mới làm lại – đừng đoán liên tiếp.', why: 'Phản hồi kèm giải thích giúp sửa lỗi; đoán lại liên tục chỉ củng cố lỗi.' },
-  interleave: { name: 'Ôn tập xen kẽ', how: 'Mỗi tuần dành 10 phút ôn lại các mô-đun đã học (chế độ Ôn tập), xen kẽ các chương khác nhau.', why: 'Ôn xen kẽ giúp phân biệt các khái niệm dễ nhầm (Rohrer & Taylor, 2007).' },
+  interleave: { name: 'Ôn tập xen kẽ', how: 'Mỗi tuần dành 10 phút ôn lại các module đã học (chế độ Ôn tập), xen kẽ các chương khác nhau.', why: 'Ôn xen kẽ giúp phân biệt các khái niệm dễ nhầm (Rohrer & Taylor, 2007).' },
   sleep: { name: 'Học vào giờ tỉnh táo', how: 'Ưu tiên học trước 22 giờ, ngủ đủ giấc để não củng cố trí nhớ.', why: 'Giấc ngủ đóng vai trò quan trọng trong việc củng cố trí nhớ dài hạn.' },
   explore: { name: 'Khám phá trước, làm bài sau', how: 'Đi hết các bước khám phá và làm nhiệm vụ trên mô hình 3D trước khi làm câu hỏi.', why: 'Xây nền hiểu biết trước giúp câu hỏi luyện tập hiệu quả hơn.' },
 };
@@ -65,13 +65,13 @@ export function studentSummary(st, sid, now = Date.now()) {
   // 6. bỏ qua phần khám phá
   const quizMods = [...new Set(at.map(a => a.m))]; let skip = 0;
   quizMods.forEach(code => { const first = at.filter(a => a.m === code).sort((a, b) => a.ts - b.ts)[0]; const stepsBefore = ev.filter(e => e.m === code && e.type === 'step' && e.ts < first.ts).length; if (stepsBefore < 2) skip++; });
-  if (quizMods.length >= 2 && skip / quizMods.length >= .5) flags.push({ id: 'skip', level: 'mid', title: 'Làm câu hỏi khi chưa khám phá mô hình', evidence: `${skip}/${quizMods.length} mô-đun làm bài trước khi xem các bước khám phá`, strategy: 'explore' });
+  if (quizMods.length >= 2 && skip / quizMods.length >= .5) flags.push({ id: 'skip', level: 'mid', title: 'Làm câu hỏi khi chưa khám phá mô hình', evidence: `${skip}/${quizMods.length} module làm bài trước khi xem các bước khám phá`, strategy: 'explore' });
   // 7. ít ôn tập / học không đều
   const reviewMods = Object.entries(st.modules).filter(([, md]) => md.state === 'review').map(([c]) => c);
   const revisits = all.filter(x => reviewMods.includes(x.m) && now - x.ts < 10 * DAY).length;
-  if (reviewMods.length && revisits === 0 && all.length >= 5) flags.push({ id: 'noreview', level: 'low', title: 'Chưa ôn lại các mô-đun cũ', evidence: `${reviewMods.length} mô-đun ở chế độ Ôn tập chưa được mở lại trong 10 ngày`, strategy: 'interleave' });
+  if (reviewMods.length && revisits === 0 && all.length >= 5) flags.push({ id: 'noreview', level: 'low', title: 'Chưa ôn lại các module cũ', evidence: `${reviewMods.length} module ở chế độ Ôn tập chưa được mở lại trong 10 ngày`, strategy: 'interleave' });
   if (all.length && days14 <= 2) flags.push({ id: 'irregular', level: 'mid', title: 'Học chưa đều', evidence: `Chỉ học ${days14} ngày trong 14 ngày qua`, strategy: 'spaced' });
-  // mô-đun đang mở chưa bắt đầu
+  // module đang mở chưa bắt đầu
   const openMods = Object.entries(st.modules).filter(([, md]) => md.state === 'open');
   const notStarted = openMods.filter(([c]) => !all.some(x => x.m === c)).map(([c, md]) => ({ code: c, due: md.due }));
   const weak = Object.entries(m).filter(([, v]) => v.n >= 2 && v.score < .5).map(([o, v]) => ({ o, ...v })).sort((a, b) => a.score - b.score);
@@ -111,7 +111,7 @@ export function testAnalysis(test, st) {
 }
 
 export function adviceText(sum, name = 'Em') {
-  if (!sum.nAttempts && !sum.nEvents) return `${name} chưa có hoạt động học nào. Hãy bắt đầu với mô-đun đang mở: đi qua các bước khám phá mô hình 3D rồi làm câu hỏi luyện tập nhé.`;
+  if (!sum.nAttempts && !sum.nEvents) return `${name} chưa có hoạt động học nào. Hãy bắt đầu với module đang mở: đi qua các bước khám phá mô hình 3D rồi làm câu hỏi luyện tập nhé.`;
   const parts = [];
   const good = Object.entries(sum.mastery).filter(([, v]) => v.score >= .8).length;
   if (good) parts.push(`${name} đã nắm vững ${good} mục tiêu – rất tốt!`);

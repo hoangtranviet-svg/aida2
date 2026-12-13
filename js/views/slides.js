@@ -1,4 +1,4 @@
-// Bài giảng: GV tải lên (ảnh slide, PDF, liên kết, soạn nhanh); HS xem theo mô-đun đã mở
+// Bài giảng: GV tải lên (ảnh slide, PDF, liên kết, soạn nhanh); HS xem theo module đã mở
 import * as D from '../core/data.js';
 import { $, esc, dd, toast, modal, uid } from '../core/util.js';
 import { ic } from '../core/icons.js';
@@ -14,7 +14,7 @@ export default {
   render(el) {
     const c = D.cls(); const gv = D.me().role === 'gv';
     const list = c.slides.filter(s => gv || !s.m || (c.modules[s.m]?.state || 'locked') !== 'locked').sort((a, b) => b.ts - a.ts);
-    el.innerHTML = `<div class="lead"><p>${gv ? 'Đưa bài giảng lên theo từng mô-đun. Học sinh chỉ thấy bài giảng của mô-đun đã mở. Xuất slide PowerPoint thành ảnh (Tệp → Xuất → PNG) hoặc PDF để hiển thị đẹp trên mọi thiết bị.' : 'Bài giảng của các mô-đun thầy cô đã mở.'}</p>
+    el.innerHTML = `<div class="lead"><p>${gv ? 'Đưa bài giảng lên theo từng module. Học sinh chỉ thấy bài giảng của module đã mở. Xuất slide PowerPoint thành ảnh (Tệp → Xuất → PNG) hoặc PDF để hiển thị đẹp trên mọi thiết bị.' : 'Bài giảng của các module thầy cô đã mở.'}</p>
       ${gv ? `<div class="acts"><button class="btn pri" id="add">${ic('upload')} Thêm bài giảng</button></div>` : ''}</div>
       ${builtIn(c, gv)}
       ${list.length || BI(c, gv).length ? `<h2 style="font-size:17px;margin:18px 0 10px">Bài giảng thầy cô tải lên</h2>` : ''}
@@ -23,7 +23,7 @@ export default {
         <div><span class="mono muted" style="font-size:11.5px">${s.m ? esc(MOD[s.m]?.bai + ' · ' + s.m) : 'Chung'}</span><h3 style="font-size:16px;margin-top:3px">${esc(s.title)}</h3></div>
         <div class="row"><span class="tag">${KIND[s.kind]}</span>${s.pages ? `<span class="tag">${s.pages.length} trang</span>` : ''}${s.n ? `<span class="tag">${s.n} trang</span>` : ''}<span class="muted" style="font-size:12px">${dd(s.ts)}</span></div>
         <div class="row" style="margin-top:auto"><button class="btn pri sm" data-open="${s.id}">${ic('play')} Xem</button>${gv ? `<button class="btn sm ghost" data-del="${s.id}" aria-label="Xoá">${ic('trash')}</button>` : ''}</div></div>`).join('')}</div>`
-        : BI(c, gv).length ? `<p class="muted" style="font-size:13px">${gv ? 'Chưa có bài giảng tải lên thêm. Bấm “Thêm bài giảng” để đưa ảnh slide, PDF hoặc liên kết.' : 'Chưa có bài giảng tải lên thêm.'}</p>` : `<div class="empty">${ic('slides')}<b>Chưa có bài giảng</b><span>${gv ? 'Bấm “Thêm bài giảng” để tải ảnh slide, PDF hoặc dán liên kết.' : 'Thầy cô chưa đưa bài giảng cho các mô-đun đang mở.'}</span></div>`}`;
+        : BI(c, gv).length ? `<p class="muted" style="font-size:13px">${gv ? 'Chưa có bài giảng tải lên thêm. Bấm “Thêm bài giảng” để đưa ảnh slide, PDF hoặc liên kết.' : 'Chưa có bài giảng tải lên thêm.'}</p>` : `<div class="empty">${ic('slides')}<b>Chưa có bài giảng</b><span>${gv ? 'Bấm “Thêm bài giảng” để tải ảnh slide, PDF hoặc dán liên kết.' : 'Thầy cô chưa đưa bài giảng cho các module đang mở.'}</span></div>`}`;
     el.querySelectorAll('[data-deck]').forEach(b => (b.onclick = () => modal({ title: b.dataset.t, wide: true, body: `<iframe src="deck.html?embed=1&d=${b.dataset.deck}#${b.dataset.deck}" style="width:100%;height:72vh;border:0;border-radius:12px;background:#0b1320" title="${esc(b.dataset.t)}" allow="fullscreen"></iframe>` })));
     el.querySelectorAll('[data-open]').forEach(b => (b.onclick = () => viewer(c.slides.find(s => s.id === b.dataset.open))));
     el.querySelectorAll('[data-del]').forEach(b => (b.onclick = () => confirmInline(b, 'Xoá?', () => { const s = c.slides.find(x => x.id === b.dataset.del); (s.files || []).forEach(D.delFile); D.act.delSlide(s.id); })));
@@ -31,16 +31,16 @@ export default {
   },
 };
 
-// bài giảng PowerPoint của GV đã chuyển thành trình chiếu web và gắn sẵn vào mô-đun (HS chỉ thấy mô-đun đã mở)
+// bài giảng PowerPoint của GV đã chuyển thành trình chiếu web và gắn sẵn vào module (HS chỉ thấy module đã mở)
 const PPT_DECKS = ['11-09', '12-11'];
 const BI = (c, gv) => modsOf(c.grade).filter(m => gv || (c.modules[m.code]?.state || 'locked') !== 'locked').flatMap(m => [
   ...(PPT_DECKS.includes(m.deck) ? [[m, m.deck, 'Toàn bài']] : []), ...(m.tdecks || []).map(([id, lb]) => [m, id, lb])]);
 function builtIn(c, gv) {
   const L = BI(c, gv); if (!L.length) return '';
-  return `<h2 style="font-size:17px;margin:6px 0 10px">${ic('slides')} Bài giảng PowerPoint của thầy · đã gắn vào mô-đun <span class="muted" style="font-size:13px;font-weight:500">(${L.length} bài giảng)</span></h2>
+  return `<h2 style="font-size:17px;margin:6px 0 10px">${ic('slides')} Bài giảng PowerPoint của thầy · đã gắn vào module <span class="muted" style="font-size:13px;font-weight:500">(${L.length} bài giảng)</span></h2>
     <div class="g3 grid">${L.map(([m, id, lb]) => `<div class="card" style="display:flex;flex-direction:column;gap:10px">
       <div><span class="mono muted" style="font-size:11.5px">${esc(m.bai)} · ${m.code}</span><h3 style="font-size:16px;margin-top:3px">${esc(m.title)}</h3></div>
-      <div class="row"><span class="tag">${esc(lb)}</span>${gv ? `<span class="pill ${(c.modules[m.code]?.state || 'locked') === 'locked' ? 'p-lock' : 'p-open'} plain">${(c.modules[m.code]?.state || 'locked') === 'locked' ? 'Mô-đun đang khoá' : 'HS đang xem được'}</span>` : ''}</div>
+      <div class="row"><span class="tag">${esc(lb)}</span>${gv ? `<span class="pill ${(c.modules[m.code]?.state || 'locked') === 'locked' ? 'p-lock' : 'p-open'} plain">${(c.modules[m.code]?.state || 'locked') === 'locked' ? 'Module đang khoá' : 'HS đang xem được'}</span>` : ''}</div>
       <div class="row" style="margin-top:auto"><button class="btn pri sm" data-deck="${id}" data-t="${esc(m.bai + ' · ' + lb)}">${ic('play')} Xem</button>${gv ? `<a class="btn sm ghost" href="deck.html?mode=present#${id}" target="_blank" rel="noopener">${ic('slides')} Trình chiếu trên lớp</a>` : ''}</div></div>`).join('')}</div>`;
 }
 
@@ -48,7 +48,7 @@ function addDialog() {
   let kind = 'images';
   const m = modal({ title: 'Thêm bài giảng', wide: true, body: `<div class="stack" style="gap:14px">
     <div class="row"><label class="field" style="flex:2;min-width:220px"><span>Tên bài giảng</span><input class="inp" id="t" placeholder="Bài 10 – Thực hành đọc bản đồ các đới khí hậu"></label>
-      <label class="field" style="flex:1;min-width:180px"><span>Gắn với mô-đun</span><select class="inp" id="m"><option value="">Chung cho lớp</option>${modsOf(D.cls()?.grade).map(x => `<option value="${x.code}">${x.bai} – ${esc(x.title)}</option>`).join('')}</select></label></div>
+      <label class="field" style="flex:1;min-width:180px"><span>Gắn với module</span><select class="inp" id="m"><option value="">Chung cho lớp</option>${modsOf(D.cls()?.grade).map(x => `<option value="${x.code}">${x.bai} – ${esc(x.title)}</option>`).join('')}</select></label></div>
     <div class="tabs" id="tabs">${Object.entries(KIND).map(([k, v]) => `<button type="button" data-k="${k}" class="${k === kind ? 'on' : ''}">${v}</button>`).join('')}</div>
     <div id="pane"></div><div class="err-msg" id="er"></div></div>`, foot: `<button class="btn pri" id="ok">${ic('upload')} Đưa lên lớp</button>` });
   const E = s => m.el.querySelector(s);

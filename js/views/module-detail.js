@@ -1,4 +1,4 @@
-// GV · Dữ liệu làm việc của học sinh trong một mô-đun: ai đã làm, làm gì, học bao lâu, sai ở đâu
+// GV · Dữ liệu làm việc của học sinh trong một module: ai đã làm, làm gì, học bao lâu, sai ở đâu
 import * as D from '../core/data.js';
 import { esc, pct, dtime, dd, rel, modal, initials, saveFile } from '../core/util.js';
 import { ic } from '../core/icons.js';
@@ -64,7 +64,7 @@ function sessionText(s) {
   if (s.ctrl) parts.push(`${s.ctrl} lần điều khiển mô hình`);
   if (s.tasks) parts.push(`${s.tasks} nhiệm vụ`);
   if (s.q.length) parts.push(`${s.q.length} câu luyện tập (${s.ok} đúng)`);
-  if (!parts.length) parts.push('mở mô-đun');
+  if (!parts.length) parts.push('mở module');
   return parts.join(' · ');
 }
 
@@ -80,7 +80,7 @@ function detailHTML(c, s, r, Q) {
       ${w.reviews ? `<span class="pill p-good plain">Xem lại mô hình ${w.reviews} lần sau khi sai</span>` : ''}
       <span class="sp"></span><button class="btn sm" data-profile="${s.id}">${ic('user')} Hồ sơ học sinh</button>
     </div>
-    ${!w.all.length ? `<p class="muted">Học sinh chưa mở mô-đun này.</p>` : `<div class="g2 grid" style="gap:16px">
+    ${!w.all.length ? `<p class="muted">Học sinh chưa mở module này.</p>` : `<div class="g2 grid" style="gap:16px">
       <div><h4 class="md-h">Nhật kí phiên học</h4><ol class="md-tl">${w.sessions.slice().reverse().map(se => `<li><b>${dtime(se.start)}</b> <span class="muted">· ${fmtDur(se.ms)}${se.review ? ' · ôn lại' : ''}${se.complete ? ' · <b style="color:var(--good)">hoàn thành nhiệm vụ</b>' : ''}</span><div>${sessionText(se)}</div></li>`).join('')}</ol></div>
       <div><h4 class="md-h">Lỗi sai mắc phải ${w.wrong.length ? `<span class="muted">(${w.wrong.length} lần trả lời sai)</span>` : ''}</h4>
         ${errList.length ? `<div class="stack" style="gap:6px;margin-bottom:10px">${errList.map(([e, n]) => `<div class="md-err"><span class="mono">${e}</span><span>${esc(ERR[e]?.[0] || 'Lỗi khác')}</span><b class="num">${n} lần</b></div>`).join('')}</div>` : w.at.length ? '<p class="muted">Không có lỗi sai.</p>' : '<p class="muted">Chưa làm câu luyện tập.</p>'}
@@ -111,9 +111,9 @@ export function moduleDetail(c, code, { filter = 'all' } = {}) {
   const body = `<div class="stack" style="gap:16px">
     <div class="row" style="gap:8px"><span class="mono muted">${code}</span><span class="pill ${md.state === 'open' ? 'p-open' : md.state === 'review' ? 'p-review' : 'p-lock'}">${{ open: 'Đang mở', review: 'Ôn tập', locked: 'Đang khoá' }[md.state]}</span>${md.due ? `<span class="pill ${md.due < now ? 'p-bad' : 'p-info'} plain">${ic('clock')} Hạn ${dtime(md.due)}</span>` : ''}${md.openedAt ? `<span class="muted" style="font-size:12.5px">Mở từ ${dd(md.openedAt)}</span>` : ''}</div>
     <div class="kpis" style="margin:0">
-      <div class="kpi"><span class="k">Hoàn thành</span><span class="v num">${cnt.done}<small>/${S.length}</small></span><span class="d">đạt ≥ 80% mô-đun</span></div>
+      <div class="kpi"><span class="k">Hoàn thành</span><span class="v num">${cnt.done}<small>/${S.length}</small></span><span class="d">đạt ≥ 80% module</span></div>
       <div class="kpi"><span class="k">Đang học</span><span class="v num">${cnt.doing}</span><span class="d">${rows.filter(r => r.late && r.st === 'doing').length} em quá hạn</span></div>
-      <div class="kpi"><span class="k">Chưa bắt đầu</span><span class="v num">${cnt.none}</span><span class="d">chưa mở mô-đun</span></div>
+      <div class="kpi"><span class="k">Chưa bắt đầu</span><span class="v num">${cnt.none}</span><span class="d">chưa mở module</span></div>
       <div class="kpi"><span class="k">Thời gian học TB</span><span class="v num" style="font-size:24px">${fmtDur(avgTime)}</span><span class="d">mỗi em đã bắt đầu</span></div>
       <div class="kpi"><span class="k">Trả lời đúng</span><span class="v num">${pct(acc)}</span><span class="d">${allAt.length} lượt luyện tập</span></div>
     </div>

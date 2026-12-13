@@ -19,7 +19,7 @@ export default {
   note: 'Đề tài mẫu: “Sự phát triển điện gió và điện mặt trời trên thế giới”. Em có thể chọn đề tài khác (ngành công nghiệp ở địa phương, một khu công nghiệp…) theo cùng các bước.',
   view: { pos: [0, 10, 18], target: [0, 1.5, 0] },
   steps: [
-    { title: 'Nhiệm vụ', html: '<p>Viết báo cáo ngắn tìm hiểu <b>một vấn đề về công nghiệp</b> (ví dụ: một ngành công nghiệp của thế giới, của Việt Nam hoặc ở địa phương em).</p><p>Đề tài mẫu trong mô-đun: <b>Sự phát triển điện gió và điện mặt trời trên thế giới</b>.</p><div class="tip">Năm tấm bảng phía sau là 5 bước viết báo cáo. Bấm vào từng tấm để đọc hướng dẫn.</div>',
+    { title: 'Nhiệm vụ', html: '<p>Viết báo cáo ngắn tìm hiểu <b>một vấn đề về công nghiệp</b> (ví dụ: một ngành công nghiệp của thế giới, của Việt Nam hoặc ở địa phương em).</p><p>Đề tài mẫu trong module: <b>Sự phát triển điện gió và điện mặt trời trên thế giới</b>.</p><div class="tip">Năm tấm bảng phía sau là 5 bước viết báo cáo. Bấm vào từng tấm để đọc hướng dẫn.</div>',
       enter: a => a.fly([0, 10, 18], [0, 1.5, 0]) },
     { title: 'Đề cương và tư liệu', html: '<p>Đề cương mẫu gồm: Mở đầu – Nội dung (vai trò, tình hình phát triển, phân bố, nguyên nhân) – Kết luận – Tài liệu tham khảo.</p><p>Tư liệu: báo cáo thường niên của tổ chức Ember về điện năng toàn cầu; số liệu của Cơ quan Năng lượng Quốc tế (IEA).</p><div class="tip">Bật “Xem đề cương mẫu” ở mục điều khiển.</div>',
       enter: a => a.fly([0, 6, 9], [0, 3, -6]) },

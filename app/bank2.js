@@ -1,6 +1,6 @@
 // Ngân hàng câu hỏi mở rộng theo cấu trúc đề của Công văn 7991/BGDĐT-GDTrH (17/12/2024):
 // Phần I nhiều lựa chọn (mc) · Phần II đúng/sai (ds) · Phần III trả lời ngắn (tln) · Tự luận (tlu)
-// Mức độ: B = Biết, H = Hiểu, V = Vận dụng. Mỗi câu gắn mã mục tiêu (o) và mô-đun 3D (m).
+// Mức độ: B = Biết, H = Hiểu, V = Vận dụng. Mỗi câu gắn mã mục tiêu (o) và module 3D (m).
 import { BANK } from './bank.js';
 
 export const LEVEL_NAME = { B: 'Biết', H: 'Hiểu', V: 'Vận dụng' };

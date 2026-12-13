@@ -58,7 +58,7 @@ export function remedies(c, sid) {
   return out;
 }
 
-// ---------- tiến trình mô-đun ----------
+// ---------- tiến trình module ----------
 export function moduleProgress(c, sid, code) {
   const ev = c.events.filter(e => e.s === sid && e.m === code); const at = c.attempts.filter(a => a.s === sid && a.m === code);
   const steps = new Set(ev.filter(e => e.type === 'step').map(e => e.payload?.step)).size;
@@ -109,7 +109,7 @@ export function draftComment(c, sid, view) {
   // ưu điểm
   const pos = [];
   if (sum.days14 >= 6) pos.push('học tập đều đặn, chủ động');
-  if (P.pctAvail >= .8) pos.push('hoàn thành tốt các mô-đun được giao');
+  if (P.pctAvail >= .8) pos.push('hoàn thành tốt các module được giao');
   if (!sum.flags.some(f => f.id === 'skip') && sum.nEvents > 20) pos.push('tích cực khám phá học liệu 3D');
   if (trend >= 1) pos.push('có tiến bộ rõ về điểm kiểm tra');
   if (goodMods.length) pos.push('nắm vững kiến thức về ' + goodMods.join(', '));
@@ -119,7 +119,7 @@ export function draftComment(c, sid, view) {
   const errTop = Object.entries(sum.errs).sort((a, b) => b[1] - a[1])[0];
   if (errTop && errTop[1] >= 3) neg.push('còn nhầm lẫn: ' + (ERR[errTop[0]]?.[0] || '').toLowerCase());
   sum.flags.filter(f => ['cram', 'guess', 'retry', 'irregular'].includes(f.id)).slice(0, 1).forEach(f => neg.push(f.title.toLowerCase()));
-  if (P.avail.some(m => m.st.state === 'open' && !m.pr.started)) neg.push('chưa bắt đầu mô-đun đang mở');
+  if (P.avail.some(m => m.st.state === 'open' && !m.pr.started)) neg.push('chưa bắt đầu module đang mở');
   if (neg.length) parts.push('Cần khắc phục: ' + neg.join('; ') + '.');
   // đề nghị
   const f = sum.flags[0]; if (f) parts.push('Đề nghị: ' + STRATEGIES[f.strategy].name.toLowerCase() + ' – ' + STRATEGIES[f.strategy].how.charAt(0).toLowerCase() + STRATEGIES[f.strategy].how.slice(1));

@@ -24,7 +24,7 @@ function summarize(data) {
       c.gvlog.forEach(e => log.push({ ...e, c: c.name }));
       const old = (ts, t, d) => { if (ts && ts < first - 5000) log.push({ ts, t, d, c: c.name, derived: true }); };
       old(c.created, 'class', `tạo lớp ${c.name}`);
-      Object.entries(c.modules || {}).forEach(([k, m]) => old(m.openedAt, 'module', `mở mô-đun ${k}`));
+      Object.entries(c.modules || {}).forEach(([k, m]) => old(m.openedAt, 'module', `mở module ${k}`));
       c.posts.forEach(p => old(p.ts, 'post', `đăng thông báo: ${String(p.text || '').slice(0, 60)}`));
       c.tests.forEach(x => old(x.created || x.date, 'test', `bài kiểm tra “${x.title}”`));
       c.slides.forEach(x => old(x.ts, 'slide', `đưa bài giảng “${x.title}”`));
@@ -76,7 +76,7 @@ function detail(r) {
       <div class="kpi"><span class="k">Câu hỏi ngân hàng</span><span class="v num">${r.questions}</span></div>
       <div class="kpi"><span class="k">Thao tác 7 ngày</span><span class="v num">${r.acts7}</span><span class="d">theo nhật kí hoạt động</span></div>
     </div>
-    <div><h3 class="md-h">Lớp phụ trách</h3>${r.C.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Lớp</th><th class="r">HS</th><th class="r">Học 7 ngày</th><th>Mô-đun đã mở</th><th class="r">Kiểm tra</th><th class="r">Câu hỏi</th><th class="r">Bài giảng</th><th class="r">Thông báo</th><th class="r">Nhận xét</th><th>Tạo lớp</th></tr></thead><tbody>${classRows}</tbody></table></div>` : '<p class="muted">Giáo viên chưa tạo lớp nào.</p>'}</div>
+    <div><h3 class="md-h">Lớp phụ trách</h3>${r.C.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Lớp</th><th class="r">HS</th><th class="r">Học 7 ngày</th><th>Module đã mở</th><th class="r">Kiểm tra</th><th class="r">Câu hỏi</th><th class="r">Bài giảng</th><th class="r">Thông báo</th><th class="r">Nhận xét</th><th>Tạo lớp</th></tr></thead><tbody>${classRows}</tbody></table></div>` : '<p class="muted">Giáo viên chưa tạo lớp nào.</p>'}</div>
     <div class="grid g2" style="gap:14px">
       <div class="card"><h3 class="md-h">Nhật kí hoạt động</h3>
         ${types.length ? `<div class="seg" id="agF" style="margin-bottom:10px;flex-wrap:wrap"><button type="button" class="on" data-f="">Tất cả</button>${types.map(k => `<button type="button" data-f="${k}">${TYPES[k] || k}</button>`).join('')}</div>` : ''}
@@ -116,17 +116,17 @@ export default {
         </div>
         <div class="row" style="gap:10px;margin-bottom:12px"><input class="inp sm" id="agS" placeholder="Tìm tên, email…" style="max-width:260px"><span class="sp"></span>
           <span class="muted" style="font-size:12.5px">Cập nhật ${rel(cache.at, now)}</span><button class="btn sm" data-reload>${ic('repeat')} Tải lại</button><button class="btn sm" data-csv>${ic('download')} Tải bảng (CSV)</button></div>
-        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Giáo viên</th><th>Trạng thái</th><th>Truy cập gần nhất</th><th class="r">Lớp</th><th class="r">HS</th><th class="r">HS học 7 ngày</th><th class="r">Mô-đun mở</th><th class="r">Kiểm tra</th><th class="r">Câu hỏi</th><th class="r">Bài giảng</th><th class="r">Thông báo</th><th class="r">Thao tác 7 ngày</th></tr></thead>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Giáo viên</th><th>Trạng thái</th><th>Truy cập gần nhất</th><th class="r">Lớp</th><th class="r">HS</th><th class="r">HS học 7 ngày</th><th class="r">Module mở</th><th class="r">Kiểm tra</th><th class="r">Câu hỏi</th><th class="r">Bài giảng</th><th class="r">Thông báo</th><th class="r">Thao tác 7 ngày</th></tr></thead>
         <tbody id="agT">${R.map((r, i) => { const [sl, sc] = st(r.t); return `<tr class="click" data-i="${i}" data-q="${esc((r.t.name + ' ' + r.t.email).toLowerCase())}">
           <td><div class="row" style="gap:8px;flex-wrap:nowrap"><span class="av gv sm">${esc(initials(r.t.name))}</span><div><b style="white-space:nowrap">${esc(r.t.name)}</b><div class="muted" style="font-size:12px">${esc(r.t.email)}</div></div></div></td>
           <td><span class="pill ${sc}">${sl}</span></td><td class="muted" style="white-space:nowrap">${r.lastAct ? rel(r.lastAct, now) : '–'}</td>
           <td class="r">${r.C.length}</td><td class="r">${r.students}</td><td class="r">${r.active7}</td><td class="r">${r.modOpen}</td><td class="r">${r.tests}</td><td class="r">${r.questions}</td><td class="r">${r.slides}</td><td class="r">${r.posts}</td><td class="r">${r.acts7 || '–'}</td></tr>`; }).join('')}</tbody></table></div>
-        <p class="muted" style="font-size:12.5px;margin-top:10px">Bấm vào một giáo viên để xem đầy đủ: lớp, mô-đun đã mở, bài kiểm tra, thông báo, bài giảng và nhật kí hoạt động. Nhật kí thao tác được ghi từ ngày cập nhật tính năng này; hoạt động trước đó được suy ra từ dữ liệu sẵn có (ghi “mốc từ dữ liệu”).</p>`;
+        <p class="muted" style="font-size:12.5px;margin-top:10px">Bấm vào một giáo viên để xem đầy đủ: lớp, module đã mở, bài kiểm tra, thông báo, bài giảng và nhật kí hoạt động. Nhật kí thao tác được ghi từ ngày cập nhật tính năng này; hoạt động trước đó được suy ra từ dữ liệu sẵn có (ghi “mốc từ dữ liệu”).</p>`;
       el.querySelector('#agS').oninput = e => { const q = e.target.value.trim().toLowerCase(); el.querySelectorAll('#agT tr').forEach(tr => (tr.hidden = !!q && !tr.dataset.q.includes(q))); };
       el.querySelectorAll('#agT tr').forEach(tr => (tr.onclick = () => detail(R[+tr.dataset.i])));
       el.querySelector('[data-reload]').onclick = load;
       el.querySelector('[data-csv]').onclick = () => {
-        const head = ['Họ tên', 'Email', 'Trạng thái', 'Ngày đăng kí', 'Truy cập gần nhất', 'Số lần truy cập', 'Số lớp', 'Tên lớp', 'Học sinh', 'HS học 7 ngày', 'Mô-đun đã mở', 'Bài kiểm tra', 'Bài đã nộp', 'Câu hỏi', 'Bài giảng', 'Thông báo', 'Nhận xét', 'Thao tác 7 ngày'];
+        const head = ['Họ tên', 'Email', 'Trạng thái', 'Ngày đăng kí', 'Truy cập gần nhất', 'Số lần truy cập', 'Số lớp', 'Tên lớp', 'Học sinh', 'HS học 7 ngày', 'Module đã mở', 'Bài kiểm tra', 'Bài đã nộp', 'Câu hỏi', 'Bài giảng', 'Thông báo', 'Nhận xét', 'Thao tác 7 ngày'];
         const lines = R.map(r => [r.t.name, r.t.email, st(r.t)[0], r.t.created ? dtime(r.t.created) : '', r.lastAct ? dtime(r.lastAct) : '', r.t.visits || '', r.C.length, r.C.map(c => c.name).join('; '), r.students, r.active7, r.modOpen, r.tests, r.subs, r.questions, r.slides, r.posts, r.notes, r.acts7]);
         saveFile('giao-vien-hoat-dong.csv', '﻿' + [head, ...lines].map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n'), 'text/csv;charset=utf-8');
       };

@@ -18,7 +18,7 @@ export default {
   async render(el, ctx, params) {
     const c = D.cls();
     if (!c) { el.innerHTML = `<div class="empty">${ic('users')}<b>Chưa chọn lớp</b><span>Chọn lớp (hoặc lớp đội tuyển HSG) ở góc trái để theo dõi.</span></div>`; return; }
-    const g = [10, 11].includes(+params.g) ? +params.g : [10, 11].includes(c.grade) ? c.grade : 10;
+    const g = [9, 10, 11].includes(+params.g) ? +params.g : [9, 10, 11].includes(c.grade) ? c.grade : 10;
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tổng hợp dữ liệu ôn thi…</b></div>`;
     const [data, hl] = await Promise.all([loadHsg(g), loadHl()]);
     if (!data) { el.innerHTML = `<div class="empty">${ic('alert')}<b>Chưa có dữ liệu ôn thi khối ${g}</b></div>`; return; }
@@ -51,7 +51,7 @@ export default {
       const untouched = data.units.filter(u => !A.some(p => p.units.has(u.id)));
       el.innerHTML = `<div class="lead"><p>Theo dõi việc ôn thi của đội tuyển trong lớp <b>${esc(c.name)}</b>: em nào đã mở bài nào, làm câu nào, tự đánh giá ra sao, đã luyện bài biểu đồ nào. Bấm tên học sinh để xem chi tiết từng câu và bài làm; bấm ô trong bảng nhiệt để mở bài đó.</p></div>
       <div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <div class="seg" id="gsel">${[10, 11].map(x => `<button class="${x === g ? 'on' : ''}" data-g="${x}">Đội tuyển khối ${x}</button>`).join('')}</div>
+        <div class="seg" id="gsel">${[9, 10, 11].map(x => `<button class="${x === g ? 'on' : ''}" data-g="${x}">Đội tuyển khối ${x}</button>`).join('')}</div>
         <label class="row" style="gap:6px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="onlyAct" ${onlyAct ? 'checked' : ''}> Chỉ hiện học sinh có ôn HSG</label></div></div>
       <div class="kpis">
         <div class="kpi"><span class="k">Học sinh đang ôn</span><span class="v num">${A.length}<small>/${S.length}</small></span><span class="d">${act7} em hoạt động trong 7 ngày</span></div>

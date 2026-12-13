@@ -286,7 +286,7 @@ function flush() {
 }
 const cref = () => F.doc(fs, 'classes', C.id); const sub = (n, id) => F.doc(fs, 'classes', C.id, n, id);
 export const act = {
-  setModule: (code, patch) => { const m = { ...(C.modules[code] || { state: 'locked' }), ...patch }; if (patch.state === 'open' && C.modules[code]?.state !== 'open') m.openedAt = Date.now(); C.modules[code] = m; F.updateDoc(cref(), new F.FieldPath('modules', code), clean(m)).catch(fail('mô-đun')); },
+  setModule: (code, patch) => { const m = { ...(C.modules[code] || { state: 'locked' }), ...patch }; if (patch.state === 'open' && C.modules[code]?.state !== 'open') m.openedAt = Date.now(); C.modules[code] = m; F.updateDoc(cref(), new F.FieldPath('modules', code), clean(m)).catch(fail('module')); },
   logEvent: e => { if (C.teacher === uidCur) return; const ev = { s: uidCur, ts: Date.now(), ...e }; evBuf.push(ev); pendingEv.push(ev); C.events.push(ev); clearTimeout(evT); evT = setTimeout(flush, 5000); },
   addAttempt: a => { if (C.teacher === uidCur) return; F.setDoc(F.doc(fs, 'classes', C.id, 'logs', uidCur + '_' + ym()), { uid: uidCur, attempts: F.arrayUnion(clean({ s: uidCur, ts: Date.now(), ...a })) }, { merge: true }).catch(fail('câu trả lời')); },
   saveTest: t => {

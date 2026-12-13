@@ -50,7 +50,7 @@ export default {
   },
 };
 
-const HEAD = ['Dạng (mc/ds/tln/tlu)', 'Mô-đun', 'Mã mục tiêu', 'Mức (B/H/V)', 'Câu hỏi / dẫn', 'A / ý a / ý chấm 1', 'B / ý b / ý chấm 2', 'C / ý c / ý chấm 3', 'D / ý d / ý chấm 4', 'Đáp án', 'Giải thích'];
+const HEAD = ['Dạng (mc/ds/tln/tlu)', 'Module', 'Mã mục tiêu', 'Mức (B/H/V)', 'Câu hỏi / dẫn', 'A / ý a / ý chấm 1', 'B / ý b / ý chấm 2', 'C / ý c / ý chấm 3', 'D / ý d / ý chấm 4', 'Đáp án', 'Giải thích'];
 
 function fromRow(r) {
   const [t, m, o, lv, q, A, B, C, Dd, k, x] = r.map(v => String(v ?? '').trim());
@@ -76,7 +76,7 @@ function editor() {
   let t = 'mc';
   const m = modal({ title: 'Thêm câu hỏi', wide: true, body: `<div class="stack" style="gap:12px">
     <div class="row"><label class="field" style="flex:1;min-width:150px"><span>Dạng câu</span><select class="inp" id="t">${Object.entries(TYPE_NAME).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
-      <label class="field" style="flex:2;min-width:200px"><span>Mô-đun</span><select class="inp" id="m">${modsOf(D.cls()?.grade).map(x => `<option value="${x.code}">${x.bai} – ${esc(x.title)}</option>`).join('')}</select></label>
+      <label class="field" style="flex:2;min-width:200px"><span>Module</span><select class="inp" id="m">${modsOf(D.cls()?.grade).map(x => `<option value="${x.code}">${x.bai} – ${esc(x.title)}</option>`).join('')}</select></label>
       <label class="field" style="flex:1;min-width:120px"><span>Mức độ</span><select class="inp" id="lv"><option value="B">Biết</option><option value="H">Hiểu</option><option value="V">Vận dụng</option></select></label></div>
     <label class="field"><span>Mã mục tiêu</span><select class="inp mono" id="o"></select></label>
     <label class="field"><span>Câu hỏi / phần dẫn</span><textarea class="inp" id="q" rows="3"></textarea></label>

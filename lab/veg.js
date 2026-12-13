@@ -1,4 +1,4 @@
-// Thảm thực vật dựng bằng InstancedMesh (dùng chung cho mô-đun 15 và 18)
+// Thảm thực vật dựng bằng InstancedMesh (dùng chung cho module 15 và 18)
 import * as THREE from 'three';
 
 const M = c => new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true });

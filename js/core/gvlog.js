@@ -5,7 +5,7 @@ const ST = { open: 'mở', locked: 'khoá', review: 'chuyển sang ôn tập', d
 
 // thao tác nào được ghi lại và mô tả thế nào
 const RULES = {
-  setModule: (code, p) => p?.state ? { t: 'module', d: `${ST[p.state] || p.state} mô-đun ${code}` } : p && 'due' in p ? { t: 'module', d: `đặt hạn mô-đun ${code}` } : null,
+  setModule: (code, p) => p?.state ? { t: 'module', d: `${ST[p.state] || p.state} module ${code}` } : p && 'due' in p ? { t: 'module', d: `đặt hạn module ${code}` } : null,
   saveTest: t => ({ t: 'test', d: `${cut(t.title, 50)} (${t.kind === 'paper' ? 'bài giấy' : 'trực tuyến'}${t.status ? ', ' + (ST[t.status] || t.status) : ''})` }),
   deleteTest: () => ({ t: 'test', d: 'xoá một bài kiểm tra' }),
   addSlide: s => ({ t: 'slide', d: `đưa bài giảng “${cut(s.title, 50)}”` }),
@@ -19,7 +19,7 @@ const RULES = {
   newCode: () => ({ t: 'class', d: 'đổi mã lớp' }),
   renameClass: n => ({ t: 'class', d: `đổi tên lớp thành “${cut(n, 30)}”` }),
 };
-export const TYPES = { module: 'Mô-đun', test: 'Kiểm tra', slide: 'Bài giảng', post: 'Bảng tin', note: 'Nhận xét', question: 'Ngân hàng câu hỏi', member: 'Học sinh', class: 'Lớp học' };
+export const TYPES = { module: 'Module', test: 'Kiểm tra', slide: 'Bài giảng', post: 'Bảng tin', note: 'Nhận xét', question: 'Ngân hàng câu hỏi', member: 'Học sinh', class: 'Lớp học' };
 
 // bọc các hàm act: chạy như cũ, sau đó ghi nhật kí (chỉ khi người thao tác là GV của lớp – do hàm push tự kiểm tra)
 export function wrapActs(act, push) {

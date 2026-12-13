@@ -34,7 +34,7 @@
     <div id="loading">Đang dựng mô hình 3D…</div>
   </main>
   <aside id="panel">
-    <div class="head"><div style="font-size:12px;color:var(--muted)">Mục tiêu học tập gắn với mô-đun</div><div class="objs" id="objs"></div></div>
+    <div class="head"><div style="font-size:12px;color:var(--muted)">Mục tiêu học tập gắn với module</div><div class="objs" id="objs"></div></div>
     <nav class="tabs">
       <button class="tab on" data-t="explore" type="button">Khám phá</button>
       <button class="tab" data-t="tasks" type="button">Nhiệm vụ</button>
@@ -54,7 +54,7 @@
     await runLab(mod.default);
   } catch (e) {
     console.error(e);
-    document.getElementById('loading').innerHTML = 'Không mở được mô-đun ' + id + '.<br><small>' + (e && e.message ? e.message : e) + '</small>';
+    document.getElementById('loading').innerHTML = 'Không mở được module ' + id + '.<br><small>' + (e && e.message ? e.message : e) + '</small>';
   }
 </script>
 </body>

@@ -1,4 +1,4 @@
-// GV · Mô-đun & lịch mở (thời gian thực)
+// GV · Module & lịch mở (thời gian thực)
 import * as D from '../core/data.js';
 import { esc, dd, toast, modal, DAY } from '../core/util.js';
 import { ic } from '../core/icons.js';
@@ -10,14 +10,14 @@ import { moduleDetail } from './module-detail.js?v=1';
 const toLocal = ts => { const d = new Date(ts - new Date().getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 16); };
 
 export default {
-  title: 'Mô-đun & lịch mở',
+  title: 'Module & lịch mở',
   onData: why => ['module', 'storage'].includes(why.type) || (why.type === 'attempt'),
   render(el, ctx) {
     const c = D.cls(); const S = D.students(c); const now = Date.now(); const MODULES = modsOf(c.grade);
     const live = code => new Set([...c.events, ...c.attempts].filter(x => x.m === code && now - x.ts < 10 * 6e4).map(x => x.s)).size;
     const chaps = [...new Set(MODULES.map(m => m.chap))];
     const counts = { open: 0, review: 0, locked: 0 }; MODULES.forEach(m => counts[c.modules[m.code]?.state || 'locked']++);
-    el.innerHTML = `<div class="lead"><p>Bấm <b>Mở</b> khi bắt đầu bài trên lớp – học sinh thấy ngay trên máy của mình. <b>Ôn tập</b> giữ mô-đun mở để xem lại nhưng không tính hạn. Hạn hoàn thành dùng để nhắc việc và phân tích thói quen học dồn.</p>
+    el.innerHTML = `<div class="lead"><p>Bấm <b>Mở</b> khi bắt đầu bài trên lớp – học sinh thấy ngay trên máy của mình. <b>Ôn tập</b> giữ module mở để xem lại nhưng không tính hạn. Hạn hoàn thành dùng để nhắc việc và phân tích thói quen học dồn.</p>
       <div class="row"><span class="pill p-open">${counts.open} đang mở</span><span class="pill p-review">${counts.review} ôn tập</span><span class="pill p-lock">${counts.locked} khoá</span></div></div>
       ${chaps.map(ch => `<div class="chap-h"><h2>${esc(ch.split(' – ')[1] || ch)}</h2><span>${esc(ch.split(' – ')[0])}</span></div>
       <div class="card pad0"><div class="list">${MODULES.filter(m => m.chap === ch).map(m => { const md = c.modules[m.code] || { state: 'locked' }; const ps = S.map(s => progress(c, s.id).mods.find(x => x.code === m.code).pr); const fin = ps.filter(p => p.done).length; const lv = live(m.code);

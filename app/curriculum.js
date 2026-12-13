@@ -1,13 +1,24 @@
 import { OBJ11 } from './bank11.js';
 // Khung chương trình Địa lí 11 và 12 – SGK Kết nối tri thức với cuộc sống (NXB Giáo dục Việt Nam)
-// Mỗi bài là một mô-đun. Học liệu: 'deck' = bài giảng slide trên web, 'lab' = mô hình 3D; chưa có thì để trống.
+// Mỗi bài là một module. Học liệu: 'deck' = bài giảng slide trên web, 'lab' = mô hình 3D; chưa có thì để trống.
 // tt17: ghi chú điều chỉnh theo Thông tư 17/2025/TT-BGDĐT (sửa đổi CT GDPT 2018) – cần đối chiếu văn bản gốc.
 
 export const GRADES = {
+  9: { name: 'Lớp 9', sub: 'Địa lí Việt Nam' },
   10: { name: 'Lớp 10', sub: 'Địa lí đại cương' },
   11: { name: 'Lớp 11', sub: 'Địa lí kinh tế – xã hội thế giới' },
   12: { name: 'Lớp 12', sub: 'Địa lí Việt Nam' },
 };
+
+// Lớp 9 – phân môn Địa lí, SGK Lịch sử và Địa lí 9 (Kết nối tri thức). Hiện mới có tên bài, nội dung module cập nhật sau.
+const C9 = ['Địa lí dân cư Việt Nam', 'Địa lí các ngành kinh tế', 'Sự phân hoá lãnh thổ', 'Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển, đảo'];
+const L9 = [
+  [1, 'Dân tộc và dân số', C9[0]], [2, 'Phân bố dân cư và các loại hình quần cư', C9[0]], [3, 'Lao động và việc làm', C9[0]], [4, 'Thực hành', C9[0]],
+  [5, 'Nông nghiệp', C9[1]], [6, 'Lâm nghiệp và thuỷ sản', C9[1]], [7, 'Thực hành', C9[1]], [8, 'Công nghiệp', C9[1]], [9, 'Thực hành', C9[1]], [10, 'Dịch vụ', C9[1]], [11, 'Thực hành', C9[1]],
+  [12, 'Vùng Trung du và miền núi phía Bắc', C9[2]], [13, 'Vùng Đồng bằng sông Hồng', C9[2]], [14, 'Vùng Bắc Trung Bộ', C9[2]], [15, 'Thực hành', C9[2]],
+  [16, 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên', C9[2]], [17, 'Vùng Đông Nam Bộ', C9[2]], [18, 'Thực hành', C9[2]], [19, 'Vùng Đồng bằng sông Cửu Long', C9[2]], [20, 'Thực hành', C9[2]],
+  [21, 'Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển, đảo', C9[3]],
+];
 
 const P11A = 'Phần một – Một số vấn đề về kinh tế – xã hội thế giới';
 const R = r => 'Phần hai – ' + r;
@@ -87,9 +98,10 @@ const L12 = [
 
 // Bài 1 – 18 lớp 11: bài giảng web + liên kết học liệu (sinh bởi gen11.py)
 const X11 = {"1": {"deck": "11-01", "links": {"ex": ["e01", "e02"], "atlas": "inc", "hsg": "11-01"}}, "2": {"deck": "11-02", "links": {"ex": ["e03"], "hsg": "11-01"}}, "3": {"deck": "11-03", "links": {"ex": ["e03"]}}, "4": {"deck": "11-04", "links": {"hsg": "11-01"}}, "5": {"deck": "11-05"}, "6": {"deck": "11-06", "links": {"ex": ["e04", "e05"], "atlas": "mlt", "hsg": "11-02"}}, "7": {"deck": "11-07", "links": {"ex": ["e06", "e07"], "atlas": "mlt", "hsg": "11-02"}}, "8": {"deck": "11-08", "links": {"ex": ["e08", "e09"], "atlas": "mlt", "hsg": "11-02"}}, "9": {"links": {"ex": ["e10", "e11"], "atlas": "eu", "hsg": "11-03"}}, "10": {"deck": "11-10", "links": {"ex": ["e12"], "atlas": "eu", "hsg": "11-03"}}, "11": {"links": {"ex": ["e13", "e14"], "atlas": "dna", "hsg": "11-04"}}, "12": {"deck": "11-12", "links": {"ex": ["e15", "e16", "e17"], "atlas": "dna", "sim": true, "hsg": "11-04"}}, "13": {"deck": "11-13", "links": {"atlas": "dna", "sim": true, "hsg": "11-04"}}, "14": {"deck": "11-14", "links": {"ex": ["e18", "e19"], "atlas": "dna", "hsg": "11-04"}}, "15": {"deck": "11-15", "links": {"ex": ["e20"], "atlas": "tna", "story": true, "hsg": "11-05"}}, "16": {"deck": "11-16", "links": {"ex": ["e21"], "atlas": "tna", "story": true, "hsg": "11-05"}}, "17": {"deck": "11-17", "links": {"atlas": "tna", "story": true, "hsg": "11-05"}}, "18": {"deck": "11-18", "links": {"ex": ["e01"], "atlas": "usa", "hsg": "11-06"}}, "19": {"deck": "11-19", "links": {"ex": ["e30"], "atlas": "usa", "hsg": "11-06"}}, "20": {"deck": "11-20", "links": {"hsg": "11-07"}}, "21": {"deck": "11-21", "links": {"ex": ["e22"], "hsg": "11-07"}}, "22": {"deck": "11-22", "links": {"ex": ["e23"], "hsg": "11-07"}}, "23": {"deck": "11-23", "links": {"hsg": "11-08"}}, "24": {"deck": "11-24", "links": {"ex": ["e24"], "hsg": "11-08"}}, "25": {"deck": "11-25", "links": {"hsg": "11-08"}}, "26": {"deck": "11-26", "links": {"ex": ["e29"], "hsg": "11-09"}}, "27": {"deck": "11-27", "links": {"ex": ["e25", "e26"], "hsg": "11-09"}}, "28": {"deck": "11-28", "links": {"hsg": "11-09"}}, "29": {"deck": "11-29", "links": {"ex": ["e27"], "hsg": "11-10"}}, "30": {"deck": "11-30", "links": {"ex": ["e28"], "hsg": "11-11"}}, "31": {"deck": "11-31", "links": {"ex": ["e31"], "hsg": "11-11"}}};
-// bài giảng PowerPoint của GV (trình chiếu ảnh) gắn thêm vào mô-đun lớp 11: [id deck, nhãn]
+// bài giảng PowerPoint của GV (trình chiếu ảnh) gắn thêm vào module lớp 11: [id deck, nhãn]
 const TD11 = {"20": [["11-20-p1", "Phần 1"]], "21": [["11-21-p1", "Phần 1 – Công nghiệp, nông nghiệp"], ["11-21-p2", "Phần 2 – Dịch vụ, vùng kinh tế"]], "23": [["11-23-p1", "Phần 1 – Vị trí, tự nhiên"], ["11-23-p2", "Phần 2 – Dân cư, xã hội"]], "24": [["11-24-p1", "Phần 1 – Tình hình phát triển"], ["11-24-p2", "Phần 2 – Các ngành kinh tế"]], "26": [["11-26-p1", "Phần 1 – Vị trí, tự nhiên"], ["11-26-p2", "Phần 2 – Dân cư, xã hội"]], "27": [["11-27-p1", "Phần 1 – Khái quát, nông nghiệp, công nghiệp"], ["11-27-p2", "Phần 2 – Dịch vụ"]]};
 const build = (g, L) => L.map(([n, title, chap, x = {}]) => ({ code: `DL${g}.B${String(n).padStart(2, '0')}`, grade: g, bai: `Bài ${n}`, title, chap, lab: null, deck: null, ...x, ...(g === 11 ? X11[n] || {} : {}), ...(g === 11 && TD11[n] ? { tdecks: TD11[n] } : {}) }));
+export const MODULES_9 = build(9, L9).map(m => ({ ...m, soon: true }));
 export const MODULES_11 = build(11, L11);
 export const MODULES_12 = build(12, L12);
 
