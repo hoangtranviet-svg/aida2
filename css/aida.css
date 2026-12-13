@@ -987,3 +987,4 @@ details.ot-a[open]>summary{margin-bottom:6px}
 .hsg-ds-b button.me{background:var(--ocean);border-color:var(--ocean);color:#fff}
 .hsg-ds-b button.key{box-shadow:inset 0 0 0 2px var(--good)}
 .hsg-ds-b button[disabled]{cursor:default}
+.hsg-fig-t{font-weight:700;font-size:13.5px;text-align:center;margin:14px 0 6px;color:var(--ink)}

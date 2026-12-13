@@ -71,7 +71,7 @@ export default {
     }
     function qCard(q, k) {
       const r = isDS(q) && !M[q.id]?.ch ? null : M[q.id]; const open = gv ? showAns : !!r; const tp = TYPE[q.type];
-      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${isDS(q) ? '<span class="pill p-open plain">Trắc nghiệm đúng/sai</span>' : q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${isTN(q) ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${isDS(q) ? `Đúng ${dsN(q, r.ch)}/4 ý` : q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${isDS(q) ? q.lead : q.q}</div>${chartOf(q.q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
+      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${isDS(q) ? '<span class="pill p-open plain">Trắc nghiệm đúng/sai</span>' : q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${isTN(q) ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${isDS(q) ? `Đúng ${dsN(q, r.ch)}/4 ý` : q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${isDS(q) ? q.lead : q.q}</div>${chartOf(q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
       let body = '';
       if (isDS(q)) {
         const pick = r?.ch || '';
@@ -251,31 +251,73 @@ table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid #444;padding:
 const mats = x => [...(x.labs || []).map(l => ['lab.html?embed=1#' + l, LABN[l] || 'Mô hình ' + l]), ...(x.decks || []).map(d => ['deck.html?embed=1#' + d, DECKN[d] || 'Bài giảng'])];
 const DECKN = { '11-09': 'Bài 9 – Liên minh châu Âu', '11-11': 'Bài 11 – Đông Nam Á' };
 
-// Vẽ biểu đồ minh hoạ từ bảng số liệu trong câu hỏi (cột ghép; cơ cấu % → cột chồng 100%)
+// Biểu đồ minh hoạ: vẽ ĐÚNG DẠNG biểu đồ của đáp án (dữ liệu gắn sẵn trong q.figs) – không tự đoán dạng
 const PAL = ['#1f6f7d', '#e0782a', '#f2b632', '#5fb0a0', '#8e6bbf', '#c0392b'];
-const num = t => { const v = parseFloat(String(t).replace(/\s/g, '').replace(/\./g, '').replace(',', '.')); return isNaN(v) ? null : v; };
-function chartOf(html) {
-  if (!html.includes('<table')) return '';
-  const box = document.createElement('div'); box.innerHTML = html; const tb = box.querySelector('table'); if (!tb) return '';
-  const rows = [...tb.querySelectorAll('tr')].map(r => [...r.children].map(c => c.textContent.replace(/\s+/g, ' ').trim())).filter(r => r.some(Boolean));
-  if (rows.length < 2) return '';
-  const head = rows[0].slice(1); let series = rows.slice(1).map(r => ({ n: r[0], v: r.slice(1).map(num) })).filter(s => s.v.filter(v => v != null).length >= Math.max(2, head.length - 1));
-  if (!series.length || !head.length || series.length > 6 || head.length > 12) return '';
-  // bảng xoay (năm theo hàng): nếu số cột dữ liệu ít hơn số hàng và tiêu đề hàng là năm → giữ nguyên, vẫn vẽ theo cột
-  const title = (tb.previousElementSibling?.textContent || box.querySelector('strong')?.textContent || '').replace(/\s+/g, ' ').trim();
-  const pctMode = /%|cơ cấu|tỉ trọng/i.test(title) && head.every((_, j) => { const s = series.reduce((a, x) => a + (x.v[j] || 0), 0); return s > 95 && s < 105; });
-  const W = 640, H = 300, L = 54, R = 14, T = 18, B = 46; const pw = W - L - R, ph = H - T - B; const gw = pw / head.length;
-  const max = pctMode ? 100 : (m => { const p = 10 ** Math.floor(Math.log10(m)); const f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; })(Math.max(...series.flatMap(x => x.v.filter(v => v != null))) * 1.08 || 1);
-  const y = v => T + ph - v / max * ph; let g = '';
-  for (let k = 0; k <= 5; k++) { const v = max / 5 * k; g += `<path d="M${L} ${y(v)}H${W - R}" stroke="#e6e1d3"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#7a7464">${(Math.round(v * 10) / 10).toLocaleString('vi-VN')}</text>`; }
-  head.forEach((h, j) => {
-    const x0 = L + gw * j;
-    if (pctMode) { let acc = 0; series.forEach((s, i) => { const v = s.v[j] || 0; g += `<rect x="${x0 + gw * .2}" y="${y(acc + v)}" width="${gw * .6}" height="${y(acc) - y(acc + v)}" fill="${PAL[i]}"><title>${esc(s.n)}: ${String(s.v[j]).replace('.', ',')}</title></rect>`; acc += v; }); }
-    else { const bw = gw * .78 / series.length; series.forEach((s, i) => { const v = s.v[j]; if (v == null) return; g += `<rect x="${x0 + gw * .11 + bw * i}" y="${y(Math.max(0, v))}" width="${bw - 2}" height="${Math.abs(y(0) - y(v))}" rx="2" fill="${PAL[i]}"><title>${esc(s.n)}: ${String(v).replace('.', ',')}</title></rect>`; }); }
-    g += `<text x="${x0 + gw / 2}" y="${H - B + 18}" text-anchor="middle" font-size="11.5" fill="#26323a">${esc(h).slice(0, 18)}</text>`;
-  });
-  const leg = series.map((s, i) => `<span><i style="background:${PAL[i]}"></i>${esc(s.n)}</span>`).join('');
-  return `<details class="hsg-tip hsg-chart"><summary>${ic('chart')} Biểu đồ minh hoạ vẽ từ bảng số liệu${pctMode ? ' (cột chồng 100%)' : ''}</summary><svg viewBox="0 0 ${W} ${H}" class="hsg-fig">${g}<path d="M${L} ${y(0)}H${W - R}" stroke="#9a937f"/></svg><div class="hsg-leg">${leg}</div><div class="muted" style="font-size:12px">Biểu đồ chỉ để em hình dung số liệu – khi đi thi cần tự chọn dạng biểu đồ phù hợp với yêu cầu đề bài.</div></details>`;
+const FIGN = { cot: 'biểu đồ cột ghép', cotchong: 'biểu đồ cột chồng', duong: 'biểu đồ đường', kethop: 'biểu đồ kết hợp cột – đường', mien: 'biểu đồ miền', tron: 'biểu đồ tròn' };
+const decOf = arr => Math.max(1, ...arr.map(v => (String(v).split('.')[1] || '').length));
+const fmt = (v, d = 0) => { const [i, f] = Math.abs(v).toFixed(d).split('.'); return (v < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? ',' + f : ''); };
+const HALO = 'stroke="#fff" stroke-width="3" paint-order="stroke"';
+// dàn nhãn theo trục y để không đè nhau (khoảng cách tối thiểu gap px)
+const spread = (ys, gap = 13) => { const o = ys.map((y, i) => ({ y, i })).sort((a, b) => a.y - b.y); for (let k = 1; k < o.length; k++) if (o[k].y - o[k - 1].y < gap) o[k].y = o[k - 1].y + gap; const r = []; o.forEach(x => (r[x.i] = x.y)); return r; };
+const nice = m => { if (!(m > 0)) return 1; const p = 10 ** Math.floor(Math.log10(m)); const f = m / p; return (f <= 1 ? 1 : f <= 1.2 ? 1.2 : f <= 1.5 ? 1.5 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 3 ? 3 : f <= 4 ? 4 : f <= 5 ? 5 : f <= 6 ? 6 : f <= 8 ? 8 : 10) * p; };
+const T_ = (x, y, t, o = '') => `<text x="${x}" y="${y}" ${o}>${t}</text>`;
+function figSvg(f) {
+  const W = 680, H = 330, L = 62, R = f.type === 'kethop' ? 62 : f.type === 'duong' ? 46 : 18, T = 26, B = 40, pw = W - L - R, ph = H - T - B; let g = '';
+  const yAx = (max, unit, side = 'L') => { let o = ''; for (let k = 0; k <= 5; k++) { const v = max / 5 * k, yy = T + ph - ph * k / 5; o += side === 'L' ? `<path d="M${L} ${yy}H${W - R}" stroke="#ece7da"/>` + T_(L - 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : 1), 'text-anchor="end" font-size="11" fill="#6b6552"') : T_(W - R + 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : (Math.round(v * 10) === v * 10 ? 1 : 2)), 'font-size="11" fill="#6b6552"'); } return o + T_(side === 'L' ? Math.max(L, 40) : Math.min(W - R, W - 40), T - 12, esc(unit), 'font-size="11" font-weight="700" fill="#26323a" text-anchor="middle"'); };
+  const axes = `<path d="M${L} ${T}V${T + ph}H${W - R}" stroke="#7d7768" fill="none"/>` + (f.type === 'kethop' ? `<path d="M${W - R} ${T}V${T + ph}" stroke="#7d7768"/>` : '');
+  if (f.type === 'tron') {
+    const n = f.pies.length, cw = W / n, r = Math.min(cw / 2 - 26, 112), cy = 140, H2 = 300;
+    f.pies.forEach((p, i) => { const cx = cw * i + cw / 2; let a0 = -Math.PI / 2;
+      p.v.forEach((v, j) => { const a1 = a0 + v / 100 * 2 * Math.PI, big = a1 - a0 > Math.PI ? 1 : 0, P = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)], [x0, y0] = P(a0), [x1, y1] = P(a1);
+        g += `<path d="M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 ${big} 1 ${x1} ${y1}Z" fill="${PAL[j]}" stroke="#fff" stroke-width="1.2"><title>${esc(f.parts[j])}: ${fmt(v)}%</title></path>`;
+        const am = (a0 + a1) / 2, inside = v >= 6, ca = Math.cos(am), sa = Math.sin(am);
+        if (inside) g += T_(cx + r * .62 * ca, cy + r * .62 * sa + 4, fmt(v, decOf(p.v)), 'text-anchor="middle" font-size="12" font-weight="700" fill="#fff"');
+        else { const ex = cx + (r + 10) * ca, ey = cy + (r + 10) * sa, side = ca >= 0 ? 1 : -1, lx = ex + side * 10; g += `<path d="M${cx + r * ca} ${cy + r * sa}L${ex} ${ey}H${lx}" stroke="#7d7768" fill="none"/>` + T_(lx + side * 3, ey + 4, fmt(v, decOf(p.v)), `text-anchor="${side > 0 ? 'start' : 'end'}" font-size="10.5" font-weight="700" fill="#26323a"`); } a0 = a1; });
+      g += T_(cx, cy + r + 30, esc(p.n), 'text-anchor="middle" font-size="12.5" font-weight="700" fill="#26323a"'); });
+    return `<svg viewBox="0 0 ${W} ${H2}" class="hsg-fig">${g}</svg>`;
+  }
+  const yr = f.x, prop = ['duong', 'mien', 'kethop'].includes(f.type), pad = f.type === 'mien' ? 0 : f.type === 'kethop' ? 46 : 22;
+  const X = j => prop ? L + pad + (yr[j] - yr[0]) / (yr[yr.length - 1] - yr[0]) * (pw - 2 * pad) : L + pw / yr.length * (j + .5);
+  yr.forEach((t, j) => { const close = j > 0 && X(j) - X(j - 1) < 36; g += T_(X(j), T + ph + 18 + (close ? 13 : 0), t, 'text-anchor="middle" font-size="11.5" fill="#26323a"'); });
+  if (f.type === 'cot' || f.type === 'cotchong') {
+    const st = f.type === 'cotchong', max = nice(Math.max(...yr.map((_, j) => st ? f.s.reduce((a, x) => a + x.v[j], 0) : Math.max(...f.s.map(x => x.v[j])))) * 1.06), y = v => T + ph - v / max * ph, gw = pw / yr.length;
+    g = yAx(max, f.unit) + g;
+    yr.forEach((_, j) => { if (st) { let acc = 0; const bw = gw * .46; f.s.forEach((x, i) => { const v = x.v[j]; const d = decOf(f.s.flatMap(z => z.v)); g += `<rect x="${X(j) - bw / 2}" y="${y(acc + v)}" width="${bw}" height="${y(acc) - y(acc + v)}" fill="${PAL[i]}"><title>${esc(x.n)}: ${fmt(v, d)}</title></rect>` + T_(X(j), y(acc + v / 2) + 4, fmt(v, d), 'text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700"'); acc += v; }); g += T_(X(j), y(acc) - 5, fmt(acc, decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10.5" fill="#26323a" font-weight="700"'); }
+      else { const bw = Math.min(gw * .74 / f.s.length, 46), x0 = X(j) - bw * f.s.length / 2; f.s.forEach((x, i) => { const v = x.v[j]; const d = decOf(f.s.flatMap(z => z.v)); g += `<rect x="${x0 + bw * i + 1}" y="${y(v)}" width="${bw - 2}" height="${y(0) - y(v)}" fill="${PAL[i]}"><title>${esc(x.n)}: ${fmt(v, d)}</title></rect>` + T_(x0 + bw * i + bw / 2, y(v) - 4, fmt(v, d), 'text-anchor="middle" font-size="9.5" fill="#26323a"'); }); } });
+  } else if (f.type === 'duong') {
+    const max = nice(Math.max(...f.s.flatMap(x => x.v)) * 1.08), y = v => T + ph - v / max * ph; g = yAx(max, f.unit) + g;
+    const d = decOf(f.s.flatMap(z => z.v));
+    f.s.forEach((x, i) => { g += `<path d="${x.v.map((v, j) => (j ? 'L' : 'M') + X(j) + ' ' + y(v)).join('')}" fill="none" stroke="${PAL[i]}" stroke-width="2.4"/>`; x.v.forEach((v, j) => { g += `<circle cx="${X(j)}" cy="${y(v)}" r="3.6" fill="${PAL[i]}"><title>${esc(x.n)}: ${fmt(v, d)}</title></circle>`; }); });
+    yr.forEach((_, j) => { const pts = []; f.s.forEach((x, i) => { const v = x.v[j]; const same = pts.find(p => p.v === v); if (same) same.c = '#26323a'; else pts.push({ v, c: PAL[i] }); });
+      pts.sort((a, b) => b.v - a.v); const last = j === yr.length - 1;
+      if (last) { const ys = spread(pts.map(p => y(p.v) + 4)); pts.forEach((p, k) => { g += T_(X(j) + 8, ys[k], fmt(p.v, d), `font-size="10.5" fill="${p.c}" font-weight="700" ${HALO}`); }); return; }
+      const up = pts.length > 1 ? pts.slice(0, -1) : pts, dn = pts.length > 1 ? [pts[pts.length - 1]] : [];
+      const yu = spread(up.map(p => -(y(p.v) - 9))).map(v => -v); up.forEach((p, k) => { g += T_(X(j), yu[k], fmt(p.v, d), `text-anchor="middle" font-size="10.5" fill="${p.c}" font-weight="700" ${HALO}`); });
+      dn.forEach(p => { g += T_(X(j), y(p.v) + 18, fmt(p.v, d), `text-anchor="middle" font-size="10.5" fill="${p.c}" font-weight="700" ${HALO}`); }); });
+  } else if (f.type === 'mien') {
+    const y = v => T + ph - v / 100 * ph; g = yAx(100, f.unit) + g; let base = yr.map(() => 0), lab = '';
+    f.s.forEach((x, i) => { const top = base.map((b, j) => b + x.v[j]);
+      g += `<path d="M${yr.map((_, j) => X(j) + ' ' + y(top[j])).join('L')}L${[...yr.keys()].reverse().map(j => X(j) + ' ' + y(base[j])).join('L')}Z" fill="${PAL[i]}" fill-opacity=".85" stroke="#fff" stroke-width="1"><title>${esc(x.n)}</title></path>`;
+      yr.forEach((_, j) => { const hh = y(base[j]) - y(top[j]); if (hh <= 13) lab += T_(X(j) + (j === 0 ? 16 : j === yr.length - 1 ? -16 : 0), y(top[j]) - 3, fmt(x.v[j], decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10" font-weight="700" fill="#26323a" stroke="#fff" stroke-width="2.5" paint-order="stroke"'); else lab += T_(X(j) + (j === 0 ? 16 : j === yr.length - 1 ? -16 : 0), y((base[j] + top[j]) / 2) + 4, fmt(x.v[j], decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff"'); });
+      base = top; }); g += lab;
+  } else if (f.type === 'kethop') {
+    const mb = nice(Math.max(...f.bar.v) * 1.1), ml = nice(Math.max(...f.line.v) * 1.15), yb = v => T + ph - v / mb * ph, yl = v => T + ph - v / ml * ph, bw = Math.min(30, Math.min(...yr.slice(1).map((_, j) => X(j + 1) - X(j))) * .8);
+    g = yAx(mb, f.bar.unit) + yAx(ml, f.line.unit, 'R') + g;
+    f.bar.v.forEach((v, j) => { const d = decOf(f.bar.v); g += `<rect x="${X(j) - bw / 2}" y="${yb(v)}" width="${bw}" height="${yb(0) - yb(v)}" fill="${PAL[0]}"><title>${esc(f.bar.n)}: ${fmt(v, d)}</title></rect>` + `<text x="${X(j)}" y="${yb(0) - 6}" transform="rotate(-90 ${X(j)} ${yb(0) - 6})" text-anchor="start" dominant-baseline="middle" font-size="10" fill="#fff" font-weight="700">${fmt(v, d)}</text>`; });
+    g += `<path d="${f.line.v.map((v, j) => (j ? 'L' : 'M') + X(j) + ' ' + yl(v)).join('')}" fill="none" stroke="${PAL[1]}" stroke-width="2.4"/>`;
+    f.line.v.forEach((v, j) => { const d = decOf(f.line.v); g += `<circle cx="${X(j)}" cy="${yl(v)}" r="4" fill="${PAL[1]}" stroke="#fff"><title>${esc(f.line.n)}: ${fmt(v, d)}</title></circle>` + T_(X(j) + bw / 2 + 3, yl(v) - 7, fmt(v, d), `text-anchor="start" font-size="10.5" font-weight="700" fill="${PAL[1]}" ${HALO}`); });
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" class="hsg-fig">${g}${axes}</svg>`;
+}
+function figLeg(f) {
+  if (f.type === 'tron') return f.parts.map((n, i) => `<span><i style="background:${PAL[i]}"></i>${esc(n)}</span>`).join('');
+  if (f.type === 'kethop') return `<span><i style="background:${PAL[0]}"></i>${esc(f.bar.n)} (${esc(f.bar.unit)})</span><span><i style="background:${PAL[1]};height:3px;margin-bottom:4px"></i>${esc(f.line.n)} (${esc(f.line.unit)})</span>`;
+  return f.s.map((x, i) => `<span><i style="background:${PAL[i]}${f.type === 'duong' ? ';height:3px;margin-bottom:4px' : ''}"></i>${esc(x.n)}</span>`).join('');
+}
+function chartOf(q) {
+  if (!q.figs?.length) return '';
+  const kinds = [...new Set(q.figs.map(f => FIGN[f.type]))].join(', ');
+  return `<details class="hsg-tip hsg-chart"><summary>${ic('chart')} Biểu đồ minh hoạ (${kinds})</summary>${q.figs.map(f => `<div class="hsg-fig-t">${esc(f.title)}</div>${figSvg(f)}<div class="hsg-leg">${figLeg(f)}</div>${f.note ? `<div class="muted" style="font-size:12px">${esc(f.note)}</div>` : ''}`).join('')}</details>`;
 }
 const LABN = { '02': 'Phương pháp bản đồ', '03': 'GPS, bản đồ số', '04': 'Hình thành Trái Đất', '05': 'Chuyển động Trái Đất', '06': 'Kiến tạo mảng', '07': 'Nội lực, ngoại lực', '08': 'Động đất, núi lửa',
   '09': 'Khí quyển', '10': 'Đới khí hậu', '11': 'Nước trên lục địa', '12': 'Nước biển', '13': 'Chế độ nước sông Hồng', '14': 'Đất', '15': 'Sinh quyển', '16': 'Phân bố đất, sinh vật', '17': 'Vỏ địa lí', '18': 'Địa đới, phi địa đới',
