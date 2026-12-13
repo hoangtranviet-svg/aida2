@@ -7,11 +7,14 @@ import { ic } from '../core/icons.js';
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 let DATA = null;
 const load = () => (DATA ||= fetch(`hl11/data.json?v=${V}`).then(r => { if (!r.ok) throw new Error('Không tải được học liệu'); return r.json(); }));
+// Bộ bài tập "Biểu đồ K9 + K12 ôn tập" – cùng khuôn với Phòng số liệu (số liệu Việt Nam, SGK Lịch sử và Địa lí 9, Niên giám thống kê)
+let BDD = null;
+const loadBd = () => (BDD ||= fetch(`onthi/bieudo/lab.json?v=${V}`).then(r => { if (!r.ok) throw new Error('Không tải được bài tập biểu đồ'); return r.json(); }));
 const TABS0 = [['lab', 'Phòng số liệu', 'chart'], ['atlas', 'Atlas số', 'globe'], ['sim', 'Mô phỏng ra quyết định', 'target'], ['story', 'Bản đồ kể chuyện', 'map'], ['bd', 'Biểu đồ K9 + K12 ôn tập', 'chart']];
 let TABS = TABS0;
 const TIP = {
   cot: 'Biểu đồ cột dùng để so sánh <b>quy mô, độ lớn</b> giữa các đối tượng hoặc qua một số năm.',
-  cotchong: 'Biểu đồ cột chồng thể hiện <b>cơ cấu</b> khi có <b>nhiều đối tượng</b> (từ 4 trở lên) hoặc vừa quy mô vừa cơ cấu.',
+  cotchong: 'Biểu đồ cột chồng thể hiện <b>tổng và các thành phần</b> cấu thành tổng, hoặc <b>cơ cấu</b> (cột 100%) khi có <b>nhiều đối tượng</b>.',
   duong: 'Biểu đồ đường thể hiện <b>tốc độ tăng trưởng</b>, sự thay đổi liên tục qua <b>nhiều năm</b>.',
   tron: 'Biểu đồ tròn thể hiện <b>cơ cấu</b> ở <b>1 – 3 thời điểm</b>, ít đối tượng.',
   mien: 'Biểu đồ miền thể hiện <b>sự chuyển dịch cơ cấu</b> qua <b>nhiều năm</b> (từ 4 năm trở lên).',
@@ -46,17 +49,20 @@ export default {
     // lớp 9, 12: chỉ có phần Biểu đồ K9 + K12 ôn tập; lớp 10, 11: đủ học liệu Địa lí 11 và phần biểu đồ
     const onlyBd = !gv && !embed && ![10, 11].includes(c?.grade); TABS = onlyBd ? TABS0.filter(t => t[0] === 'bd') : TABS0;
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tải học liệu…</b></div>`;
-    let data, CH; try { [data, CH] = await Promise.all([load(), import('./hl11-chart.js' + (V ? '?v=' + V : ''))]); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
+    let data, bd, CH; try { [data, bd, CH] = await Promise.all([load(), embed ? null : loadBd(), import('./hl11-chart.js' + (V ? '?v=' + V : ''))]); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
     const KEY = 'aida2-hl11-' + u.uid;
     const S = store.get(KEY) || { ex: {}, sim: {}, story: {} }; S.ex ||= {}; S.sim ||= {}; S.story ||= {};
     // đồng bộ điểm từ máy chủ (khi HS đổi máy): chỉ lấy bản ghi mới hơn
     (c?.attempts || []).filter(a => a.kind === 'hl11' && a.s === u.uid && a.st).forEach(a => { const cur = a.ex === 'sim' ? S.sim : a.ex === 'story' ? S.story : S.ex[a.ex]; if (!cur || (cur.ts || 0) < a.ts) { if (a.ex === 'sim') S.sim = { ...a.st, ts: a.ts }; else if (a.ex === 'story') S.story = { ...a.st, ts: a.ts }; else S.ex[a.ex] = { ...a.st, ts: a.ts }; } });
     const save = () => store.set(KEY, S);
     const send = (ex, score, extra = {}) => { const st = ex === 'sim' ? S.sim : ex === 'story' ? S.story : S.ex[ex]; st.ts = Date.now(); save(); if (c && !gv) D.act.addAttempt({ kind: 'hl11', ex, score, st: JSON.parse(JSON.stringify(st)), ...extra }); };
-    const EXI = Object.fromEntries(data.ex.map(e => [e.id, e]));
+    const HEXI = Object.fromEntries(data.ex.map(e => [e.id, e])); // bài tập Địa lí 11 (dùng cho Atlas số)
     let tab = TABS.some(t => t[0] === params.t) ? params.t : onlyBd ? 'bd' : 'lab';
-    const EXL = ONLY ? data.ex.filter(e => ONLY.includes(e.id)) : data.ex;
-    let cur = EXI[params.e] ? params.e : EXL[0].id;
+    // LD: bộ bài tập đang mở – 'lab' (Phòng số liệu Địa lí 11) hoặc 'bd' (Biểu đồ K9 + K12 ôn tập); hai tab dùng chung một khuôn
+    let LD = data, EXI = HEXI, EXL = data.ex, cur = null; const CUR = {};
+    const useLab = t => { LD = t === 'bd' ? bd : data; EXI = Object.fromEntries(LD.ex.map(e => [e.id, e])); EXL = t === 'lab' && ONLY ? LD.ex.filter(e => ONLY.includes(e.id)) : LD.ex; cur = CUR[t] || (EXI[params.e] ? params.e : EXL[0].id); CUR[t] = cur; };
+    const isLab = () => tab === 'lab' || tab === 'bd';
+    useLab(tab === 'bd' ? 'bd' : 'lab');
     let showAns = gv;
     let region = params.r || null, layer = 'reg';
     let chartCtl = null;
@@ -65,10 +71,10 @@ export default {
     const top0 = () => { if (!embed) scrollTo({ top: 0 }); else el.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     function head() {
       if (embed) return '';
-      const done = data.ex.filter(e => S.ex[e.id]?.cm?.t).length;
+      const done = LD.ex.filter(e => S.ex[e.id]?.cm?.t).length;
       return `<div class="card hsg-hero hl-hero"><div class="row" style="justify-content:space-between;gap:14px;flex-wrap:wrap"><div class="stack" style="gap:6px;min-width:0">
-        <span class="eyebrow">Học liệu số${onlyBd ? '' : ' · Địa lí 11 (Kết nối tri thức)'}</span><h2 style="margin:0">${onlyBd ? 'Rèn kĩ năng biểu đồ địa lí' : 'Học địa lí thế giới qua số liệu, bản đồ và tình huống'}</h2>
-        <p class="muted" style="margin:0;font-size:13.5px">${onlyBd ? '20 bài tập biểu đồ theo số liệu mới của SGK Lịch sử và Địa lí 9 và Niên giám thống kê 2024, có biểu đồ mẫu và hướng dẫn giải.' : `Số liệu lấy từ bảng, hình trong SGK Địa lí 11; một số bài mở rộng dùng nguồn ghi kèm dưới bảng. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${done}</b>/${data.ex.length} bài luyện vẽ biểu đồ.`}`}</p></div>
+        <span class="eyebrow">Học liệu số${tab === 'bd' ? ' · Biểu đồ K9 + K12 ôn tập' : ' · Địa lí 11 (Kết nối tri thức)'}</span><h2 style="margin:0">${tab === 'bd' ? 'Rèn kĩ năng biểu đồ địa lí Việt Nam' : 'Học địa lí thế giới qua số liệu, bản đồ và tình huống'}</h2>
+        <p class="muted" style="margin:0;font-size:13.5px">${tab === 'bd' ? `20 bài tập biểu đồ số liệu Việt Nam (SGK Lịch sử và Địa lí 9, Niên giám thống kê 2024) cho ôn thi HSG 9, vào lớp 10 và tốt nghiệp THPT: em tự chọn dạng, xử lí số liệu, kéo vẽ biểu đồ rồi viết nhận xét. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${done}</b>/${LD.ex.length} bài.`}` : `Số liệu lấy từ bảng, hình trong SGK Địa lí 11; một số bài mở rộng dùng nguồn ghi kèm dưới bảng. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${done}</b>/${LD.ex.length} bài luyện vẽ biểu đồ.`}`}</p></div>
         <button class="btn" data-act="skill">${ic('book')} Kĩ năng biểu đồ: chọn – vẽ – nhận xét</button></div>
         <div class="seg hl-tabs" role="tablist" style="margin-top:14px">${TABS.map(([k, t, i]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}">${ic(i)} ${t}</button>`).join('')}</div></div>`;
     }
@@ -76,13 +82,13 @@ export default {
     // ================= PHÒNG SỐ LIỆU =================
     function labSide() {
       let last = -1;
-      return `<nav class="hsg-side card" aria-label="Danh sách bài tập">${data.ex.map(e => { const h = e.bai !== last ? `<div class="hsg-ch">${esc(data.chap[e.bai])}</div>` : ''; last = e.bai;
+      return `<nav class="hsg-side card" aria-label="Danh sách bài tập">${LD.ex.map(e => { const h = e.bai !== last ? `<div class="hsg-ch">${esc(LD.chap[e.bai])}</div>` : ''; last = e.bai;
         const s = S.ex[e.id]; const sc = s?.cm?.t ? scoreOf(e, s) : null; const nA = gv ? new Set((c?.attempts || []).filter(a => a.kind === 'hl11' && a.ex === e.id).map(a => a.s)).size : 0;
         return h + `<button class="hsg-u ${e.id === cur ? 'on' : ''}" data-ex="${e.id}"><span class="t">${esc(shortTask(e))}${e.sgk ? ' <span class="hl-sgk">SGK</span>' : ''}</span><span class="n">${gv ? (nA ? nA + ' HS' : '') : sc != null ? fmt(sc, 1) + 'đ' : s ? '…' : ''}</span></button>`; }).join('')}</nav>`;
     }
     const shortTask = e => e.chart.title.replace(/^Biểu đồ /, '').replace(/^\w/, m => m.toUpperCase());
     function table(t, cols) {
-      const T = data.tables[t]; const multi = T.rows.length && T.rows[0].length > 2; const DP = T.cols.map((_, i) => Math.max(0, ...T.rows.map(r => dec(r[i + 1]))));
+      const T = LD.tables[t]; const multi = T.rows.length && T.rows[0].length > 2; const DP = T.cols.map((_, i) => Math.max(0, ...T.rows.map(r => dec(r[i + 1]))));
       return `<div class="hl-tbl"><div class="hl-tbl-h">${esc(T.title.toUpperCase())}${T.unit ? ` <span class="muted">(Đơn vị: ${esc(T.unit)})</span>` : ''}</div><div class="tbl-wrap"><table class="tbl"><thead><tr><th></th>${T.cols.map((h, i) => `<th class="${cols?.includes(i) ? 'use' : ''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${T.rows.map(r => `<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map((v, i) => `<td class="num ${cols?.includes(i) ? 'use' : ''}">${cell(v, DP[i])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
         <div class="muted hl-src">(Nguồn: ${esc(T.src)})${T.page ? ` · SGK Địa lí 11, trang ${T.page}` : ''}${T.fig ? ' – ' + T.fig : ''}${multi ? '' : ''}</div></div>`;
     }
@@ -94,7 +100,7 @@ export default {
     }
     function exView() {
       const e = EXI[cur]; const s = (S.ex[cur] ||= {}); const sc = s.cm?.t ? scoreOf(e, s) : null;
-      const top = `<div class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="eyebrow">${esc(data.chap[e.bai])}</span><span class="row" style="gap:6px">${e.sgk ? '<span class="pill p-review plain">Bài tập trong SGK</span>' : '<span class="pill p-open plain">Bài tập mở rộng</span>'}${sc != null && !gv ? `<span class="pill p-good">${fmt(sc, 1)}/10 điểm</span>` : ''}</span></div>
+      const top = `<div class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="eyebrow">${esc(LD.chap[e.bai])}</span><span class="row" style="gap:6px">${e.sgk ? '<span class="pill p-review plain">Bài tập trong SGK</span>' : '<span class="pill p-open plain">Bài tập mở rộng</span>'}${sc != null && !gv ? `<span class="pill p-good">${fmt(sc, 1)}/10 điểm</span>` : ''}</span></div>
         <h3 style="margin:6px 0 12px;line-height:1.4">${esc(e.task)}</h3>${table(e.tbl, e.cols)}</div>`;
       if (gv && showAns) return top + answerView(e) + classView(e);
       const { L, html, doneK } = steps(e, s);
@@ -104,7 +110,7 @@ export default {
       const ch = s.choose || { tries: [] };
       blocks.push(`<section class="card hl-step ${doneK.choose ? 'is-done' : ''}" id="st-choose"><h4>${ic('target')} Bước 1. Chọn dạng biểu đồ thích hợp nhất</h4>
         <p class="muted hl-help">Gạch chân các từ khoá trong đề: <i>quy mô, cơ cấu, chuyển dịch, tốc độ tăng, tỉ lệ…</i>; đếm số năm và số đối tượng; xem các chỉ tiêu có cùng đơn vị không.</p>
-        <div class="hl-types">${Object.entries(data.types).map(([k, t]) => { const tried = ch.tries.includes(k); const cls = tried ? (k === e.choose.key ? 'ok' : 'no') : ''; return `<button class="hl-type ${cls}" data-type="${k}" ${ch.ok ? 'disabled' : ''}>${typeIcon(k)}<span>${t}</span></button>`; }).join('')}</div>
+        <div class="hl-types">${Object.entries(LD.types).map(([k, t]) => { const tried = ch.tries.includes(k); const cls = tried ? (k === e.choose.key ? 'ok' : 'no') : ''; return `<button class="hl-type ${cls}" data-type="${k}" ${ch.ok ? 'disabled' : ''}>${typeIcon(k)}<span>${t}</span></button>`; }).join('')}</div>
         ${ch.ok ? `<div class="hsg-ans tn"><b>${ch.tries.length === 1 ? 'Chính xác ngay lần đầu!' : 'Đúng rồi.'}</b> ${e.choose.why}</div>` : ch.tries.length ? `<div class="hl-fb no">${ic('alert')} <span><b>Chưa phù hợp.</b> ${TIP[ch.tries[ch.tries.length - 1]]} Đọc lại đề và thử dạng khác.</span></div>` : ''}</section>`);
       // 2. xử lí số liệu
       if (e.proc) {
@@ -136,13 +142,14 @@ export default {
     function drawHelp(e) {
       return { bar: 'Kéo <b>ô vuông ở đầu mỗi cột</b> lên/xuống đến đúng giá trị (hoặc bấm vào ô rồi dùng phím ↑ ↓, giữ Shift để chỉnh nhanh).', line: 'Kéo <b>các điểm tròn</b> đến đúng giá trị; đường nối sẽ tự vẽ (phím ↑ ↓ để chỉnh tinh).',
         combo: 'Kéo đầu <b>cột</b> theo trục bên trái và các <b>điểm</b> của đường theo trục bên phải. Mỗi trục có đơn vị riêng.', stack: 'Mỗi cột là 100%. Kéo các <b>ranh giới</b> giữa các thành phần đến đúng giá trị <b>cộng dồn</b>.',
+        stackv: 'Cột chồng theo giá trị: mỗi cột cao bằng <b>tổng</b>. Kéo các <b>ranh giới</b> đến đúng giá trị <b>cộng dồn</b> (thành phần 1, rồi 1 + 2 = tổng); nếu có đường, kéo các <b>điểm</b> theo trục bên phải.',
         area: 'Biểu đồ miền: kéo các <b>ranh giới</b> ở từng năm đến đúng giá trị <b>cộng dồn</b> (thành phần 1, rồi 1 + 2…).', pie: 'Kéo các <b>ranh giới hình quạt</b> theo vòng tròn: vẽ bắt đầu từ tia 12 giờ, theo chiều kim đồng hồ; mỗi 1% = 3,6°.' }[e.kind];
     }
     function modelBox(e) {
       return `<div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} Nhận xét mẫu</div><p class="y0">a) Nhận xét</p>${e.model.nx.map(x => `<p class="y1">${x}</p>`).join('')}<p class="y0">b) Giải thích</p>${e.model.gt.map(x => `<p class="y1">${x}</p>`).join('')}${e.model.tip ? `<div class="hsg-tip"><b>Lưu ý ăn điểm:</b> ${e.model.tip}</div>` : ''}</div>`;
     }
     function answerView(e) {
-      return `<div class="card"><div class="hsg-ans-h">${ic('check')} Đáp án (giáo viên)</div><p><b>Dạng biểu đồ:</b> ${data.types[e.choose.key]}. ${e.choose.why}</p>
+      return `<div class="card"><div class="hsg-ans-h">${ic('check')} Đáp án (giáo viên)</div><p><b>Dạng biểu đồ:</b> ${LD.types[e.choose.key]}. ${e.choose.why}</p>
         ${e.proc ? `<p><b>Xử lí số liệu:</b> ${e.proc.f}</p><div class="hl-proc">${e.proc.cells.map(x => `<div class="hl-cell ok"><span>${esc(x.l)}</span><b>${fmt(x.v, e.proc.dp)} ${esc(e.proc.u)}</b></div>`).join('')}</div>` : ''}
         <div class="hl-board" id="board" style="margin-top:12px"></div>${modelBox(e)}</div>`;
     }
@@ -162,7 +169,7 @@ export default {
         <aside class="card hl-prof" id="prof">${A ? profile(region, A) : layer === 'inc' ? incomePanel() : `<div class="empty" style="border:0">${ic('pin')}<b>Chọn một khu vực</b><span>Bấm vào khu vực tô màu trên bản đồ hoặc chú giải bên dưới.</span></div>`}</aside></div>`;
     }
     function profile(k, A) {
-      const ex = A.ex.map(id => EXI[id]).filter(Boolean);
+      const ex = A.ex.map(id => HEXI[id]).filter(Boolean);
       return `<span class="eyebrow">${esc(A.bai)} · SGK Địa lí 11</span><h3 style="margin:4px 0 10px">${esc(A.n)}</h3>
         <dl class="hl-facts">${A.facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
         <div class="hsg-ans-h" style="margin-top:12px">${ic('flame')} Điểm nhấn</div><ul class="hl-notes">${A.notes.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
@@ -230,23 +237,23 @@ export default {
     // ================= KHUNG =================
     function paint(keep) {
       const y = scrollY; chartCtl = null;
-      const gvBar = gv && (tab === 'lab' || tab === 'sim') ? `<div class="row" style="justify-content:flex-end;margin:-4px 0 0"><button class="btn sm" id="tgl">${ic('eye')} ${showAns ? 'Chuyển sang giao diện học sinh (trình chiếu)' : 'Hiện đáp án và kết quả lớp'}</button></div>` : '';
+      const gvBar = gv && (isLab() || tab === 'sim') ? `<div class="row" style="justify-content:flex-end;margin:-4px 0 0"><button class="btn sm" id="tgl">${ic('eye')} ${showAns ? 'Chuyển sang giao diện học sinh (trình chiếu)' : 'Hiện đáp án và kết quả lớp'}</button></div>` : '';
       const chips = () => `<div class="row hl-exchips" style="gap:6px;flex-wrap:wrap">${EXL.map((e, k) => { const s = S.ex[e.id]; const sc = s?.cm?.t ? scoreOf(e, s) : null; return `<button class="btn sm ${e.id === cur ? 'pri' : ''}" data-ex="${e.id}">${k + 1}. ${esc(shortTask(e).slice(0, 70))}${sc != null ? ` · ${fmt(sc, 1)}đ` : ''}</button>`; }).join('')}</div>`;
-      const body = tab === 'lab' && embed ? `<div class="stack" style="gap:14px;min-width:0">${chips()}${exView()}</div>` : tab === 'lab' ? `<div class="hsg-grid">${labSide()}<div id="hlMain" class="stack" style="gap:16px;min-width:0">${gvBar}${exView()}</div></div>` : tab === 'atlas' ? atlasView() : tab === 'sim' ? `<div class="stack" style="gap:16px;max-width:980px">${gvBar}${simView()}</div>` : tab === 'bd' ? '<div id="bdBox"></div>' : storyView();
+      const body = tab === 'lab' && embed ? `<div class="stack" style="gap:14px;min-width:0">${chips()}${exView()}</div>` : isLab() ? `<div class="hsg-grid">${labSide()}<div id="hlMain" class="stack" style="gap:16px;min-width:0">${gvBar}${exView()}</div></div>` : tab === 'atlas' ? atlasView() : tab === 'sim' ? `<div class="stack" style="gap:16px;max-width:980px">${gvBar}${simView()}</div>` : storyView();
       el.innerHTML = head() + body;
       if (keep) scrollTo(0, y);
       wire();
     }
     function wire() {
-      $$('[data-tab]', el).forEach(b => (b.onclick = () => { tab = b.dataset.tab; go({ t: tab }); paint(); top0(); }));
+      $$('[data-tab]', el).forEach(b => (b.onclick = () => { tab = b.dataset.tab; if (isLab()) useLab(tab); go({ t: tab, e: isLab() ? cur : undefined }); paint(); top0(); }));
       $('[data-act="skill"]', el) && ($('[data-act="skill"]', el).onclick = skillGuide);
       $('#tgl', el) && ($('#tgl', el).onclick = () => { showAns = !showAns; paint(true); });
-      $$('[data-goex]', el).forEach(b => (b.onclick = () => { cur = b.dataset.goex; tab = 'lab'; go({ t: 'lab', e: cur }); paint(); top0(); }));
-      if (tab === 'lab') wireLab(); else if (tab === 'atlas') wireAtlas(); else if (tab === 'sim') wireSim(); else if (tab === 'bd') import('./on-thi.js' + (V ? '?v=' + V : '')).then(m => m.makeView('bieudo').render($('#bdBox', el), ctx, {})); else wireStory();
+      $$('[data-goex]', el).forEach(b => (b.onclick = () => { tab = 'lab'; useLab('lab'); cur = CUR.lab = b.dataset.goex; go({ t: 'lab', e: cur }); paint(); top0(); }));
+      if (isLab()) wireLab(); else if (tab === 'atlas') wireAtlas(); else if (tab === 'sim') wireSim(); else wireStory();
     }
     function wireLab() {
       const e = EXI[cur]; const s = S.ex[cur];
-      $$('[data-ex]', el).forEach(b => (b.onclick = () => { cur = b.dataset.ex; go({ e: cur }); paint(); top0(); }));
+      $$('[data-ex]', el).forEach(b => (b.onclick = () => { cur = CUR[tab] = b.dataset.ex; go({ e: cur }); paint(); top0(); }));
       const board = $('#board', el);
       if (board && gv && showAns) { const st = { tog: {} }; const ctl = CH.mountChart(board, e, st); ctl.reveal(); return; }
       $$('[data-type]', el).forEach(b => (b.onclick = () => { s.choose ||= { tries: [] }; if (s.choose.tries.includes(b.dataset.type)) return; s.choose.tries.push(b.dataset.type); if (b.dataset.type === e.choose.key) s.choose.ok = true; save(); paint(true); }));

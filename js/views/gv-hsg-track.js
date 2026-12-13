@@ -7,7 +7,9 @@ import { ic } from '../core/icons.js';
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const cache = {};
 const loadHsg = g => (cache[g] ||= fetch(`hsg/${g}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
-const loadHl = () => (cache.hl ||= fetch(`hl11/data.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const getJ = u => fetch(`${u}?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+// bài biểu đồ: Phòng số liệu (Địa lí 11) + Biểu đồ K9 + K12 ôn tập
+const loadHl = () => (cache.hl ||= Promise.all([getJ('hl11/data.json'), getJ('onthi/bieudo/lab.json')]).then(([a, b]) => ({ ex: [...(a?.ex || []), ...(b?.ex || [])] })));
 const SELF = { full: ['Đủ ý', 'p-good'], part: ['Thiếu ý', 'p-warn'], miss: ['Chưa đúng', 'p-bad'] };
 const TYPE = { 1: 'So sánh', 2: 'Phân tích đặc điểm', 3: 'Phân tích tác động', 4: 'Mối quan hệ', 5: 'Giải thích', 6: 'Quy luật', 7: 'Kĩ năng' };
 const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
