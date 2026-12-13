@@ -241,7 +241,7 @@ function rebuild() {
 async function openClass(cid) {
   gvBuf.flush(); detach(); flush(); base = { logs: {}, marks: {}, tests: [] }; pendingEv = [];
   Object.keys(members).forEach(k => delete members[k]);
-  C = { id: cid, members: [], modules: {}, levels: {}, events: [], attempts: [], tests: [], ptests: [], subs: [], slides: [], posts: [], notes: {}, questions: [], read: {} };
+  C = { id: cid, members: [], modules: {}, levels: {}, events: [], attempts: [], tests: [], ptests: [], subs: [], slides: [], posts: [], notes: {}, questions: [], read: {}, talk: [], games: [] };
   const cref = F.doc(fs, 'classes', cid); const col = n => F.collection(fs, 'classes', cid, n);
   await listen(cref, s => { if (!s.exists()) return; const before = C.modules || {}; Object.assign(C, s.data(), { id: cid });
     return Object.entries(C.modules || {}).filter(([k, m]) => before[k]?.state !== m.state).map(([code, m]) => ({ type: 'module', code, state: m.state })); }, 'class');
@@ -254,6 +254,9 @@ async function openClass(cid) {
     listen(col('tests'), s => { const before = Object.fromEntries((base.tests || []).map(t => [t.id, t.status])); base.tests = docsOf(s);
       return base.tests.filter(t => t.kind !== 'pt' && t.status === 'open' && before[t.id] !== 'open').map(t => ({ type: 'test', id: t.id, status: 'open' })); }, 'test'),
     listen(F.doc(fs, 'classes', cid, 'reads', me), s => { C.read = { [me]: s.exists() ? s.data().posts : 0 }; }, 'read'),
+    // Bài 18: mục Thảo luận (HS bình luận, GV quản lí) và điểm trò chơi “Phá án 4 hồ sơ”
+    listen(col('talk'), s => { C.talk = docsOf(s); }, 'talk'),
+    listen(col('games'), s => { C.games = docsOf(s); }, 'game'),
   ];
   if (gv) jobs.push(
     listen(col('members'), s => { C.members = s.docs.map(d => d.id); s.docs.forEach(d => (members[d.id] = d.data())); }, 'class'),
@@ -312,6 +315,12 @@ export const act = {
   removeMember: sid => F.deleteDoc(sub('members', sid)).catch(fail('xoá học sinh')),
   newCode: () => { const old = C.code, code = code6(); const b = F.writeBatch(fs); b.update(cref(), { code }); b.set(F.doc(fs, 'codes', code), { cid: C.id }); b.delete(F.doc(fs, 'codes', old)); b.commit().catch(fail('mã lớp')); return code; },
   renameClass: name => F.updateDoc(cref(), { name }).catch(fail('tên lớp')),
+  // ---- Bài 18: Thảo luận + trò chơi ----
+  talkAdd: async d => { const id = mkid('t'); await F.setDoc(sub('talk', id), clean({ id, uid: uidCur, name: user.name, role: user.role, ts: Date.now(), ...d })).catch(e => { throw new Error(e.code === 'permission-denied' ? 'Máy chủ chưa cho phép đăng (thầy/cô cần cập nhật quy tắc Firestore, hoặc tài khoản đã hết hạn).' : 'Chưa đăng được. Kiểm tra mạng rồi thử lại.'); }); return id; },
+  talkSet: (id, patch) => F.updateDoc(sub('talk', id), clean(patch)).catch(fail('bình luận')),
+  talkDel: id => F.deleteDoc(sub('talk', id)).catch(fail('xoá bình luận')),
+  b18Grade: (sid, topic, g) => { const n = (C.notes[sid] ||= {}); (n.b18 ||= {})[topic] = g; F.setDoc(sub('notes', sid), { b18: { [topic]: clean(g) } }, { merge: true }).catch(fail('điểm thảo luận')); },
+  gameSave: g => F.setDoc(sub('games', uidCur), clean({ ...g, id: uidCur, uid: uidCur, name: user.name }), { merge: true }).catch(fail('điểm trò chơi')),
 };
 wrapActs(act, gvLog);
 

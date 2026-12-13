@@ -28,7 +28,7 @@ const VIEWS = {
   'gv-kiem-tra': () => import('./views/gv-tests.js' + VQ), 'gv-phan-tich': () => import('./views/gv-analysis.js' + VQ), 'gv-thoi-quen': () => import('./views/gv-habits.js' + VQ), 'gv-nhan-xet': () => import('./views/gv-comments.js' + VQ), 'gv-bao-cao': () => import('./views/gv-reports.js' + VQ),
   'hs-tien-trinh': () => import('./views/hs-progress.js' + VQ), 'hs-viec-can-lam': () => import('./views/hs-todo.js' + VQ), 'hs-lo-trinh': () => import('./views/hs-path.js' + VQ), 'hs-bai-giang': () => import('./views/slides.js' + VQ),
   'hs-kiem-tra': () => import('./views/hs-tests.js' + VQ), 'hs-ket-qua': () => import('./views/hs-results.js' + VQ), 'hs-goi-y': () => import('./views/hs-advice.js' + VQ), 'hs-bang-tin': () => import('./views/board.js' + VQ),
-  'hs-hoc': () => import('./views/hs-study.js' + VQ), 'hs-lam-bai': () => import('./views/hs-exam.js' + VQ), 'cai-dat': () => import('./views/settings.js' + VQ), 'on-thi-hsg': () => import('./views/hsg.js' + VQ), 'hoc-lieu-11': () => import('./views/hl11.js' + VQ), 'gv-theo-doi-hsg': () => import('./views/gv-hsg-track.js' + VQ), 'phong-thi': () => import('./views/phong-thi.js' + VQ),
+  'hs-hoc': () => import('./views/hs-study.js' + VQ), 'hs-lam-bai': () => import('./views/hs-exam.js' + VQ), 'cai-dat': () => import('./views/settings.js' + VQ), 'on-thi-hsg': () => import('./views/hsg.js' + VQ), 'hoc-lieu-11': () => import('./views/hl11.js' + VQ), 'gv-theo-doi-hsg': () => import('./views/gv-hsg-track.js' + VQ), 'phong-thi': () => import('./views/phong-thi.js' + VQ), 'gv-b18': () => import('./views/gv-b18.js' + VQ),
 };
 const PUBLIC = ['gioi-thieu', 'dang-nhap', 'dang-ki'];
 const FOCUS = ['hs-hoc', 'hs-lam-bai'];
