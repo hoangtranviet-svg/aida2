@@ -11,11 +11,11 @@ const NAV = {
   gv: [
     ['Lớp học', [['gv-tong-quan', 'Tổng quan', 'home'], ['gv-lop', 'Lớp & học sinh', 'users'], ['gv-mo-dun', 'Module & lịch mở', 'unlock'], ['gv-bang-tin', 'Bảng tin', 'megaphone']]],
     ['Dạy học', [['gv-bai-giang', 'Bài giảng', 'slides'], ['on-thi-hsg', 'Ôn thi HSG', 'flame'], ['gv-theo-doi-hsg', 'Theo dõi HSG', 'users'], ['on-thi-vao-10', 'Ôn thi vào 10', 'grade'], ['on-thi-thpt', 'Ôn thi TN THPT', 'grade'], ['hoc-lieu-11', 'Học liệu', 'globe'], ['gv-ngan-hang', 'Ngân hàng câu hỏi', 'bank'], ['gv-tao-de', 'Tạo đề tự động', 'wand']]],
-    ['Đánh giá', [['gv-kiem-tra', 'Kiểm tra & chấm', 'grade'], ['gv-phan-tich', 'Phân tích bài kiểm tra', 'chart'], ['gv-thoi-quen', 'Thói quen & lỗi sai', 'pulse'], ['gv-nhan-xet', 'Nhận xét học sinh', 'comment'], ['gv-bao-cao', 'Báo cáo & xuất điểm', 'download']]],
+    ['Đánh giá', [['gv-kiem-tra', 'Kiểm tra & chấm', 'grade'], ['phong-thi', 'Phòng thi mô phỏng', 'clock'], ['gv-phan-tich', 'Phân tích bài kiểm tra', 'chart'], ['gv-thoi-quen', 'Thói quen & lỗi sai', 'pulse'], ['gv-nhan-xet', 'Nhận xét học sinh', 'comment'], ['gv-bao-cao', 'Báo cáo & xuất điểm', 'download']]],
   ],
   hs: [
     ['Học tập', [['hs-tien-trinh', 'Tiến trình của em', 'target'], ['hs-viec-can-lam', 'Việc cần làm', 'todo'], ['hs-lo-trinh', 'Lộ trình module', 'route'], ['hs-bai-giang', 'Bài giảng', 'slides'], ['hoc-lieu-11', 'Học liệu', 'globe'], ['on-thi-hsg', 'Ôn thi HSG', 'flame'], ['on-thi-vao-10', 'Ôn thi vào 10', 'grade'], ['on-thi-thpt', 'Ôn thi TN THPT', 'grade']]],
-    ['Đánh giá', [['hs-kiem-tra', 'Kiểm tra', 'test'], ['hs-ket-qua', 'Kết quả & nhận xét', 'chart'], ['hs-goi-y', 'Gợi ý cách học', 'spark']]],
+    ['Đánh giá', [['hs-kiem-tra', 'Kiểm tra', 'test'], ['phong-thi', 'Phòng thi mô phỏng', 'clock'], ['hs-ket-qua', 'Kết quả & nhận xét', 'chart'], ['hs-goi-y', 'Gợi ý cách học', 'spark']]],
     ['Lớp', [['hs-bang-tin', 'Bảng tin', 'megaphone']]],
   ],
 };
@@ -28,7 +28,7 @@ const VIEWS = {
   'gv-kiem-tra': () => import('./views/gv-tests.js' + VQ), 'gv-phan-tich': () => import('./views/gv-analysis.js' + VQ), 'gv-thoi-quen': () => import('./views/gv-habits.js' + VQ), 'gv-nhan-xet': () => import('./views/gv-comments.js' + VQ), 'gv-bao-cao': () => import('./views/gv-reports.js' + VQ),
   'hs-tien-trinh': () => import('./views/hs-progress.js' + VQ), 'hs-viec-can-lam': () => import('./views/hs-todo.js' + VQ), 'hs-lo-trinh': () => import('./views/hs-path.js' + VQ), 'hs-bai-giang': () => import('./views/slides.js' + VQ),
   'hs-kiem-tra': () => import('./views/hs-tests.js' + VQ), 'hs-ket-qua': () => import('./views/hs-results.js' + VQ), 'hs-goi-y': () => import('./views/hs-advice.js' + VQ), 'hs-bang-tin': () => import('./views/board.js' + VQ),
-  'hs-hoc': () => import('./views/hs-study.js' + VQ), 'hs-lam-bai': () => import('./views/hs-exam.js' + VQ), 'cai-dat': () => import('./views/settings.js' + VQ), 'on-thi-hsg': () => import('./views/hsg.js' + VQ), 'hoc-lieu-11': () => import('./views/hl11.js' + VQ), 'gv-theo-doi-hsg': () => import('./views/gv-hsg-track.js' + VQ),
+  'hs-hoc': () => import('./views/hs-study.js' + VQ), 'hs-lam-bai': () => import('./views/hs-exam.js' + VQ), 'cai-dat': () => import('./views/settings.js' + VQ), 'on-thi-hsg': () => import('./views/hsg.js' + VQ), 'hoc-lieu-11': () => import('./views/hl11.js' + VQ), 'gv-theo-doi-hsg': () => import('./views/gv-hsg-track.js' + VQ), 'phong-thi': () => import('./views/phong-thi.js' + VQ),
 };
 const PUBLIC = ['gioi-thieu', 'dang-nhap', 'dang-ki'];
 const FOCUS = ['hs-hoc', 'hs-lam-bai'];
@@ -94,7 +94,7 @@ function paintShell(u) {
     <aside class="side" aria-label="Menu chính">
       <div class="side-head"><a class="logo" href="#${homeOf(u)}">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a></div>
       ${c ? `<button class="cls-card" data-act="classes" type="button"><div style="min-width:0"><div class="k">Mã lớp · ${esc(c.code)}</div><b>${esc(c.name)}</b></div><span class="chev">${ic('chevD')}</span></button>` : ''}
-      <nav class="nav">${nav.map(([g, items]) => `<div class="nav-g">${g}</div>` + items.filter(([r]) => !(u.role === 'hs' && ((r === 'on-thi-vao-10' && c?.grade !== 9) || (r === 'on-thi-thpt' && c?.grade !== 12) || (r === 'on-thi-hsg' && c?.grade === 12)))).map(([r, t, i]) => routeAllowed(u, r, acc) ? `<a href="#${r}" class="${cur.route === r ? 'on' : ''}" data-r="${r}">${ic(i)}<span>${t}</span><span class="badge" data-badge="${r}" hidden></span></a>` : `<a href="#gia-han" class="locked" data-lock="${r}" data-tip="Có trong bản đầy đủ">${ic(i)}<span>${t}</span>${ic('lock')}</a>`).join('')).join('')}
+      <nav class="nav">${nav.map(([g, items]) => `<div class="nav-g">${g}</div>` + items.filter(([r]) => !(u.role === 'hs' && ((r === 'on-thi-vao-10' && c?.grade !== 9) || (r === 'on-thi-thpt' && c?.grade !== 12) || (r === 'on-thi-hsg' && c?.grade === 12) || (r === 'phong-thi' && ![9, 10, 11, 12].includes(c?.grade))))).map(([r, t, i]) => routeAllowed(u, r, acc) ? `<a href="#${r}" class="${cur.route === r ? 'on' : ''}" data-r="${r}">${ic(i)}<span>${t}</span><span class="badge" data-badge="${r}" hidden></span></a>` : `<a href="#gia-han" class="locked" data-lock="${r}" data-tip="Có trong bản đầy đủ">${ic(i)}<span>${t}</span>${ic('lock')}</a>`).join('')).join('')}
         ${u.isAdmin ? `<div class="nav-g">Quản trị</div><a href="#quan-tri" class="${cur.route === 'quan-tri' ? 'on' : ''}" data-r="quan-tri">${ic('shield')}<span>Tài khoản & thanh toán</span><span class="badge" data-badge="quan-tri" hidden></span></a><a href="#quan-tri-gv" class="${cur.route === 'quan-tri-gv' ? 'on' : ''}" data-r="quan-tri-gv">${ic('users')}<span>Giáo viên & hoạt động</span></a>` : ''}
         <div class="nav-g">Tài khoản</div>${acc.state === 'free' ? '' : `<a href="#gia-han" class="${cur.route === 'gia-han' ? 'on' : ''}" data-r="gia-han">${ic('key')}<span>Gia hạn tài khoản</span></a>`}<a href="#cai-dat" class="${cur.route === 'cai-dat' ? 'on' : ''}">${ic('settings')}<span>Cài đặt & dữ liệu</span></a></nav>
       <div class="side-foot"><span class="av ${u.role === 'gv' ? 'gv' : ''}">${esc(initials(u.name))}</span><div class="who"><b>${esc(u.name)}</b><span>${u.role === 'gv' ? 'Giáo viên' : 'Học sinh'}</span></div>

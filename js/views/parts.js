@@ -68,7 +68,7 @@ export function studentDrawer(c, sid) {
       <div><h3 style="font-size:15px;margin-bottom:8px">Điểm kiểm tra</h3>${gb.marks.length ? `<div class="list">${gb.marks.map(m => `<div class="li"><div class="t"><b>${esc(m.t.title)}</b><span>${m.t.cat === 'gk' ? 'Giữa kì' : m.t.cat === 'ck' ? 'Cuối kì' : 'Thường xuyên'} · ${dd(m.t.date)}</span></div><b class="num" style="font-size:16px">${n1(m.score)}</b></div>`).join('')}</div>` : '<p class="muted">Chưa có điểm.</p>'}</div>
       ${rem.length ? `<div><h3 style="font-size:15px;margin-bottom:8px">Nhiệm vụ cải thiện</h3>${rem.map(r => `<div class="row" style="margin-bottom:6px">${objChip(r.o)}<span class="muted" style="font-size:12.5px">${esc(r.test)} · ${pct(r.frac)}</span><span class="sp"></span>${r.done ? '<span class="pill p-good">Đã cải thiện</span>' : `<span class="pill p-warn">${r.progress}/2 câu</span>`}</div>`).join('')}</div>` : ''}
       <div><h3 style="font-size:15px;margin-bottom:8px">Giờ học trong ngày</h3><div style="overflow-x:auto">${hours(sum.hours, { h: 120 })}</div></div>
-      ${note ? `<div><h3 style="font-size:15px;margin-bottom:8px">Nhận xét đã lưu</h3><div class="explain">${esc(note.text)}</div></div>` : ''}
+      ${note?.text ? `<div><h3 style="font-size:15px;margin-bottom:8px">Nhận xét đã lưu</h3><div class="explain">${esc(note.text)}</div></div>` : ''}
     </div>
     <div class="modal-f"><a class="btn" href="#gv-nhan-xet" data-close>${ic('comment')} Viết nhận xét</a><button class="btn pri" data-close>Đóng</button></div></aside>`;
   const close = () => bg.remove();

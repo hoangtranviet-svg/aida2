@@ -10,7 +10,7 @@ export default {
   onData: () => false,
   render(el, ctx) {
     const c = D.cls(); const view = D.analyticsView(c); const S = D.students(c);
-    const rows = S.map(s => ({ s, d: draftComment(c, s.id, view), note: c.notes[s.id] }));
+    const rows = S.map(s => ({ s, d: draftComment(c, s.id, view), note: c.notes[s.id]?.text != null ? c.notes[s.id] : null }));
     const list = rows.filter(r => filter === 'all' || (filter === 'todo' ? !r.note : r.note));
     el.innerHTML = `<div class="lead"><div><p>Điểm trung bình môn tính theo Thông tư 22: <span class="mono">ĐTBmhk = (TĐĐGtx + 2×ĐĐGgk + 3×ĐĐGck) / (số ĐĐGtx + 5)</span>; khi chưa có điểm giữa kì hoặc cuối kì, hệ thống tạm tính trên các đầu điểm hiện có. Mức tham chiếu: Tốt ≥ 8,0 · Khá ≥ 6,5 · Đạt ≥ 5,0. Lời nhận xét được soạn sẵn từ dữ liệu học tập; thầy cô sửa rồi lưu.</p></div>
       <div class="acts"><div class="seg" id="flt">${[['all', `Tất cả (${rows.length})`], ['todo', `Chưa lưu (${rows.filter(r => !r.note).length})`], ['done', `Đã lưu (${rows.filter(r => r.note).length})`]].map(([k, v]) => `<button type="button" data-v="${k}" class="${filter === k ? 'on' : ''}">${v}</button>`).join('')}</div>

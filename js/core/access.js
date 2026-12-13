@@ -18,8 +18,8 @@ export const ZALO = { phone: '0355551546', url: 'https://zalo.me/0355551546' };
 // Mục được dùng khi đang dùng thử (những mục khác hiện ổ khoá)
 export const TRIAL_ROUTES = {
   // học sinh: toàn bộ nội dung đúng khối của lớp mình (module 3D, bài giảng, học liệu, ôn thi HSG); kiểm tra, kết quả, gợi ý có trong bản đầy đủ
-  hs: ['hs-tien-trinh', 'hs-viec-can-lam', 'hs-lo-trinh', 'hs-hoc', 'hs-bai-giang', 'hoc-lieu-11', 'on-thi-hsg', 'on-thi-vao-10', 'on-thi-thpt', 'hs-bang-tin'],
-  gv: ['gv-tong-quan', 'gv-lop', 'gv-mo-dun', 'gv-bang-tin', 'on-thi-hsg', 'gv-theo-doi-hsg', 'on-thi-vao-10', 'on-thi-thpt'],
+  hs: ['hs-tien-trinh', 'hs-viec-can-lam', 'hs-lo-trinh', 'hs-hoc', 'hs-bai-giang', 'hoc-lieu-11', 'on-thi-hsg', 'on-thi-vao-10', 'on-thi-thpt', 'hs-bang-tin', 'phong-thi'],
+  gv: ['gv-tong-quan', 'gv-lop', 'gv-mo-dun', 'gv-bang-tin', 'on-thi-hsg', 'gv-theo-doi-hsg', 'on-thi-vao-10', 'on-thi-thpt', 'phong-thi'],
 };
 // Mục luôn vào được, kể cả khi hết hạn
 export const ALWAYS = ['gia-han', 'cai-dat'];

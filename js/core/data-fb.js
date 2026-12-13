@@ -235,12 +235,13 @@ function rebuild() {
   const logs = Object.values(base.logs || {});
   C.events = logs.flatMap(l => l.events || []).concat(pendingEv);
   C.attempts = logs.flatMap(l => l.attempts || []);
-  C.tests = (base.tests || []).map(t => { if (t.kind !== 'paper') return t; const scores = {}; Object.entries(base.marks || {}).forEach(([sid, m]) => { if (m[t.id]) scores[sid] = m[t.id]; }); return { ...t, scores }; });
+  C.ptests = (base.tests || []).filter(t => t.kind === 'pt'); // đề phòng thi mô phỏng (tách riêng khỏi bài kiểm tra)
+  C.tests = (base.tests || []).filter(t => t.kind !== 'pt').map(t => { if (t.kind !== 'paper') return t; const scores = {}; Object.entries(base.marks || {}).forEach(([sid, m]) => { if (m[t.id]) scores[sid] = m[t.id]; }); return { ...t, scores }; });
 }
 async function openClass(cid) {
   gvBuf.flush(); detach(); flush(); base = { logs: {}, marks: {}, tests: [] }; pendingEv = [];
   Object.keys(members).forEach(k => delete members[k]);
-  C = { id: cid, members: [], modules: {}, levels: {}, events: [], attempts: [], tests: [], subs: [], slides: [], posts: [], notes: {}, questions: [], read: {} };
+  C = { id: cid, members: [], modules: {}, levels: {}, events: [], attempts: [], tests: [], ptests: [], subs: [], slides: [], posts: [], notes: {}, questions: [], read: {} };
   const cref = F.doc(fs, 'classes', cid); const col = n => F.collection(fs, 'classes', cid, n);
   await listen(cref, s => { if (!s.exists()) return; const before = C.modules || {}; Object.assign(C, s.data(), { id: cid });
     return Object.entries(C.modules || {}).filter(([k, m]) => before[k]?.state !== m.state).map(([code, m]) => ({ type: 'module', code, state: m.state })); }, 'class');
@@ -251,7 +252,7 @@ async function openClass(cid) {
     listen(col('slides'), s => { C.slides = docsOf(s); }, 'slide'),
     listen(col('questions'), s => { C.questions = docsOf(s); C.qv = (C.qv || 0) + 1; }, 'bank'),
     listen(col('tests'), s => { const before = Object.fromEntries((base.tests || []).map(t => [t.id, t.status])); base.tests = docsOf(s);
-      return base.tests.filter(t => t.status === 'open' && before[t.id] !== 'open').map(t => ({ type: 'test', id: t.id, status: 'open' })); }, 'test'),
+      return base.tests.filter(t => t.kind !== 'pt' && t.status === 'open' && before[t.id] !== 'open').map(t => ({ type: 'test', id: t.id, status: 'open' })); }, 'test'),
     listen(F.doc(fs, 'classes', cid, 'reads', me), s => { C.read = { [me]: s.exists() ? s.data().posts : 0 }; }, 'read'),
   ];
   if (gv) jobs.push(
@@ -300,7 +301,11 @@ export const act = {
   post: p => { const id = mkid('p'); F.setDoc(sub('posts', id), clean({ id, by: uidCur, ts: Date.now(), ...p })).catch(fail('thông báo')); },
   delPost: id => F.deleteDoc(sub('posts', id)).catch(fail('xoá thông báo')),
   readPosts: () => { C.read = { [uidCur]: Date.now() }; F.setDoc(sub('reads', uidCur), { posts: Date.now() }).catch(() => {}); },
-  saveNote: (sid, note) => F.setDoc(sub('notes', sid), clean({ ...note, by: uidCur, ts: Date.now() })).catch(fail('nhận xét')),
+  saveNote: (sid, note) => F.setDoc(sub('notes', sid), clean({ ...note, by: uidCur, ts: Date.now() }), { merge: true }).catch(fail('nhận xét')),
+  // phòng thi mô phỏng: đề giao (lưu cùng bộ sưu tập tests, kind 'pt') và điểm GV chấm lại tự luận (notes/{sid}.pt)
+  savePT: t => F.setDoc(sub('tests', t.id), clean(t)).catch(fail('đề phòng thi')),
+  delPT: id => F.deleteDoc(sub('tests', id)).catch(fail('xoá đề')),
+  ptGrade: (sid, aid, g) => { const n = (C.notes[sid] ||= {}); (n.pt ||= {})[aid] = g; F.setDoc(sub('notes', sid), { pt: { [aid]: clean(g) } }, { merge: true }).catch(fail('điểm tự luận')); },
   saveQuestion: q => F.setDoc(sub('questions', q.id), clean(q)).catch(fail('câu hỏi')),
   delQuestion: id => F.deleteDoc(sub('questions', id)).catch(fail('xoá câu hỏi')),
   setLevel: (qid, lv) => { C.levels[qid] = lv; F.updateDoc(cref(), new F.FieldPath('levels', qid), lv).catch(fail('mức độ')); },
