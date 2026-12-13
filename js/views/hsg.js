@@ -25,6 +25,10 @@ const TYPE = {
 const SELF = { full: ['Đủ ý', 'p-good'], part: ['Thiếu ý', 'p-warn'], miss: ['Chưa đúng', 'p-bad'] };
 const MIN = 40; // số kí tự tối thiểu của bài làm tự luận
 const minOf = q => (q.type === 8 || q.type === 9 ? 1 : MIN);
+const isDS = q => !!q.items; // trắc nghiệm đúng/sai (4 ý a–d)
+const isTN = q => !!q.tn || isDS(q);
+const DSL = 'abcd';
+const dsN = (q, ch = '') => [...q.dkey].filter((k, i) => ch[i] === k).length;
 
 export default {
   title: 'Ôn thi học sinh giỏi',
@@ -45,7 +49,7 @@ export default {
     const mine = () => { const m = { ...(store.get(KEY) || {}) }; (c?.attempts || []).filter(a => a.kind === 'hsg' && a.s === u.uid).forEach(a => { const o = m[a.qid]; if (!o || (o.redo ? o.redo : o.ts || 0) < a.ts) m[a.qid] = { t: a.text, ch: a.choice, ok: a.ok, self: a.self, ts: a.ts }; }); Object.keys(m).forEach(k => { if (m[k]?.redo) delete m[k]; }); return m; };
     let M = mine();
     const total = data.units.reduce((s, x) => s + x.qs.length, 0);
-    const done = un => un.qs.filter(q => M[q.id]).length;
+    const done = un => un.qs.filter(q => M[q.id] && (!isDS(q) || M[q.id].ch)).length;
     const hsAns = qid => (c?.attempts || []).filter(a => a.kind === 'hsg' && a.qid === qid).sort((a, b) => b.ts - a.ts);
     const unitIdx = Math.max(0, data.units.findIndex(x => x.id === params.u));
     let ui = unitIdx, filter = params.f || 'all', showAns = gv, mode = params.m === 'exam' && gv ? 'exam' : 'learn';
@@ -66,10 +70,16 @@ export default {
         return ch + `<button class="hsg-u ${i === ui ? 'on' : ''}" data-u="${i}"><span class="t">${esc(x.title)}</span><span class="n">${gv ? (nA ? nA + ' HS' : x.qs.length + ' câu') : d + '/' + x.qs.length}</span>${gv ? '' : `<i style="width:${(d / x.qs.length * 100).toFixed(0)}%"></i>`}</button>`; }).join('')}</nav>`;
     }
     function qCard(q, k) {
-      const r = M[q.id]; const open = gv ? showAns : !!r; const tp = TYPE[q.type];
-      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${q.tn ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${q.q}</div>${chartOf(q.q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
+      const r = isDS(q) && !M[q.id]?.ch ? null : M[q.id]; const open = gv ? showAns : !!r; const tp = TYPE[q.type];
+      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${isDS(q) ? '<span class="pill p-open plain">Trắc nghiệm đúng/sai</span>' : q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${isTN(q) ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${isDS(q) ? `Đúng ${dsN(q, r.ch)}/4 ý` : q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${isDS(q) ? q.lead : q.q}</div>${chartOf(q.q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
       let body = '';
-      if (q.tn) {
+      if (isDS(q)) {
+        const pick = r?.ch || '';
+        body = `<div class="hsg-ds" data-q="${q.id}">${q.items.map((t, i) => { const k = q.dkey[i], my = pick[i]; const st = open ? (gv && !r ? '' : my === k ? 'ok' : 'no') : '';
+          return `<div class="hsg-ds-r ${st}"><span class="hsg-ds-t"><b>${DSL[i]})</b> ${t}</span><span class="hsg-ds-b">${['Đ', 'S'].map(v => `<button class="${open ? (v === k ? 'key ' : '') + (my === v ? 'me' : '') : ''}" data-ds="${i}" data-v="${v}" ${open ? 'disabled' : ''}>${v === 'Đ' ? 'Đúng' : 'Sai'}</button>`).join('')}</span></div>`; }).join('')}</div>
+          ${open ? `<div class="hsg-ans tn"><b>Đáp án: ${q.items.map((_, i) => `${DSL[i]}) ${q.dkey[i] === 'Đ' ? 'Đúng' : 'Sai'}`).join('; ')}</b>${r && !gv ? ` · em đúng ${dsN(q, pick)}/4 ý${dsN(q, pick) === 4 ? ' – xuất sắc!' : ''}` : ''}${q.exp ? `<div class="hsg-rich" style="margin-top:8px">${q.exp}</div>` : ''}${r && !gv ? `<div style="margin-top:8px"><button class="btn sm" data-redo="${q.id}">${ic('repeat')} Làm lại</button></div>` : ''}</div>`
+            : `<div class="row" style="justify-content:space-between;gap:8px;margin-top:8px"><span class="muted hsg-dsc" style="font-size:12px">Chọn Đúng hoặc Sai cho cả 4 ý rồi bấm nộp</span><button class="btn pri" data-dsub="${q.id}" disabled>${ic('check')} Nộp & xem đáp án</button></div>`}`;
+      } else if (q.tn) {
         body = `<div class="hsg-opts">${Object.entries(q.opts).map(([L, t]) => { const cls = open ? (L === q.key ? 'ok' : r?.ch === L ? 'no' : '') : ''; return `<button class="hsg-opt ${cls}" data-q="${q.id}" data-ch="${L}" ${open ? 'disabled' : ''}><b>${L}</b><span>${esc(t)}</span></button>`; }).join('')}</div>
           ${open ? `<div class="hsg-ans tn"><b>Đáp án: ${q.key || '–'}</b>${r && !gv ? ` · em chọn ${r.ch} – ${r.ok ? 'chính xác!' : 'chưa đúng, xem lại kiến thức trọng tâm của bài.'}` : ''}${q.exp ? `<div class="hsg-rich" style="margin-top:8px">${q.exp}</div>` : ''}</div>` : ''}`;
       } else {
@@ -90,7 +100,7 @@ export default {
     }
     function unit() {
       const x = data.units[ui]; const fig = x.fig && FIGS[x.fig];
-      const qs = x.qs.map((q, k) => [q, k]).filter(([q]) => filter === 'all' || (filter === 'tl' && !q.tn) || (filter === 'tn' && q.tn) || (filter === 'todo' && !M[q.id]));
+      const qs = x.qs.map((q, k) => [q, k]).filter(([q]) => filter === 'all' || (filter === 'tl' && !isTN(q)) || (filter === 'tn' && isTN(q)) || (filter === 'todo' && !M[q.id]));
       return `<div class="stack" style="gap:16px;min-width:0">
         <div class="card"><span class="eyebrow">${esc(data.chapters[x.ch])}</span><h2 style="margin:4px 0 10px">${esc(x.title)}</h2>
           ${x.yccd.length ? `<details class="hsg-tip"><summary>${ic('target')} Yêu cầu cần đạt</summary><ul>${x.yccd.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}
@@ -132,6 +142,10 @@ export default {
       $$('.hsg-opt:not([disabled])', el).forEach(b => (b.onclick = () => {
         const q = findQ(b.dataset.q); const ok = b.dataset.ch === q.key; save(q, { ch: b.dataset.ch, ok }); toast(ok ? 'Chính xác!' : 'Chưa đúng – xem đáp án và lời giải', ok ? 'check' : 'alert'); paint(true);
       }));
+      // trắc nghiệm đúng/sai
+      $$('.hsg-ds', el).forEach(box => { const q = findQ(box.dataset.q); const pick = Array(4).fill(''); const btn = el.querySelector(`[data-dsub="${q.id}"]`); if (!btn) return;
+        $$('[data-ds]', box).forEach(b => (b.onclick = () => { pick[+b.dataset.ds] = b.dataset.v; $$(`[data-ds="${b.dataset.ds}"]`, box).forEach(o => o.classList.toggle('me', o === b)); const n = pick.filter(Boolean).length; btn.disabled = n < 4; btn.parentElement.querySelector('.hsg-dsc').textContent = n < 4 ? `Đã chọn ${n}/4 ý` : 'Đủ 4 ý – sẵn sàng nộp'; }));
+        btn.onclick = () => { const ch = pick.join(''); const n = dsN(q, ch); save(q, { ch, ok: n === 4 }); toast(n === 4 ? 'Chính xác cả 4 ý!' : `Em đúng ${n}/4 ý – xem lời giải nhé`, n === 4 ? 'check' : 'alert'); paint(true); }; });
       // tự luận
       $$('.hsg-ta', el).forEach(ta => { const btn = el.querySelector(`[data-sub="${ta.dataset.q}"]`); const cnt = ta.parentElement.querySelector('.hsg-cnt') || ta.nextElementSibling.querySelector('.hsg-cnt');
         const mn = minOf(findQ(ta.dataset.q) || {}); const upd = () => { const n = ta.value.trim().length; btn.disabled = n < mn; cnt.textContent = n < mn ? (mn > 1 ? `Viết ít nhất ${mn} kí tự để nộp (${n}/${mn})` : 'Ghi đáp án của em rồi bấm nộp') : `${n} kí tự – sẵn sàng nộp`; store.set(KEY + '-draft-' + ta.dataset.q, ta.value); };
@@ -147,7 +161,7 @@ export default {
     const rng = sd => () => ((sd = Math.imul(sd ^ (sd >>> 15), 2246822507) ^ Math.imul(sd ^ (sd >>> 13), 3266489909), (sd ^= sd >>> 16) >>> 0) / 4294967296);
     function makeExam() {
       const r = rng(EX.seed * 7919 + EX.units.length); const U = pool(); if (!U.length) return { tl: [], tn: [] };
-      const TL = U.map(x => shuffle(x.qs.filter(q => !q.tn && q.type !== 7), r)); const KN = shuffle(U.flatMap(x => x.qs.filter(q => q.type === 7)), r);
+      const TL = U.map(x => shuffle(x.qs.filter(q => !isTN(q) && q.type !== 7 && q.type !== 9), r)); const KN = shuffle(U.flatMap(x => x.qs.filter(q => q.type === 7)), r);
       const out = []; const types = new Set(); let k = 0, guard = 0;
       const nTL = EX.tl - (EX.kn && KN.length ? 1 : 0);
       while (out.length < nTL && guard++ < 999) { const L = TL[k++ % TL.length]; if (!L.length) { if (TL.every(a => !a.length)) break; continue; }
@@ -209,7 +223,7 @@ export default {
       $('#xGen', el).onclick = () => { upd(); EX.seed++; EXQ = null; paint(true); toast('Đã tạo đề mới', 'check'); };
       $$('[data-swap]', el).forEach(b => (b.onclick = () => {
         const i = +b.dataset.swap; const cur0 = EXQ.tl[i]; const used = new Set(EXQ.tl.map(q => q.id));
-        const cand = pool().flatMap(x => x.qs).filter(q => !q.tn && !used.has(q.id) && (cur0.type === 7 ? q.type === 7 : q.type !== 7));
+        const cand = pool().flatMap(x => x.qs).filter(q => !isTN(q) && q.type !== 9 && !used.has(q.id) && (cur0.type === 7 ? q.type === 7 : q.type !== 7));
         if (!cand.length) { toast('Không còn câu khác phù hợp trong các bài đã chọn', 'alert'); return; }
         EXQ.tl[i] = cand[Math.floor(Math.random() * cand.length)]; paint(true);
       }));
@@ -221,7 +235,7 @@ export default {
     const findQ = id => data.units.flatMap(x => x.qs).find(q => q.id === id);
     function save(q, r) {
       const rec = { ...r, ts: Date.now() }; M[q.id] = rec; const S = store.get(KEY) || {}; S[q.id] = rec; store.set(KEY, S);
-      if (c) D.act.addAttempt({ kind: 'hsg', g, unit: data.units.find(x => x.qs.includes(q)).id, qid: q.id, text: (r.t || '').slice(0, 4000), choice: r.ch || null, ok: q.tn ? !!r.ok : null, self: r.self || null });
+      if (c) D.act.addAttempt({ kind: 'hsg', g, unit: data.units.find(x => x.qs.includes(q)).id, qid: q.id, text: (r.t || '').slice(0, 4000), choice: r.ch || null, ok: isTN(q) ? !!r.ok : null, self: r.self || null });
     }
     paint();
     return () => {};
