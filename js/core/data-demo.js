@@ -139,6 +139,12 @@ export const act = {
   removeMember: sid => mut(c => { c.members = c.members.filter(x => x !== sid); const u = db.users[sid]; if (u) u.classes = u.classes.filter(x => x !== c.id); }, { type: 'class' }),
   newCode: () => mut(c => { c.code = code6(); return c.code; }, { type: 'class' }),
   renameClass: name => mut(c => { c.name = name; }, { type: 'class' }),
+  // ---- Bài 18: Thảo luận + trò chơi ----
+  talkAdd: async d => { const u = db.users[session.uid]; const id = uid('t'); mut(c => (c.talk ||= []).push({ id, uid: session.uid, name: u?.name, role: u?.role, ts: Date.now(), ...d }), { type: 'talk' }); return id; },
+  talkSet: (id, patch) => mut(c => { const t = (c.talk || []).find(x => x.id === id); if (t) Object.assign(t, patch); }, { type: 'talk' }),
+  talkDel: id => mut(c => { c.talk = (c.talk || []).filter(x => x.id !== id); }, { type: 'talk' }),
+  b18Grade: (sid, topic, g) => mut(c => { const n = (c.notes[sid] ||= {}); (n.b18 ||= {})[topic] = g; }, { type: 'note', sid }),
+  gameSave: g => mut(c => { const L = (c.games ||= []); const i = L.findIndex(x => x.uid === session.uid); const v = { ...(L[i] || {}), ...g, id: session.uid, uid: session.uid, name: db.users[session.uid]?.name }; if (i >= 0) L[i] = v; else L.push(v); }, { type: 'game' }),
 };
 // nhật kí hoạt động của giáo viên (gộp thao tác lặp lại trong 10 phút)
 function gvLog(e) {

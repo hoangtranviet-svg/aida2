@@ -20,6 +20,8 @@ const RULES = {
   delQuestion: () => ({ t: 'question', d: 'xoá câu hỏi ngân hàng' }),
   removeMember: () => ({ t: 'member', d: 'xoá học sinh khỏi lớp' }),
   newCode: () => ({ t: 'class', d: 'đổi mã lớp' }),
+  talkDel: () => ({ t: 'post', d: 'xoá một bình luận thảo luận Bài 18' }),
+  b18Grade: (sid, topic) => ({ t: 'note', d: `chấm thảo luận Bài 18 (${topic === 't2' ? 'Thợ săn quy luật' : 'Trái Đất phẳng lì'})` }),
   renameClass: n => ({ t: 'class', d: `đổi tên lớp thành “${cut(n, 30)}”` }),
 };
 export const TYPES = { module: 'Module', test: 'Kiểm tra', slide: 'Bài giảng', post: 'Bảng tin', note: 'Nhận xét', question: 'Ngân hàng câu hỏi', member: 'Học sinh', class: 'Lớp học' };

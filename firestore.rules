@@ -59,6 +59,26 @@ service cloud.firestore {
       match /tests/{id} { allow read: if isAdmin() || inClass(cid); allow write: if isTeacher(cid); }
       match /notes/{sid} { allow read: if isAdmin() || isTeacher(cid) || (signedIn() && request.auth.uid == sid); allow write: if isTeacher(cid); }
       match /marks/{sid} { allow read: if isAdmin() || isTeacher(cid) || (signedIn() && request.auth.uid == sid); allow write: if isTeacher(cid); }
+      // Bài 18 – mục Thảo luận: cả lớp đọc; HS và GV đăng bình luận của chính mình (ảnh nén < 400 KB);
+      // GV ghim/ẩn (update) và xoá bất kì bình luận nào; HS chỉ xoá bình luận của mình
+      match /talk/{id} {
+        allow read: if isAdmin() || inClass(cid);
+        allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+          && (isTeacher(cid) || (isMember(cid) && canUse()))
+          && request.resource.data.topic in ['t1', 't2']
+          && request.resource.data.text is string && request.resource.data.text.size() <= 3000
+          && request.resource.data.get('img', '').size() < 400000
+          && request.resource.data.get('pin', false) == false && request.resource.data.get('hidden', false) == false;
+        allow update: if isTeacher(cid);
+        allow delete: if isTeacher(cid) || (signedIn() && resource.data.uid == request.auth.uid);
+      }
+      // Bài 18 – điểm trò chơi “Phá án 4 hồ sơ”: mỗi HS một tài liệu, cả lớp xem bảng xếp hạng
+      match /games/{sid} {
+        allow read: if isAdmin() || inClass(cid);
+        allow create, update: if isMember(cid) && request.auth.uid == sid && request.resource.data.uid == sid
+          && request.resource.data.best is number && request.resource.data.best >= 0 && request.resource.data.best <= 5000;
+        allow delete: if isTeacher(cid);
+      }
       match /reads/{sid} { allow read, write: if signedIn() && request.auth.uid == sid; }
       // nhật kí hoạt động của giáo viên: GV của lớp ghi, quản trị viên xem
       match /gvlog/{m} { allow read: if isAdmin() || isTeacher(cid); allow write: if isTeacher(cid); }
