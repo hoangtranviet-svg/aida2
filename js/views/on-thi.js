@@ -1,7 +1,7 @@
 // Ôn thi vào 10 (học sinh lớp 9) và Ôn thi tốt nghiệp THPT (học sinh lớp 12): đọc theo chủ đề, đáp án ẩn đến khi em bấm xem
-import * as D from '../core/data.js';
-import { esc, store } from '../core/util.js';
-import { ic } from '../core/icons.js';
+import * as D from '../core/data.js?v=20261214a';
+import { esc, store } from '../core/util.js?v=20261214a';
+import { ic } from '../core/icons.js?v=20261214a';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const TRACK = {

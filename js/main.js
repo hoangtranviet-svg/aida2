@@ -1,10 +1,10 @@
 // AIDA 2.0 – khởi động, định tuyến, khung giao diện theo vai trò
-import * as D from './core/data.js';
-import { $, $$, esc, toast, initTips, getSample, store, initials } from './core/util.js';
-import { ic, LOGO } from './core/icons.js';
-import { MOD } from './core/qbank.js';
-import { enter } from './core/motion.js';
-import { access, routeAllowed, leftText, lastDay } from './core/access.js';
+import * as D from './core/data.js?v=20261214a';
+import { $, $$, esc, toast, initTips, getSample, store, initials } from './core/util.js?v=20261214a';
+import { ic, LOGO } from './core/icons.js?v=20261214a';
+import { MOD } from './core/qbank.js?v=20261214a';
+import { enter } from './core/motion.js?v=20261214a';
+import { access, routeAllowed, leftText, lastDay } from './core/access.js?v=20261214a';
 
 // ---------- menu theo vai trò ----------
 const NAV = {
@@ -21,6 +21,10 @@ const NAV = {
 };
 // phiên bản (từ index.html) để trình duyệt tải lại màn hình mới sau mỗi lần cập nhật
 const VQ = (v => v ? '?v=' + v : '')(new URL(import.meta.url).searchParams.get('v'));
+// Báo khi web đã có bản mới (tab mở lâu sẽ giữ mã cũ trong bộ nhớ → có thể lỗi khi dùng tính năng mới)
+const VER = new URL(import.meta.url).searchParams.get('v');
+const chkVer = async () => { if (!VER || document.getElementById('updBar')) return; try { const t = await (await fetch('index.html?ts=' + Date.now(), { cache: 'no-store' })).text(); const m = t.match(/main\.js\?v=([0-9a-z]+)/); if (m && m[1] !== VER) { document.body.insertAdjacentHTML('beforeend', '<div id="updBar" class="upd-bar" role="status"><span>AIDA vừa có bản cập nhật mới.</span><button class="btn sm pri" type="button" id="updGo">Tải lại trang</button></div>'); document.getElementById('updGo').onclick = () => location.reload(); } } catch (e) { /* mất mạng: bỏ qua */ } };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chkVer(); }); setInterval(chkVer, 10 * 6e4);
 const VIEWS = {
   'gioi-thieu': () => import('./views/landing.js' + VQ), 'dang-nhap': () => import('./views/auth.js' + VQ), 'dang-ki': () => import('./views/auth.js' + VQ), 'bat-dau': () => import('./views/auth.js' + VQ), 'cho-duyet': () => import('./views/auth.js' + VQ), 'quan-tri': () => import('./views/admin.js' + VQ), 'gia-han': () => import('./views/renew.js' + VQ), 'on-thi-vao-10': () => import('./views/on-thi-vao10.js' + VQ), 'on-thi-thpt': () => import('./views/on-thi-thpt.js' + VQ), 'quan-tri-gv': () => import('./views/admin-gv.js' + VQ),
   'gv-tong-quan': () => import('./views/gv-overview.js' + VQ), 'gv-lop': () => import('./views/gv-class.js' + VQ), 'gv-mo-dun': () => import('./views/gv-modules.js' + VQ), 'gv-bang-tin': () => import('./views/board.js' + VQ),
@@ -141,9 +145,9 @@ function accBar(u, a) {
 async function gradeSwitch(u, g) {
   const cur0 = D.cls(); if (cur0 && (cur0.grade || 10) === g) return;
   const list = D.myClasses().filter(c => (c.grade || 10) === g);
-  if (list.length === 1) { await D.switchClass(list[0].id); render(); const { toast } = await import('./core/util.js'); toast(`Đã chuyển sang khối ${g} · ${list[0].name}`, 'check'); return; }
+  if (list.length === 1) { await D.switchClass(list[0].id); render(); const { toast } = await import('./core/util.js?v=20261214a'); toast(`Đã chuyển sang khối ${g} · ${list[0].name}`, 'check'); return; }
   if (list.length > 1) { classPicker(u, g); return; }
-  const { modal } = await import('./core/util.js');
+  const { modal } = await import('./core/util.js?v=20261214a');
   const m = modal({ title: `Khối ${g}`, body: `<p class="muted" style="margin:0">Thầy/cô chưa có lớp nào thuộc <b>khối ${g}</b>. Tạo một lớp khối ${g} để dùng các module, bài giảng và bài kiểm tra của khối này.</p>`,
     foot: `<button class="btn" data-x>Để sau</button><button class="btn pri" data-new>${ic('plus')} Tạo lớp khối ${g}</button>` });
   m.el.querySelector('[data-x]').onclick = () => m.close();
@@ -151,7 +155,7 @@ async function gradeSwitch(u, g) {
 }
 
 async function classPicker(u, g) {
-  const { modal } = await import('./core/util.js');
+  const { modal } = await import('./core/util.js?v=20261214a');
   const list = D.myClasses().filter(c => !g || (c.grade || 10) === g);
   const m = modal({ title: g ? `Chọn lớp khối ${g}` : 'Lớp của bạn', body: `<div class="list">${list.map(c => `<button class="li" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left" data-cid="${c.id}"><span class="ic">${ic('users')}</span><span class="t"><b>${esc(c.name)}</b><span>Khối ${c.grade || 10} · Mã lớp ${esc(c.code)} · ${c.members.length} học sinh</span></span>${D.cls()?.id === c.id ? '<span class="pill p-good">Đang mở</span>' : ''}</button>`).join('')}</div>`,
     foot: u.role === 'gv' ? `<button class="btn pri" data-new>${ic('plus')} Tạo lớp mới</button>` : `<button class="btn pri" data-join>${ic('key')} Vào lớp bằng mã</button>` });
@@ -167,7 +171,7 @@ async function paintBadges() {
   const set = (k, n) => $$(`[data-badge="${k}"]`).forEach(b => { b.hidden = !n; b.textContent = n > 99 ? '99+' : n; });
   const read = c.read?.[u.uid] || 0; const unread = c.posts.filter(p => p.ts > read && p.by !== u.uid).length;
   set('bell', unread); set(u.role === 'gv' ? 'gv-bang-tin' : 'hs-bang-tin', unread);
-  if (u.role === 'hs') { const { todos } = await import('./core/insight.js'); set('hs-viec-can-lam', todos(c, u.uid).filter(t => !t.optional).length); set('hs-kiem-tra', c.tests.filter(t => t.kind === 'online' && t.status === 'open' && !c.subs.some(s => s.tid === t.id && s.uid === u.uid && s.end)).length); }
+  if (u.role === 'hs') { const { todos } = await import('./core/insight.js?v=20261214a'); set('hs-viec-can-lam', todos(c, u.uid).filter(t => !t.optional).length); set('hs-kiem-tra', c.tests.filter(t => t.kind === 'online' && t.status === 'open' && !c.subs.some(s => s.tid === t.id && s.uid === u.uid && s.end)).length); }
   else { const pend = c.subs.filter(s => s.end && c.tests.find(t => t.id === s.tid)?.items.some(it => it.t === 'tlu' && s.essay?.[it.qid] == null)).length; set('gv-kiem-tra', pend); }
 }
 

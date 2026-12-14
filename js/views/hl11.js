@@ -1,8 +1,8 @@
 // Học liệu Địa lí 11 (Kết nối tri thức): Phòng số liệu (vẽ & phân tích biểu đồ từ bảng số liệu SGK), Atlas số,
 // Mô phỏng ra quyết định (Đông Nam Á) và Bản đồ kể chuyện (dầu khí Tây Nam Á). Số liệu lấy đúng từ SGK Địa lí 11.
-import * as D from '../core/data.js';
-import { $, $$, esc, toast, store, modal, rel } from '../core/util.js';
-import { ic } from '../core/icons.js';
+import * as D from '../core/data.js?v=20261214a';
+import { $, $$, esc, toast, store, modal, rel } from '../core/util.js?v=20261214a';
+import { ic } from '../core/icons.js?v=20261214a';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 let DATA = null;

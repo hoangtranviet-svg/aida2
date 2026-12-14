@@ -1130,3 +1130,4 @@ details.ot-a[open]>summary{margin-bottom:6px}
 .study.b18-wide{grid-template-columns:minmax(0,1fr)!important}
 .study.b18-wide>#quiz{display:none}
 .b18-nw th,.b18-nw td{white-space:nowrap}
+.upd-bar{position:fixed;left:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--ink,#0b1650);color:#fff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px}
