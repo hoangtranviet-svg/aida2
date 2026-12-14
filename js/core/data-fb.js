@@ -12,8 +12,8 @@
 //   classes/{cid}/marks/{uid}            điểm bài giấy: { [tid]: [điểm từng câu] }
 //   classes/{cid}/notes/{uid}            nhận xét của GV
 //   classes/{cid}/reads/{uid}            thời điểm đọc bảng tin
-import { wrapActs, makeBuffer } from './gvlog.js?v=20261214b';
-import { access as accessOf } from './access.js?v=20261214b';
+import { wrapActs, makeBuffer } from './gvlog.js?v=20261214c';
+import { access as accessOf } from './access.js?v=20261214c';
 const V = '10.12.2';
 const SDK = n => `https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 let A, Au, F, app, auth, fs, CFG;
@@ -157,7 +157,7 @@ export async function createClass({ name, grade = 10, year }) {
 // Lớp mẫu 10KHXH5: ghi toàn bộ dữ liệu mô phỏng vào Firestore (học sinh mẫu không có tài khoản đăng nhập)
 export async function createSampleClass(onStep) {
   if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
-  const { buildSample } = await import('./sample.js?v=20261214b');
+  const { buildSample } = await import('./sample.js?v=20261214c');
   const S = buildSample({ teacher: user.uid, teacherName: user.name, prefix: 'mau' });
   let code = code6(); for (let i = 0; i < 5 && (await F.getDoc(F.doc(fs, 'codes', code))).exists(); i++) code = code6();
   const ref = F.doc(F.collection(fs, 'classes')); const cid = ref.id; const P = (...p) => F.doc(fs, 'classes', cid, ...p);

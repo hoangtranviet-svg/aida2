@@ -1,8 +1,8 @@
 // Cài đặt & dữ liệu
-import * as D from '../core/data.js?v=20261214b';
-import { $, esc, toast, store } from '../core/util.js?v=20261214b';
-import { ic } from '../core/icons.js?v=20261214b';
-import { confirmInline } from './parts.js?v=20261214b';
+import * as D from '../core/data.js?v=20261214c';
+import { $, esc, toast, store } from '../core/util.js?v=20261214c';
+import { ic } from '../core/icons.js?v=20261214c';
+import { confirmInline } from './parts.js?v=20261214c';
 
 export default {
   title: 'Cài đặt & dữ liệu',

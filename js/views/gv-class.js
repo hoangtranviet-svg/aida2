@@ -1,9 +1,9 @@
 // GV · Lớp & học sinh
-import * as D from '../core/data.js?v=20261214b';
-import { $, esc, pct, n1, rel, toast, modal, initials } from '../core/util.js?v=20261214b';
-import { ic } from '../core/icons.js?v=20261214b';
-import { progress, gradebook, levelCls } from '../core/insight.js?v=20261214b';
-import { studentDrawer, confirmInline } from './parts.js?v=20261214b';
+import * as D from '../core/data.js?v=20261214c';
+import { $, esc, pct, n1, rel, toast, modal, initials } from '../core/util.js?v=20261214c';
+import { ic } from '../core/icons.js?v=20261214c';
+import { progress, gradebook, levelCls } from '../core/insight.js?v=20261214c';
+import { studentDrawer, confirmInline } from './parts.js?v=20261214c';
 
 export default {
   title: 'Lớp & học sinh',

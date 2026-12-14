@@ -1,11 +1,11 @@
 // Thành phần dùng chung giữa các màn hình
-import * as D from '../core/data.js?v=20261214b';
-import { esc, pct, n1, n2, dd, modal, initials } from '../core/util.js?v=20261214b';
-import { ic } from '../core/icons.js?v=20261214b';
-import { MOD, ERR, LEVEL_NAME, TYPE_NAME, OBJ, gradeItem } from '../core/qbank.js?v=20261214b';
-import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261214b';
-import { progress, gradebook, levelCls, remedies } from '../core/insight.js?v=20261214b';
-import { hbars, hours } from '../core/charts.js?v=20261214b';
+import * as D from '../core/data.js?v=20261214c';
+import { esc, pct, n1, n2, dd, modal, initials } from '../core/util.js?v=20261214c';
+import { ic } from '../core/icons.js?v=20261214c';
+import { MOD, ERR, LEVEL_NAME, TYPE_NAME, OBJ, gradeItem } from '../core/qbank.js?v=20261214c';
+import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261214c';
+import { progress, gradebook, levelCls, remedies } from '../core/insight.js?v=20261214c';
+import { hbars, hours } from '../core/charts.js?v=20261214c';
 
 export const L = 'ABCD';
 export const lvChip = lv => `<span class="lv ${lv}" data-tip="${LEVEL_NAME[lv] || ''}">${lv}</span>`;
