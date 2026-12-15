@@ -1,9 +1,9 @@
 // Lớp dữ liệu AIDA 2.0
 // Chế độ "demo": lưu trong trình duyệt (localStorage + IndexedDB), đồng bộ tức thì giữa các thẻ bằng BroadcastChannel.
 // Khi nối máy chủ (Firebase), chỉ thay phần thân các hàm trong tệp này; giao diện gọi đúng các hàm như cũ.
-import { access as accessOf } from './access.js?v=20261214c';
-import { store, uid } from './util.js?v=20261214c';
-import { wrapActs } from './gvlog.js?v=20261214c';
+import { access as accessOf } from './access.js?v=20261215a';
+import { store, uid } from './util.js?v=20261215a';
+import { wrapActs } from './gvlog.js?v=20261215a';
 
 export const MODE = 'demo';
 export const CAN = { reset: true, files: 'local' };
@@ -33,7 +33,7 @@ const isAdminEmail = e => ADMINS.includes(String(e || '').toLowerCase());
 export async function init(cfg, admins = []) {
   ADMINS = ['gv@aida.demo', ...admins.map(a => a.toLowerCase())];
   db = store.get(KEY);
-  if (!db || !db.v || db.v < 4) { const { seedDB } = await import('./seed.js?v=20261214c'); db = await seedDB(hash); store.set(KEY, db); }
+  if (!db || !db.v || db.v < 4) { const { seedDB } = await import('./seed.js?v=20261215a'); db = await seedDB(hash); store.set(KEY, db); }
   session = (() => { try { return JSON.parse(sessionStorage.getItem(SKEY)); } catch (e) { return null; } })() || store.get(SKEY + '-keep');
   if (session && !db.users[session.uid]) session = null;
   return db;
@@ -83,13 +83,14 @@ export async function createClass({ name, grade = 10, year }) {
 // lớp mẫu 10KHXH5 đầy đủ dữ liệu (học sinh mẫu đăng nhập bằng mật khẩu "hocsinh")
 export async function createSampleClass(onStep) {
   if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
-  const { buildSample } = await import('./sample.js?v=20261214c'); const u = db.users[session.uid];
+  const { buildSample } = await import('./sample.js?v=20261215a'); const u = db.users[session.uid];
   const pre = 'm' + Math.random().toString(36).slice(2, 6); const S = buildSample({ teacher: u.uid, teacherName: u.name, prefix: pre });
   const pw = await hash('hocsinh'); const c = emptyClass({ ...S.cls, teacher: u.uid, members: S.studs.map(s => s.id) }); while (classByCode(c.code)) c.code = code6();
   S.studs.forEach(st => { db.users[st.id] = { uid: st.id, name: st.name, email: pre + '.' + st.email, role: 'hs', pw, classes: [c.id], created: Date.now() }; });
   Object.assign(c, { events: S.events, attempts: S.attempts, tests: S.tests, subs: S.subs, notes: S.notes, posts: S.posts });
   db.classes[c.id] = c; u.classes.unshift(c.id); session.cid = c.id; saveSession(); persist({ type: 'class' }); onStep?.(1); return c;
 }
+export async function lookupCode(code) { const c = classByCode(code); return c ? { cid: c.id, name: c.name, grade: c.grade, teacherName: db.users[c.teacher]?.name || c.teacherName || '' } : null; }
 export async function joinClass(code) {
   const c = classByCode(code); if (!c) throw new Error('Mã lớp không đúng.');
   const u = db.users[session.uid]; if (!c.members.includes(u.uid)) c.members.push(u.uid); if (!u.classes.includes(c.id)) u.classes.push(c.id);
@@ -137,6 +138,7 @@ export const act = {
   delQuestion: id => mut(c => { c.questions = c.questions.filter(q => q.id !== id); c.qv = (c.qv || 0) + 1; }, { type: 'bank' }),
   setLevel: (qid, lv) => mut(c => { c.levels[qid] = lv; c.qv = (c.qv || 0) + 1; }, { type: 'bank' }),
   removeMember: sid => mut(c => { c.members = c.members.filter(x => x !== sid); const u = db.users[sid]; if (u) u.classes = u.classes.filter(x => x !== c.id); }, { type: 'class' }),
+  syncCode: async () => true,
   newCode: () => mut(c => { c.code = code6(); return c.code; }, { type: 'class' }),
   renameClass: name => mut(c => { c.name = name; }, { type: 'class' }),
   // ---- Bài 18: Thảo luận + trò chơi ----
@@ -162,7 +164,7 @@ export async function adminOverview() {
   const teachers = Object.values(db.users).filter(u => u.role === 'gv').map(u => ({ ...pub(u), lastSeen: u.lastSeen, visits: u.visits, reviewedAt: u.reviewedAt, reviewedBy: u.reviewedBy }));
   return { teachers, classes, at: Date.now() };
 }
-export async function resetDemo() { const { seedDB } = await import('./seed.js?v=20261214c'); db = await seedDB(hash); session = null; logout(); store.set(KEY, db); persist({ type: 'reset' }); }
+export async function resetDemo() { const { seedDB } = await import('./seed.js?v=20261215a'); db = await seedDB(hash); session = null; logout(); store.set(KEY, db); persist({ type: 'reset' }); }
 
 // ---------- tệp bài giảng (ảnh, PDF) – IndexedDB ----------
 let idb = null;

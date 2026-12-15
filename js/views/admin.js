@@ -1,8 +1,8 @@
 // Quản trị · Tài khoản & thanh toán: thời hạn sử dụng của từng tài khoản, xác nhận ảnh chuyển khoản
-import * as D from '../core/data.js?v=20261214c';
-import { esc, dtime, toast, initials, modal, rel } from '../core/util.js?v=20261214c';
-import { ic } from '../core/icons.js?v=20261214c';
-import { access, extend, PLAN_NAME, vnd, dday, lastDay, startOfDay, DAY, leftText } from '../core/access.js?v=20261214c';
+import * as D from '../core/data.js?v=20261215a';
+import { esc, dtime, toast, initials, modal, rel } from '../core/util.js?v=20261215a';
+import { ic } from '../core/icons.js?v=20261215a';
+import { access, extend, PLAN_NAME, vnd, dday, lastDay, startOfDay, DAY, leftText } from '../core/access.js?v=20261215a';
 
 const LABEL = { free: ['Không giới hạn', 'p-info'], active: ['Đang sử dụng', 'p-good'], soon: ['Sắp hết hạn', 'p-warn'], trial: ['Dùng thử', 'p-open'], trialOver: ['Hết dùng thử', 'p-bad'], expired: ['Hết hạn', 'p-bad'] };
 const F = [['all', 'Tất cả'], ['trial', 'Dùng thử'], ['active', 'Đang sử dụng'], ['soon', 'Sắp hết hạn'], ['off', 'Hết hạn / hết dùng thử']];

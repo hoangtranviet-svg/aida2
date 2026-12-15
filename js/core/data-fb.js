@@ -12,8 +12,8 @@
 //   classes/{cid}/marks/{uid}            điểm bài giấy: { [tid]: [điểm từng câu] }
 //   classes/{cid}/notes/{uid}            nhận xét của GV
 //   classes/{cid}/reads/{uid}            thời điểm đọc bảng tin
-import { wrapActs, makeBuffer } from './gvlog.js?v=20261214c';
-import { access as accessOf } from './access.js?v=20261214c';
+import { wrapActs, makeBuffer } from './gvlog.js?v=20261215a';
+import { access as accessOf } from './access.js?v=20261215a';
 const V = '10.12.2';
 const SDK = n => `https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 let A, Au, F, app, auth, fs, CFG;
@@ -149,7 +149,7 @@ export async function createClass({ name, grade = 10, year }) {
   let code = code6(); for (let i = 0; i < 5 && (await F.getDoc(F.doc(fs, 'codes', code))).exists(); i++) code = code6();
   const ref = F.doc(F.collection(fs, 'classes')); const b = F.writeBatch(fs);
   b.set(ref, { name: name.trim(), grade, year: year || '2026–2027', code, teacher: user.uid, teacherName: user.name, modules: {}, levels: {}, qv: 0, created: Date.now() });
-  b.set(F.doc(fs, 'codes', code), { cid: ref.id });
+  b.set(F.doc(fs, 'codes', code), { cid: ref.id, name: name.trim(), grade, teacherName: user.name });
   b.update(F.doc(fs, 'users', user.uid), { classes: F.arrayUnion(ref.id) });
   await b.commit(); classList.push({ id: ref.id, name: name.trim(), code }); lsSet('aida2-fb-cid-' + user.uid, ref.id); await openClass(ref.id); gvLog({ t: 'class', d: `tạo lớp ${name.trim()}` });
   return C;
@@ -157,12 +157,12 @@ export async function createClass({ name, grade = 10, year }) {
 // Lớp mẫu 10KHXH5: ghi toàn bộ dữ liệu mô phỏng vào Firestore (học sinh mẫu không có tài khoản đăng nhập)
 export async function createSampleClass(onStep) {
   if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
-  const { buildSample } = await import('./sample.js?v=20261214c');
+  const { buildSample } = await import('./sample.js?v=20261215a');
   const S = buildSample({ teacher: user.uid, teacherName: user.name, prefix: 'mau' });
   let code = code6(); for (let i = 0; i < 5 && (await F.getDoc(F.doc(fs, 'codes', code))).exists(); i++) code = code6();
   const ref = F.doc(F.collection(fs, 'classes')); const cid = ref.id; const P = (...p) => F.doc(fs, 'classes', cid, ...p);
   const b0 = F.writeBatch(fs);
-  b0.set(ref, clean({ ...S.cls, code })); b0.set(F.doc(fs, 'codes', code), { cid }); b0.update(F.doc(fs, 'users', user.uid), { classes: F.arrayUnion(cid) });
+  b0.set(ref, clean({ ...S.cls, code })); b0.set(F.doc(fs, 'codes', code), { cid, name: S.cls.name, grade: S.cls.grade, teacherName: user.name }); b0.update(F.doc(fs, 'users', user.uid), { classes: F.arrayUnion(cid) });
   await b0.commit().catch(e => { throw new Error('Không tạo được lớp mẫu: ' + (e.code || e.message)); }); onStep?.(.1);
   const ops = [];
   S.studs.forEach(st => ops.push([P('members', st.id), { name: st.name, email: st.email, code, joined: S.cls.created, sample: true }]));
@@ -183,6 +183,11 @@ export async function createSampleClass(onStep) {
   }
   classList.push({ id: cid, name: S.cls.name, code }); lsSet('aida2-fb-cid-' + user.uid, cid); await openClass(cid);
   return C;
+}
+// tra mã lớp trước khi đăng kí/vào lớp: trả về { cid, name?, grade?, teacherName? } hoặc null
+export async function lookupCode(code) {
+  const CODE = String(code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(CODE)) return null;
+  const s = await F.getDoc(F.doc(fs, 'codes', CODE)).catch(() => null); return s?.exists() ? s.data() : null;
 }
 export async function joinClass(code) {
   const CODE = String(code || '').trim().toUpperCase(); const s = await F.getDoc(F.doc(fs, 'codes', CODE)); if (!s.exists()) throw new Error('Mã lớp không đúng.');
@@ -313,8 +318,10 @@ export const act = {
   delQuestion: id => F.deleteDoc(sub('questions', id)).catch(fail('xoá câu hỏi')),
   setLevel: (qid, lv) => { C.levels[qid] = lv; F.updateDoc(cref(), new F.FieldPath('levels', qid), lv).catch(fail('mức độ')); },
   removeMember: sid => F.deleteDoc(sub('members', sid)).catch(fail('xoá học sinh')),
-  newCode: () => { const old = C.code, code = code6(); const b = F.writeBatch(fs); b.update(cref(), { code }); b.set(F.doc(fs, 'codes', code), { cid: C.id }); b.delete(F.doc(fs, 'codes', old)); b.commit().catch(fail('mã lớp')); return code; },
-  renameClass: name => F.updateDoc(cref(), { name }).catch(fail('tên lớp')),
+  newCode: () => { const old = C.code, code = code6(); const b = F.writeBatch(fs); b.update(cref(), { code }); b.set(F.doc(fs, 'codes', code), { cid: C.id, name: C.name, grade: C.grade, teacherName: C.teacherName || user.name }); b.delete(F.doc(fs, 'codes', old)); b.commit().catch(fail('mã lớp')); return code; },
+  renameClass: name => { F.updateDoc(cref(), { name }).catch(fail('tên lớp')); F.setDoc(F.doc(fs, 'codes', C.code), { cid: C.id, name, grade: C.grade, teacherName: C.teacherName || user.name }).catch(() => {}); },
+  // ghi tên lớp, khối, GV vào mã lớp để HS xác nhận đúng lớp khi đăng kí (mã cũ cần quy tắc 'update' của codes; lỗi thì bỏ qua)
+  syncCode: () => F.setDoc(F.doc(fs, 'codes', C.code), { cid: C.id, name: C.name, grade: C.grade, teacherName: C.teacherName || user.name }).then(() => true).catch(() => false),
   // ---- Bài 18: Thảo luận + trò chơi ----
   talkAdd: async d => { const id = mkid('t'); await F.setDoc(sub('talk', id), clean({ id, uid: uidCur, name: user.name, role: user.role, ts: Date.now(), ...d })).catch(e => { throw new Error(e.code === 'permission-denied' ? 'Máy chủ chưa cho phép đăng (thầy/cô cần cập nhật quy tắc Firestore, hoặc tài khoản đã hết hạn).' : 'Chưa đăng được. Kiểm tra mạng rồi thử lại.'); }); return id; },
   talkSet: (id, patch) => F.updateDoc(sub('talk', id), clean(patch)).catch(fail('bình luận')),

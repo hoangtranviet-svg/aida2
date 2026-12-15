@@ -1,10 +1,10 @@
 // GV · Bài 18: quản lí mục Thảo luận, chấm theo rubric và xem điểm trò chơi “Phá án 4 hồ sơ”
-import * as D from '../core/data.js?v=20261214c';
-import { $, $$, esc, rel, dd, toast, modal } from '../core/util.js?v=20261214c';
-import { ic } from '../core/icons.js?v=20261214c';
-import { B18, TOPICS, CASES, QCOUNT, MAXSCORE, termsIn, words, rankOf } from '../core/b18.js?v=20261214c';
-import { mountTalk, myStatus, gradeOf, gradeTotal, topicOpen, talkOf } from './b18-talk.js?v=20261214c';
-import { mountGame, board } from './b18-game.js?v=20261214c';
+import * as D from '../core/data.js?v=20261215a';
+import { $, $$, esc, rel, dd, toast, modal } from '../core/util.js?v=20261215a';
+import { ic } from '../core/icons.js?v=20261215a';
+import { B18, TOPICS, CASES, QCOUNT, MAXSCORE, termsIn, words, rankOf } from '../core/b18.js?v=20261215a';
+import { mountTalk, myStatus, gradeOf, gradeTotal, topicOpen, talkOf } from './b18-talk.js?v=20261215a';
+import { mountGame, board } from './b18-game.js?v=20261215a';
 
 const fmt = n => n == null ? '–' : String(Math.round(n * 100) / 100).replace('.', ',');
 const TABS = [['talk', 'Thảo luận', 'comment'], ['track', 'Theo dõi & chấm', 'grade'], ['game', 'Trò chơi Phá án 4 hồ sơ', 'flame']];

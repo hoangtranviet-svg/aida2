@@ -31,6 +31,7 @@ service cloud.firestore {
     match /codes/{code} {
       allow get: if true;
       allow create: if signedIn() && getAfter(/databases/$(database)/documents/classes/$(request.resource.data.cid)).data.teacher == request.auth.uid;
+      allow update: if isTeacher(resource.data.cid) && request.resource.data.cid == resource.data.cid;
       allow delete: if isTeacher(resource.data.cid);
     }
     // ảnh chuyển khoản gia hạn: người dùng gửi của mình, quản trị viên xem và xác nhận

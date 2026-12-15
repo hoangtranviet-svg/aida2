@@ -1,9 +1,9 @@
 // GV · Lớp & học sinh
-import * as D from '../core/data.js?v=20261214c';
-import { $, esc, pct, n1, rel, toast, modal, initials } from '../core/util.js?v=20261214c';
-import { ic } from '../core/icons.js?v=20261214c';
-import { progress, gradebook, levelCls } from '../core/insight.js?v=20261214c';
-import { studentDrawer, confirmInline } from './parts.js?v=20261214c';
+import * as D from '../core/data.js?v=20261215a';
+import { $, esc, pct, n1, rel, toast, modal, initials } from '../core/util.js?v=20261215a';
+import { ic } from '../core/icons.js?v=20261215a';
+import { progress, gradebook, levelCls } from '../core/insight.js?v=20261215a';
+import { studentDrawer, confirmInline } from './parts.js?v=20261215a';
 
 export default {
   title: 'Lớp & học sinh',
@@ -14,8 +14,8 @@ export default {
     el.innerHTML = `<div class="grid g2" style="margin-bottom:18px">
       <div class="card" style="background-image:var(--contour);background-size:260px"><span class="eyebrow">Mã lớp để học sinh tự đăng kí</span>
         <div class="row" style="margin-top:10px;gap:14px"><b class="mono" style="font-size:40px;letter-spacing:.18em;color:var(--ocean)">${esc(c.code)}</b>
-          <button class="btn" id="copy">${ic('copy')} Sao chép</button><button class="btn ghost" id="newcode">${ic('repeat')} Đổi mã</button></div>
-        <p class="muted" style="margin-top:10px">Học sinh vào trang, chọn <b>Đăng kí → Học sinh</b>, nhập họ tên, email, mật khẩu và mã lớp này.</p></div>
+          <button class="btn pri" id="invite">${ic('users')} Mời học sinh (link, QR)</button><button class="btn" id="copy">${ic('copy')} Sao chép</button><button class="btn ghost" id="newcode">${ic('repeat')} Đổi mã</button></div>
+        <p class="muted" style="margin-top:10px">Học sinh quét mã QR hoặc mở link mời (mã điền sẵn), hoặc vào trang chọn <b>Đăng kí → Học sinh</b> và nhập mã lớp này. Khi nhập mã, học sinh thấy tên lớp, khối, giáo viên để xác nhận đúng lớp.</p></div>
       <div class="card"><div class="card-h"><div><h2>${esc(c.name)}</h2><p>Khối ${c.grade} · năm học ${esc(c.year || '')}</p></div><button class="btn sm" id="rename">${ic('pen')} Đổi tên</button></div>
         <div class="row" style="gap:22px"><div><b class="num" style="font:650 28px var(--display)">${S.length}</b><div class="muted" style="font-size:12.5px">học sinh</div></div>
           <div><b class="num" style="font:650 28px var(--display)">${c.tests.length}</b><div class="muted" style="font-size:12.5px">bài kiểm tra</div></div>
@@ -35,6 +35,7 @@ export default {
     };
     draw();
     $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
+    $('#invite').onclick = () => import('./join-ui.js?v=20261215a').then(J => J.inviteModal(c));
     $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(c.code); toast('Đã sao chép mã lớp ' + c.code, 'copy'); } catch (e) { toast('Mã lớp: ' + c.code, 'copy'); } };
     $('#newcode').onclick = e => confirmInline(e.currentTarget, 'Mã cũ sẽ hết hiệu lực – bấm lại', () => { const k = D.act.newCode(); toast('Mã lớp mới: ' + k, 'key'); });
     $('#rename').onclick = () => { const m = modal({ title: 'Đổi tên lớp', body: `<input class="inp" id="nn" value="${esc(c.name)}">`, foot: '<button class="btn pri" id="ok">Lưu</button>' }); m.el.querySelector('#ok').onclick = () => { D.act.renameClass(m.el.querySelector('#nn').value.trim() || c.name); m.close(); }; };

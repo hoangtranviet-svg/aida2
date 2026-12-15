@@ -1,10 +1,11 @@
 // Đăng nhập, đăng kí, bắt đầu (tạo lớp / vào lớp)
-import * as D from '../core/data.js?v=20261214c';
-import { $, esc, toast, initials } from '../core/util.js?v=20261214c';
-import { ic, LOGO } from '../core/icons.js?v=20261214c';
-import { DEMO } from '../core/seed.js?v=20261214c';
-import { mountHero } from '../core/hero3d.js?v=20261214c';
-import { access } from '../core/access.js?v=20261214c';
+import * as D from '../core/data.js?v=20261215a';
+import { $, esc, toast, initials } from '../core/util.js?v=20261215a';
+import { ic, LOGO } from '../core/icons.js?v=20261215a';
+import { DEMO } from '../core/seed.js?v=20261215a';
+import { mountHero } from '../core/hero3d.js?v=20261215a';
+import { access } from '../core/access.js?v=20261215a';
+import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261215a';
 
 // Màn hình chờ đăng nhập: hình nền AIDA 2.0 dựng thành mô hình 3D (js/core/hero3d.js)
 const HERO = `<div class="si-hud si-top"><span>Hình 1 · Mô hình 3D Trái Đất</span><span>tâm hình <b id="hudc">13°B · 106,5°Đ</b></span></div>
@@ -68,16 +69,21 @@ const register = {
         <label class="field"><span>Họ và tên</span><input class="inp" id="name" autocomplete="name" placeholder="Nguyễn Văn An" required></label>
         <label class="field"><span>Email</span><input class="inp" id="email" type="email" autocomplete="email" placeholder="ten@truong.edu.vn" required></label>
         <label class="field"><span>Mật khẩu</span><input class="inp" id="pw" type="password" autocomplete="new-password" placeholder="Ít nhất 6 kí tự" required></label>
-        <label class="field" id="codeF"><span>Mã lớp</span><input class="inp mono" id="code" maxlength="6" placeholder="VD: DIA10A" style="text-transform:uppercase;letter-spacing:.12em" required><small>Thầy/cô sẽ cho em mã lớp.${D.MODE === 'demo' ? ` Lớp mẫu có mã ${DEMO.code}.` : ''}</small></label>
+        <label class="field" id="codeF"><span>Mã lớp</span><input class="inp mono" id="code" maxlength="6" placeholder="VD: DIA10A" style="text-transform:uppercase;letter-spacing:.12em" required value="${esc(codeFromUrl())}"><small>Thầy/cô cho em mã lớp 6 kí tự, link hoặc mã QR vào lớp.${D.MODE === 'demo' ? ` Lớp mẫu có mã ${DEMO.code}.` : ''}</small><div id="codeInfo"></div></label>
         <div class="err-msg" id="err" role="alert"></div>
-        <button class="btn pri lg block" type="submit">Tạo tài khoản ${ic('arrowR')}</button>
+        <button class="btn pri lg block" type="submit" id="sub">Tạo tài khoản ${ic('arrowR')}</button>
       </form>
       <p class="muted" style="text-align:center">Đã có tài khoản? <a href="#dang-nhap">Đăng nhập</a></p>`);
-    const sync = () => { $('#codeF').hidden = el.querySelector('[name=role]:checked').value !== 'hs'; };
+    const isHs = () => el.querySelector('[name=role]:checked').value === 'hs';
+    const label = st => { $('#sub').innerHTML = isHs() && st?.info?.name ? `Tạo tài khoản và vào ${esc(st.info.name)} ${ic('arrowR')}` : `Tạo tài khoản ${ic('arrowR')}`; };
+    const getCode = codeBox($('#code'), $('#codeInfo'), label);
+    const sync = () => { $('#codeF').hidden = !isHs(); label(getCode()); };
     el.querySelectorAll('[name=role]').forEach(r => (r.onchange = sync));
     $('#f').onsubmit = async e => {
       e.preventDefault(); $('#err').textContent = '';
-      try { const role = el.querySelector('[name=role]:checked').value; await D.register({ name: $('#name').value, email: $('#email').value, password: $('#pw').value, role, code: $('#code').value }); toast(role === 'gv' ? 'Đã tạo tài khoản – thầy/cô có 48 giờ dùng thử' : 'Chào mừng em vào lớp! Em có 48 giờ dùng thử', 'check'); ctx.go(''); }
+      try { const role = el.querySelector('[name=role]:checked').value;
+        if (role === 'hs') { const st = getCode(); if (st.code.length < 6) throw new Error('Nhập mã lớp 6 kí tự thầy/cô cho em.'); if (st.info === null) throw new Error('Không tìm thấy lớp với mã này. Hỏi lại thầy/cô mã lớp.'); }
+        await D.register({ name: $('#name').value, email: $('#email').value, password: $('#pw').value, role, code: $('#code').value }); clearUrlCode(); toast(role === 'gv' ? 'Đã tạo tài khoản – thầy/cô có 48 giờ dùng thử' : 'Chào mừng em vào lớp! Em có 48 giờ dùng thử', 'check'); ctx.go(''); }
       catch (er) { $('#err').textContent = er.message; }
     };
     return stop;
@@ -113,9 +119,10 @@ const start = {
     } else {
       el.innerHTML = `<div class="card" style="max-width:520px;margin:24px auto"><div class="stack" style="gap:14px">
         <span class="eyebrow">Vào lớp</span><h2>Nhập mã lớp</h2><p class="muted">Mã lớp gồm 6 kí tự do thầy/cô cung cấp.</p>
-        <input class="inp mono" id="code" maxlength="6" placeholder="DIA10A" style="font-size:22px;letter-spacing:.2em;text-transform:uppercase;text-align:center;min-height:54px">
-        <div class="err-msg" id="err"></div><button class="btn pri lg" id="ok">${ic('key')} Vào lớp</button></div></div>`;
-      $('#ok').onclick = async () => { try { const c = await D.joinClass($('#code').value); toast('Đã vào ' + c.name, 'check'); location.hash = 'hs-tien-trinh'; } catch (e) { $('#err').textContent = e.message; } };
+        <input class="inp mono" id="code" maxlength="6" placeholder="DIA10A" value="${esc(codeFromUrl())}" style="font-size:22px;letter-spacing:.2em;text-transform:uppercase;text-align:center;min-height:54px">
+        <div id="codeInfo"></div><div class="err-msg" id="err"></div><button class="btn pri lg" id="ok">${ic('key')} Vào lớp</button></div></div>`;
+      codeBox($('#code'), $('#codeInfo'));
+      $('#ok').onclick = async () => { try { const c = await D.joinClass($('#code').value); clearUrlCode(); toast('Đã vào ' + c.name, 'check'); location.hash = 'hs-tien-trinh'; } catch (e) { $('#err').textContent = e.message; } };
     }
   },
 };
