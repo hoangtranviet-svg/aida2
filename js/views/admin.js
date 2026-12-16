@@ -1,8 +1,8 @@
 // Quản trị · Tài khoản & thanh toán: thời hạn sử dụng của từng tài khoản, xác nhận ảnh chuyển khoản
-import * as D from '../core/data.js?v=20261216a';
-import { esc, dtime, toast, initials, modal, rel } from '../core/util.js?v=20261216a';
-import { ic } from '../core/icons.js?v=20261216a';
-import { access, extend, PLAN_NAME, vnd, dday, lastDay, startOfDay, DAY, leftText } from '../core/access.js?v=20261216a';
+import * as D from '../core/data.js?v=20261216b';
+import { esc, dtime, toast, initials, modal, rel } from '../core/util.js?v=20261216b';
+import { ic } from '../core/icons.js?v=20261216b';
+import { access, extend, PLAN_NAME, vnd, dday, lastDay, startOfDay, DAY, leftText } from '../core/access.js?v=20261216b';
 
 const LABEL = { free: ['Không giới hạn', 'p-info'], active: ['Đang sử dụng', 'p-good'], soon: ['Sắp hết hạn', 'p-warn'], trial: ['Dùng thử', 'p-open'], trialOver: ['Hết dùng thử', 'p-bad'], expired: ['Hết hạn', 'p-bad'] };
 const F = [['all', 'Tất cả'], ['trial', 'Dùng thử'], ['active', 'Đang sử dụng'], ['soon', 'Sắp hết hạn'], ['off', 'Hết hạn / hết dùng thử']];
@@ -36,8 +36,8 @@ export default {
     el.innerHTML = `<div class="lead"><p>Mỗi tài khoản mới được dùng thử 48 giờ (học sinh: toàn bộ nội dung khối của mình – module, bài giảng, Học liệu, Ôn thi HSG; giáo viên: phần cơ bản và lớp mẫu). Hết hạn, tài khoản chỉ vào được trang Gia hạn cho đến khi được cấp thời hạn ở đây.</p></div>
       ${(() => { const oc = D.myClasses().find(c => c.open); return `<div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:12px;flex-wrap:wrap"><div style="min-width:0;flex:1"><span class="eyebrow">Lớp trải nghiệm công khai</span>
         ${oc ? `<h3 style="margin:4px 0">${esc(oc.name)} · mã <span class="mono" style="letter-spacing:.12em;color:var(--ocean)">${esc(oc.code)}</span></h3><p class="muted" style="margin:0;font-size:13.5px">Học sinh đăng kí bằng mã này được dùng thử 48 giờ: ôn thi HSG 9, 10, 11 · ôn thi tốt nghiệp THPT · Phòng thi mô phỏng · mô hình 3D lớp 10 bài 2 – 15.</p>`
-          : `<h3 style="margin:4px 0">Chưa có lớp trải nghiệm</h3><p class="muted" style="margin:0;font-size:13.5px">Tạo một lớp mã công khai để học sinh tự đăng kí trải nghiệm 48 giờ: ôn thi HSG 9, 10, 11, ôn thi TN THPT, Phòng thi mô phỏng và mô hình 3D lớp 10 bài 2 – 15.</p>`}</div>
-        ${oc ? `<button class="btn pri" id="ocInvite">${ic('users')} Link & QR mời</button>` : `<div class="row" style="gap:8px"><input class="inp mono" id="ocCode" value="LOPDEMO" maxlength="8" style="max-width:140px;text-transform:uppercase;letter-spacing:.12em"><button class="btn pri" id="ocMake">${ic('plus')} Tạo lớp trải nghiệm</button></div>`}</div></div>`; })()}
+          : `<h3 style="margin:4px 0">Chưa có lớp trải nghiệm</h3><p class="muted" style="margin:0;font-size:13.5px">Tạo một lớp mã công khai để học sinh tự đăng kí trải nghiệm 48 giờ: ôn thi HSG 9, 10, 11, ôn thi TN THPT, Phòng thi mô phỏng và mô hình 3D lớp 10 bài 2 – 15. Đã tạo lớp rồi thì vào <b>Lớp & học sinh</b> của lớp đó, bấm <b>Bật lớp trải nghiệm</b>.</p>`}</div>
+        ${oc ? `<button class="btn pri" id="ocInvite">${ic('users')} Link & QR mời</button>` : `<div class="row" style="gap:8px"><input class="inp mono" id="ocCode" value="LOPMAU" maxlength="8" style="max-width:140px;text-transform:uppercase;letter-spacing:.12em"><button class="btn pri" id="ocMake">${ic('plus')} Tạo lớp trải nghiệm</button></div>`}</div></div>`; })()}
       <div class="kpis">
         <div class="kpi"><span class="k">Tài khoản</span><span class="v num">${U.length}</span><span class="d">${U.filter(x => x.u.role === 'gv').length} giáo viên · ${U.filter(x => x.u.role === 'hs').length} học sinh</span></div>
         <div class="kpi"><span class="k">Đang dùng thử</span><span class="v num">${cnt('trial')}</span><span class="d">${cnt('off')} tài khoản đã hết hạn</span></div>
@@ -81,7 +81,7 @@ export default {
 
     const $ = s => el.querySelector(s); const rerender = () => this.render(el);
     $('#ocMake')?.addEventListener('click', async e => { e.currentTarget.disabled = true; try { const c = await D.createOpenClass({ code: $('#ocCode').value }); toast(`Đã tạo ${c.name} – mã ${c.code}`, 'check'); rerender(); } catch (er) { toast(er.message, 'alert'); e.currentTarget.disabled = false; } });
-    $('#ocInvite')?.addEventListener('click', async () => { const oc = D.myClasses().find(c => c.open); if (D.cls()?.id !== oc.id) await D.switchClass(oc.id); const J = await import('./join-ui.js?v=20261216a'); J.inviteModal(D.cls()); });
+    $('#ocInvite')?.addEventListener('click', async () => { const oc = D.myClasses().find(c => c.open); if (D.cls()?.id !== oc.id) await D.switchClass(oc.id); const J = await import('./join-ui.js?v=20261216b'); J.inviteModal(D.cls()); });
     const userOf = id => U.find(x => x.u.uid === id)?.u;
     const save = async (ids, mk, msg) => { try { for (const id of ids) { const u = userOf(id); if (u) await D.setAccess(id, mk(u)); } toast(msg, 'check'); sel.clear(); rerender(); } catch (e) { toast(e.message, 'alert'); } };
     const plus = (ids, p) => save(ids, u => extend(u, p, Date.now()), `Đã gia hạn ${ids.length} tài khoản thêm ${PLAN_NAME[p]}`);

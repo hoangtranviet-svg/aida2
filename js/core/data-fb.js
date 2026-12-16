@@ -12,8 +12,8 @@
 //   classes/{cid}/marks/{uid}            điểm bài giấy: { [tid]: [điểm từng câu] }
 //   classes/{cid}/notes/{uid}            nhận xét của GV
 //   classes/{cid}/reads/{uid}            thời điểm đọc bảng tin
-import { wrapActs, makeBuffer } from './gvlog.js?v=20261216a';
-import { access as accessOf } from './access.js?v=20261216a';
+import { wrapActs, makeBuffer } from './gvlog.js?v=20261216b';
+import { access as accessOf } from './access.js?v=20261216b';
 const V = '10.12.2';
 const SDK = n => `https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 let A, Au, F, app, auth, fs, CFG;
@@ -156,7 +156,7 @@ export async function createClass({ name, grade = 10, year }) {
 }
 // Lớp trải nghiệm công khai (quản trị viên tạo, mã tự đặt): HS mới có 48 giờ dùng thử, ôn thi HSG 9–11, TN THPT, phòng thi và mô hình 3D lớp 10 bài 2–15
 export const OPEN_MODS = ['DL10.B02', 'DL10.B03', 'DL10.B04', 'DL10.B05', 'DL10.B06', 'DL10.B07', 'DL10.B08', 'DL10.B09', 'DL10.B10', 'DL10.B11', 'DL10.B12', 'DL10.B13', 'DL10.B14', 'DL10.B15'];
-export async function createOpenClass({ code = 'LOPDEMO', name = 'Lớp trải nghiệm AIDA' } = {}) {
+export async function createOpenClass({ code = 'LOPMAU', name = 'Lớp trải nghiệm AIDA' } = {}) {
   if (!isAdminEmail(user?.email)) throw new Error('Chỉ quản trị viên tạo được lớp trải nghiệm công khai.');
   const CODE = String(code).trim().toUpperCase(); if (!/^[A-Z0-9]{6,8}$/.test(CODE)) throw new Error('Mã lớp gồm 6–8 chữ cái hoặc chữ số.');
   if ((await F.getDoc(F.doc(fs, 'codes', CODE))).exists()) throw new Error(`Mã ${CODE} đã được dùng cho một lớp khác.`);
@@ -171,7 +171,7 @@ export async function createOpenClass({ code = 'LOPDEMO', name = 'Lớp trải n
 // Lớp mẫu 10KHXH5: ghi toàn bộ dữ liệu mô phỏng vào Firestore (học sinh mẫu không có tài khoản đăng nhập)
 export async function createSampleClass(onStep) {
   if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
-  const { buildSample } = await import('./sample.js?v=20261216a');
+  const { buildSample } = await import('./sample.js?v=20261216b');
   const S = buildSample({ teacher: user.uid, teacherName: user.name, prefix: 'mau' });
   let code = code6(); for (let i = 0; i < 5 && (await F.getDoc(F.doc(fs, 'codes', code))).exists(); i++) code = code6();
   const ref = F.doc(F.collection(fs, 'classes')); const cid = ref.id; const P = (...p) => F.doc(fs, 'classes', cid, ...p);
@@ -335,6 +335,18 @@ export const act = {
   newCode: () => { const old = C.code, code = code6(); const b = F.writeBatch(fs); b.update(cref(), { code }); b.set(F.doc(fs, 'codes', code), { cid: C.id, name: C.name, grade: C.grade, teacherName: C.teacherName || user.name }); b.delete(F.doc(fs, 'codes', old)); b.commit().catch(fail('mã lớp')); return code; },
   renameClass: name => { F.updateDoc(cref(), { name }).catch(fail('tên lớp')); F.setDoc(F.doc(fs, 'codes', C.code), { cid: C.id, name, grade: C.grade, teacherName: C.teacherName || user.name }).catch(() => {}); },
   // ghi tên lớp, khối, GV vào mã lớp để HS xác nhận đúng lớp khi đăng kí (mã cũ cần quy tắc 'update' của codes; lỗi thì bỏ qua)
+  // quản trị viên: biến lớp đang mở thành lớp trải nghiệm công khai, đặt mã tuỳ chọn (VD LOPMAU), mở mô hình 3D lớp 10 bài 2–15
+  makeOpen: async code => {
+    if (!isAdminEmail(user?.email)) throw new Error('Chỉ quản trị viên đặt được lớp trải nghiệm công khai.');
+    const CODE = String(code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{6,8}$/.test(CODE)) throw new Error('Mã lớp gồm 6–8 chữ cái hoặc chữ số, không dấu.');
+    const old = C.code; if (CODE !== old && (await F.getDoc(F.doc(fs, 'codes', CODE))).exists()) throw new Error(`Mã ${CODE} đã được dùng cho một lớp khác.`);
+    const now = Date.now(); const modules = { ...(C.modules || {}) }; OPEN_MODS.forEach(k => { if (modules[k]?.state !== 'open') modules[k] = { ...(modules[k] || {}), state: 'open', openedAt: now }; });
+    const b = F.writeBatch(fs); b.update(cref(), { open: true, grade: 10, code: CODE, modules });
+    b.set(F.doc(fs, 'codes', CODE), { cid: C.id, name: C.name, grade: 10, teacherName: C.teacherName || user.name, open: true });
+    if (old && old !== CODE) b.delete(F.doc(fs, 'codes', old));
+    await b.commit(); Object.assign(C, { open: true, grade: 10, code: CODE, modules }); const e = classList.find(x => x.id === C.id); if (e) Object.assign(e, { open: true, grade: 10, code: CODE });
+    emit({ type: 'class' }, true); return CODE;
+  },
   syncCode: () => F.setDoc(F.doc(fs, 'codes', C.code), { cid: C.id, name: C.name, grade: C.grade, teacherName: C.teacherName || user.name }).then(() => true).catch(() => false),
   // ---- Bài 18: Thảo luận + trò chơi ----
   talkAdd: async d => { const id = mkid('t'); await F.setDoc(sub('talk', id), clean({ id, uid: uidCur, name: user.name, role: user.role, ts: Date.now(), ...d })).catch(e => { throw new Error(e.code === 'permission-denied' ? 'Máy chủ chưa cho phép đăng (thầy/cô cần cập nhật quy tắc Firestore, hoặc tài khoản đã hết hạn).' : 'Chưa đăng được. Kiểm tra mạng rồi thử lại.'); }); return id; },
