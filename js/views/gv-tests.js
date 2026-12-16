@@ -1,11 +1,11 @@
 // GV · Kiểm tra & chấm: danh sách bài, quản lí bài trực tuyến, chấm tự luận, nhập điểm bài giấy
-import * as D from '../core/data.js?v=20261215a';
-import { $, esc, n1, n2, dd, dtime, rel, toast, modal, uid, saveFile, toNum, getSample, hasAI, DAY } from '../core/util.js?v=20261215a';
-import { ic } from '../core/icons.js?v=20261215a';
-import { qOf, TYPE_NAME, OBJ, suggestEssay, makeVariants } from '../core/qbank.js?v=20261215a';
-import { testResults, finalSub } from '../core/insight.js?v=20261215a';
-import { testDocx } from '../core/testdoc.js?v=20261215a';
-import { qHTML, objChip, confirmInline } from './parts.js?v=20261215a';
+import * as D from '../core/data.js?v=20261216a';
+import { $, esc, n1, n2, dd, dtime, rel, toast, modal, uid, saveFile, toNum, getSample, hasAI, DAY } from '../core/util.js?v=20261216a';
+import { ic } from '../core/icons.js?v=20261216a';
+import { qOf, TYPE_NAME, OBJ, suggestEssay, makeVariants } from '../core/qbank.js?v=20261216a';
+import { testResults, finalSub } from '../core/insight.js?v=20261216a';
+import { testDocx } from '../core/testdoc.js?v=20261216a';
+import { qHTML, objChip, confirmInline } from './parts.js?v=20261216a';
 
 const CAT = { tx: 'Thường xuyên', gk: 'Giữa kì', ck: 'Cuối kì' };
 const ST = { draft: ['Nháp', 'p-lock'], open: ['Đang mở', 'p-open'], closed: ['Đã đóng', 'p-info'] };

@@ -1,10 +1,10 @@
 // GV · Dữ liệu làm việc của học sinh trong một module: ai đã làm, làm gì, học bao lâu, sai ở đâu
-import * as D from '../core/data.js?v=20261215a';
-import { esc, pct, dtime, dd, rel, modal, initials, saveFile } from '../core/util.js?v=20261215a';
-import { ic } from '../core/icons.js?v=20261215a';
-import { MOD, ERR, allQ } from '../core/qbank.js?v=20261215a';
-import { moduleProgress } from '../core/insight.js?v=20261215a';
-import { studentDrawer, L } from './parts.js?v=20261215a';
+import * as D from '../core/data.js?v=20261216a';
+import { esc, pct, dtime, dd, rel, modal, initials, saveFile } from '../core/util.js?v=20261216a';
+import { ic } from '../core/icons.js?v=20261216a';
+import { MOD, ERR, allQ } from '../core/qbank.js?v=20261216a';
+import { moduleProgress } from '../core/insight.js?v=20261216a';
+import { studentDrawer, L } from './parts.js?v=20261216a';
 
 const MIN = 6e4, GAP = 20 * MIN, IDLE = 5 * MIN, TAIL = 30e3;
 

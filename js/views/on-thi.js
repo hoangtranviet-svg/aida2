@@ -1,7 +1,7 @@
 // Ôn thi vào 10 (học sinh lớp 9) và Ôn thi tốt nghiệp THPT (học sinh lớp 12): đọc theo chủ đề, đáp án ẩn đến khi em bấm xem
-import * as D from '../core/data.js?v=20261215a';
-import { esc, store, toast, toNum } from '../core/util.js?v=20261215a';
-import { ic } from '../core/icons.js?v=20261215a';
+import * as D from '../core/data.js?v=20261216a';
+import { esc, store, toast, toNum } from '../core/util.js?v=20261216a';
+import { ic } from '../core/icons.js?v=20261216a';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const TRACK = {
@@ -41,7 +41,7 @@ export function makeView(tr) {
     title: T.name,
     async render(el, ctx, params) {
       const u = D.me(); const c = D.cls(); const gv = u.role === 'gv';
-      if (!gv && T.grade && c?.grade !== T.grade) { el.innerHTML = `<div class="empty">${ic('book')}<b>${T.name} dành cho học sinh lớp ${T.grade}</b><span>Mỗi lớp ôn đúng nội dung khối của mình.</span></div>`; return; }
+      if (!gv && T.grade && c?.grade !== T.grade && !c?.open) { el.innerHTML = `<div class="empty">${ic('book')}<b>${T.name} dành cho học sinh lớp ${T.grade}</b><span>Mỗi lớp ôn đúng nội dung khối của mình.</span></div>`; return; }
       el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tải tài liệu…</b></div>`;
       let idx; try { idx = await get(`${tr}/index`); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
       const KEY = `aida2-ot-${tr}-${u.uid}`; const seen = store.get(KEY) || {};

@@ -1,10 +1,10 @@
 // HS · Gợi ý cách học (từ thói quen và lỗi sai của chính em)
-import * as D from '../core/data.js?v=20261215a';
-import { $, esc, pct, getSample } from '../core/util.js?v=20261215a';
-import { ic } from '../core/icons.js?v=20261215a';
-import { ERR, MOD } from '../core/qbank.js?v=20261215a';
-import { studentSummary, STRATEGIES, adviceText } from '../../app/analytics.js?v=20261215a';
-import { hours } from '../core/charts.js?v=20261215a';
+import * as D from '../core/data.js?v=20261216a';
+import { $, esc, pct, getSample } from '../core/util.js?v=20261216a';
+import { ic } from '../core/icons.js?v=20261216a';
+import { ERR, MOD } from '../core/qbank.js?v=20261216a';
+import { studentSummary, STRATEGIES, adviceText } from '../../app/analytics.js?v=20261216a';
+import { hours } from '../core/charts.js?v=20261216a';
 
 export default {
   title: 'Gợi ý cách học',

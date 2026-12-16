@@ -2,10 +2,10 @@
 // HS: chọn bài/chuyên đề → vào thi ngay, tạo đề tự động, làm lại đề tự luyện, làm đề GV giao. Đồng hồ, tự lưu, đếm số lần rời trang.
 // Sau khi nộp: chấm tự động phần trắc nghiệm; tự luận HS tự chấm theo hướng dẫn chấm, GV chấm lại. Phân tích điểm yếu, tiến bộ, xếp hạng.
 // Lưu trữ: bài làm = attempt kind 'pt' (nhật kí của HS); tự chấm = attempt kind 'pts'; GV chấm lại = notes/{sid}.pt[id]; đề giao = tests kind 'pt'.
-import * as D from '../core/data.js?v=20261215a';
-import { $, $$, esc, toast, modal, uid, n1, dtime, dfull, store, toNum } from '../core/util.js?v=20261215a';
-import { ic } from '../core/icons.js?v=20261215a';
-import { line } from '../core/charts.js?v=20261215a';
+import * as D from '../core/data.js?v=20261216a';
+import { $, $$, esc, toast, modal, uid, n1, dtime, dfull, store, toNum } from '../core/util.js?v=20261216a';
+import { ic } from '../core/icons.js?v=20261216a';
+import { line } from '../core/charts.js?v=20261216a';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const VQ = V ? '?v=' + V : '';
@@ -151,8 +151,12 @@ export default {
     const u = D.me(); const c = D.cls(); const gv = u.role === 'gv';
     if (!c) { el.innerHTML = `<div class="empty">${ic('users')}<b>Chưa có lớp</b></div>`; return; }
     const roomOf = g => g === 12 ? 'thpt' : HSG_G.includes(g) ? 'hsg' : null;
-    let room = gv ? (p.room || roomOf(c.grade) || 'hsg') : roomOf(c.grade);
-    let g = room === 'hsg' ? (gv && HSG_G.includes(+p.g) ? +p.g : HSG_G.includes(c.grade) ? c.grade : 9) : 12;
+    const pick = gv || !!c.open; // lớp trải nghiệm công khai: HS chọn phòng HSG 9, 10, 11 hoặc TN THPT
+    let room = pick ? (p.room || roomOf(c.grade) || 'hsg') : roomOf(c.grade);
+    let g = room === 'hsg' ? (pick && HSG_G.includes(+p.g) ? +p.g : HSG_G.includes(c.grade) ? c.grade : 9) : 12;
+    // xem lại / làm tiếp một bài: lấy đúng phòng và khối của bài đó
+    const src = p.view ? attemptsOf(c, p.sid || u.uid).find(x => x.id === p.view) : p.run ? store.get(draftKey(u.uid, p.run))?.exam : null;
+    if (src && (pick || src.room === room)) { room = src.room; g = src.room === 'thpt' ? 12 : src.g; }
     if (!room) { el.innerHTML = `<div class="empty">${ic('lock')}<b>Lớp ${esc(c.name)} chưa có phòng thi</b><span>Phòng thi HSG mở cho khối 9, 10, 11; phòng thi tốt nghiệp THPT mở cho lớp 12.</span></div>`; return; }
     el.innerHTML = `<div class="empty">${ic('clock')}<b>Đang mở phòng thi…</b></div>`;
     let B; try { B = room === 'thpt' ? await loadThpt() : await loadHsg(g); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
@@ -171,7 +175,7 @@ function head(R, sub) {
     <div class="pt-clock" aria-hidden="true">${ic('clock')}<b>${RM.min}</b><span>phút</span></div></div>`;
 }
 function lobby(R) {
-  const { el, ctx, c, u, room, B } = R; const A = attemptsOf(c, u.uid).filter(a => a.room === room);
+  const { el, ctx, c, u, room, B } = R; const A = attemptsOf(c, u.uid).filter(a => a.room === room && (room === 'thpt' || a.g === R.g));
   const now = Date.now(); const P = (c.ptests || []).filter(t => t.room === room && (room === 'thpt' || t.g === R.g) && t.status !== 'draft');
   const doneT = id => A.find(a => a.tid === id);
   const asg = P.length ? `<section class="card"><div class="hsg-ans-h">${ic('megaphone')} Đề thầy/cô giao</div><div class="pt-list">${P.sort((a, b) => (b.open || 0) - (a.open || 0)).map(t => { const d = doneT(t.id); const st = d ? 'done' : t.open > now ? 'soon' : t.due < now ? 'over' : 'open';
@@ -181,7 +185,8 @@ function lobby(R) {
   const de = room === 'thpt' ? `<div class="card pt-way"><span class="pt-way-ic">${ic('file')}</span><h3>Làm lại đề tự luyện</h3><p class="muted">Đề hoàn chỉnh 28 câu, có đáp án và lời giải chi tiết.</p><div class="pt-de">${B.de.map(d => `<button class="btn sm" data-de="${d.id}">${esc(d.title)}</button>`).join('')}</div></div>` : '';
   const drafts = Object.keys(localStorage).filter(k => k.startsWith(draftKey(u.uid, ''))).map(k => ({ k, d: store.get(k) })).filter(x => x.d?.exam?.room === room && !A.some(a => a.id === x.d.exam.id));
   const resume = drafts.length ? `<section class="card pt-callout">${ic('clock')}<div style="flex:1"><b>Em đang thi dở: ${esc(drafts[0].d.exam.title)}</b><div class="muted" style="font-size:13px">Bắt đầu ${dtime(drafts[0].d.start)} · đồng hồ vẫn chạy, còn ${mmss(drafts[0].d.start + drafts[0].d.exam.min * 6e4 - Date.now())}. Hết giờ, bài được nộp ngay khi em mở lại.</div></div><button class="btn pri" data-resume="${esc(drafts[0].d.exam.id)}">${ic('play')} Tiếp tục làm bài</button></section>` : '';
-  el.innerHTML = head(R) + `<div class="stack" style="gap:16px;margin-top:16px">${resume}${asg}
+  const roomSel = R.c.open ? `<p class="muted" style="margin:8px 0 0;font-size:13px">Lớp trải nghiệm: em chọn phòng thi muốn thử</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${HSG_G.map(k => `<button class="btn sm ${room === 'hsg' && R.g === k ? 'pri' : ''}" data-room="hsg" data-g="${k}">HSG Địa lí ${k}</button>`).join('')}<button class="btn sm ${room === 'thpt' ? 'pri' : ''}" data-room="thpt">TN THPT</button></div>` : '';
+  el.innerHTML = head(R, roomSel) + `<div class="stack" style="gap:16px;margin-top:16px">${resume}${asg}
     <div class="pt-ways"><div class="card pt-way"><span class="pt-way-ic">${ic('layers')}</span><h3>Chọn bài để thi</h3><p class="muted">Tích các ${room === 'hsg' ? 'bài' : 'chuyên đề'} em muốn ôn, máy tạo đề đúng cấu trúc từ các phần đó rồi vào thi ngay.</p><button class="btn pri" data-act="pick">${ic('checks')} Chọn ${room === 'hsg' ? 'bài' : 'chuyên đề'}</button></div>
       <div class="card pt-way"><span class="pt-way-ic">${ic('wand')}</span><h3>Tạo đề tự động</h3><p class="muted">Đề ngẫu nhiên trải đều toàn bộ chương trình${room === 'thpt' ? ' theo ma trận 24 chuyên đề' : ''}, mỗi lần một đề mới.</p><button class="btn pri" data-act="auto">${ic('shuffle')} Tạo đề và vào thi</button></div>${de}</div>
     ${resultsBlock(R, A)}</div>`;
@@ -216,8 +221,9 @@ function wireLobby(R, A) {
   $$('[data-asg]', el).forEach(b => (b.onclick = () => { const t = c.ptests.find(x => x.id === b.dataset.asg); if (Date.now() > t.due) { toast('Đề đã đóng', 'alert'); return; } go({ id: 'pt-' + t.id + '-' + R.u.uid.slice(-6), tid: t.id, room, g: t.g, mode: 'giao', title: t.title, units: t.units || [], items: t.items, min: t.min, due: t.due }); }));
   $$('[data-view]', el).forEach(b => (b.onclick = () => ctx.go('phong-thi', { view: b.dataset.view })));
   $$('[data-resume]', el).forEach(b => (b.onclick = () => ctx.go('phong-thi', { run: b.dataset.resume, room, g: R.g })));
+  $$('[data-room]', el).forEach(b => (b.onclick = () => ctx.go('phong-thi', { room: b.dataset.room, g: +b.dataset.g || 12 })));
   $$('[data-rank]', el).forEach(b => (b.onclick = () => showRank(c.ptests.find(x => x.id === b.dataset.rank), R.u.uid)));
-  $$('[data-ont]', el).forEach(b => (b.onclick = () => ctx.go(room === 'thpt' ? 'on-thi-thpt' : 'on-thi-hsg', { u: b.dataset.ont })));
+  $$('[data-ont]', el).forEach(b => (b.onclick = () => ctx.go(room === 'thpt' ? 'on-thi-thpt' : 'on-thi-hsg', { u: b.dataset.ont, g: R.g })));
 }
 function newExam(R, mode, ids) {
   const seed = Date.now() % 2147483647; const items = R.room === 'thpt' ? makeThpt(R.B, ids, seed) : makeHsg(R.B, ids, seed);
@@ -352,8 +358,8 @@ async function review(R, a, asGv) {
     ${canSelf ? `<div class="card pt-callout">${ic('pen')} <div><b>Bước tiếp theo: tự chấm phần tự luận.</b> Đọc hướng dẫn chấm của từng câu, so với bài làm của em rồi cho điểm từng câu (bội số 0,25). Thầy/cô sẽ xem và chấm lại.</div></div>` : ''}
     <div class="stack" style="gap:14px;margin-top:14px">${weakH}${parts.map((t, pi) => `<h3 class="pt-part">PHẦN ${ROM[pi]}. ${PART[t].toUpperCase()}</h3>` + a.items.filter(it => it.t === t).map(it => it.t === 'tl' ? tlBlock(it) : qBlock(B.Q[it.qid], it, nos[it.qid], a.ans?.[it.qid], 'review')).join('')).join('')}
     ${canSelf ? `<div class="row" style="gap:8px"><button class="btn pri lg" data-saveself>${ic('check')} Lưu điểm tự chấm</button></div>` : ''}</div>`;
-  $('[data-back]', el).onclick = () => (gv ? ctx.go('phong-thi', { room: R.room, g: R.g }) : ctx.go('phong-thi', {}));
-  $$('[data-ont]', el).forEach(b => (b.onclick = () => ctx.go(a.room === 'thpt' ? 'on-thi-thpt' : 'on-thi-hsg', { u: b.dataset.ont })));
+  $('[data-back]', el).onclick = () => ctx.go('phong-thi', { room: R.room, g: R.g });
+  $$('[data-ont]', el).forEach(b => (b.onclick = () => ctx.go(a.room === 'thpt' ? 'on-thi-thpt' : 'on-thi-hsg', { u: b.dataset.ont, g: a.g })));
   const sb = $('[data-saveself]', el); if (sb) sb.onclick = () => {
     const self = {}; let bad = false; $$('[data-self]', el).forEach(i => { const it = tl.find(x => x.qid === i.dataset.self); const v = toNum(i.value); if (v == null || v < 0 || v > it.pts || Math.abs(v * 4 - Math.round(v * 4)) > 1e-9) { bad = true; i.classList.add('bad'); } else { i.classList.remove('bad'); self[it.qid] = v; } });
     if (bad) { toast('Mỗi câu cho điểm từ 0 đến điểm tối đa, là bội số của 0,25', 'alert'); return; }

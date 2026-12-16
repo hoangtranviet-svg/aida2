@@ -12,8 +12,8 @@
 //   classes/{cid}/marks/{uid}            điểm bài giấy: { [tid]: [điểm từng câu] }
 //   classes/{cid}/notes/{uid}            nhận xét của GV
 //   classes/{cid}/reads/{uid}            thời điểm đọc bảng tin
-import { wrapActs, makeBuffer } from './gvlog.js?v=20261215a';
-import { access as accessOf } from './access.js?v=20261215a';
+import { wrapActs, makeBuffer } from './gvlog.js?v=20261216a';
+import { access as accessOf } from './access.js?v=20261216a';
 const V = '10.12.2';
 const SDK = n => `https://www.gstatic.com/firebasejs/${V}/firebase-${n}.js`;
 let A, Au, F, app, auth, fs, CFG;
@@ -112,7 +112,7 @@ function check({ name, email, password }) {
 export async function register({ name, email, password, role, code }) {
   check({ name, email, password }); name = name.trim(); email = email.trim().toLowerCase();
   let cid = null, CODE = null;
-  if (role === 'hs') { CODE = String(code || '').trim().toUpperCase(); const s = CODE ? await F.getDoc(F.doc(fs, 'codes', CODE)) : null; if (!s?.exists()) throw new Error('Không tìm thấy lớp với mã này. Hỏi lại thầy/cô mã lớp (6 kí tự).'); cid = s.data().cid; }
+  if (role === 'hs') { CODE = String(code || '').trim().toUpperCase(); const s = CODE ? await F.getDoc(F.doc(fs, 'codes', CODE)) : null; if (!s?.exists()) throw new Error('Không tìm thấy lớp với mã này. Hỏi lại thầy/cô mã lớp.'); cid = s.data().cid; }
   busy = true;
   try {
     const cr = await Au.createUserWithEmailAndPassword(auth, email, password).catch(e => { throw nice(e); });
@@ -154,10 +154,24 @@ export async function createClass({ name, grade = 10, year }) {
   await b.commit(); classList.push({ id: ref.id, name: name.trim(), code }); lsSet('aida2-fb-cid-' + user.uid, ref.id); await openClass(ref.id); gvLog({ t: 'class', d: `tạo lớp ${name.trim()}` });
   return C;
 }
+// Lớp trải nghiệm công khai (quản trị viên tạo, mã tự đặt): HS mới có 48 giờ dùng thử, ôn thi HSG 9–11, TN THPT, phòng thi và mô hình 3D lớp 10 bài 2–15
+export const OPEN_MODS = ['DL10.B02', 'DL10.B03', 'DL10.B04', 'DL10.B05', 'DL10.B06', 'DL10.B07', 'DL10.B08', 'DL10.B09', 'DL10.B10', 'DL10.B11', 'DL10.B12', 'DL10.B13', 'DL10.B14', 'DL10.B15'];
+export async function createOpenClass({ code = 'LOPDEMO', name = 'Lớp trải nghiệm AIDA' } = {}) {
+  if (!isAdminEmail(user?.email)) throw new Error('Chỉ quản trị viên tạo được lớp trải nghiệm công khai.');
+  const CODE = String(code).trim().toUpperCase(); if (!/^[A-Z0-9]{6,8}$/.test(CODE)) throw new Error('Mã lớp gồm 6–8 chữ cái hoặc chữ số.');
+  if ((await F.getDoc(F.doc(fs, 'codes', CODE))).exists()) throw new Error(`Mã ${CODE} đã được dùng cho một lớp khác.`);
+  const now = Date.now(); const modules = Object.fromEntries(OPEN_MODS.map(k => [k, { state: 'open', openedAt: now }]));
+  const ref = F.doc(F.collection(fs, 'classes')); const b = F.writeBatch(fs);
+  b.set(ref, { name, grade: 10, year: '2026–2027', code: CODE, open: true, teacher: user.uid, teacherName: user.name, modules, levels: {}, qv: 0, created: now });
+  b.set(F.doc(fs, 'codes', CODE), { cid: ref.id, name, grade: 10, teacherName: user.name, open: true });
+  b.update(F.doc(fs, 'users', user.uid), { classes: F.arrayUnion(ref.id) });
+  await b.commit(); classList.push({ id: ref.id, name, code: CODE, grade: 10, open: true }); lsSet('aida2-fb-cid-' + user.uid, ref.id); await openClass(ref.id); gvLog({ t: 'class', d: `tạo lớp trải nghiệm ${CODE}` });
+  return C;
+}
 // Lớp mẫu 10KHXH5: ghi toàn bộ dữ liệu mô phỏng vào Firestore (học sinh mẫu không có tài khoản đăng nhập)
 export async function createSampleClass(onStep) {
   if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
-  const { buildSample } = await import('./sample.js?v=20261215a');
+  const { buildSample } = await import('./sample.js?v=20261216a');
   const S = buildSample({ teacher: user.uid, teacherName: user.name, prefix: 'mau' });
   let code = code6(); for (let i = 0; i < 5 && (await F.getDoc(F.doc(fs, 'codes', code))).exists(); i++) code = code6();
   const ref = F.doc(F.collection(fs, 'classes')); const cid = ref.id; const P = (...p) => F.doc(fs, 'classes', cid, ...p);
@@ -186,7 +200,7 @@ export async function createSampleClass(onStep) {
 }
 // tra mã lớp trước khi đăng kí/vào lớp: trả về { cid, name?, grade?, teacherName? } hoặc null
 export async function lookupCode(code) {
-  const CODE = String(code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{6}$/.test(CODE)) return null;
+  const CODE = String(code || '').trim().toUpperCase(); if (!/^[A-Z0-9]{6,8}$/.test(CODE)) return null;
   const s = await F.getDoc(F.doc(fs, 'codes', CODE)).catch(() => null); return s?.exists() ? s.data() : null;
 }
 export async function joinClass(code) {

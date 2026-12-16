@@ -1,9 +1,9 @@
 // GV · Lớp & học sinh
-import * as D from '../core/data.js?v=20261215a';
-import { $, esc, pct, n1, rel, toast, modal, initials } from '../core/util.js?v=20261215a';
-import { ic } from '../core/icons.js?v=20261215a';
-import { progress, gradebook, levelCls } from '../core/insight.js?v=20261215a';
-import { studentDrawer, confirmInline } from './parts.js?v=20261215a';
+import * as D from '../core/data.js?v=20261216a';
+import { $, esc, pct, n1, rel, toast, modal, initials } from '../core/util.js?v=20261216a';
+import { ic } from '../core/icons.js?v=20261216a';
+import { progress, gradebook, levelCls } from '../core/insight.js?v=20261216a';
+import { studentDrawer, confirmInline } from './parts.js?v=20261216a';
 
 export default {
   title: 'Lớp & học sinh',
@@ -35,7 +35,7 @@ export default {
     };
     draw();
     $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
-    $('#invite').onclick = () => import('./join-ui.js?v=20261215a').then(J => J.inviteModal(c));
+    $('#invite').onclick = () => import('./join-ui.js?v=20261216a').then(J => J.inviteModal(c));
     $('#copy').onclick = async () => { try { await navigator.clipboard.writeText(c.code); toast('Đã sao chép mã lớp ' + c.code, 'copy'); } catch (e) { toast('Mã lớp: ' + c.code, 'copy'); } };
     $('#newcode').onclick = e => confirmInline(e.currentTarget, 'Mã cũ sẽ hết hiệu lực – bấm lại', () => { const k = D.act.newCode(); toast('Mã lớp mới: ' + k, 'key'); });
     $('#rename').onclick = () => { const m = modal({ title: 'Đổi tên lớp', body: `<input class="inp" id="nn" value="${esc(c.name)}">`, foot: '<button class="btn pri" id="ok">Lưu</button>' }); m.el.querySelector('#ok').onclick = () => { D.act.renameClass(m.el.querySelector('#nn').value.trim() || c.name); m.close(); }; };

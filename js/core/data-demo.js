@@ -1,9 +1,9 @@
 // Lớp dữ liệu AIDA 2.0
 // Chế độ "demo": lưu trong trình duyệt (localStorage + IndexedDB), đồng bộ tức thì giữa các thẻ bằng BroadcastChannel.
 // Khi nối máy chủ (Firebase), chỉ thay phần thân các hàm trong tệp này; giao diện gọi đúng các hàm như cũ.
-import { access as accessOf } from './access.js?v=20261215a';
-import { store, uid } from './util.js?v=20261215a';
-import { wrapActs } from './gvlog.js?v=20261215a';
+import { access as accessOf } from './access.js?v=20261216a';
+import { store, uid } from './util.js?v=20261216a';
+import { wrapActs } from './gvlog.js?v=20261216a';
 
 export const MODE = 'demo';
 export const CAN = { reset: true, files: 'local' };
@@ -33,7 +33,7 @@ const isAdminEmail = e => ADMINS.includes(String(e || '').toLowerCase());
 export async function init(cfg, admins = []) {
   ADMINS = ['gv@aida.demo', ...admins.map(a => a.toLowerCase())];
   db = store.get(KEY);
-  if (!db || !db.v || db.v < 4) { const { seedDB } = await import('./seed.js?v=20261215a'); db = await seedDB(hash); store.set(KEY, db); }
+  if (!db || !db.v || db.v < 4) { const { seedDB } = await import('./seed.js?v=20261216a'); db = await seedDB(hash); store.set(KEY, db); }
   session = (() => { try { return JSON.parse(sessionStorage.getItem(SKEY)); } catch (e) { return null; } })() || store.get(SKEY + '-keep');
   if (session && !db.users[session.uid]) session = null;
   return db;
@@ -80,10 +80,18 @@ export async function createClass({ name, grade = 10, year }) {
   while (classByCode(c.code)) c.code = code6();
   db.classes[c.id] = c; u.classes.push(c.id); session.cid = c.id; saveSession(); persist({ type: 'class' }); gvLog({ t: 'class', d: `tạo lớp ${c.name}` }); return c;
 }
+export const OPEN_MODS = ['DL10.B02', 'DL10.B03', 'DL10.B04', 'DL10.B05', 'DL10.B06', 'DL10.B07', 'DL10.B08', 'DL10.B09', 'DL10.B10', 'DL10.B11', 'DL10.B12', 'DL10.B13', 'DL10.B14', 'DL10.B15'];
+export async function createOpenClass({ code = 'LOPDEMO', name = 'Lớp trải nghiệm AIDA' } = {}) {
+  const u = db.users[session.uid]; if (!me()?.isAdmin) throw new Error('Chỉ quản trị viên tạo được lớp trải nghiệm công khai.');
+  const CODE = String(code).trim().toUpperCase(); if (!/^[A-Z0-9]{6,8}$/.test(CODE)) throw new Error('Mã lớp gồm 6–8 chữ cái hoặc chữ số.');
+  if (classByCode(CODE)) throw new Error(`Mã ${CODE} đã được dùng cho một lớp khác.`);
+  const now = Date.now(); const c = emptyClass({ name, grade: 10, year: '2026–2027', code: CODE, open: true, teacher: u.uid, modules: Object.fromEntries(OPEN_MODS.map(k => [k, { state: 'open', openedAt: now }])) });
+  db.classes[c.id] = c; u.classes.push(c.id); session.cid = c.id; saveSession(); persist({ type: 'class' }); return c;
+}
 // lớp mẫu 10KHXH5 đầy đủ dữ liệu (học sinh mẫu đăng nhập bằng mật khẩu "hocsinh")
 export async function createSampleClass(onStep) {
   if (!accessOf(me()).ok) throw new Error('Tài khoản đã hết hạn sử dụng.');
-  const { buildSample } = await import('./sample.js?v=20261215a'); const u = db.users[session.uid];
+  const { buildSample } = await import('./sample.js?v=20261216a'); const u = db.users[session.uid];
   const pre = 'm' + Math.random().toString(36).slice(2, 6); const S = buildSample({ teacher: u.uid, teacherName: u.name, prefix: pre });
   const pw = await hash('hocsinh'); const c = emptyClass({ ...S.cls, teacher: u.uid, members: S.studs.map(s => s.id) }); while (classByCode(c.code)) c.code = code6();
   S.studs.forEach(st => { db.users[st.id] = { uid: st.id, name: st.name, email: pre + '.' + st.email, role: 'hs', pw, classes: [c.id], created: Date.now() }; });
@@ -164,7 +172,7 @@ export async function adminOverview() {
   const teachers = Object.values(db.users).filter(u => u.role === 'gv').map(u => ({ ...pub(u), lastSeen: u.lastSeen, visits: u.visits, reviewedAt: u.reviewedAt, reviewedBy: u.reviewedBy }));
   return { teachers, classes, at: Date.now() };
 }
-export async function resetDemo() { const { seedDB } = await import('./seed.js?v=20261215a'); db = await seedDB(hash); session = null; logout(); store.set(KEY, db); persist({ type: 'reset' }); }
+export async function resetDemo() { const { seedDB } = await import('./seed.js?v=20261216a'); db = await seedDB(hash); session = null; logout(); store.set(KEY, db); persist({ type: 'reset' }); }
 
 // ---------- tệp bài giảng (ảnh, PDF) – IndexedDB ----------
 let idb = null;

@@ -1,11 +1,11 @@
 // Vào lớp bằng mã: xem trước tên lớp để HS xác nhận đúng lớp; GV mời HS bằng link và mã QR
-import * as D from '../core/data.js?v=20261215a';
-import { $, esc, toast, modal } from '../core/util.js?v=20261215a';
-import { ic } from '../core/icons.js?v=20261215a';
-import qrcode from '../lib/qrcode.mjs?v=20261215a';
+import * as D from '../core/data.js?v=20261216a';
+import { $, esc, toast, modal } from '../core/util.js?v=20261216a';
+import { ic } from '../core/icons.js?v=20261216a';
+import qrcode from '../lib/qrcode.mjs?v=20261216a';
 
 const SUBJ = { 9: 'Lịch sử và Địa lí 9 (phần Địa lí)', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
-export const codeFromUrl = () => { const m = new URLSearchParams(location.search).get('ma'); return m && /^[A-Za-z0-9]{6}$/.test(m) ? m.toUpperCase() : ''; };
+export const codeFromUrl = () => { const m = new URLSearchParams(location.search).get('ma'); return m && /^[A-Za-z0-9]{6,8}$/.test(m) ? m.toUpperCase() : ''; };
 export const clearUrlCode = () => { if (!new URLSearchParams(location.search).has('ma')) return; const u = new URL(location.href); u.searchParams.delete('ma'); history.replaceState(null, '', u.pathname + u.search + u.hash); };
 export const inviteLink = code => `${location.origin}${location.pathname}?ma=${encodeURIComponent(code)}#dang-ki`;
 export const classLine = i => i?.name ? `<b>${esc(i.name)}</b> · ${esc(SUBJ[i.grade] || 'Khối ' + i.grade)}${i.teacherName ? ` · ${esc(i.teacherName)}` : ''}` : '';
