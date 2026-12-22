@@ -331,3 +331,4 @@ body:not(.present) .eu .frag{opacity:1;transform:none}
 
 .eu .kvl{width:100%;height:100%;display:flex;flex-direction:column;gap:12px}.eu .kvl>div{flex:1;min-height:0;display:flex;align-items:center;gap:24px;background:var(--l);border-radius:12px;padding:8px 24px;border-left:6px solid var(--y,#ffcc00)}.eu .kvl b{flex:none;width:calc(170px*var(--f,1));font-size:calc(30px*var(--f,1));line-height:1.1;color:var(--n,#003399)}.eu .kvl span{font-size:calc(20.5px*var(--f,1));line-height:1.35}
 @media (orientation:portrait) and (max-width:620px){#stage{position:relative}#stage::after{content:"Xoay ngang điện thoại hoặc bấm ⛶ để xem chữ to hơn";position:absolute;left:0;right:0;bottom:22px;text-align:center;font:500 13.5px var(--font,sans-serif);color:#9fb0c8}}
+.eu .mlg.lgtr{left:auto;right:10px;bottom:auto;top:10px}.eu .mlg.lgtl{bottom:auto;top:10px}

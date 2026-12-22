@@ -1,6 +1,6 @@
 // 3D-40 · Bài 40 – Phát triển bền vững và tăng trưởng xanh
-import { plant } from '../gfx.js?v=20261223b';
-import { THREE, vec, mat, boxM, cylM, mesh, building, house, tree, forest, turbine, solar, factory, road, crowd, stage, fmtN, globe, island, greenery, plaza, rbox, car, civic } from '../kit.js?v=20261223b';
+import { plant } from '../gfx.js?v=20261223c';
+import { THREE, vec, mat, boxM, cylM, mesh, building, house, tree, forest, turbine, solar, factory, road, crowd, stage, fmtN, globe, island, greenery, plaza, rbox, car, civic } from '../kit.js?v=20261223c';
 
 const MEAS = [
   ['re', 'Năng lượng tái tạo', 'Sản xuất xanh: điện mặt trời, điện gió thay nhiệt điện than.', 22],

@@ -1,5 +1,5 @@
 // Biểu đồ SVG nhẹ, màu lấy từ biến giao diện (đọc được ở cả nền sáng và tối)
-import { esc } from './util.js?v=20261223b';
+import { esc } from './util.js?v=20261223c';
 
 const nice = v => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); const f = v / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
 

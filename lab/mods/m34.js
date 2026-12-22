@@ -1,5 +1,5 @@
 // 3D-34 · Bài 34 – Địa lí ngành giao thông vận tải
-import { THREE, vec, mat, boxM, cylM, globe, ship, truck, plane, latLonToVec3, fmtN, rbox, container } from '../kit.js?v=20261223b';
+import { THREE, vec, mat, boxM, cylM, globe, ship, truck, plane, latLonToVec3, fmtN, rbox, container } from '../kit.js?v=20261223c';
 
 const ROUTES = [
   ['Á – Âu qua Ma-lắc-ca và Xuy-ê', 0x8fd3ff, [[31, 122.5], [22, 116], [10, 110], [1.2, 104], [5.5, 96], [6, 80], [12.5, 52], [12.6, 43.4], [20, 38.5], [27.5, 34], [29.9, 32.6], [32, 30], [34, 22], [36.8, 12], [37.4, 0], [36, -6], [43, -10], [48, -6], [51, 2], [51.9, 4]]],
