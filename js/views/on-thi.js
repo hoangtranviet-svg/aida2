@@ -1,7 +1,7 @@
 // Ôn thi vào 10 (học sinh lớp 9) và Ôn thi tốt nghiệp THPT (học sinh lớp 12): đọc theo chủ đề, đáp án ẩn đến khi em bấm xem
-import * as D from '../core/data.js?v=20261222g';
-import { esc, store, toast, toNum } from '../core/util.js?v=20261222g';
-import { ic } from '../core/icons.js?v=20261222g';
+import * as D from '../core/data.js?v=20261222h';
+import { esc, store, toast, toNum } from '../core/util.js?v=20261222h';
+import { ic } from '../core/icons.js?v=20261222h';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const TRACK = {
@@ -80,6 +80,7 @@ export function makeView(tr) {
             <div class="row" style="justify-content:space-between">${ui > 0 ? `<button class="btn" data-u="${ui - 1}">${ic('chevL')} Chủ đề trước</button>` : '<span></span>'}${ui < idx.units.length - 1 ? `<button class="btn pri" data-u="${ui + 1}">Chủ đề sau ${ic('chevR')}</button>` : ''}</div></div></div>`;
         el.querySelectorAll('[data-u]').forEach(b => (b.onclick = () => { ui = +b.dataset.u; if (T.grade) history.replaceState(null, '', `#${T.route}`); paint().then(() => el.querySelector('#otMain')?.scrollIntoView({ block: 'start', behavior: 'smooth' })); }));
         if (quiz) wireQuiz();
+        el.querySelectorAll('[data-mhde]').forEach(b => (b.onclick = () => ctx.go('phong-thi', { room: 'mh', g: 9, de: b.dataset.mhde })));
         el.querySelector('#openAll')?.addEventListener('click', () => el.querySelectorAll('details').forEach(x2 => (x2.open = true)));
         el.querySelectorAll('.hsg-rich table').forEach(t => { if (!t.parentElement.classList.contains('tbl-wrap')) { const w = document.createElement('div'); w.className = 'tbl-wrap'; t.before(w); w.append(t); } });
       };
