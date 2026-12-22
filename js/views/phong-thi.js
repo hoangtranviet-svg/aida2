@@ -3,10 +3,10 @@
 // HS: chọn bài/chuyên đề → vào thi ngay, tạo đề tự động, làm lại đề tự luyện, làm đề GV giao. Đồng hồ, tự lưu, đếm số lần rời trang.
 // Sau khi nộp: chấm tự động phần trắc nghiệm; tự luận HS tự chấm theo hướng dẫn chấm, GV chấm lại. Phân tích điểm yếu, tiến bộ, xếp hạng.
 // Lưu trữ: bài làm = attempt kind 'pt' (nhật kí của HS); tự chấm = attempt kind 'pts'; GV chấm lại = notes/{sid}.pt[id]; đề giao = tests kind 'pt'.
-import * as D from '../core/data.js?v=20261222h';
-import { $, $$, esc, toast, modal, uid, n1, dtime, dfull, store, toNum } from '../core/util.js?v=20261222h';
-import { ic } from '../core/icons.js?v=20261222h';
-import { line } from '../core/charts.js?v=20261222h';
+import * as D from '../core/data.js?v=20261222i';
+import { $, $$, esc, toast, modal, uid, n1, dtime, dfull, store, toNum } from '../core/util.js?v=20261222i';
+import { ic } from '../core/icons.js?v=20261222i';
+import { line } from '../core/charts.js?v=20261222i';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const VQ = V ? '?v=' + V : '';
@@ -65,7 +65,7 @@ function loadMh(g) {
       list.forEach(q => { const u = unitOf((q.m || '').slice(-2)); const h = `<p>${esc(q.q)}</p>`; const t = q.t || 'mc';
         if (t === 'mc') put(mixOpts({ id: q.id, t, u, h, a: q.a, k: q.k, x: q.x ? `<p>${esc(q.x)}</p>` : '', m: q.m }));
         else if (t === 'tln' && !NOT_ALONE.test(q.q) ) put({ id: q.id, t, u, tol: q.tol || 0, h: `<p>${esc(q.q)}${q.unit && !q.q.includes('(' + q.unit) ? ` <em>(đơn vị: ${esc(q.unit)})</em>` : ''}</p>`, k: String(q.k).replace('.', ','), unit: q.unit, x: `<p>${esc(q.x || '')}</p>` });
-        else if (t === 'tlu' && !NOT_ALONE.test(q.q) && q.rubric.length >= 2) put({ id: q.id, t: 'tl', u, h, type: 1, ans: q.rubric.map(r => `<p class="y1">– ${esc(r.d)}</p>`).join('') }); });
+        else if (t === 'tlu' && !NOT_ALONE.test(q.q) && q.rubric.length >= 2) put({ id: q.id, t: 'tl', u, h, type: 1, ans: q.rubric.map(r => `<p class="y1">${esc(r.d)}</p>`).join('') }); });
     } else if (g === 12) {
       const B = await loadThpt(); Object.values(B.Q).forEach(q => { const n = (q.src || '').match(/^cd(\d+)$/)?.[1]; if (!n || !['mc', 'tln'].includes(q.t) || NOT_ALONE.test(q.h) || /<(img|table)/.test(q.h)) return; put({ ...(q.t === 'mc' ? mixOpts(q) : q), u: unitOf(n) }); });
     }
@@ -229,7 +229,7 @@ function lobby(R) {
   const drafts = Object.keys(localStorage).filter(k => k.startsWith(draftKey(u.uid, ''))).map(k => ({ k, d: store.get(k) })).filter(x => x.d?.exam?.room === room && !A.some(a => a.id === x.d.exam.id));
   const resume = drafts.length ? `<section class="card pt-callout">${ic('clock')}<div style="flex:1"><b>Em đang thi dở: ${esc(drafts[0].d.exam.title)}</b><div class="muted" style="font-size:13px">Bắt đầu ${dtime(drafts[0].d.start)} · đồng hồ vẫn chạy, còn ${mmss(drafts[0].d.start + drafts[0].d.exam.min * 6e4 - Date.now())}. Hết giờ, bài được nộp ngay khi em mở lại.</div></div><button class="btn pri" data-resume="${esc(drafts[0].d.exam.id)}">${ic('play')} Tiếp tục làm bài</button></section>` : '';
   const roomSel = R.c.open ? `<p class="muted" style="margin:8px 0 0;font-size:13px">Lớp trải nghiệm: em chọn phòng thi muốn thử</p>${roomBtns(R, 'TN THPT')}`
-    : `<div class="seg pt-tabs" role="group" aria-label="Chọn phòng thi">${[[c.grade === 12 ? 'thpt' : 'hsg', c.grade === 12 ? 'Thi tốt nghiệp THPT' : 'Thi học sinh giỏi'], ['mh', 'Đề minh hoạ']].map(([k, n]) => `<button type="button" class="${room === k ? 'on' : ''}" data-room="${k}" data-g="${c.grade}">${n}</button>`).join('')}</div>`;
+    : `<div class="seg pt-tabs" style="margin-top:12px" role="group" aria-label="Chọn phòng thi">${[[c.grade === 12 ? 'thpt' : 'hsg', c.grade === 12 ? 'Thi tốt nghiệp THPT' : 'Thi học sinh giỏi'], ['mh', 'Đề minh hoạ']].map(([k, n]) => `<button type="button" class="${room === k ? 'on' : ''}" data-room="${k}" data-g="${c.grade}">${n}</button>`).join('')}</div>`;
   el.innerHTML = head(R, roomSel) + `<div class="stack" style="gap:16px;margin-top:16px">${resume}${asg}
     <div class="pt-ways"><div class="card pt-way"><span class="pt-way-ic">${ic('layers')}</span><h3>Chọn ${unitWord(room)} để thi</h3><p class="muted">Tích các ${unitWord(room)} em muốn ôn, máy tạo đề đúng cấu trúc từ các phần đó rồi vào thi ngay.</p><button class="btn pri" data-act="pick">${ic('checks')} Chọn ${unitWord(room)}</button></div>
       <div class="card pt-way"><span class="pt-way-ic">${ic('wand')}</span><h3>Tạo đề tự động</h3><p class="muted">Đề ngẫu nhiên trải đều toàn bộ chương trình${room === 'thpt' ? ' theo ma trận 24 chuyên đề' : ''}, mỗi lần một đề mới.</p><button class="btn pri" data-act="auto">${ic('shuffle')} Tạo đề và vào thi</button></div>${de}</div>

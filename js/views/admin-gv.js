@@ -1,9 +1,9 @@
 // Quản trị · Toàn bộ tài khoản giáo viên: lớp phụ trách, học sinh, nội dung đã tạo và nhật kí hoạt động
-import * as D from '../core/data.js?v=20261222h';
-import { esc, dtime, dd, rel, modal, initials, saveFile, pct } from '../core/util.js?v=20261222h';
-import { ic } from '../core/icons.js?v=20261222h';
-import { MOD } from '../core/qbank.js?v=20261222h';
-import { TYPES } from '../core/gvlog.js?v=20261222h';
+import * as D from '../core/data.js?v=20261222i';
+import { esc, dtime, dd, rel, modal, initials, saveFile, pct } from '../core/util.js?v=20261222i';
+import { ic } from '../core/icons.js?v=20261222i';
+import { MOD } from '../core/qbank.js?v=20261222i';
+import { TYPES } from '../core/gvlog.js?v=20261222i';
 
 const DAY = 864e5;
 let cache = null, loading = null;
