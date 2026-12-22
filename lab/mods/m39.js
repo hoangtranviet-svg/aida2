@@ -1,5 +1,6 @@
 // 3D-39 · Bài 39 – Môi trường và tài nguyên thiên nhiên
-import { THREE, vec, mat, boxM, cylM, mesh, tree, forest, house, building, water, stage, rng, fmtN, emitter } from '../kit.js';
+import { sunBall, plant, plantGeo } from '../gfx.js?v=20261223a';
+import { THREE, vec, mat, boxM, cylM, mesh, tree, forest, house, building, water, stage, rng, fmtN, emitter, island, greenery, rbox, turbine } from '../kit.js?v=20261223a';
 
 // tài nguyên để phân loại theo khả năng bị hao kiệt
 const BINS = { non: ['Không khôi phục được', 0xc0392b], re: ['Có thể khôi phục', 0x27ae60], inf: ['Không bị hao kiệt', 0xf1c40f] };
@@ -14,6 +15,7 @@ const ITEMS = [
   ['wind', 'Năng lượng gió', 'inf', 'Không bị hao kiệt; sử dụng không làm giảm nguồn tài nguyên.'],
 ];
 
+const shadeHex = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
 export default {
   id: '3D-39', code: 'DL10.B39', title: 'Môi trường và tài nguyên thiên nhiên',
   objectives: [
@@ -47,21 +49,22 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0xa8d4ef });
-    scene.add(boxM(40, .3, 26, 0x7aa65a, [0, -.16, 0]));
+    { const q = island(32, 14, { color: 0x7fb25c, h: .8 }); q.position.set(2.4, -.03, -.6); scene.add(q); const gr = greenery(32, 14, { n: 90, y: -.01, s: [.6, 1], avoid: [[-11.6, 6.4, -5.4, 1.2], [-11.6, 6.8, 1, 5.4], [5.8, 12.4, -2.2, 2.6]] }); gr.position.set(2.4, 0, -.6); scene.add(gr); }
     // ba thùng phân loại
     const binPos = { non: [-5, 0, -4], re: [0, 0, -4.6], inf: [5, 0, -4] }; const cnt = { non: 0, re: 0, inf: 0 }; const need = { non: 2, re: 2, inf: 1 };
-    Object.entries(BINS).forEach(([k, [n, c]]) => { const g = new THREE.Group(); g.position.set(...binPos[k]); scene.add(g); g.add(boxM(3.2, .2, 2.2, c, [0, .1, 0])); g.add(boxM(3.2, .7, .12, c, [0, .35, -1.05])); g.add(boxM(.12, .7, 2.2, c, [-1.55, .35, 0])); g.add(boxM(.12, .7, 2.2, c, [1.55, .35, 0])); api.label(n, { cls: 'big', pos: vec(0, 1.3, -1), parent: g }); api.hotspot(g, { title: n, html: { non: 'Hình thành trong thời gian địa chất rất dài; dùng hết sẽ không phục hồi được (khoáng sản).', re: 'Có khả năng tái tạo, phục hồi nếu khai thác hợp lí (đất, sinh vật, nước…).', inf: 'Không bị hao kiệt khi sử dụng (năng lượng Mặt Trời, gió, thuỷ triều…).' }[k] }); });
+    Object.entries(BINS).forEach(([k, [n, c]]) => { const g = new THREE.Group(); g.position.set(...binPos[k]); scene.add(g); g.add(rbox(3.4, .16, 2.4, c, [0, .08, 0], { r: .05, rough: .5 }), rbox(3.1, .04, 2.1, new THREE.Color(c).lerp(new THREE.Color(0xffffff), .55).getHex(), [0, .17, 0], { r: .015 })); for (const x of [-1.6, 1.6]) for (const z of [-1.1, 1.1]) g.add(cylM(.035, .04, .5, 0xffffff, [x, .35, z]), mesh(new THREE.SphereGeometry(.055, 20, 14), c, [x, .62, z])); for (const y of [.32, .5]) g.add(boxM(3.2, .03, .03, 0xffffff, [0, y, -1.1]), boxM(.03, .03, 2.2, 0xffffff, [-1.6, y, 0]), boxM(.03, .03, 2.2, 0xffffff, [1.6, y, 0])); api.label(n, { cls: 'big', pos: vec(0, 1.3, -1), parent: g }); api.hotspot(g, { title: n, html: { non: 'Hình thành trong thời gian địa chất rất dài; dùng hết sẽ không phục hồi được (khoáng sản).', re: 'Có khả năng tái tạo, phục hồi nếu khai thác hợp lí (đất, sinh vật, nước…).', inf: 'Không bị hao kiệt khi sử dụng (năng lượng Mặt Trời, gió, thuỷ triều…).' }[k] }); });
     // các tài nguyên
     const make = id => {
       const g = new THREE.Group();
-      if (id === 'coal') for (let i = 0; i < 5; i++) g.add(mesh(new THREE.DodecahedronGeometry(.22), 0x222222, [(i % 3) * .3 - .3, .2 + Math.floor(i / 3) * .25, 0], { flat: true }));
-      else if (id === 'oil') { g.add(cylM(.25, .25, .7, 0x1f3b5a, [0, .35, 0])); g.add(cylM(.26, .26, .05, 0xf39c12, [0, .5, 0])); }
-      else if (id === 'iron') for (let i = 0; i < 4; i++) g.add(mesh(new THREE.DodecahedronGeometry(.2), 0x8e4a2a, [(i % 2) * .3 - .15, .2 + Math.floor(i / 2) * .22, 0], { flat: true, metal: .4 }));
-      else if (id === 'forest') { g.add(tree({ h: 1 })); const t = tree({ h: .8, kind: 'cone' }); t.position.x = .4; g.add(t); }
-      else if (id === 'soil') { g.add(boxM(.8, .25, .8, 0x6b4a2b, [0, .12, 0])); g.add(boxM(.8, .06, .8, 0x4a7a2c, [0, .27, 0])); }
-      else if (id === 'fish') { const b = mesh(new THREE.SphereGeometry(.22, 12, 8), 0x5dade2, [0, .4, 0]); b.scale.set(1.6, .8, .6); g.add(b); const t = mesh(new THREE.ConeGeometry(.15, .3, 4), 0x5dade2, [-.42, .4, 0]); t.rotation.z = Math.PI / 2; g.add(t); }
-      else if (id === 'sun') g.add(mesh(new THREE.SphereGeometry(.35, 16, 12), 0xffd34d, [0, .6, 0], { emissive: 0xffa000 }));
-      else if (id === 'wind') { g.add(cylM(.03, .05, 1.2, 0xffffff, [0, .6, 0])); for (let i = 0; i < 3; i++) { const b = boxM(.06, .5, .02, 0xffffff, [0, .25, 0]); const p = new THREE.Group(); p.position.set(0, 1.2, .05); p.rotation.z = i * 2.09; p.add(b); g.add(p); } }
+      const rock = (c, list, o = {}) => list.forEach(([x, y, z, k], i) => { const m = new THREE.Mesh(plantGeo('rock'), mat(c, { rough: .7, ...o })); m.scale.set(k, k * 1.25, k); m.rotation.y = i * 1.9; m.position.set(x, y, z); g.add(m); });
+      if (id === 'coal') rock(0x23272c, [[0, 0, 0, 2.3], [.32, 0, .14, 1.7], [-.32, 0, .1, 1.8], [.08, 0, .34, 1.4], [.05, .2, .02, 1.6]], { rough: .45, metal: .15 });
+      else if (id === 'oil') { for (const [x, y, z] of [[-.27, 0, 0], [.27, 0, .02], [0, 0, .42]]) { g.add(cylM(.23, .23, .66, 0x1f4f86, [x, y + .33, z], { seg: 40, rough: .4, metal: .3 })); for (const h of [.02, .24, .44, .65]) g.add(cylM(.24, .24, .025, 0x173d69, [x, y + h, z], { seg: 40 })); g.add(cylM(.04, .04, .03, 0xf0b030, [x + .1, y + .675, z])); } }
+      else if (id === 'iron') rock(0x9a4a2c, [[0, 0, 0, 2.2], [.34, 0, .1, 1.7], [-.3, 0, .16, 1.6], [.04, .18, .04, 1.5]], { rough: .55, metal: .35 });
+      else if (id === 'forest') { g.add(plant('broad', [{ x: -.3, y: 0, z: .1, s: 1 }, { x: .42, y: 0, z: .28, s: .8 }]), plant('conifer', [{ x: .14, y: 0, z: -.2, s: 1.15 }, { x: -.6, y: 0, z: -.2, s: .9 }])); }
+      else if (id === 'soil') { g.add(rbox(1, .16, .9, 0xb98a55, [0, .08, 0], { r: .02 }), rbox(1, .16, .9, 0x7a4d2d, [0, .24, 0], { r: .02 }), rbox(1.01, .05, .91, 0x6fae4c, [0, .335, 0], { r: .015 })); const L = []; for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) L.push({ x: -.4 + i * .16, y: .35, z: -.34 + j * .17, s: .6 }); g.add(plant('rice', L)); }
+      else if (id === 'fish') { const sh = (c, x, y, z, k) => { const q = new THREE.SphereGeometry(.24, 32, 20); q.scale(1.6, .8, .5); const a = q.attributes.position; for (let i = 0; i < a.count; i++) { const X = a.getX(i); if (X < -.1) a.setY(i, a.getY(i) * (1 - Math.min(1, (-X - .1) / .28) * .75)); } q.computeVertexNormals(); const f = new THREE.Group(); f.add(new THREE.Mesh(q, mat(c, { rough: .3, metal: .25 }))); const fin = p => new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(p.map(v => new THREE.Vector2(...v))), { depth: .02, bevelEnabled: false }).translate(0, 0, -.01), mat(shadeHex(c, .75), { rough: .5 })); f.add(fin([[-.34, 0], [-.6, .2], [-.53, 0], [-.6, -.2]]), fin([[.12, .17], [-.02, .31], [-.18, .15]])); for (const w of [-1, 1]) f.add(mesh(new THREE.SphereGeometry(.03, 14, 10), 0xffffff, [.27, .05, w * .085]), mesh(new THREE.SphereGeometry(.017, 12, 8), 0x101418, [.285, .05, w * .105])); f.position.set(x, y, z); f.scale.setScalar(k); g.add(f); }; g.add(cylM(.78, .8, .06, 0x5fc0e6, [0, .03, 0], { seg: 56, rough: .15 })); sh(0x4d9fd6, 0, .5, 0, 1.15); sh(0xf0a24a, .1, .24, .34, .62); }
+      else if (id === 'sun') { const s = sunBall(api, .36, { glow: .6 }); s.position.y = .72; g.add(s); }
+      else if (id === 'wind') { const t = turbine(api, { h: 1.7 }); t.scale.setScalar(.8); g.add(t); }
       return g;
     };
     const R = rng(5); const order = ITEMS.map((x, i) => [x, R()]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
@@ -72,18 +75,18 @@ export default {
         if (g.userData.done) return { title: n, html: `Đã xếp vào nhóm <b>${BINS[cls][0]}</b>. ${d}` };
         const pick = state.bin;
         if (!pick || pick === 'none') return { title: n, html: `Em hãy chọn một nhóm ở mục điều khiển trước khi bấm.<br>${d}` };
-        if (pick === cls) { g.userData.done = true; const b = binPos[cls]; const k = cnt[cls]++; g.userData.to = vec(b[0] - .9 + (k % 3) * .9, .2, b[2] + .3); if (cnt[cls] >= need[cls]) api.done(cls); return { title: `✓ ${n}`, html: `Đúng: thuộc nhóm <b>${BINS[cls][0]}</b>.<br>${d}` }; }
+        if (pick === cls) { g.userData.done = true; const b = binPos[cls]; const k = cnt[cls]++; g.userData.to = vec(b[0] - .95 + (k % 3) * .95, .19, b[2] + .1); g.scale.setScalar(.62); if (cnt[cls] >= need[cls]) api.done(cls); return { title: `✓ ${n}`, html: `Đúng: thuộc nhóm <b>${BINS[cls][0]}</b>.<br>${d}` }; }
         api.track('control', { id: 'sort_wrong', value: id }); return { title: `✗ ${n}`, html: `Chưa đúng – ${n.toLowerCase()} không thuộc nhóm “${BINS[pick][0]}”. Hãy thử nhóm khác.` };
       });
     });
     api.onTick(dt => scene.children.forEach(o => { if (o.userData.to) { o.position.lerp(o.userData.to, Math.min(1, dt * 3)); } }));
     // mô phỏng trữ lượng
     const T = new THREE.Group(); T.position.set(11.5, 0, -.5); scene.add(T);
-    const tank = (x, col, name) => { const g = new THREE.Group(); g.position.x = x; T.add(g); g.add(boxM(1.4, 3, 1.4, 0xffffff, [0, 1.5, 0], { opacity: .2 })); const f = boxM(1.3, 1, 1.3, col, [0, .5, 0], { unique: true }); g.add(f); api.label(name, { cls: 'sm', pos: vec(0, x < 0 ? 3.5 : 3.95, 0), parent: g }); return f; };
+    const tank = (x, col, name) => { const g = new THREE.Group(); g.position.x = x; T.add(g); g.add(cylM(.9, .95, .12, 0xe9e4d8, [0, .03, 0], { seg: 56 }), cylM(.76, .76, 3, 0xcfe6f5, [0, 1.55, 0], { opacity: .24, seg: 56, rough: .08 }), cylM(.79, .79, .05, 0xffffff, [0, 3.06, 0], { seg: 56 })); const f = cylM(.7, .7, 1, col, [0, .5, 0], { unique: true, seg: 56 }); g.add(f); api.label(name, { cls: 'sm', pos: vec(0, x < 0 ? 3.5 : 3.95, 0), parent: g }); return f; };
     const fC = tank(-1.3, 0x333333, 'Than (không khôi phục)'), fF = tank(1.3, 0x2f7d3a, 'Rừng (khôi phục được)');
     const sim = () => {
       const y = state.y; const coal = Math.max(0, 100 - y * 2.2); let f = 100; const cut = state.rate === 'over' ? 6 : 3; for (let i = 0; i < y; i++) { f = f - cut + 3 * (f / 100); f = Math.max(0, Math.min(100, f)); }
-      fC.scale.y = Math.max(.01, coal / 100 * 2.9); fC.position.y = fC.scale.y / 2; fF.scale.y = Math.max(.01, f / 100 * 2.9); fF.position.y = fF.scale.y / 2;
+      fC.scale.y = Math.max(.01, coal / 100 * 2.9); fC.position.y = .09 + fC.scale.y / 2; fF.scale.y = Math.max(.01, f / 100 * 2.9); fF.position.y = .09 + fF.scale.y / 2;
       api.readout(`<b>Sau ${y} năm khai thác</b><br>Than: còn ${fmtN(coal, 0)}% trữ lượng${coal <= 0 ? ' – <b>cạn kiệt</b>' : ''}<br>Rừng (${state.rate === 'over' ? 'khai thác quá mức' : 'khai thác hợp lí'}): còn ${fmtN(f, 0)}%`);
       if (state.ready && state.rate === 'ok' && y >= 50 && f >= 99) api.done('sus');
     };

@@ -1,5 +1,5 @@
 // 3D-22 · Bài 22 – Cơ cấu kinh tế, tổng sản phẩm trong nước (GDP) và tổng thu nhập quốc gia (GNI)
-import { THREE, vec, mat, boxM, cylM, island, factory, crowd, stack, stage, fmtN, person } from '../kit.js';
+import { THREE, vec, mat, boxM, cylM, island, factory, crowd, stack, stage, fmtN, person, building } from '../kit.js?v=20261223a';
 
 const VN2019 = [{ t: 'Nông, lâm nghiệp và thuỷ sản', v: 15.5, c: 0x6cc24a }, { t: 'Công nghiệp và xây dựng', v: 38.3, c: 0xf39c3d }, { t: 'Dịch vụ', v: 46.2, c: 0x4f9cff }];
 // mô phỏng xu hướng chuyển dịch cơ cấu ngành theo trình độ phát triển (không phải số liệu một nước cụ thể)
@@ -42,7 +42,7 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0x0f1d2b, grid: 0 });
-    const grid = new THREE.GridHelper(40, 40, 0x2b4256, 0x1a2c3c); grid.position.y = -.01; scene.add(grid);
+    scene.add(boxM(9, .16, 3, 0x2c4d6b, [-5.2, -.1, 0]));
     // ---- cơ cấu ngành ----
     const info = (p) => ({ title: p.t, html: `Chiếm <b>${fmtN(p.v)}%</b> GDP.`, id: p.t });
     const sM = stack(api, { parts: model(0).map((v, i) => ({ t: NAME[i], v, c: COL[i] })), pos: [-7, 0, 0], title: 'Mô phỏng theo trình độ', info });
@@ -62,7 +62,7 @@ export default {
     const abroad = new THREE.Group(); abroad.position.set(13.5, 0, -3); scene.add(abroad); abroad.add(island(3.4, 3, { color: 0x8ba870 }));
     api.label('Nước ngoài', { cls: 'sm', pos: vec(0, 1.6, 1.4), parent: abroad });
     for (let i = 0; i < 4; i++) { const p = person({ color: 0x27ae60 }); p.position.set(-1 + i * .55, 0, .5); abroad.add(p); }
-    const hq = boxM(1, 1.2, .8, 0xb9a6d6, [.6, .6, -.6]); abroad.add(hq);
+    const hq = building({ w: .9, h: 1.7, d: .8, color: 0xb9a6d6 }); hq.position.set(.6, 0, -.6); abroad.add(hq);
     const mkArc = (a, b, color, lift) => { const pts = []; for (let i = 0; i <= 30; i++) { const t = i / 30; const p = a.clone().lerp(b, t); p.y += Math.sin(Math.PI * t) * lift; pts.push(p); } const c = new THREE.CatmullRomCurve3(pts); const tube = new THREE.Mesh(new THREE.TubeGeometry(c, 40, .05, 8), mat(color, { basic: true, unique: true, opacity: .8 })); scene.add(tube); const fl = api.flowAlong(c, { count: 14, color, size: .12, speed: .2 }); return { tube, fl }; };
     const out = mkArc(vec(8.5, .8, -1), vec(13.6, 1.3, -3.6), 0xc77dff, 2.4); // lợi nhuận FDI chuyển ra
     const inn = mkArc(vec(12.8, .8, -2.2), vec(5, .8, 1), 0x3ddc84, 1.4);    // kiều hối chuyển về

@@ -1,5 +1,5 @@
 // 3D-36 · Bài 36 – Địa lí ngành du lịch
-import { THREE, vec, boxM, globe, bars, latLonToVec3, fmtN } from '../kit.js';
+import { THREE, vec, boxM, globe, bars, latLonToVec3, fmtN, rbox } from '../kit.js?v=20261223a';
 
 // UN Tourism (2025): khách quốc tế năm 2024 theo khu vực (triệu lượt) và mức so với 2019
 const REG = [
@@ -56,11 +56,11 @@ export default {
     });
     const setYear = y => { state.year = y; cols.forEach(c => { const v = y === '2019' ? c.v24 / c.rec : c.v24; const h = v * .0016; c.m.userData.setH(h); c.l.position.copy(latLonToVec3(c.la, c.lo, 2 + h + .15)); c.l.element.innerHTML = `${REG[cols.indexOf(c)][1]}: <b>${fmtN(v, 0)}</b> tr`; }); };
     // biểu đồ thế giới
-    const W = new THREE.Group(); W.position.set(-3.6, -4.6, 1.2); W.scale.setScalar(.7); scene.add(W);
+    const W = new THREE.Group(); W.position.set(-3.6, -4.6, 1.2); W.scale.setScalar(.7); scene.add(W); W.add(rbox(4, .14, 1.2, 0x2c4d6b, [0, -.08, 0], { r: .05 }));
     bars(api, { rows: WORLD, series: [{ t: 'Khách quốc tế thế giới (tỉ lượt)', c: 0x5dade2 }], scale: 1.6, gap: .9, w: .5, depth: .4, parent: W, info: (r) => ({ title: `Thế giới năm ${r.t}`, html: `Khoảng <b>${fmtN(r.v[0], 2)} tỉ lượt</b> khách quốc tế.${r.t === '2020' ? '<br>Đại dịch COVID-19: đóng cửa biên giới, lượng khách giảm khoảng 3/4.' : ''}`, id: 'w' + r.t, onPick: () => { if (r.t === '2020') api.done('covid'); } }) });
     api.label('Thế giới (tỉ lượt khách)', { cls: 'sm', pos: vec(0, 2.9, 0), parent: W });
     // biểu đồ Việt Nam
-    const V = new THREE.Group(); V.position.set(3.6, -4.6, 1.2); V.scale.setScalar(.7); scene.add(V);
+    const V = new THREE.Group(); V.position.set(3.6, -4.6, 1.2); V.scale.setScalar(.7); scene.add(V); V.add(rbox(3.2, .14, 1.2, 0x2c4d6b, [0, -.08, 0], { r: .05 }));
     bars(api, { rows: VN, series: [{ t: 'Khách quốc tế đến Việt Nam (triệu lượt)', c: 0xff4d6d }], scale: .13, gap: .9, w: .5, depth: .4, parent: V, info: (r) => ({ title: `Việt Nam năm ${r.t}`, html: `<b>${fmtN(r.v[0])} triệu lượt</b> khách quốc tế.`, id: 'vn' + r.t, onPick: () => { if (r.t === '2024') api.done('vn'); } }) });
     api.label('Việt Nam (triệu lượt khách)', { cls: 'sm warm', pos: vec(0, 2.9, 0), parent: V });
     api.heading('Khách quốc tế theo khu vực');

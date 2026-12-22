@@ -1,7 +1,7 @@
 // Xuất đề kiểm tra ra Word: đề theo từng mã, đáp án – hướng dẫn chấm, ma trận và bản đặc tả
-import { buildDocx, toBlob } from '../lib/office.js?v=20261222i';
-import { qOf, matrix, MOD, OBJ, LEVEL_NAME, TYPE_NAME, PART_NAME } from './qbank.js?v=20261222i';
-import { n2 } from './util.js?v=20261222i';
+import { buildDocx, toBlob } from '../lib/office.js?v=20261223a';
+import { qOf, matrix, MOD, OBJ, LEVEL_NAME, TYPE_NAME, PART_NAME } from './qbank.js?v=20261223a';
+import { n2 } from './util.js?v=20261223a';
 
 const CAT = { tx: 'KIỂM TRA THƯỜNG XUYÊN', gk: 'KIỂM TRA GIỮA HỌC KÌ', ck: 'KIỂM TRA CUỐI HỌC KÌ' };
 

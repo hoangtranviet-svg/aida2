@@ -1,5 +1,5 @@
 // 3D-34 · Bài 34 – Địa lí ngành giao thông vận tải
-import { THREE, vec, mat, boxM, cylM, globe, ship, truck, plane, latLonToVec3, fmtN } from '../kit.js';
+import { THREE, vec, mat, boxM, cylM, globe, ship, truck, plane, latLonToVec3, fmtN, rbox, container } from '../kit.js?v=20261223a';
 
 const ROUTES = [
   ['Á – Âu qua Ma-lắc-ca và Xuy-ê', 0x8fd3ff, [[31, 122.5], [22, 116], [10, 110], [1.2, 104], [5.5, 96], [6, 80], [12.5, 52], [12.6, 43.4], [20, 38.5], [27.5, 34], [29.9, 32.6], [32, 30], [34, 22], [36.8, 12], [37.4, 0], [36, -6], [43, -10], [48, -6], [51, 2], [51.9, 4]]],
@@ -78,11 +78,11 @@ export default {
     api.onTick((dt, t) => { const k = (t * .02) % 1; const p = curve.getPointAt(k); const q = curve.getPointAt(Math.min(.999, k + .01)); sh.position.copy(p); sh.lookAt(q); sh.rotateY(-Math.PI / 2); });
     // biểu đồ so sánh loại hình
     const M = new THREE.Group(); M.position.set(0, -60, 0); scene.add(M);
-    M.add(boxM(12, .2, 6, 0x15293a, [0, -.1, 0]));
+    M.add(rbox(12.6, .2, 4.6, 0x2c4d6b, [0, -.1, .7], { r: .06 }));
     MODES.forEach(([n, k, v, d], i) => {
       const x = -4.8 + i * 2.4;
       v.forEach((s, j) => { const h = s * .55; const b = boxM(.38, h, .38, CC[j], [x - .6 + j * .4, h / 2, 0], { unique: true }); M.add(b); api.hotspot(b, { title: `${n} – ${CRIT[j]}`, html: `Mức ${s}/5. ${d}`, id: k + j, onPick: () => { if (k === 'air' && j === 0) api.done('air'); } }); });
-      let ic; if (k === 'road') ic = truck(); else if (k === 'sea') { ic = ship({ len: 1.2 }); ic.scale.setScalar(.45); } else if (k === 'air') { ic = plane(); } else if (k === 'rail') { ic = new THREE.Group(); for (let c = 0; c < 3; c++) ic.add(boxM(.4, .25, .22, c ? 0x2e86de : 0xc0392b, [c * .44 - .44, .15, 0])); } else { ic = new THREE.Group(); ic.add(cylM(.12, .12, 1.4, 0x7f8c8d, [0, .15, 0]).rotateZ(Math.PI / 2)); }
+      let ic; if (k === 'road') ic = truck(); else if (k === 'sea') { ic = ship({ len: 1.2 }); ic.scale.setScalar(.45); } else if (k === 'air') { ic = plane(); } else if (k === 'rail') { ic = new THREE.Group(); ic.add(rbox(.5, .26, .24, 0xd2392f, [-.62, .2, 0], { r: .05 }), rbox(.14, .09, .245, 0x9fd0ea, [-.8, .26, 0], { r: .02, rough: .1 })); for (let c = 0; c < 2; c++) { const q = container({ color: c ? 0xe08a2c : 0x2e86de }); q.scale.setScalar(.82); q.position.set(-.05 + c * .56, .08, 0); ic.add(q, boxM(.52, .03, .2, 0x3c464e, [-.05 + c * .56, .07, 0])); } for (let c = 0; c < 8; c++) for (const z of [-.08, .08]) { const w = cylM(.035, .035, .03, 0x20262b, [-.78 + c * .205, .035, z]); w.rotation.x = Math.PI / 2; ic.add(w); } } else { ic = new THREE.Group(); ic.add(cylM(.12, .12, 1.4, 0x7f8c8d, [0, .15, 0]).rotateZ(Math.PI / 2)); }
       ic.position.set(x, 0, 1.6); M.add(ic);
       api.label(n, { cls: 'sm', pos: vec(x, -.4, 2.3), parent: M });
     });

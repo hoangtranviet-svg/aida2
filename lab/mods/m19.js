@@ -1,5 +1,7 @@
 // 3D-19 · Bài 19 – Quy mô dân số, gia tăng dân số và cơ cấu dân số thế giới
-import { THREE } from '../core.js';
+import { THREE } from '../core.js?v=20261223a';
+import { sunlight } from '../gfx.js?v=20261223a';
+import { rbox } from '../kit.js?v=20261223a';
 
 const AGES = Array.from({ length: 17 }, (_, i) => (i < 16 ? `${i * 5}–${i * 5 + 4}` : '80+'));
 // ba dạng tháp tiêu biểu (tỉ lệ tương đối theo nhóm tuổi – dạng mô phỏng)
@@ -30,9 +32,9 @@ export default {
   view: { pos: [0, 4, 15], target: [0, 2.6, 0] },
   steps: [
     { title: 'Tháp dân số là gì?', html: '<p><b>Tháp dân số</b> (tháp tuổi) là biểu đồ thể hiện <b>cơ cấu dân số theo tuổi và giới</b>: trục đứng là các nhóm tuổi, hai bên là tỉ lệ nam (trái) và nữ (phải).</p><p>Qua tháp dân số có thể biết tình hình sinh, tử, tuổi thọ, nguồn lao động của một nước.</p>',
-      enter: a => { a.state.mode('one'); a.set('stage', 0); a.fly([0, 4, 15], [0, 2.6, 0]); } },
+      enter: a => { a.state.mode('one'); a.set('stage', 0); a.fly([0, 3.8, 13], [0, 2.9, 0]); } },
     { title: 'Ba kiểu tháp tiêu biểu', html: '<ul><li><b>Mở rộng</b>: đáy rộng, đỉnh nhọn, cạnh thoải → tỉ suất sinh cao, dân số tăng nhanh, tuổi thọ thấp.</li><li><b>Ổn định</b>: đáy và các nhóm tuổi giữa gần bằng nhau → sinh, tử đều thấp, dân số tăng chậm.</li><li><b>Thu hẹp</b>: đáy hẹp, phình ở giữa và đỉnh → sinh rất thấp, dân số già, có xu hướng giảm.</li></ul><div class="tip">Bấm vào từng tháp để đọc nhận xét.</div>',
-      enter: a => { a.state.mode('three'); a.fly([0, 5, 26], [0, 2.6, 0]); } },
+      enter: a => { a.state.mode('three'); a.fly([0, 4.6, 21.5], [0, 2.7, 0]); } },
     { title: 'Chuyển đổi theo thời gian', html: '<p>Khi kinh tế – xã hội phát triển, tỉ suất sinh giảm, tuổi thọ tăng → tháp dân số chuyển dần từ dạng <b>mở rộng</b> sang <b>ổn định</b> rồi <b>thu hẹp</b> (dân số già hoá).</p><div class="tip">Kéo thanh “Giai đoạn phát triển” và theo dõi tỉ lệ các nhóm tuổi.</div>',
       enter: a => { a.state.mode('one'); a.fly([4, 5, 14], [0, 2.6, 0]); } },
     { title: 'Cơ cấu xã hội', html: '<p>Ngoài cơ cấu sinh học (tuổi, giới), còn có <b>cơ cấu xã hội</b>:</p><ul><li><b>Cơ cấu theo lao động</b>: nguồn lao động, dân số hoạt động theo khu vực kinh tế.</li><li><b>Cơ cấu theo trình độ văn hoá</b>: tỉ lệ biết chữ, số năm đi học trung bình – phản ánh chất lượng dân số.</li></ul>',
@@ -46,16 +48,13 @@ export default {
 
   async setup(api) {
     const { scene, state } = api;
-    scene.background = new THREE.Color(0x0f1b2a);
-    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(4, 8, 10); scene.add(key);
-    scene.add(new THREE.HemisphereLight(0xdfefff, 0x203040, .7));
-    const grid = new THREE.GridHelper(30, 30, 0x2c4054, 0x1d2c3b); grid.position.y = -.01; scene.add(grid);
-    const BH = .32, SC = .55; // chiều cao thanh, hệ số % → độ dài
+    sunlight(api, { pos: [5, 9, 11], power: 2.3, area: 18 });     const BH = .32, SC = .55; // chiều cao thanh, hệ số % → độ dài
+    const barG = new THREE.BoxGeometry(1, BH * .84, .9), matM = new THREE.MeshStandardMaterial({ color: 0x4f9cff, roughness: .4 }), matF = new THREE.MeshStandardMaterial({ color: 0xff7aa8, roughness: .4 });
     const makePyr = () => {
       const g = new THREE.Group(); const m = [], f = [];
       AGES.forEach((a, i) => {
-        const bm = new THREE.Mesh(new THREE.BoxGeometry(1, BH * .9, .9), new THREE.MeshStandardMaterial({ color: 0x4f9cff, roughness: .5 }));
-        const bf = new THREE.Mesh(new THREE.BoxGeometry(1, BH * .9, .9), new THREE.MeshStandardMaterial({ color: 0xff7aa8, roughness: .5 }));
+        const bm = new THREE.Mesh(barG, matM);
+        const bf = new THREE.Mesh(barG, matF);
         bm.position.y = bf.position.y = BH * (i + .5); g.add(bm, bf); m.push(bm); f.push(bf);
       });
       const axis = new THREE.Mesh(new THREE.BoxGeometry(.06, BH * 17, .06), new THREE.MeshBasicMaterial({ color: 0xffffff })); axis.position.y = BH * 8.5; g.add(axis);
@@ -63,17 +62,17 @@ export default {
       return g;
     };
     // tháp chính
-    const main = makePyr(); scene.add(main);
+    const main = makePyr(); main.add(rbox(10.5, .2, 2.4, 0x2c4d6b, [0, -.11, 0], { r: .08 })); scene.add(main);
     AGES.forEach((a, i) => { if (i % 2 === 0 || i === 16) api.label(a, { cls: 'sm plain', pos: new THREE.Vector3(-4.6, BH * (i + .5), 0), parent: main }); });
     api.label('Nam', { cls: 'cold', pos: new THREE.Vector3(-2.5, BH * 17 + .5, 0), parent: main });
     api.label('Nữ', { cls: 'warm', pos: new THREE.Vector3(2.5, BH * 17 + .5, 0), parent: main });
     main.userData.m.concat(main.userData.f).forEach((b, k) => { const i = k % 17; const male = k < 17; api.hotspot(b, () => ({ title: `${male ? 'Nam' : 'Nữ'}, nhóm tuổi ${AGES[i]}`, html: `Chiếm <b>${b.userData.v.toFixed(1).replace('.', ',')}%</b> tổng dân số.`, id: 'bar' + i, onPick: () => { if (i === 0) api.done('bar'); } })); });
     // ba tháp so sánh
-    const trio = new THREE.Group(); scene.add(trio); const seen = new Set();
+    const trio = new THREE.Group(); trio.add(rbox(27, .2, 2.4, 0x2c4d6b, [0, -.11, 0], { r: .08 })); scene.add(trio); const seen = new Set();
     [['expand', 0, 'Tháp mở rộng', 'Đáy rộng, đỉnh nhọn: tỉ suất sinh cao, trẻ em đông, tuổi thọ trung bình thấp. Thường gặp ở các nước đang phát triển có mức sinh cao.'],
      ['stable', .5, 'Tháp ổn định', 'Đáy thu hẹp, các nhóm tuổi trẻ và trung niên gần bằng nhau: tỉ suất sinh và tử đều thấp, dân số tăng chậm.'],
      ['shrink', 1, 'Tháp thu hẹp', 'Đáy hẹp, phình ở giữa và phía trên: sinh rất thấp, tỉ lệ người già cao, dân số có xu hướng giảm. Thường gặp ở các nước phát triển.']].forEach(([id, t, n, h], k) => {
-      const p = makePyr(); p.userData.set(t); p.position.x = (k - 1) * 11; trio.add(p);
+      const p = makePyr(); p.userData.set(t); p.position.x = (k - 1) * 9; trio.add(p);
       const info = { title: n, html: h, id, onPick: () => { seen.add(id); if (seen.size === 3) api.done('pick3'); } };
       p.userData.m.concat(p.userData.f).forEach(b => api.hotspot(b, info));
       api.label(n, { cls: 'big', pos: new THREE.Vector3(0, BH * 17 + .8, 0), parent: p, onClick: info });

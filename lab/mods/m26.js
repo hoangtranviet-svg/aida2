@@ -1,5 +1,5 @@
 // 3D-26 · Bài 26 – Tổ chức lãnh thổ nông nghiệp, một số vấn đề phát triển nông nghiệp hiện đại, định hướng tương lai
-import { THREE, vec, mat, boxM, cylM, mesh, house, field, forest, factory, truck, road, cow, crowd, water, solar, stage, rng, collector } from '../kit.js';
+import { THREE, vec, mat, boxM, cylM, mesh, house, field, forest, factory, truck, road, cow, crowd, water, solar, stage, rng, collector, civic, island, greenery, rbox, plant, scatter } from '../kit.js?v=20261223a';
 
 const LEVELS = [
   ['farm', 'Trang trại', [6, 5, 7], [0, 0, 0]],
@@ -42,19 +42,19 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0xa8d4ef });
-    scene.add(boxM(120, .3, 120, 0x7aa65a, [0, -.2, 0]));
+    const gnd = island(76, 54, { color: 0x7fb25c, h: 1.2 }); gnd.position.y = -.03; scene.add(gnd);
     // ---------- cấp 1: trang trại ----------
     const F = new THREE.Group(); scene.add(F);
-    F.add(boxM(5.2, .03, 4.2, 0x95c26a, [0, .01, 0]));
-    for (let i = 0; i < 6; i++) F.add(cylM(.03, .03, .4, 0xd8c39a, [-2.6 + i * 1.04, .2, -2.1]));
+    F.add(rbox(5.8, .04, 4.6, 0x9ccb6e, [0, .01, 0], { r: .015 })); F.add(plant('broad', [[-2.6, -1.9], [-2.7, -.6], [2.65, .3], [2.7, 1.9], [.1, -2]].map(([x, z], i) => ({ x, y: .02, z, s: .55 + (i % 3) * .08 })))); for (const z of [-2.25, 2.25]) for (const y of [.14, .26]) F.add(boxM(5.7, .018, .02, 0xd9c49a, [0, y, z]));
+    for (let i = 0; i < 15; i++) for (const z of [-2.25, 2.25]) F.add(cylM(.018, .02, .32, 0xc9b082, [-2.85 + i * .407, .16, z]));
     const fh = house({ w: .9, h: .6, d: .7, roof: 0x2f6f9f }); fh.position.set(-1.8, 0, -1.3); F.add(fh);
     api.hotspot(fh, { title: 'Chủ trang trại', html: 'Trang trại do một chủ quản lí, sản xuất <b>hàng hoá</b> theo nhu cầu thị trường; có thuê lao động, ghi chép sổ sách, hạch toán kinh tế.' });
     const ghG = new THREE.Group(); ghG.position.set(1.2, 0, -1.1); F.add(ghG);
-    for (let i = 0; i < 2; i++) { const g = new THREE.Group(); g.add(boxM(1.2, .55, 1.6, 0xe8f6ff, [0, .28, 0], { opacity: .45 })); g.add(boxM(1.2, .03, 1.6, 0xffffff, [0, .57, 0], { opacity: .7 })); for (let r = 0; r < 4; r++) g.add(boxM(1, .1, .15, 0x2ecc71, [0, .06, -.6 + r * .4])); g.position.x = i * 1.35; ghG.add(g); }
+    { const g = civic('green'); g.scale.setScalar(1.05); g.position.x = .1; ghG.add(g); }
     const ghInfo = { title: 'Nhà kính trồng rau, hoa', html: 'Trang trại áp dụng kĩ thuật cao: nhà kính, tưới nhỏ giọt, giống mới → năng suất cao, sản xuất quanh năm.', id: 'farm', onPick: () => api.done('farm') };
     api.hotspot(ghG, ghInfo); api.label('Nhà kính', { cls: 'sm', pos: vec(1.9, 1, -1.1), parent: F, onClick: ghInfo });
     const fl = field(2.4, 1.6, { color: 0xd8c24a, row: 0xb9a33a }); fl.position.set(-1.1, 0, .9); F.add(fl);
-    const tractor = new THREE.Group(); tractor.add(boxM(.35, .22, .25, 0xd35400, [0, .2, 0])); tractor.add(boxM(.15, .18, .2, 0x34495e, [-.1, .38, 0])); tractor.add(cylM(.12, .12, .05, 0x222222, [-.12, .12, .14]).rotateX(Math.PI / 2)); tractor.add(cylM(.12, .12, .05, 0x222222, [-.12, .12, -.14]).rotateX(Math.PI / 2)); F.add(tractor);
+    const tractor = new THREE.Group(); tractor.add(rbox(.3, .12, .17, 0xe0552a, [.1, .2, 0], { r: .02 }), rbox(.16, .2, .2, 0xe0552a, [-.12, .26, 0], { r: .02 }), rbox(.14, .12, .205, 0x9fd0ea, [-.12, .32, 0], { r: .015, rough: .1 }), rbox(.18, .02, .24, 0xe0552a, [-.12, .4, 0], { r: .01 }), cylM(.012, .012, .14, 0x444444, [.16, .32, .05])); for (const z of [-1, 1]) { const a = cylM(.115, .115, .06, 0x23282c, [-.13, .115, z * .13]), b = cylM(.065, .065, .05, 0x23282c, [.18, .065, z * .11]), c = cylM(.055, .055, .065, 0xf0c040, [-.13, .115, z * .13]); [a, b, c].forEach(q => { q.rotation.x = Math.PI / 2; tractor.add(q); }); } F.add(tractor);
     api.hotspot(tractor, { title: 'Cơ giới hoá', html: 'Máy kéo, máy gặt đập liên hợp thay thế sức người, giảm chi phí, tăng năng suất lao động.' });
     api.onTick((dt, t) => { const k = (Math.sin(t * .4) + 1) / 2; tractor.position.set(-2.1 + k * 2, 0, .9 + Math.sin(t * 2) * .02); });
     const workers = crowd(4, 1.4, .6, { seed: 4 }); workers.position.set(1.6, 0, 1); F.add(workers);
@@ -74,7 +74,7 @@ export default {
     const farms = [[-8, -5], [-9, 4], [-3, 8], [6, -7], [9, 3], [4, 8]];
     farms.forEach(([x, z], i) => { const f = field(3, 2.2, { color: [0x9cc34a, 0xd8c24a, 0x7fb84a][i % 3] }); f.position.set(x, 0, z); X.add(f); const h = house({ roof: 0xb5523a }); h.position.set(x + 1.9, 0, z - .8); X.add(h); });
     api.label('Hộ gia đình, trang trại (vùng nguyên liệu)', { cls: 'sm', pos: vec(-8, 1.5, 4), parent: X });
-    const coop = new THREE.Group(); coop.add(boxM(1.8, .8, 1.2, 0xf5e6c8, [0, .4, 0])); coop.add(boxM(1.9, .06, 1.3, 0x27ae60, [0, .83, 0])); coop.position.set(-4, 0, 0); X.add(coop);
+    const coop = civic('ware'); coop.position.set(-4, 0, 0); X.add(coop);
     api.hotspot(coop, { title: 'Hợp tác xã', html: 'Cung ứng giống, vật tư, dịch vụ làm đất, tưới tiêu; tổ chức thu mua, liên kết các hộ sản xuất.' }); api.label('Hợp tác xã', { cls: 'sm', pos: vec(-4, 1.4, 0), parent: X });
     const fac = factory(api, { roof: 0x16a085 }); fac.position.set(5, 0, 0); fac.scale.setScalar(1.1); X.add(fac);
     const facInfo = { title: 'Nhà máy chế biến nông sản', html: 'Doanh nghiệp chế biến là <b>hạt nhân</b> của thể tổng hợp nông nghiệp: bao tiêu sản phẩm, đầu tư kĩ thuật cho vùng nguyên liệu, tạo ra sản phẩm có giá trị cao.', id: 'complex', onPick: () => api.done('complex') };
@@ -91,8 +91,15 @@ export default {
       ['Vùng chăn nuôi gia súc (đồng cỏ, trung du)', 0x7ed957, [-22, 0, -14], 18, 14, 'Đồng cỏ rộng, khí hậu mát → chăn nuôi bò sữa, bò thịt, trâu.'],
       ['Vùng rau, hoa, cây ăn quả ven đô thị', 0xff8fab, [20, 0, 14], 18, 14, 'Gần thị trường tiêu thụ lớn, có vốn và công nghệ → rau an toàn, hoa, cây ăn quả chất lượng cao.'],
     ];
-    zones.forEach(([n, c, p, w, d, h]) => { const z = boxM(w, .1, d, c, [p[0], .06, p[2]], { opacity: .55, unique: true }); V.add(z); const info = { title: n, html: h, id: n, onPick: () => zoneSeen(n) }; api.hotspot(z, info); api.label(n, { cls: 'big', pos: vec(p[0], 2, p[2]), parent: V, onClick: info }); });
-    V.add(forest(40, 16, 8, { seed: 9, h: 1.6 }).translateX(20).translateZ(-14));
+    zones.forEach(([n, c, p, w, d, h], zi) => {
+      const z = new THREE.Group(); z.position.set(p[0], 0, p[2]); V.add(z); z.add(rbox(w, .08, d, [0xb7a24a, 0xa8512f, 0x8fc95d, 0xbfa98a][zi], [0, .03, 0], { r: .03, rough: .95 }));
+      if (zi === 0) for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const f = field(2.7, 3, { color: (i + j) % 3 ? 0xd9c84a : 0x9cc34a, row: 0xb9a33a }); f.position.set(-7.4 + i * 2.95, .06, -5 + j * 3.35); z.add(f); }
+      if (zi === 1) { const L = []; for (let i = 0; i < 23; i++) for (let j = 0; j < 17; j++) if (i % 8 !== 7 && j % 9 !== 8) L.push({ x: -8.3 + i * .75, y: .06, z: -6.2 + j * .77, s: 1.25 }); z.add(plant('shrub', L), plant('broad', scatter(26, { x0: -8.5, x1: 8.5, z0: -6.5, z1: 6.5, gap: 1.6, s: [1.1, 1.5], seed: 7, h: () => .06 }))); }
+      if (zi === 2) { z.add(plant('grass', scatter(900, { x0: -8.7, x1: 8.7, z0: -6.7, z1: 6.7, gap: .36, s: [.8, 1.3], seed: 3, h: () => .05 })), plant('broad', scatter(9, { x0: -8, x1: 8, z0: -6, z1: 6, gap: 3, s: [1.2, 1.6], seed: 8, h: () => .05 }))); const rr = rng(4); for (let i = 0; i < 26; i++) { const q = cow({ color: i % 2 ? 0xffffff : 0x8b5a2b }); q.scale.setScalar(1.7); q.position.set((rr() - .5) * 15, .06, (rr() - .5) * 11); q.rotation.y = rr() * 6; z.add(q); } }
+      if (zi === 3) for (let i = 0; i < 9; i++) for (let j = 0; j < 4; j++) { if (j === 1 && i < 5) { if (i % 2 === 0) { const q = civic('green'); q.scale.setScalar(1.35); q.position.set(-6.6 + i * 1.9, .06, -1.7); z.add(q); } continue; } const L = []; for (let a = 0; a < 6; a++) for (let b = 0; b < 9; b++) L.push({ x: -8 + i * 1.98 + a * .29 - .72, y: .06, z: -5.1 + j * 3.4 + (b - 4) * .32, s: .55 }); const q = plant('shrub', L); q.material = mat([0xf07aa2, 0xf3c13a, 0x64b84a, 0xe9573f, 0xffffff][(i + j) % 5], { rough: .9 }); z.add(q); }
+      const info = { title: n, html: h, id: n, onPick: () => zoneSeen(n) }; api.hotspot(z, info); api.label(n, { cls: 'big', pos: vec(p[0], 2.6, p[2]), parent: V, onClick: info }); });
+    V.add(greenery(74, 52, { n: 170, y: -.01, s: [1.1, 1.9], avoid: [[-32, -12, -22, 22], [10, 30, -22, 22], [-12, 12, -10, 11]] }));
+    X.add(greenery(26, 22, { n: 60, y: -.01, s: [.7, 1.1], seed: 12, avoid: [[-3.2, 3.2, -2.7, 2.8], [-14, 14, 2.4, 4], [2.6, 4.2, -11, 11], [-5.6, -2, -1.2, 1.8], [3.4, 7, -1.2, 1.6], ...farms.map(([x, z]) => [x - 2, x + 2.8, z - 1.6, z + 1.6])] }));
     // điều khiển
     const showLvl = i => { const [id, name, pos, tg] = LEVELS[i]; F.visible = true; X.visible = i >= 1; V.visible = i >= 2; api.fly(pos, tg, 1500); api.readout(`<b>Cấp ${i + 1}: ${name}</b><br>${['Quy mô nhỏ nhất: một đơn vị sản xuất hàng hoá.', 'Liên kết nhiều cơ sở sản xuất với nhà máy chế biến.', 'Quy mô lớn nhất: lãnh thổ chuyên môn hoá.'][i]}`); };
     api.heading('Quy mô lãnh thổ');

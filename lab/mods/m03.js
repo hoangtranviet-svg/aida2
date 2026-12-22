@@ -1,6 +1,7 @@
 // 3D-03 · Bài 3 – Sử dụng bản đồ trong học tập và đời sống, một số ứng dụng của GPS và bản đồ số
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js';
-import { earthTexture } from '../earth.js';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261223a';
+import { earthTexture } from '../earth.js?v=20261223a';
+import { satellite } from '../kit.js?v=20261223a';
 
 const SR = 4.17; // bán kính quỹ đạo GPS ≈ (6 371 + 20 200) / 6 371 bán kính Trái Đất
 export default {
@@ -20,7 +21,7 @@ export default {
     { title: 'Xác định vị trí như thế nào?', html: '<p>Mỗi vệ tinh liên tục phát tín hiệu kèm thời điểm phát. Thiết bị thu đo <b>thời gian tín hiệu đi tới</b> → tính được <b>khoảng cách</b> tới vệ tinh. Vị trí của em nằm trên mặt cầu tâm là vệ tinh, bán kính là khoảng cách đó.</p><ul><li>1 vệ tinh: vô số vị trí (cả mặt cầu).</li><li>2 vệ tinh: một đường tròn.</li><li>3 vệ tinh: 2 điểm (loại 1 điểm ở ngoài vũ trụ).</li><li>4 vệ tinh: 1 điểm chính xác, đồng thời hiệu chỉnh sai số đồng hồ.</li></ul><div class="tip">Tăng dần “Số vệ tinh dùng để định vị”.</div>',
       enter: a => { a.state.mode('tri'); a.fly([3, 9, 17], [0, .5, 0]); } },
     { title: 'Ứng dụng GPS và bản đồ số', html: '<p><b>Bản đồ số</b> là bản đồ lưu trữ dưới dạng số, hiển thị trên máy tính, điện thoại; kết hợp với GPS cho phép:</p><ul><li>Xác định vị trí, tìm đường đi, ước tính thời gian di chuyển.</li><li>Theo dõi vị trí phương tiện (xe buýt, gọi xe, giao hàng), quản lí giao thông.</li><li>Theo dõi đường đi của bão, cứu hộ, cứu nạn; đo đạc, quy hoạch, nông nghiệp chính xác…</li></ul><div class="tip">Bấm vào điểm thu tín hiệu (Hà Nội) để đọc toạ độ.</div>',
-      enter: a => { a.state.mode('const'); a.fly([3.5, 3.6, 4.6], [.3, .5, 0]); } },
+      enter: a => { a.state.mode('const'); a.fly([2.6, 2.6, 5], [.2, .4, 0]); } },
   ],
   tasks: [
     { id: 'vis', text: 'Quan sát ít nhất 10 giây: số vệ tinh máy thu nhận được tín hiệu có lúc nào <b>dưới 4</b> không?' },
@@ -32,36 +33,35 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     starfield(scene);
-    const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(5, 6, 9); scene.add(key);
+    const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(5, 6, 9); scene.add(key, new THREE.AmbientLight(0xbcd4ee, .55)); api.noShadow = true;
     const tex = await earthTexture({ mode: 'natural' });
     const globe = makeGlobe(api, { radius: 1, texture: tex }); scene.add(globe);
     globe.rotation.y = -Math.PI / 2 - 105.85 * Math.PI / 180 + .5;
     // máy thu
-    const rx = new THREE.Mesh(new THREE.SphereGeometry(.04, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff2d55 })); rx.position.copy(latLonToVec3(21.03, 105.85, 1.01)); globe.add(rx);
+    const rx = new THREE.Mesh(new THREE.SphereGeometry(.026, 24, 16), new THREE.MeshBasicMaterial({ color: 0xff2d55, toneMapped: false })); rx.position.copy(latLonToVec3(21.03, 105.85, 1.01)); globe.add(rx);
     const rxInfo = { title: 'Máy thu GPS ở Hà Nội', html: 'Toạ độ: <b>21°02′B, 105°51′Đ</b><br>Điện thoại hiển thị vị trí này trên bản đồ số với sai số chỉ vài mét.', id: 'rx', onPick: () => api.done('coord') };
     api.hotspot(rx, rxInfo); api.label('Hà Nội (máy thu)', { cls: 'warm sm', pos: latLonToVec3(21.03, 105.85, 1.14), parent: globe, onClick: rxInfo });
     // vệ tinh: 6 mặt phẳng × 4
-    const sats = []; const satGeo = new THREE.BoxGeometry(.09, .09, .09); const panelGeo = new THREE.BoxGeometry(.32, .01, .07);
+    const sats = [];
     const orbits = new THREE.Group(); scene.add(orbits);
     for (let p = 0; p < 6; p++) {
       const raan = p * Math.PI / 3; const inc = 55 * Math.PI / 180;
       const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(inc, raan, 0, 'YXZ'));
-      const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 129 }, (_, i) => new THREE.Vector3(Math.cos(i / 128 * Math.PI * 2) * SR, 0, Math.sin(i / 128 * Math.PI * 2) * SR).applyQuaternion(q))), new THREE.LineBasicMaterial({ color: 0x5a7da0, transparent: true, opacity: .35 }));
+      const ring = api.tube(Array.from({ length: 96 }, (_, i) => new THREE.Vector3(Math.cos(i / 96 * Math.PI * 2) * SR, 0, Math.sin(i / 96 * Math.PI * 2) * SR).applyQuaternion(q)), .008, 0x7ea6cc, { closed: true, opacity: .45, seg: 180 });
       orbits.add(ring);
       for (let k = 0; k < 4; k++) {
-        const s = new THREE.Group(); s.add(new THREE.Mesh(satGeo, new THREE.MeshStandardMaterial({ color: 0xd8c27a, metalness: .6, roughness: .3 })));
-        s.add(new THREE.Mesh(panelGeo, new THREE.MeshStandardMaterial({ color: 0x2b4f9e, metalness: .3 }))); scene.add(s);
+        const s = new THREE.Group(); const b = satellite({ s: .34 }); b.rotation.x = -Math.PI / 2; s.add(b); scene.add(s);
         sats.push({ s, q, ph: k * Math.PI / 2 + p * .5 });
       }
     }
     const lines = new THREE.Group(); scene.add(lines);
-    const lineMat = new THREE.LineBasicMaterial({ color: 0x7dffb0, transparent: true, opacity: .8 });
+    const lineMat = new THREE.MeshBasicMaterial({ color: 0x6dffa8, transparent: true, opacity: .75, depthWrite: false, toneMapped: false }), beamG = new THREE.CylinderGeometry(1, 1, 1, 8, 1, true), UP = new THREE.Vector3(0, 1, 0);
+    const beams = Array.from({ length: 24 }, () => { const m = new THREE.Mesh(beamG, lineMat); m.visible = false; lines.add(m); return m; }); let nb = 0; const beam = (a, b) => { const m = beams[nb++]; if (!m) return; const d = b.clone().sub(a), L = d.length(); m.position.copy(a).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(UP, d.divideScalar(L)); m.scale.set(.009, L, .009); m.visible = true; };
     // mặt cầu khoảng cách (định vị)
     const triG = new THREE.Group(); scene.add(triG);
-    const sphMat = [0xffb347, 0x7fd1ff, 0xff7aa8, 0xb0ff7a].map(c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .08, depthWrite: false, side: THREE.DoubleSide }));
-    const sphWire = [0xffb347, 0x7fd1ff, 0xff7aa8, 0xb0ff7a].map(c => new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: .06 }));
-    const spheres = [0, 1, 2, 3].map(i => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), sphMat[i]), new THREE.Mesh(new THREE.SphereGeometry(1, 24, 16), sphWire[i])); triG.add(g); return g; });
-    const circle = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xffffff })); triG.add(circle);
+    const fres = c => new THREE.ShaderMaterial({ uniforms: { c: { value: new THREE.Color(c) } }, vertexShader: 'varying vec3 n,v;void main(){n=normalize(normalMatrix*normal);vec4 p=modelViewMatrix*vec4(position,1.);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}', fragmentShader: 'uniform vec3 c;varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(c,.05+.62*pow(f,3.2));}', transparent: true, depthWrite: false, side: THREE.DoubleSide });
+    const spheres = [0xffb347, 0x4fbcff, 0xff6a9c, 0x9cf06a].map(c => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64), fres(c)); triG.add(m); return m; });
+    const circle = new THREE.Mesh(new THREE.TorusGeometry(1, .012, 10, 160), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); triG.add(circle);
     const ghost = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff })); triG.add(ghost);
     const fix = new THREE.Mesh(new THREE.RingGeometry(.08, .12, 32), new THREE.MeshBasicMaterial({ color: 0xff2d55, side: THREE.DoubleSide })); triG.add(fix);
     state.n = 1; state.t = 0; state.m = 'const';
@@ -71,8 +71,8 @@ export default {
       sats.forEach(o => { const a = o.ph + state.t; o.s.position.set(Math.cos(a) * SR, 0, Math.sin(a) * SR).applyQuaternion(o.q); o.s.lookAt(0, 0, 0); });
       rx.getWorldPosition(rxW); nrm.copy(rxW).normalize();
       const vis = sats.filter(o => o.s.position.clone().sub(rxW).dot(nrm) > 0).sort((a, b) => a.s.position.distanceTo(rxW) - b.s.position.distanceTo(rxW));
-      lines.children.forEach(l => l.geometry.dispose()); lines.clear();
-      if (state.m === 'const') vis.forEach(o => lines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([rxW, o.s.position]), lineMat)));
+      beams.forEach(m => (m.visible = false)); nb = 0;
+      if (state.m === 'const') vis.forEach(o => beam(rxW, o.s.position));
       sats.forEach(o => o.s.scale.setScalar(vis.includes(o) ? 1.25 : .85));
       if (state.m === 'const') { api.readout(`<b>Máy thu ở Hà Nội</b><br>Đang nhận tín hiệu từ <b>${vis.length}</b> vệ tinh (đường xanh)`); state.watch = (state.watch || 0) + dt; if (state.watch > 10) api.done('vis'); }
       // định vị
@@ -80,12 +80,11 @@ export default {
       spheres.forEach((g, i) => { g.visible = state.m === 'tri' && i < use.length; if (g.visible) { g.position.copy(use[i].s.position); g.scale.setScalar(use[i].s.position.distanceTo(rxW)); } });
       circle.visible = ghost.visible = fix.visible = false;
       if (state.m === 'tri') {
-        use.forEach(o => lines.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([rxW, o.s.position]), lineMat)));
+        use.forEach(o => beam(rxW, o.s.position));
         if (use.length === 2) { // đường tròn giao của 2 mặt cầu: tâm trên đoạn nối 2 vệ tinh, đi qua máy thu
           const A = use[0].s.position, B = use[1].s.position; const ab = B.clone().sub(A).normalize();
           const c = A.clone().add(ab.clone().multiplyScalar(rxW.clone().sub(A).dot(ab))); const r = rxW.distanceTo(c);
-          const u = rxW.clone().sub(c).normalize(), v = ab.clone().cross(u);
-          circle.geometry.setFromPoints(Array.from({ length: 97 }, (_, i) => { const t = i / 96 * Math.PI * 2; return c.clone().add(u.clone().multiplyScalar(Math.cos(t) * r)).add(v.clone().multiplyScalar(Math.sin(t) * r)); }));
+          circle.position.copy(c); circle.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), ab); circle.scale.setScalar(r);
           circle.visible = true;
         }
         if (use.length === 3) { // điểm thứ hai: đối xứng của máy thu qua mặt phẳng chứa 3 vệ tinh
@@ -97,7 +96,7 @@ export default {
         api.readout(`<b>Dùng ${use.length} vệ tinh</b><br>${txt}`);
       }
     });
-    state.mode = m => { state.m = m; orbits.visible = true; triG.visible = m === 'tri'; cT.style.display = m === 'tri' ? '' : 'none'; api.legend(m === 'tri' ? [{ c: '#ffb347', t: 'Mặt cầu vệ tinh 1' }, { c: '#7fd1ff', t: 'Mặt cầu vệ tinh 2' }, { c: '#ff7aa8', t: 'Mặt cầu vệ tinh 3' }, { c: '#b0ff7a', t: 'Mặt cầu vệ tinh 4' }] : null); };
+    state.mode = m => { state.m = m; orbits.visible = true; triG.visible = m === 'tri'; cT.style.display = m === 'tri' ? '' : 'none'; api.legend(m === 'tri' ? [{ c: '#ffb347', t: 'Mặt cầu vệ tinh 1' }, { c: '#4fbcff', t: 'Mặt cầu vệ tinh 2' }, { c: '#ff6a9c', t: 'Mặt cầu vệ tinh 3' }, { c: '#9cf06a', t: 'Mặt cầu vệ tinh 4' }] : null); };
     const base = api.controlsBox; const cT = document.createElement('div'); base.append(cT); api.controlsBox = cT; api.heading('Định vị');
     api.choice('n', 'Số vệ tinh dùng để định vị', [1, 2, 3, 4].map(v => ({ v: String(v), t: `${v} vệ tinh` })), '1', v => { state.n = +v; if (+v === 2) api.done('two'); if (+v === 4) api.done('four'); });
     api.controlsBox = base;

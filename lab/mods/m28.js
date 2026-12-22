@@ -1,5 +1,5 @@
 // 3D-28 · Bài 28 – Vai trò, đặc điểm, cơ cấu ngành công nghiệp, các nhân tố ảnh hưởng tới phát triển và phân bố
-import { THREE, vec, mat, boxM, cylM, mesh, forest, house, building, factory, field, water, crowd, mine, ship, crane, container, road, stage, emitter } from '../kit.js';
+import { THREE, vec, mat, boxM, cylM, mesh, forest, house, building, factory, field, water, crowd, mine, ship, crane, container, road, stage, emitter, mountain, island, greenery, rbox } from '../kit.js?v=20261223a';
 
 // ngành công nghiệp thử đặt nhà máy và mức phù hợp tại từng địa điểm (3: rất phù hợp, 0: không phù hợp)
 const IND = {
@@ -45,17 +45,17 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0xa8d4ef });
-    const sea = water(60, 40, { color: 0x2b78b8, y: -.2 }); scene.add(sea);
+    scene.add(water(130, 100, { color: 0x2b78b8, y: -.24 }));
     const L = new THREE.Group(); scene.add(L);
-    L.add(boxM(24, .5, 15, 0x8a6a45, [-.5, -.25, -.5])); L.add(boxM(24, .04, 15, 0x86b464, [-.5, 0, -.5]));
+    { const q = island(24, 15, { color: 0x7fb25c }); q.position.set(-.5, 0, -.5); L.add(q); const gr = greenery(24, 15, { n: 80, y: .02, s: [.5, .8], avoid: [[-12, -2.6, -8, -1.4], [-2.5, -1.2, -8, 8], [-1.2, 7.4, -7.6, -.6], [-12, 12, 1.4, 2.4], [-11.6, -3, 2.2, 7], [5.4, 6.8, -7, 3], [6.6, 12, 3.6, 8], [-8.4, -4, -5, -1.2], [-9.8, -7, 3.6, 6.4], [2.4, 5.4, -1.4, 1]] }); gr.position.set(-.5, 0, -.5); L.add(gr); }
     // núi + mỏ đá vôi
-    [[-10, -5.5, 2.4], [-8.5, -6.4, 1.8], [-11, -2.8, 1.6]].forEach(([x, z, h]) => { const m = mesh(new THREE.ConeGeometry(h * 1.1, h * 1.6, 6), 0x7d8f6a, [x, h * .8, z], { flat: true }); L.add(m); });
+    [[-9.6, -5.2, 2.6, 3.4], [-7.4, -6.3, 1.5, 2], [-10.7, -2.4, 1.6, 1.8]].forEach(([x, z, r, h], i) => { const m = mountain({ r, h, seed: i + 2 }); m.position.set(x, .02, z); L.add(m); });
     const q = mine(); q.position.set(-4.4, .02, -5.6); q.scale.setScalar(1.2); L.add(q);
     api.hotspot(q, { title: 'Mỏ đá vôi', html: 'Nguyên liệu chính để sản xuất xi măng. Khai thác mỏ là <b>giai đoạn 1</b> của sản xuất công nghiệp.' });
     api.label('Mỏ đá vôi', { cls: 'sm', pos: vec(-4.4, 1, -5.6), parent: L });
     L.add(forest(14, 4, 2.5, { kind: 'cone', seed: 3 }).translateX(-10).translateZ(-.5));
     // sông
-    const riv = boxM(1, .05, 15, 0x3a8fd8, [-2.4, .03, -.5], { rough: .2 }); L.add(riv);
+    const riv = water(1, 14.9, { color: 0x3a8fd8, flow: [0, .5] }); riv.position.set(-2.4, .01, -.5); L.add(riv);
     // đồng bằng
     for (let i = 0; i < 4; i++) { const f = field(2, 1.6, { color: [0x9cc34a, 0xd8c24a][i % 2] }); f.position.set(-9 + (i % 2) * 2.3, 0, 3 + Math.floor(i / 2) * 2); L.add(f); }
     [[-4.8, 2.4], [-4.4, 5.6]].forEach(([x, z]) => { const h = house(); h.position.set(x, 0, z); L.add(h); });
@@ -66,7 +66,7 @@ export default {
     api.label('Thành phố lớn: đông lao động, thị trường lớn', { cls: 'sm', pos: vec(0, 4.4, -1.6), parent: city });
     // cảng
     const port = new THREE.Group(); port.position.set(10.2, 0, 5.4); L.add(port);
-    port.add(boxM(3.2, .3, 2, 0x9aa3ab, [0, .15, 0])); const cr = crane(); cr.position.set(-.6, .3, -.4); port.add(cr);
+    port.add(rbox(3.2, .3, 2, 0xb4bcc2, [0, .15, 0], { r: .03 })); const cr = crane(); cr.position.set(-.6, .3, -.4); port.add(cr);
     [0x2e86de, 0xe67e22, 0x27ae60].forEach((c, i) => { const k = container({ color: c }); k.position.set(.5 + (i % 2) * .62, .3 + Math.floor(i / 2) * .27, .4); port.add(k); });
     const tk = ship({ color: 0x34495e, cargo: false, len: 3 }); tk.position.set(14, -.15, 6); scene.add(tk);
     api.hotspot(tk, { title: 'Tàu chở dầu thô', html: 'Dầu thô nhập khẩu bằng tàu biển cỡ lớn → nhà máy lọc dầu cần cảng nước sâu.' });
@@ -83,7 +83,7 @@ export default {
     Object.entries(SITES).forEach(([k, [name, p]]) => {
       const pad = new THREE.Group(); pad.position.set(...p); L.add(pad);
       pad.add(cylM(1, 1, .08, 0xf7f1e3, [0, .05, 0], { opacity: .55 }));
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(1, .06, 8, 40), mat(0xffd36b, { basic: true, unique: true })); ring.rotation.x = Math.PI / 2; ring.position.y = .1; pad.add(ring); pads[k] = { pad, ring };
+      const ring = new THREE.Mesh(new THREE.RingGeometry(1 - .1, 1 + .04, 96), mat(0xffd36b, { basic: true, unique: true })); ring.rotation.x = Math.PI / 2; ring.position.y = .1; pad.add(ring); pads[k] = { pad, ring };
       const info = () => {
         const ind = state.ind; const [iname, col, sc] = IND[ind]; const [score, why] = sc[k];
         if (placed[k]) { pad.remove(placed[k]); placed[k] = null; }

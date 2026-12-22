@@ -1,5 +1,5 @@
 // Bài giảng Địa lí 11 – Bài 11 (Kết nối tri thức): Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội khu vực Đông Nam Á
-import { seaSVG, SEA11, NAME, at } from '../maps/sea-svg.js';
+import { seaSVG, SEA11, NAME, at } from '../maps/sea-svg.js?v=20261223a';
 
 const POP = [['IDN', 283.5], ['PHL', 115.8], ['VNM', 101.0], ['THA', 71.7], ['MMR', 54.5], ['MYS', 35.6], ['KHM', 17.6], ['LAO', 7.8], ['SGP', 5.8], ['TLS', 1.4], ['BRN', 0.5]];
 const LD = ['VNM', 'LAO', 'KHM', 'THA', 'MMR'];

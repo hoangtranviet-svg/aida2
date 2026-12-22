@@ -1,5 +1,5 @@
 // 3D-35 · Bài 35 – Địa lí ngành bưu chính viễn thông
-import { THREE, vec, mat, boxM, mesh, globe, latLonToVec3, fmtN } from '../kit.js';
+import { THREE, vec, mat, boxM, mesh, globe, latLonToVec3, fmtN, satellite, cylM } from '../kit.js?v=20261223a';
 
 const HN = [21.03, 105.85], PR = [48.86, 2.35];
 const CABLES = [
@@ -52,8 +52,8 @@ export default {
     CABLES.forEach(c => { const t = E.path(c, { color: 0x3df2ff, width: .007, flow: 12 }); api.hotspot(t, cInfo); });
     [HN, PR].forEach((p, i) => { E.dot(p[0], p[1], { color: i ? 0xffd36b : 0xff4d6d, size: .05 }); api.label(i ? 'Pa-ri' : 'Hà Nội', { cls: 'sm' + (i ? '' : ' warm'), pos: latLonToVec3(p[0] + 2, p[1], 2.15), parent: E.G, globe: E.gc }); });
     // vệ tinh địa tĩnh (minh hoạ, không theo tỉ lệ)
-    const SR = 3.4; const orbit = new THREE.Mesh(new THREE.TorusGeometry(SR, .006, 6, 160), mat(0x8899aa, { basic: true, opacity: .5 })); orbit.rotation.x = Math.PI / 2; E.G.add(orbit);
-    const sats = []; [105, 15, -75].forEach(lo => { const s = new THREE.Group(); s.add(boxM(.12, .12, .12, 0xd4af37, null, { metal: .6, rough: .3 })); s.add(boxM(.36, .01, .1, 0x1d3f7a, [-.25, 0, 0])); s.add(boxM(.36, .01, .1, 0x1d3f7a, [.25, 0, 0])); s.position.copy(latLonToVec3(0, lo, SR)); s.lookAt(0, 0, 0); E.G.add(s); sats.push(s); api.hotspot(s, { title: 'Vệ tinh viễn thông địa tĩnh', html: 'Bay ở độ cao khoảng 35 786 km, quay cùng tốc độ Trái Đất nên “đứng yên” so với mặt đất; phủ sóng diện rộng, phục vụ truyền hình, liên lạc vùng sâu, trên biển.' }); });
+    const SR = 3.4; const orbit = new THREE.Mesh(new THREE.TorusGeometry(SR, .008, 10, 240), mat(0x8899aa, { basic: true, opacity: .5 })); orbit.rotation.x = Math.PI / 2; E.G.add(orbit);
+    const sats = []; [105, 15, -75].forEach(lo => { const s = new THREE.Group(); { const q = satellite({ s: .42 }); q.rotation.x = -Math.PI / 2; s.add(q); } s.position.copy(latLonToVec3(0, lo, SR)); s.lookAt(0, 0, 0); E.G.add(s); sats.push(s); api.hotspot(s, { title: 'Vệ tinh viễn thông địa tĩnh', html: 'Bay ở độ cao khoảng 35 786 km, quay cùng tốc độ Trái Đất nên “đứng yên” so với mặt đất; phủ sóng diện rộng, phục vụ truyền hình, liên lạc vùng sâu, trên biển.' }); });
     api.label('Vệ tinh địa tĩnh (không theo tỉ lệ)', { cls: 'sm', pos: latLonToVec3(0, 105, SR + .3), parent: E.G, globe: { center: new THREE.Vector3(), radius: 1.6 } });
     // tin nhắn
     const pkt = mesh(new THREE.SphereGeometry(.07, 12, 10), 0xffffff, null, { basic: true }); E.G.add(pkt); pkt.visible = false;
@@ -75,7 +75,7 @@ export default {
     api.onTick(dt => { if (!anim) return; anim.t += dt * .35; if (anim.t >= 1) { anim.t = 1; } pkt.position.copy(anim.curve.getPointAt(anim.t)); if (anim.t >= 1) { anim = null; setTimeout(() => (pkt.visible = false), 1200); } });
     // thanh tỉ lệ dùng Internet
     const bar = new THREE.Group(); bar.position.set(3.6, -1.2, 0); scene.add(bar);
-    const b1 = boxM(.5, 3 * .67, .5, 0x3ddc84, [0, 3 * .67 / 2, 0]); const b0 = boxM(.52, 3, .52, 0x2b3a4a, [0, 1.5, 0], { opacity: .35 }); bar.add(b0, b1);
+    const b1 = cylM(.27, .27, 3 * .67, 0x3ddc84, [0, 3 * .67 / 2, 0], { seg: 48, rough: .35 }); const b0 = cylM(.3, .3, 3, 0x9fc4e6, [0, 1.5, 0], { opacity: .22, seg: 48, rough: .1 }); bar.add(cylM(.42, .46, .1, 0x2c4d6b, [0, -.05, 0], { seg: 48 })); bar.add(b0, b1);
     const gInfo = { title: 'Người dùng Internet trên thế giới (2023)', html: 'Khoảng <b>67%</b> dân số thế giới (5,4 tỉ người) dùng Internet; khoảng 2,6 tỉ người vẫn chưa kết nối, chủ yếu ở các nước thu nhập thấp (ITU, 2023).', id: 'gap', onPick: () => api.done('gap') };
     api.hotspot(b1, gInfo); api.hotspot(b0, gInfo); api.label('67% dùng Internet (2023)', { cls: 'sm', pos: vec(0, 3.4, 0), parent: bar, onClick: gInfo });
     api.heading('Gửi tin nhắn Hà Nội → Pa-ri');

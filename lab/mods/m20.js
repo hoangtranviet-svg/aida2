@@ -1,7 +1,7 @@
 // 3D-20 · Bài 20 – Phân bố dân cư và đô thị hoá trên thế giới
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js';
-import { earthTexture } from '../earth.js';
-import { CITIES, DENSE } from '../geo.js';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261223a';
+import { earthTexture } from '../earth.js?v=20261223a';
+import { CITIES } from '../geo.js?v=20261223a';
 
 const GR = 2;
 export default {
@@ -37,22 +37,17 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     starfield(scene);
-    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 6, 10); scene.add(key);
-    const tex = await earthTexture({ mode: 'plain' });
-    const globe = makeGlobe(api, { radius: GR, texture: tex }); scene.add(globe);
+    const key = new THREE.DirectionalLight(0xffffff, 2); key.position.set(4, 5, 10); scene.add(key, new THREE.AmbientLight(0xffffff, .45)); api.noShadow = true;
+    const [tex, texN] = await Promise.all([earthTexture({ mode: 'pop' }), earthTexture({ mode: 'plain' })]);
+    const globe = makeGlobe(api, { radius: GR, texture: tex }); scene.add(globe); const mats = []; globe.traverse(o => { if (o.material?.map === tex) mats.push(o.material); });
     const gc = { center: new THREE.Vector3(), radius: GR };
-    // lớp mức độ tập trung dân cư (minh hoạ)
-    const dCan = document.createElement('canvas'); dCan.width = 1024; dCan.height = 512; const dx = dCan.getContext('2d');
-    DENSE.forEach(([la, lo, r, k]) => { const x = (lo + 180) / 360 * 1024, y = (90 - la) / 180 * 512, rr = r / 360 * 1024 * 1.4; const gr = dx.createRadialGradient(x, y, 0, x, y, rr); gr.addColorStop(0, `rgba(255,70,40,${.85 * k})`); gr.addColorStop(.5, `rgba(255,150,40,${.45 * k})`); gr.addColorStop(1, 'rgba(255,200,60,0)'); dx.fillStyle = gr; dx.fillRect(x - rr, y - rr, rr * 2, rr * 2); });
-    const dTex = new THREE.CanvasTexture(dCan); dTex.colorSpace = THREE.SRGBColorSpace;
-    const dense = new THREE.Mesh(new THREE.SphereGeometry(GR * 1.006, 96, 64), new THREE.MeshBasicMaterial({ map: dTex, transparent: true, depthWrite: false })); globe.add(dense);
     // cột đô thị
     const cityG = new THREE.Group(); globe.add(cityG); const seenVN = new Set();
     const AFR = ['Cai-rô', 'La-gốt', 'Kin-sa-sa'];
     CITIES.forEach(([n, la, lo, pop]) => {
       const h = pop / 37.4 * 1.1 + .03; const p = latLonToVec3(la, lo, GR); const dir = p.clone().normalize();
       const mega = pop >= 10; const vn = n === 'Hà Nội' || n === 'TP Hồ Chí Minh';
-      const col = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, h, 10), new THREE.MeshStandardMaterial({ color: vn ? 0xff2d55 : mega ? 0xffc23d : 0x8fd3ff, emissive: vn ? 0x550010 : 0x332200 }));
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(.024, .024, h, 24), new THREE.MeshStandardMaterial({ color: vn ? 0xff2d55 : mega ? 0xffb52e : 0x8fd3ff, roughness: .35, emissive: vn ? 0xff2d55 : mega ? 0xffa000 : 0x4fa8e0, emissiveIntensity: .35 }));
       col.position.copy(p.clone().add(dir.clone().multiplyScalar(h / 2))); col.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); cityG.add(col);
       const info = { title: n, html: `Dân số vùng đô thị (ước tính 2020): <b>${String(pop).replace('.', ',')} triệu người</b>${mega ? '<br>→ <b>Siêu đô thị</b> (từ 10 triệu dân trở lên)' : ''}`, id: n, onPick: () => { if (n === 'Tô-ki-ô') api.done('tokyo'); if (vn) { seenVN.add(n); if (seenVN.size === 2) api.done('vn'); } if (AFR.includes(n)) api.done('africa'); } };
       api.hotspot(col, info);
@@ -60,7 +55,7 @@ export default {
     });
     state.faceLon = L => { state.lock = true; globe.rotation.y = -Math.PI / 2 - L * Math.PI / 180; clearTimeout(state.lt); state.lt = setTimeout(() => (state.lock = false), 7000); };
     api.onTick(dt => { if (!state.lock && api.get('spin')) globe.rotation.y += dt * .06; });
-    state.layer = v => { dense.visible = v !== 'city'; cityG.visible = v !== 'dense'; api.legend(v === 'dense' ? [{ c: '#ff4628', t: 'Rất đông dân' }, { c: '#ff9628', t: 'Đông dân' }, { c: '#7a9a6a', t: 'Thưa dân' }] : [{ c: '#ffc23d', t: 'Siêu đô thị (≥ 10 triệu)' }, { c: '#8fd3ff', t: 'Đô thị lớn' }, { c: '#ff2d55', t: 'Việt Nam' }]); };
+    state.layer = v => { mats.forEach(m => { m.map = v === 'city' ? texN : tex; m.needsUpdate = true; }); cityG.visible = v !== 'dense'; api.legend(v === 'dense' ? [{ c: '#c4141c', t: 'Rất đông dân' }, { c: '#f08a30', t: 'Đông dân' }, { c: '#fbeec2', t: 'Thưa dân' }] : [{ c: '#ffc23d', t: 'Siêu đô thị (≥ 10 triệu)' }, { c: '#8fd3ff', t: 'Đô thị lớn' }, { c: '#ff2d55', t: 'Việt Nam' }]); };
     api.heading('Tuỳ chọn');
     api.toggle('spin', 'Xoay quả địa cầu', true, () => {});
   },

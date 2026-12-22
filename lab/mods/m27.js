@@ -1,5 +1,5 @@
 // 3D-27 · Bài 27 – Thực hành: Vẽ và nhận xét biểu đồ về sản lượng lương thực của thế giới
-import { THREE, vec, mat, boxM, donut, stack, stage, fmtN } from '../kit.js';
+import { THREE, vec, mat, boxM, donut, stack, stage, fmtN, rbox } from '../kit.js?v=20261223a';
 
 // SGK Địa lí 10 – KNTT, Bài 27: sản lượng lương thực thế giới (triệu tấn)
 const CROPS = ['Lúa gạo', 'Lúa mì', 'Ngô', 'Cây lương thực khác'];
@@ -39,13 +39,13 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0x0f1d2b });
-    scene.add(boxM(30, .1, 18, 0x15293a, [0, -.06, 0]));
+    scene.add(rbox(16, .16, 7.4, 0x24405a, [0, -.1, .2], { r: .06 }));
     const parts = y => CROPS.map((t, i) => ({ t, v: Y[y][i], c: COL[i], y }));
     const pieInfo = (p) => ({ title: `${p.t} – năm ${p.y}`, html: `Sản lượng: <b>${fmtN(p.v)} triệu tấn</b><br>Tỉ trọng: <b>${fmtN(p.v / tot(p.y) * 100)}%</b>`, id: p.t + p.y, onPick: () => { if (p.t === 'Ngô' && p.y === 2019) api.done('corn'); } });
     const R0 = 2;
     const d1 = donut(api, { parts: parts(2000), r: R0, r0: .7, h: .45, pos: [-3.4, 0, 0], info: pieInfo });
     const d2 = donut(api, { parts: parts(2019), r: R0, r0: .7, h: .45, pos: [3.6, 0, 0], info: pieInfo });
-    const l1 = api.label('Năm 2000 · 2 058,7 triệu tấn', { cls: 'big', pos: vec(-3.4, 1.4, 2.6) }); const l2 = api.label('Năm 2019 · 3 075,9 triệu tấn', { cls: 'big', pos: vec(3.6, 1.4, 3) });
+    const l1 = api.label('Năm 2000 · 2 058,7 triệu tấn', { cls: 'big', pos: vec(-3.4, .5, 3.1) }); const l2 = api.label('Năm 2019 · 3 075,9 triệu tấn', { cls: 'big', pos: vec(3.6, .5, 3.4) });
     // nhãn phần trăm trên đĩa
     const tagsP = []; [2000, 2019].forEach((y, k) => { let a = Math.PI / 2; Y[y].forEach((v, i) => { const da = v / tot(y) * Math.PI * 2; const m = a - da / 2; const l = api.label(fmtN(pct(y, i)) + '%', { cls: 'sm', pos: vec(0, .7, 0) }); l.userData.m = m; l.userData.k = k; tagsP.push(l); a -= da; }); });
     // dạng cột nhóm và cột chồng

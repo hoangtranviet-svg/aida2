@@ -1,8 +1,8 @@
 // Cài đặt & dữ liệu
-import * as D from '../core/data.js?v=20261222i';
-import { $, esc, toast, store } from '../core/util.js?v=20261222i';
-import { ic } from '../core/icons.js?v=20261222i';
-import { confirmInline } from './parts.js?v=20261222i';
+import * as D from '../core/data.js?v=20261223a';
+import { $, esc, toast, store } from '../core/util.js?v=20261223a';
+import { ic } from '../core/icons.js?v=20261223a';
+import { confirmInline } from './parts.js?v=20261223a';
 
 export default {
   title: 'Cài đặt & dữ liệu',
@@ -25,7 +25,7 @@ export default {
         ${D.CAN.reset ? `<div class="row"><button class="btn danger" id="reset">${ic('repeat')} Khôi phục dữ liệu mẫu</button></div>
         <p class="muted" style="font-size:12.5px">Khôi phục sẽ xoá mọi thay đổi trong bản chạy thử và đăng xuất. Tài khoản mẫu: gv@aida.demo / giaovien · hs05@aida.demo / hocsinh.</p>` : ''}</div></div>`;
     $('#pw').onclick = async () => { try { await D.changePassword($('#o').value, $('#n').value); $('#er').textContent = ''; $('#o').value = $('#n').value = ''; toast('Đã đổi mật khẩu', 'check'); } catch (e) { $('#er').textContent = e.message; } };
-    if ($('#code')) import('./join-ui.js?v=20261222i').then(J => J.codeBox($('#code'), $('#codeInfo')));
+    if ($('#code')) import('./join-ui.js?v=20261223a').then(J => J.codeBox($('#code'), $('#codeInfo')));
     $('#join')?.addEventListener('click', async () => { try { const k = await D.joinClass($('#code').value); toast('Đã vào ' + k.name, 'check'); location.hash = 'hs-tien-trinh'; } catch (e) { toast(e.message, 'alert'); } });
     el.querySelectorAll('#th button').forEach(b => (b.onclick = () => { store.set('aida2-theme', b.dataset.v || null); if (b.dataset.v) document.documentElement.dataset.theme = b.dataset.v; else delete document.documentElement.dataset.theme; ctx.refresh(); }));
     $('#reset') && ($('#reset').onclick = e => confirmInline(e.currentTarget, 'Bấm lần nữa để khôi phục', async () => { await D.resetDemo(); toast('Đã khôi phục dữ liệu mẫu', 'check'); location.hash = 'dang-nhap'; }));

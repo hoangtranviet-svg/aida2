@@ -1,5 +1,6 @@
 // 3D-40 · Bài 40 – Phát triển bền vững và tăng trưởng xanh
-import { THREE, vec, mat, boxM, cylM, mesh, building, house, tree, forest, turbine, solar, factory, road, crowd, stage, fmtN, globe } from '../kit.js';
+import { plant } from '../gfx.js?v=20261223a';
+import { THREE, vec, mat, boxM, cylM, mesh, building, house, tree, forest, turbine, solar, factory, road, crowd, stage, fmtN, globe, island, greenery, plaza, rbox, car, civic } from '../kit.js?v=20261223a';
 
 const MEAS = [
   ['re', 'Năng lượng tái tạo', 'Sản xuất xanh: điện mặt trời, điện gió thay nhiệt điện than.', 22],
@@ -44,13 +45,13 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0xa8d4ef });
-    scene.add(boxM(60, .3, 30, 0x7aa65a, [0, -.16, 0]));
+    { const q = island(30, 14, { color: 0x7fb25c, h: .8 }); q.position.set(1.5, -.03, 0); scene.add(q); const gr = greenery(30, 14, { n: 90, y: -.01, s: [.6, 1], avoid: [[-11.4, -4, -3.9, 3.9], [-1, 12.1, -5.2, 5.2]] }); gr.position.x = 1.5; scene.add(gr); }
     // ---- ba trụ cột ----
     const P = new THREE.Group(); P.position.set(-6, 0, 0); scene.add(P);
-    P.add(cylM(3.2, 3.4, .3, 0xd8d2c4, [0, .15, 0]));
+    P.add(cylM(3.4, 3.5, .14, 0xc9c2b2, [0, .07, 0], { seg: 80 }), cylM(3.1, 3.2, .16, 0xeae5d8, [0, .22, 0], { seg: 80 }));
     const pil = {}; const PIL = { kt: ['Kinh tế', 0xf39c12, -1.8, 'Tăng trưởng kinh tế ổn định, hiệu quả, chất lượng; chuyển dịch cơ cấu hợp lí.'], xh: ['Xã hội', 0x3498db, 0, 'Tiến bộ, công bằng xã hội: xoá đói giảm nghèo, việc làm, giáo dục, y tế, bình đẳng giới.'], mt: ['Môi trường', 0x27ae60, 1.8, 'Bảo vệ môi trường, sử dụng hợp lí tài nguyên, ứng phó với biến đổi khí hậu.'] };
-    Object.entries(PIL).forEach(([k, [n, c, x, d]]) => { const m = cylM(.45, .5, 1, c, [x, 0, 0], { unique: true }); P.add(m); pil[k] = m; const info = { title: 'Trụ cột ' + n, html: d, id: k, onPick: () => { if (k === 'mt') api.done('env'); } }; api.hotspot(m, info); m.userData.lbl = api.label(n, { cls: 'sm', pos: vec(x, 0, 1), parent: P, onClick: info }); });
-    const top = new THREE.Group(); P.add(top); top.add(cylM(2.6, 2.6, .18, 0xbdb6a6, [0, 0, 0]));
+    Object.entries(PIL).forEach(([k, [n, c, x, d]]) => { const m = cylM(.42, .46, 1, c, [x, 0, 0], { unique: true, seg: 56, rough: .4 }); P.add(m); pil[k] = m; const info = { title: 'Trụ cột ' + n, html: d, id: k, onPick: () => { if (k === 'mt') api.done('env'); } }; api.hotspot(m, info); m.userData.lbl = api.label(n, { cls: 'sm', pos: vec(x, 0, 1), parent: P, onClick: info }); });
+    const top = new THREE.Group(); P.add(top); top.add(cylM(2.6, 2.6, .18, 0xf4f0e6, [0, 0, 0], { seg: 80 }));
     const E = await globe(api, { mode: 'natural', radius: .9, stars: false, spin: true }); scene.remove(E.G); top.add(E.G); E.G.position.y = 1;
     E.gc.center = new THREE.Vector3(); // không dùng nhãn trên quả cầu nhỏ
     const show = () => api.readout([state.rb, state.rc].filter(Boolean).join('<hr style="border:0;border-top:1px solid rgba(255,255,255,.2);margin:6px 0">'));
@@ -66,16 +67,16 @@ export default {
     api.onTick(dt => { const k = Math.min(1, dt * 3); top.rotation.z += ((state.tz || 0) - top.rotation.z) * k; top.rotation.x += ((state.tx || 0) - top.rotation.x) * k; top.position.y += ((state.y || 3) - top.position.y) * k; });
     // ---- thành phố xanh ----
     const C = new THREE.Group(); C.position.set(7, 0, 0); scene.add(C);
-    C.add(boxM(12, .04, 9, 0xc5ccd2, [0, .02, 0])); C.add(road(12).translateZ(1)); const rv = road(9, { rot: Math.PI / 2 }); C.add(rv);
+    C.add(plaza(12, 9)); C.add(road(12).translateZ(1)); const rv = road(9, { rot: Math.PI / 2 }); C.add(rv);
     [[-4, -2.6, 2.8], [-2.6, -3, 3.6], [2.4, -2.8, 2.6], [4, -3, 3.2], [-4.4, 3, 1.8], [3.6, 3.2, 2]].forEach(([x, z, h]) => { const b = building({ h, color: 0xaebfcc }); b.position.set(x, 0, z); C.add(b); });
     const fac = factory(api, { roof: 0x7f8c8d, chimneys: 2 }); fac.position.set(-3.8, 0, 3.3); fac.scale.setScalar(.8); C.add(fac);
-    const cars = []; for (let i = 0; i < 6; i++) { const c = boxM(.4, .2, .22, [0xe74c3c, 0x34495e, 0xf1c40f][i % 3], [0, .15, 1 + (i % 2 ? .12 : -.12)]); C.add(c); cars.push(c); }
+    const cars = []; for (let i = 0; i < 6; i++) { const c = car(); c.scale.setScalar(1.2); c.position.set(0, .05, 1 + (i % 2 ? .12 : -.12)); if (!(i % 2)) c.rotation.y = Math.PI; C.add(c); cars.push(c); }
     const g = { re: new THREE.Group(), bus: new THREE.Group(), rec: new THREE.Group(), tree: new THREE.Group(), bld: new THREE.Group() }; Object.values(g).forEach(x => C.add(x));
     for (let i = 0; i < 3; i++) { const t = turbine(api, { h: 2.2 }); t.position.set(-5.5 + i * .9, 0, -.8); t.scale.setScalar(.8); g.re.add(t); } const sp = solar({ rows: 1, cols: 3 }); sp.position.set(1.8, 0, -1.2); sp.scale.setScalar(.7); g.re.add(sp);
-    const bus = new THREE.Group(); bus.add(boxM(1.2, .4, .34, 0x27ae60, [0, .3, 0])); bus.add(boxM(1.1, .12, .35, 0xd5f5e3, [0, .4, 0], { basic: true })); g.bus.add(bus); const bike = crowd(4, 3, .4, { seed: 2, colors: [0x2ecc71] }); bike.position.set(2.5, 0, 1.8); g.bus.add(bike);
-    [[0x3498db], [0xf1c40f], [0x27ae60]].forEach(([c], i) => g.rec.add(boxM(.3, .45, .3, c, [-1.3 + i * .38, .23, 2]))); g.rec.add(boxM(1, .6, .7, 0x95a5a6, [-1, .3, 3.2]));
-    const park = new THREE.Group(); park.add(boxM(3, .05, 2, 0x58b368, [0, .03, 0])); park.add(boxM(1.2, .06, .8, 0x3a8fd8, [.6, .04, .2])); park.add(forest(10, 2.8, 1.8, { seed: 6 })); park.position.set(1.4, 0, 3.2); g.tree.add(park);
-    [[-2.6, -3], [4, -3]].forEach(([x, z]) => { g.bld.add(boxM(.95, .1, .95, 0x2ecc71, [x, x < 0 ? 3.65 : 3.25, z])); });
+    const bus = new THREE.Group(); bus.add(rbox(1.1, .36, .28, 0x27ae60, [0, .29, 0], { r: .05 }), rbox(1.02, .13, .285, 0xbfe6f5, [0, .36, 0], { r: .02, rough: .1 }), rbox(.7, .05, .2, 0xe9f7ee, [0, .49, 0], { r: .02 })); for (const x of [-.34, .34]) for (const z of [-.13, .13]) { const w = cylM(.07, .07, .04, 0x20262b, [x, .11, z]); w.rotation.x = Math.PI / 2; bus.add(w); } g.bus.add(bus); const bike = crowd(4, 3, .4, { seed: 2, colors: [0x2ecc71] }); bike.position.set(2.5, 0, 1.8); g.bus.add(bike);
+    [[0x3498db], [0xf1c40f], [0x27ae60]].forEach(([c], i) => g.rec.add(rbox(.26, .38, .26, c, [-1.3 + i * .36, .24, 2], { r: .03 }), rbox(.29, .05, .29, 0x37434c, [-1.3 + i * .36, .45, 2], { r: .02 }))); { const q = civic('ware'); q.scale.setScalar(.6); q.position.set(-1.1, .04, 3.2); g.rec.add(q); }
+    const park = new THREE.Group(); park.add(rbox(3, .06, 2, 0x6fb85c, [0, .05, 0], { r: .02 }), cylM(.52, .52, .02, 0x46a6d8, [.6, .087, .2], { seg: 56, rough: .12 })); park.add(forest(10, 2.8, 1.8, { seed: 6 })); park.position.set(1.4, 0, 3.2); g.tree.add(park);
+    [[-2.6, -3], [4, -3]].forEach(([x, z]) => { { const y = x < 0 ? 3.62 : 3.22, L = []; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) L.push({ x: x - .3 + i * .15, y: y + .03, z: z - .3 + j * .15, s: .5 }); g.bld.add(rbox(.8, .06, .8, 0x5aa845, [x, y, z], { r: .02 }), plant('shrub', L)); for (let k = 0; k < 6; k++) g.bld.add(boxM(.92, .05, .06, 0x5aa845, [x, .7 + k * .45, z + .46])); } });
     MEAS.forEach(([k, n, d]) => api.hotspot(g[k], { title: n, html: d }));
     state.on = {}; const base = 100;
     const city = () => {
@@ -84,7 +85,7 @@ export default {
       state.rc = (`<b>Thành phố xanh</b>: ${n}/5 giải pháp<br>Phát thải khí nhà kính: <b>${em}</b> (đơn vị quy ước, ban đầu 100)<br>Giảm ${red}% ${red >= 50 ? '✓' : ''}`); show();
       if (state.ready) { if (n >= 3) api.done('green'); if (red >= 50) api.done('half'); }
     };
-    api.onTick((dt, t) => { cars.forEach((c, i) => { c.position.x = -5.5 + ((t * .12 + i / 6) % 1) * 11; }); bus.position.set(-5.5 + ((t * .08) % 1) * 11, 0, .85); });
+    api.onTick((dt, t) => { cars.forEach((c, i) => { { const k = (t * .1 + i / 6) % 1; c.position.x = i % 2 ? -5.7 + k * 11.4 : 5.7 - k * 11.4; } }); bus.position.set(-5.5 + ((t * .08) % 1) * 11, 0, .85); });
     api.heading('Ba trụ cột phát triển');
     Object.entries(PIL).forEach(([k, [n]]) => api.slider(k, n, { min: 0, max: 100, step: 5, value: state.v[k] }, v => { state.v[k] = v; balance(); }));
     api.heading('Giải pháp tăng trưởng xanh');

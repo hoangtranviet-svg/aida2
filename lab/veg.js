@@ -1,71 +1,24 @@
-// Thảm thực vật dựng bằng InstancedMesh (dùng chung cho module 15 và 18)
+// Núi có các vành đai thực vật theo độ cao (dùng chung cho module 15 và 18)
 import * as THREE from 'three';
+import { terrain, plant, scatter, fbm, ridge, noise, smooth, lerp, clamp, mixC, rnd } from './gfx.js?v=20261223a';
 
-const M = c => new THREE.MeshStandardMaterial({ color: c, roughness: .9, flatShading: true });
-const PARTS = {
-  trunk: [new THREE.CylinderGeometry(.04, .06, 1, 5), M(0x6b4a2e)],
-  tropic: [new THREE.IcosahedronGeometry(.5, 0), M(0x1f6a2a)],
-  acacia: [new THREE.CylinderGeometry(.55, .4, .18, 7), M(0x6f8f2f)],
-  cactus: [new THREE.CylinderGeometry(.06, .07, 1, 6), M(0x5f8a3a)],
-  grass: [new THREE.ConeGeometry(.12, .35, 4), M(0xb9b65a)],
-  broad: [new THREE.IcosahedronGeometry(.42, 0), M(0x5f9b3a)],
-  conifer: [new THREE.ConeGeometry(.28, 1, 6), M(0x24563a)],
-  shrub: [new THREE.IcosahedronGeometry(.14, 0), M(0x8c8f5a)],
-  ice: [new THREE.IcosahedronGeometry(.25, 0), M(0xeef4f8)],
+// kiểu thảm thực vật → loại cây, khoảng cách, kích thước
+export const FLORA = {
+  tropic: [['jungle', .3, [.42, .62]]], broad: [['broad', .32, [.4, .55]]], autumn: [['autumn', .34, [.4, .52]], ['broad', .5, [.4, .52]]], mix: [['conifer', .42, [.42, .6]], ['broad', .46, [.38, .5]]], conifer: [['conifer', .27, [.42, .62]]],
+  acacia: [['acacia', 1.0, [.6, .85]], ['grass', .17, [.7, 1.1]]], cactus: [['cactus', .75, [.5, .8]], ['dry', .8, [.4, .6]], ['rock', 1, [.5, 1.1]]], grass: [['grass', .14, [.7, 1.1]]], shrub: [['shrub', .34, [.35, .6]], ['rock', .8, [.4, .9]]], ice: [['rock', 1.6, [.4, .8]]],
 };
-// danh sách phần cấu thành của từng loại cây: [part, dx, dy, dz, sx, sy, sz]
-const KIND = {
-  tropic: [['trunk', 0, .6, 0, 1, 1.2, 1], ['tropic', 0, 1.4, 0, 1.2, 1, 1.2]],
-  acacia: [['trunk', 0, .45, 0, .8, .9, .8], ['acacia', 0, .95, 0, 1, 1, 1]],
-  cactus: [['cactus', 0, .4, 0, 1, .8, 1]],
-  grass: [['grass', 0, .17, 0, 1, 1, 1]],
-  broad: [['trunk', 0, .45, 0, 1, .9, 1], ['broad', 0, 1.05, 0, 1, 1, 1]],
-  conifer: [['trunk', 0, .2, 0, 1, .4, 1], ['conifer', 0, .8, 0, 1, 1.1, 1]],
-  shrub: [['shrub', 0, .08, 0, 1, .7, 1]],
-  ice: [['ice', 0, .05, 0, 1.4, .4, 1.4]],
-};
-export function vegetation() {
-  const mats = {}; Object.keys(PARTS).forEach(k => (mats[k] = []));
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
-  return {
-    add(kind, x, y, z, s = 1, rot = Math.random() * 6) {
-      e.set(0, rot, 0); q.setFromEuler(e);
-      for (const [p, dx, dy, dz, sx, sy, sz] of KIND[kind]) {
-        m4.compose(new THREE.Vector3(x + dx * s, y + dy * s, z + dz * s), q, new THREE.Vector3(sx * s, sy * s, sz * s));
-        mats[p].push(m4.clone());
-      }
-    },
-    build(group) {
-      for (const [p, list] of Object.entries(mats)) {
-        if (!list.length) continue;
-        const im = new THREE.InstancedMesh(PARTS[p][0], PARTS[p][1], list.length);
-        list.forEach((m, i) => im.setMatrixAt(i, m)); im.instanceMatrix.needsUpdate = true; group.add(im);
-      }
-    },
-  };
-}
+export function flora(kind, area, opt = {}) { const g = new THREE.Group(); (FLORA[kind] || []).forEach(([k, gap, s], i) => g.add(plant(k, scatter(4000, { ...area, gap: gap * (opt.gap || 1), s: s.map(v => v * (opt.size || 1)), seed: (opt.seed || 1) * 7 + i }), { seed: i + 3 }))); return g; }
 
-// Núi có các vành đai thực vật theo độ cao.
 // belts: [{ to: tỉ lệ độ cao 0..1 (giới hạn trên), kind, color: [r,g,b] 0..1, name }]
-export function beltMountain({ r = 3.5, H = 5, belts, density = 1 }) {
-  const g = new THREE.Group();
-  const geo = new THREE.CircleGeometry(r, 90, 0, Math.PI * 2); // lưới tròn rồi nâng độ cao
-  const seg = new THREE.PlaneGeometry(r * 2, r * 2, 90, 90); seg.rotateX(-Math.PI / 2);
-  const P = seg.attributes.position; const col = new Float32Array(P.count * 3);
-  const hAt = (x, z) => { const d = Math.hypot(x, z) / r; if (d >= 1) return 0; const n = Math.sin(x * 3.1) * .04 + Math.cos(z * 2.7) * .04; return H * Math.pow(Math.cos(d * Math.PI / 2), 1.6) * (1 + n); };
-  const beltOf = f => belts.find(b => f <= b.to) || belts[belts.length - 1];
-  for (let i = 0; i < P.count; i++) { const x = P.getX(i), z = P.getZ(i); const y = hAt(x, z); P.setY(i, y); const b = beltOf(y / H); col.set(b.color, i * 3); }
-  seg.setAttribute('color', new THREE.BufferAttribute(col, 3)); seg.computeVertexNormals();
-  const mesh = new THREE.Mesh(seg, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 }));
-  g.add(mesh); geo.dispose();
-  const veg = vegetation();
-  for (let k = 0; k < 2600 * density; k++) {
-    const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * r * .97; const x = Math.cos(a) * d, z = Math.sin(a) * d; const y = hAt(x, z);
-    if (y < .05) continue; const b = beltOf(y / H); if (!b.kind) continue;
-    const s = b.kind === 'tropic' ? .32 : b.kind === 'broad' ? .3 : b.kind === 'conifer' ? .28 : .35;
-    if (Math.random() < (b.kind === 'shrub' ? .5 : .32)) veg.add(b.kind, x, y - .02, z, s);
-  }
-  veg.build(g);
-  g.userData.hAt = hAt; g.userData.H = H;
-  return g;
+export function beltMountain({ w = 8, d = 7, H = 5, belts, size = .8, gap = .95, n = 150, seed = 2, layers } = {}) {
+  const g = new THREE.Group(); const rx = w / 2, rz = d / 2;
+  const raw = (x, z) => { const q = Math.pow(Math.pow(Math.abs(x) / rx, 2.4) + Math.pow(Math.abs(z) / rz, 2.4), 1 / 2.4) * 1.03; if (q >= 1) return 0; const k = 1 - q; return Math.pow(k, 1.25) * (.7 + .5 * ridge(x * .34 + seed * 5, z * .34 + seed * 3, 5)) * smooth(0, .22, k); };
+  let mx = 0; for (let i = 0; i < 60; i++) for (let j = 0; j < 60; j++) mx = Math.max(mx, raw((i / 59 - .5) * w * .6, (j / 59 - .5) * d * .6)); const hAt = (x, z) => H * Math.min(1, raw(x, z) / mx);
+  const beltOf = f => belts.find(b => f <= b.to) || belts[belts.length - 1]; const wob = (x, z) => (fbm(x * 1.7 + 3, z * 1.7) - .5) * .09;
+  const t = terrain({ w, d, nx: n, nz: Math.round(n * d / w), h: hAt, scale: 1.7, amp: .34, layers: layers || [{ c: 0x8a6a45, kind: 'soil', y: (x, z, y) => y - .16 }, { c: 0x84807a, kind: 'rock', scale: 1.1, y: () => -.75 }],
+    color: (x, z, y, s) => { const f = y / H, b = beltOf(clamp(f + (f > .04 ? wob(x, z) : 0), 0, 1)); const c = b.color.map(v => v * (.88 + .24 * fbm(x * 3, z * 3))); return b.kind === null ? (s > 2.6 ? mixC(c, [.5, .5, .52], .6) : c) : mixC(c, [.5, .47, .42], smooth(1.9, 3.4, s) * .6); } }); g.add(t);
+  belts.forEach((b, i) => { if (!b.kind) return; const lo = i ? belts[i - 1].to : 0; g.add(flora(b.kind, { x0: -rx + .12, x1: rx - .12, z0: -rz + .12, z1: rz - .12, h: hAt, ok: (x, z) => { const f = hAt(x, z) / H; const q = clamp(f + (f > .04 ? wob(x, z) : 0), 0, 1); if (q > b.to || q < lo) return false; const e = .06; return Math.hypot(hAt(x + e, z) - hAt(x - e, z), hAt(x, z + e) - hAt(x, z - e)) / (2 * e) < 3.4; } }, { size, gap, seed: i + seed })); });
+  // điểm trên sườn ở độ cao tương đối f, theo hướng a (radian, 0 = đông, π/2 = nam)
+  g.userData.at = (f, a = 1.2) => { let p = new THREE.Vector3(0, H, 0); for (let r = 0; r < 1; r += .004) { const x = Math.cos(a) * rx * r, z = Math.sin(a) * rz * r, y = hAt(x, z); if (y <= f * H) { p.set(x, y, z); break; } } return p; };
+  g.userData.hAt = hAt; g.userData.H = H; return g;
 }

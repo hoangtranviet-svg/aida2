@@ -1,10 +1,10 @@
 // GV · Tạo đề tự động theo ma trận (CV 7991)
-import * as D from '../core/data.js?v=20261222i';
-import { $, esc, n2, toast, modal, uid, saveFile, DAY } from '../core/util.js?v=20261222i';
-import { ic } from '../core/icons.js?v=20261222i';
-import { modsOf, MOD, TEMPLATES, TYPE_NAME, LEVEL_NAME, generate, matrix, makeVariants, qOf, allQ, total } from '../core/qbank.js?v=20261222i';
-import { testDocx } from '../core/testdoc.js?v=20261222i';
-import { lvChip, objChip, qHTML } from './parts.js?v=20261222i';
+import * as D from '../core/data.js?v=20261223a';
+import { $, esc, n2, toast, modal, uid, saveFile, DAY } from '../core/util.js?v=20261223a';
+import { ic } from '../core/icons.js?v=20261223a';
+import { modsOf, MOD, TEMPLATES, TYPE_NAME, LEVEL_NAME, generate, matrix, makeVariants, qOf, allQ, total } from '../core/qbank.js?v=20261223a';
+import { testDocx } from '../core/testdoc.js?v=20261223a';
+import { lvChip, objChip, qHTML } from './parts.js?v=20261223a';
 
 let S = null; // trạng thái soạn đề (giữ khi chuyển trang)
 const fresh = c => ({ title: 'Kiểm tra giữa học kì I', cat: 'gk', template: 'kt45', modules: modsOf(c.grade).filter(m => c.modules[m.code]?.state !== 'locked').map(m => m.code), lv: { B: 40, H: 30, V: 30 }, nv: 4, kind: 'paper', result: null, seed: 1 });

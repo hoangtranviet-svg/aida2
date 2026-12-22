@@ -1,6 +1,7 @@
 // 3D-11c · Bài 11 – Băng tuyết: từ tuyết thành băng, sông băng và nước băng tan cấp cho sông
-import { THREE } from '../core.js';
-import { FAM11 } from './fam11.js';
+import { THREE } from '../core.js?v=20261223a';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261223a';
+import { FAM11 } from './fam11.js?v=20261223a';
 
 const ss = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
 const XW = 9, Z0 = -9.5, Z1 = 7.5;
@@ -47,8 +48,8 @@ export default {
 
   async setup(api) {
     const { scene, state } = api;
-    scene.background = new THREE.Color(0xb9d6ee); scene.fog = new THREE.Fog(0xb9d6ee, 32, 70);
-    const sun = new THREE.DirectionalLight(0xffffff, 2.3); sun.position.set(8, 14, 10); scene.add(sun);
+    scene.background = new THREE.Color(0xb9d6ee); 
+    const sun = new THREE.DirectionalLight(0xffffff, 2.7); sun.position.set(8, 14, 10); scene.add(sun);
     scene.add(new THREE.HemisphereLight(0xe8f3ff, 0x5e5446, .9));
     const o = state.o = { season: 'w', warm: 0, core: true };
     const m4 = new THREE.Matrix4();
@@ -59,8 +60,8 @@ export default {
     for (let i = 0; i < P.count; i++) { const y = h(P.getX(i), P.getZ(i)); P.setY(i, y); hs[i] = y; }
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
     const nY = geo.attributes.normal;
-    scene.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 })));
-    const c = new THREE.Color(), snowC = new THREE.Color(.95, .97, 1), rockC = new THREE.Color(.5, .48, .45), grassC = new THREE.Color(.42, .55, .3), tundra = new THREE.Color(.55, .55, .42);
+    scene.add(new THREE.Mesh(geo, surf(0xffffff, { vertex: true, kind: 'grass', scale: 1.5, amp: .34 })));
+    const c = new THREE.Color(), snowC = new THREE.Color(.95, .97, 1), rockC = new THREE.Color(.24, .22, .20), grassC = new THREE.Color(.20, .36, .12), tundra = new THREE.Color(.30, .31, .17);
     function paintTerrain(snowLine) {
       for (let i = 0; i < P.count; i++) {
         const y = hs[i], steep = 1 - nY.getY(i);
@@ -72,17 +73,17 @@ export default {
       geo.attributes.color.needsUpdate = true;
     }
     // mép khối
-    const skirt = new THREE.MeshStandardMaterial({ color: 0x6d5c4b, roughness: 1 });
+    const skirt = surf(0x85715c, { kind: 'rock', scale: 1.1, amp: .34, side: THREE.DoubleSide });
     { const pts = []; for (let i = 0; i <= 120; i++) { const x = -XW + i / 120 * 2 * XW; pts.push(new THREE.Vector2(x, h(x, Z1))); } const s = new THREE.Shape([new THREE.Vector2(-XW, -1.5), ...pts, new THREE.Vector2(XW, -1.5)]); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), skirt); m.position.z = Z1; scene.add(m); }
     { const pts = []; for (let i = 0; i <= 120; i++) { const z = Z1 - i / 120 * (Z1 - Z0); pts.push(new THREE.Vector2(z, h(XW, z))); } const s = new THREE.Shape([new THREE.Vector2(Z1, -1.5), ...pts, new THREE.Vector2(Z0, -1.5)]); const m = new THREE.Mesh(new THREE.ShapeGeometry(s), skirt); m.rotation.y = Math.PI / 2; m.position.x = XW; m.scale.x = -1; scene.add(m); }
 
-    { const pts = []; for (let i = 0; i <= 120; i++) { const z = Z0 + i / 120 * (Z1 - Z0); pts.push(new THREE.Vector2(z, h(-XW, z))); } const s2 = new THREE.Shape([new THREE.Vector2(Z0, -1.5), ...pts, new THREE.Vector2(Z1, -1.5)]); const m = new THREE.Mesh(new THREE.ShapeGeometry(s2), skirt); m.rotation.y = -Math.PI / 2; m.position.x = -XW; m.scale.x = -1; scene.add(m); }
+    { const pts = []; for (let i = 0; i <= 120; i++) { const z = Z0 + i / 120 * (Z1 - Z0); pts.push(new THREE.Vector2(z, h(-XW, z))); } const s2 = new THREE.Shape([new THREE.Vector2(Z0, -1.5), ...pts, new THREE.Vector2(Z1, -1.5)]); const m = new THREE.Mesh(new THREE.ShapeGeometry(s2), skirt); m.rotation.y = -Math.PI / 2; m.position.x = -XW; scene.add(m); }
     // ---------- sông băng ----------
     const GX = 64, GZ = 150, gZ0 = -9.2, gZ1 = 7;
     const gGeo = new THREE.PlaneGeometry(1, 1, GX, GZ); gGeo.rotateX(-Math.PI / 2);
     const gP = gGeo.attributes.position; const gC = new Float32Array(gP.count * 3); gGeo.setAttribute('color', new THREE.BufferAttribute(gC, 3));
-    const glacier = new THREE.Mesh(gGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .35, metalness: .05 })); scene.add(glacier);
-    const iceC = new THREE.Color(0x8ec9e8), iceD = new THREE.Color(0x5fa7d0), dirt = new THREE.Color(0x6b6259);
+    const glacier = new THREE.Mesh(gGeo, Object.assign(surf(0xffffff, { vertex: true, kind: 'plain', scale: 2.2, amp: .42, rough: .32 }))); scene.add(glacier);
+    const iceC = new THREE.Color(0xb4dcf0), iceD = new THREE.Color(0x6fb4d8), dirt = new THREE.Color(0x6b6259);
     let zt = 4.6, zE = -2.5;
     function buildGlacier() {
       for (let iz = 0; iz <= GZ; iz++) for (let ix = 0; ix <= GX; ix++) {
@@ -96,22 +97,22 @@ export default {
       gP.needsUpdate = true; gGeo.attributes.color.needsUpdate = true; gGeo.computeVertexNormals();
     }
     // đường cân bằng
-    const elaLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: 0xff8a3d, dashSize: .25, gapSize: .15 })); scene.add(elaLine);
+    const elaLine = new THREE.Line(new THREE.BufferGeometry(), new THREE.LineDashedMaterial({ color: 0xff6a1f, dashSize: .25, gapSize: .15, linewidth: 2 })); scene.add(elaLine);
     // khe nứt + đá vụn trôi theo băng
     const crev = new THREE.InstancedMesh(new THREE.BoxGeometry(.6, .05, .04), new THREE.MeshBasicMaterial({ color: 0x4a86aa }), 60); scene.add(crev);
     const cd = Array.from({ length: 60 }, () => ({ z: lerp(-3.5, 1, Math.random()), u: (Math.random() - .5) * 1.2, l: .5 + Math.random() * .7 }));
-    const rocks = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.09, 0), new THREE.MeshStandardMaterial({ color: 0x5d5650 }), 90); scene.add(rocks);
+    const rocks = new THREE.InstancedMesh(plantGeo('rock').clone().scale(.85, .85, .85), plantMat(), 90); scene.add(rocks);
     const rk = Array.from({ length: 90 }, (_, i) => ({ z: lerp(-7, 5, Math.random()), u: [0, -.9, .9][i % 3] + (Math.random() - .5) * .08 }));
     const surfY = (x, z) => { const hw = halfW(z, zt); const u = x / hw; return h(x, z) + thick(z, zt) * (1 - Math.pow(Math.min(1, Math.abs(u)), 4)); };
     // băng tích cuối (dấu vết sông băng xưa)
-    const moraine = new THREE.Mesh(new THREE.TorusGeometry(2.6, .28, 10, 40, Math.PI), new THREE.MeshStandardMaterial({ color: 0x8a7a66, roughness: 1 }));
+    const moraine = new THREE.Mesh(new THREE.TorusGeometry(2.6, .28, 10, 40, Math.PI), surf(0x8a7a66, { kind: 'soil', scale: 4, amp: .5 }));
     moraine.rotation.x = Math.PI / 2; moraine.rotation.z = Math.PI; moraine.scale.set(1, 1.1, .7); moraine.position.set(0, h(0, 6.1) + .02, 5.7); scene.add(moraine);
 
     // ---------- nước băng tan: suối, hồ trước lưỡi băng ----------
     const meltPts = []; for (let i = 0; i <= 30; i++) { const t = i / 30; const z = lerp(4.7, Z1 + .05, t); meltPts.push(new THREE.Vector3(Math.sin(z * 1.4) * .5, 0, z)); }
-    const meltTube = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0x6fb8e0, roughness: .2 })); scene.add(meltTube);
-    let meltCurve = null; const meltI = new THREE.InstancedMesh(new THREE.SphereGeometry(.055, 6, 4), new THREE.MeshBasicMaterial({ color: 0xe6f7ff }), 50); scene.add(meltI); const mk = Array.from({ length: 50 }, (_, i) => i / 50);
-    const pond = new THREE.Mesh(new THREE.CircleGeometry(1, 32), new THREE.MeshStandardMaterial({ color: 0x7cc3d8, roughness: .1 })); pond.rotation.x = -Math.PI / 2; scene.add(pond);
+    const meltTube = new THREE.Mesh(new THREE.BufferGeometry(), waterMat(api, { color: 0x63b1dd, deep: 0x2d80b4, flow: [0, 1], foam: .4, opacity: .96 })); scene.add(meltTube);
+    let meltCurve = null; const meltI = new THREE.InstancedMesh(new THREE.SphereGeometry(.028, 6, 4), new THREE.MeshBasicMaterial({ color: 0xf2fbff }), 50); scene.add(meltI); const mk = Array.from({ length: 50 }, (_, i) => i / 50);
+    const pond = new THREE.Mesh(new THREE.CircleGeometry(1, 32), waterMat(api, { color: 0x7cc3d8, deep: 0x3a8fb0, opacity: .97 })); pond.rotation.x = -Math.PI / 2; scene.add(pond);
     function buildMelt(rate) {
       const start = zt + .25; const pts = meltPts.filter(p => p.z >= start).map(p => new THREE.Vector3(p.x, h(p.x, p.z) + .06, p.z));
       if (pts.length < 3) { meltTube.visible = meltI.visible = false; return; }
@@ -122,7 +123,7 @@ export default {
     }
 
     // ---------- tuyết rơi ----------
-    const SN = 500; const flakes = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffffff }), SN); scene.add(flakes);
+    const SN = 500; const flakes = new THREE.InstancedMesh(new THREE.SphereGeometry(.035, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffffff }), SN); scene.add(flakes);
     const fd = Array.from({ length: SN }, () => ({ x: (Math.random() - .5) * 14, z: lerp(-9, 3, Math.random()), k: Math.random() }));
 
     // ---------- lõi băng: tuyết mới → tuyết hạt → băng ----------

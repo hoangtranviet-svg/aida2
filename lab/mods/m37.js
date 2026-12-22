@@ -1,5 +1,5 @@
 // 3D-37 · Bài 37 – Địa lí ngành thương mại và ngành tài chính ngân hàng
-import { THREE, vec, mat, boxM, cylM, mesh, globe, latLonToVec3, stage, fmtN, container } from '../kit.js';
+import { THREE, vec, mat, boxM, cylM, mesh, globe, latLonToVec3, stage, fmtN, container, rbox } from '../kit.js?v=20261223a';
 
 // Tổng cục Thống kê: xuất, nhập khẩu hàng hoá của Việt Nam (tỉ USD)
 const VN = { 2023: [355.5, 327.5], 2024: [405.53, 380.76] };
@@ -42,12 +42,12 @@ export default {
     const { scene, state } = api;
     scene.background = new THREE.Color(0x0b1724);
     scene.add(new THREE.HemisphereLight(0xdfefff, 0x1a2a38, 1.1)); const sl = new THREE.DirectionalLight(0xffffff, 1.4); sl.position.set(3, 8, 6); scene.add(sl);
-    scene.add(boxM(9, .1, 5, 0x1c2f40, [-4, -.05, 0]));
+    scene.add(cylM(3.1, 3.2, .16, 0x2c4d6b, [-4, -.08, 0], { seg: 72 }));
     // chiếc cân
     const S = new THREE.Group(); S.position.set(-4, 0, 0); scene.add(S);
-    S.add(cylM(.6, .8, .2, 0x8d6e4f, [0, .1, 0])); S.add(cylM(.08, .1, 2.6, 0xb08d57, [0, 1.4, 0])); S.add(mesh(new THREE.ConeGeometry(.2, .3, 4), 0xd4af37, [0, 2.8, 0]));
-    const beam = new THREE.Group(); beam.position.y = 2.6; S.add(beam); beam.add(boxM(4.4, .1, .14, 0xd4af37, [0, 0, 0], { metal: .5, rough: .3 }));
-    const pan = (x, col, label) => { const g = new THREE.Group(); g.position.x = x; beam.add(g); const h = new THREE.Group(); g.add(h); h.add(cylM(.01, .01, 1.2, 0xdddddd, [0, -.6, 0])); h.add(cylM(.85, .6, .12, col, [0, -1.25, 0], { unique: true })); const pile = new THREE.Group(); pile.position.y = -1.18; h.add(pile); return { g, h, pile, lbl: api.label(label, { cls: 'sm', pos: vec(x, 2.6 - 1.9, .9), parent: S }) }; };
+    S.add(cylM(.6, .8, .2, 0x8d6e4f, [0, .1, 0], { seg: 56 })); S.add(cylM(.08, .1, 2.6, 0xb08d57, [0, 1.4, 0])); S.add(mesh(new THREE.SphereGeometry(.14, 28, 18), 0xd4af37, [0, 2.78, 0], { metal: .6, rough: .28 }));
+    const beam = new THREE.Group(); beam.position.y = 2.6; S.add(beam); beam.add(rbox(4.4, .1, .14, 0xd4af37, [0, 0, 0], { metal: .5, rough: .3 }));
+    const pan = (x, col, label) => { const g = new THREE.Group(); g.position.x = x; beam.add(g); const h = new THREE.Group(); g.add(h); h.add(cylM(.01, .01, 1.2, 0xdddddd, [0, -.6, 0])); h.add(cylM(.85, .6, .12, col, [0, -1.25, 0], { unique: true, seg: 56, rough: .35 })); const pile = new THREE.Group(); pile.position.y = -1.18; h.add(pile); return { g, h, pile, lbl: api.label(label, { cls: 'sm', pos: vec(x, 2.6 - 1.9, .9), parent: S }) }; };
     const pX = pan(-2, 0x3ddc84, 'Xuất khẩu'), pN = pan(2, 0xff6b6b, 'Nhập khẩu');
     const fill = (p, v, col) => { while (p.pile.children.length) p.pile.remove(p.pile.children[0]); const n = Math.round(v / 40); for (let i = 0; i < n; i++) { const c = container({ color: col }); c.scale.setScalar(.75); c.position.set(((i % 3) - 1) * .48, Math.floor(i / 3) * .2, (Math.floor(i / 3) % 2) * .1 - .05); p.pile.add(c); } };
     api.hotspot(pX.g, () => ({ title: 'Giá trị xuất khẩu', html: `<b>${fmtN(state.x)} tỉ USD</b>` })); api.hotspot(pN.g, () => ({ title: 'Giá trị nhập khẩu', html: `<b>${fmtN(state.n)} tỉ USD</b>` }));

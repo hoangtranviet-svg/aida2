@@ -1,6 +1,7 @@
 // 3D-05 · Bài 5 – Hệ quả địa lí các chuyển động của Trái Đất
-import { THREE, makeGlobe, starfield, latLonToVec3, circleLat, geoCurve } from '../core.js';
-import { earthTexture } from '../earth.js';
+import { THREE, makeGlobe, starfield, latLonToVec3, circleLat, geoCurve } from '../core.js?v=20261223a';
+import { earthTexture, cloudTexture, nightTexture } from '../earth.js?v=20261223a';
+import { sunBall, ribbon, v3 } from '../gfx.js?v=20261223a';
 
 const TILT = 23.45 * Math.PI / 180;
 const OR = 9; // bán kính quỹ đạo (không theo tỉ lệ)
@@ -37,7 +38,7 @@ export default {
     { title: 'Trái Đất quay quanh Mặt Trời', html: '<p>Trái Đất chuyển động quanh Mặt Trời theo hướng <b>từ tây sang đông</b>, hết <b>365 ngày 6 giờ</b>. Trục Trái Đất luôn <b>nghiêng 66°33′</b> so với mặt phẳng quỹ đạo và <b>không đổi hướng</b> trong không gian.</p><div class="tip">Kéo thanh “Ngày trong năm” hoặc bấm vào 4 mốc ngày trên quỹ đạo.</div>',
       enter: a => { a.state.mode('orbit'); a.fly([0, 9, 20], [0, 0, 0]); } },
     { title: 'Các mùa trong năm', html: '<p>Vì trục nghiêng và không đổi hướng, mỗi bán cầu lần lượt <b>ngả về phía Mặt Trời</b> rồi chếch xa Mặt Trời → góc chiếu sáng và thời gian chiếu sáng thay đổi → sinh ra <b>các mùa</b>.</p><p>Ở bán cầu Bắc: mùa xuân (21-3 → 22-6), mùa hạ (22-6 → 23-9), mùa thu (23-9 → 22-12), mùa đông (22-12 → 21-3). Bán cầu Nam có mùa ngược lại.</p>',
-      enter: a => { a.state.mode('orbit'); a.fly([2, 16, 14], [0, 0, 0]); } },
+      enter: a => { a.state.mode('orbit'); a.fly([2, 19, 14], [0, 0, 0]); } },
     { title: 'Ngày đêm dài ngắn theo mùa và vĩ độ', html: '<p>Đường phân chia sáng – tối không đi qua hai cực (trừ ngày 21-3 và 23-9) nên các vĩ tuyến bị chia thành hai phần không bằng nhau → <b>ngày đêm dài ngắn khác nhau</b>.</p><ul><li>Xích đạo: ngày = đêm quanh năm.</li><li>Càng xa Xích đạo, chênh lệch càng lớn.</li><li>Ở hai cực: 6 tháng ngày, 6 tháng đêm.</li></ul><div class="tip">Chọn vĩ độ và ngày, đọc bảng số liệu ở góc phải.</div>',
       enter: a => { a.state.mode('close'); } },
     { title: 'Sự luân phiên ngày đêm', html: '<p>Trái Đất hình khối cầu nên luôn có một nửa được chiếu sáng (ngày), một nửa không được chiếu sáng (đêm). Nhờ <b>chuyển động tự quay</b> từ tây sang đông (một vòng hết 24 giờ), mọi nơi lần lượt có ngày và đêm luân phiên.</p>',
@@ -58,45 +59,44 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     starfield(scene);
-    const tex = await earthTexture({ mode: 'natural' });
+    const [tex, cl, nt] = await Promise.all([earthTexture({ mode: 'natural' }), cloudTexture(), nightTexture()]); api.noShadow = true; scene.environmentIntensity = .05;
     // Mặt Trời
-    const sun = new THREE.Mesh(new THREE.SphereGeometry(1.6, 48, 32), new THREE.MeshBasicMaterial({ color: 0xffc94a }));
-    scene.add(sun);
-    const glow = api.glow('#ffb43c', 7); scene.add(glow);
-    scene.children.filter(o => o.isAmbientLight).forEach(o => (o.intensity = .12));
-    scene.add(new THREE.PointLight(0xffffff, 300, 0, 2));
+    const sun = sunBall(api, 1.6); scene.add(sun);
+    scene.children.filter(o => o.isAmbientLight).forEach(o => (o.intensity = .1));
+    scene.add(new THREE.PointLight(0xfff6e6, 330, 0, 2));
     api.label('Mặt Trời', { pos: new THREE.Vector3(0, 2.4, 0) });
     // quỹ đạo
     const orbitPts = []; for (let i = 0; i <= 200; i++) { const t = i / 200 * Math.PI * 2; orbitPts.push(new THREE.Vector3(OR * Math.cos(t), 0, -OR * Math.sin(t))); }
-    const orbit = new THREE.Line(new THREE.BufferGeometry().setFromPoints(orbitPts), new THREE.LineBasicMaterial({ color: 0x8fb4d8, transparent: true, opacity: .6 }));
-    scene.add(orbit);
+    const orbit = new THREE.Group(); scene.add(orbit); { const cv = new THREE.CatmullRomCurve3(orbitPts.slice(0, -1), true); orbit.add(api.tube(orbitPts.slice(0, -1), .015, 0x9cc4ea, { closed: true, opacity: .55, seg: 240 })); ribbon(api, cv, { color: 0xbfe0ff, width: .3, speed: .35, opacity: .5, rep: 26, seg: 260, taper: false, parent: orbit }); }
     const posOf = d => { const th = 2 * Math.PI * (d - 173) / 365.25; return new THREE.Vector3(OR * Math.cos(th), 0, -OR * Math.sin(th)); };
     // mốc ngày
     const markers = new THREE.Group(); scene.add(markers);
     DATES.forEach(([d, t, n, h]) => {
-      const p = posOf(d); const m = new THREE.Mesh(new THREE.SphereGeometry(.18, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd29e })); m.position.copy(p); markers.add(m);
+      const p = posOf(d); // Trái Đất thu nhỏ ở 4 vị trí đặc biệt: trục luôn nghiêng về cùng một phía
+      const m = new THREE.Group(); m.position.copy(p); m.rotation.z = TILT; markers.add(m); const mini = new THREE.Mesh(new THREE.SphereGeometry(.55, 48, 32), new THREE.MeshStandardMaterial({ map: tex, roughness: 1 })); mini.rotation.y = -1.9; m.add(mini, new THREE.Mesh(new THREE.CylinderGeometry(.014, .014, 1.65, 8), new THREE.MeshBasicMaterial({ color: 0xdfeaf5 }))); m.add(new THREE.Mesh(new THREE.TorusGeometry(.555, .008, 6, 64).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd166 }))); m.userData.d = d; m.userData.mini = true;
       const info = { title: `Ngày ${t} – ${n}`, html: h, id: 'date' + d, onPick: () => api.set('doy', d) };
       api.hotspot(m, info);
-      api.label(`${t}<br><small>${n}</small>`, { pos: p.clone().multiplyScalar(1.22).setY(.6), parent: markers, onClick: info });
+      api.label(`${t}<br><small>${n}</small>`, { pos: p.clone().multiplyScalar(1.2).setY(1), parent: markers, onClick: info });
     });
     [['Mùa xuân', 126], ['Mùa hạ', 220], ['Mùa thu', 311], ['Mùa đông', 35]].forEach(([n, d]) => api.label(n + ' (BCB)', { cls: 'sm plain', pos: posOf(d).multiplyScalar(.82).setY(.2), parent: markers }));
     // Trái Đất
     const earthPos = new THREE.Group(); scene.add(earthPos);
     const tilt = new THREE.Group(); tilt.rotation.z = TILT; earthPos.add(tilt);
     const gc = { center: new THREE.Vector3(), radius: 1 }; // tâm Trái Đất để ẩn nhãn ở mặt khuất (cập nhật khi Trái Đất di chuyển)
-    const globe = makeGlobe(api, { radius: 1, texture: tex, lines: [0, 23.45, -23.45, 66.55, -66.55], gc }); tilt.add(globe);
-    const axis = new THREE.Mesh(new THREE.CylinderGeometry(.02, .02, 3.2, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); tilt.add(axis);
-    api.label('Cực Bắc', { cls: 'sm', pos: new THREE.Vector3(0, 1.75, 0), parent: tilt });
+    const globe = makeGlobe(api, { radius: 1, texture: tex, lines: [0, 23.45, -23.45, 66.55, -66.55], gc, clouds: cl, night: nt }); tilt.add(globe); globe.userData.clouds.material.opacity = .5;
+    const axis = new THREE.Mesh(new THREE.CylinderGeometry(.013, .013, 2.9, 12), new THREE.MeshBasicMaterial({ color: 0xf4f7fa })); tilt.add(axis);
+    { const pts = []; for (let i = 0; i <= 40; i++) { const a = -2.4 + i / 40 * 4.8; pts.push(v3(Math.cos(a) * .3, 1.24, -Math.sin(a) * .3)); } ribbon(api, new THREE.CatmullRomCurve3(pts), { color: 0xffd166, width: .11, speed: .8, parent: tilt }); } // chiều tự quay: tây → đông
+    api.label('Cực Bắc', { cls: 'sm', pos: new THREE.Vector3(0, 1.6, 0), parent: tilt });
     // vòng vĩ độ đang chọn
     let latRing = null; const latMat = new THREE.LineBasicMaterial({ color: 0xff4d6d });
     const setLatRing = lat => { if (latRing) globe.remove(latRing); latRing = circleLat(lat, 1.012, latMat); globe.add(latRing); };
     // điểm Mặt Trời lên thiên đỉnh
-    const sub = new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffe14a })); earthPos.add(sub);
+    const sub = new THREE.Mesh(new THREE.SphereGeometry(.035, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffe14a })); earthPos.add(sub);
     // múi giờ
     const zones = new THREE.Group(); globe.add(zones);
     for (let z = 0; z < 24; z++) {
       const lon0 = -7.5 + z * 15; const g = new THREE.SphereGeometry(1.006, 6, 32, (lon0 + 180) * Math.PI / 180, 15 * Math.PI / 180, 0, Math.PI);
-      zones.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: z % 2 ? 0x6fb1ff : 0xffd166, transparent: true, opacity: .16, depthWrite: false })));
+      zones.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: z % 2 ? 0x6fb1ff : 0xffd166, transparent: true, opacity: z % 2 ? .2 : .14, depthWrite: false })));
     }
     const idl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 65 }, (_, i) => latLonToVec3(90 - i * 180 / 64, 180, 1.01))), new THREE.LineBasicMaterial({ color: 0xff5050 }));
     zones.add(idl);
@@ -111,14 +111,14 @@ export default {
     const corPaths = [{ s: 1, pts: [[60, -40], [45, -36], [30, -40], [18, -48]], txt: 'BCB: lệch sang phải' }, { s: -1, pts: [[-60, -40], [-45, -36], [-30, -40], [-18, -48]], txt: 'BCN: lệch sang trái' }];
     const straight = [[[60, -40], [18, -40]], [[-60, -40], [-18, -40]]];
     corPaths.forEach((c, i) => {
-      const cv = geoCurve(c.pts, 1.03); const tube = api.tube(cv.getPoints(60), .018, c.s > 0 ? 0xffb347 : 0x7fd1ff); cor.add(tube);
-      api.flowAlong(cv, { count: 8, color: 0xffffff, size: .03, speed: .15, parent: cor });
-      const sv = geoCurve(straight[i], 1.025); cor.add(api.tube(sv.getPoints(40), .006, 0xffffff, { opacity: .45 }));
+      const cv = geoCurve(c.pts, 1.03); const tube = ribbon(api, cv, { up: 'sphere', width: .1, color: c.s > 0 ? 0xffa53a : 0x6fd0ff, speed: 1, parent: cor });
+      const sv = geoCurve(straight[i], 1.025); for (let q = 0; q < 14; q++) cor.add(api.tube([sv.getPointAt(q / 14), sv.getPointAt((q + .55) / 14)], .006, 0xffffff, { opacity: .85, seg: 6 }));
       const info = { title: c.s > 0 ? 'Bán cầu Bắc' : 'Bán cầu Nam', html: c.s > 0 ? 'Vật chuyển động từ cực về Xích đạo bị lệch sang <b>phải</b> (lệch về phía tây). Đường trắng mờ là hướng ban đầu.' : 'Vật chuyển động từ cực về Xích đạo bị lệch sang <b>trái</b> (lệch về phía tây). Đường trắng mờ là hướng ban đầu.', id: 'cor' + c.s, onPick: () => { if (c.s < 0) api.done('coriolis'); } };
       api.hotspot(tube, info);
       api.label(c.txt, { cls: c.s > 0 ? 'warm' : 'cold', pos: latLonToVec3(c.s * 40, -60, 1.15), parent: cor, globe: gc, onClick: info });
     });
 
+    const mat0 = globe.userData.mesh.material;
     // ---------- trạng thái ----------
     state.doy = 173; state.lat = 21; state.gmt = 0; state.spin = false; state.m = 'orbit';
     const prevEarth = new THREE.Vector3();
@@ -129,7 +129,7 @@ export default {
       if (state.m !== 'orbit') {
         const d = p.clone().sub(prevEarth); api.camera.position.add(d); api.controls.target.add(d);
       }
-      prevEarth.copy(p); gc.center.copy(p);
+      prevEarth.copy(p); gc.center.copy(p); markers.children.forEach(o => { if (o.userData.mini) o.visible = o.position.distanceTo(p) > 1.4; });
       const dl = dayLength(state.lat, state.doy), dc = decl(state.doy);
       const date = doyToDate(state.doy);
       if (state.m === 'orbit') api.readout(`<b>Ngày ${date}</b><br>Mặt Trời lên thiên đỉnh ở vĩ độ <b>${Math.abs(dc).toFixed(1).replace('.', ',')}°${dc >= 0 ? 'B' : 'N'}</b><br>Bán cầu Bắc: <b>${dc > 1 ? 'ngả về phía Mặt Trời' : dc < -1 ? 'chếch xa Mặt Trời' : 'nhận ánh sáng như bán cầu Nam'}</b>`);
@@ -156,11 +156,10 @@ export default {
     api.onTick(dt => {
       if (state.spin && state.m !== 'zones') globe.rotation.y += dt * .8;
       if (state.orbitRun && state.m === 'orbit') { state.doy = (state.doy + dt * 12) % 365 || 1; if (sDoy) sDoy.input.value = Math.round(state.doy); place(); }
-      glow.scale.setScalar(1 + .05 * Math.sin(performance.now() / 400));
     });
     state.mode = m => {
       state.m = m;
-      markers.visible = orbit.visible = m === 'orbit';
+      markers.visible = orbit.visible = m === 'orbit'; globe.userData.clouds.visible = m !== 'zones' && m !== 'coriolis'; mat0.emissiveIntensity = m === 'zones' || m === 'coriolis' ? .6 : 1.25;
       (globe.userData.lineLabels || []).forEach(l => (l.visible = m !== 'orbit'));
       zones.visible = m === 'zones'; cor.visible = m === 'coriolis';
       if (latRing) latRing.visible = m === 'close';

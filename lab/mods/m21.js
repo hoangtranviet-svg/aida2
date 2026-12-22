@@ -1,5 +1,5 @@
 // 3D-21 · Bài 21 – Các nguồn lực phát triển kinh tế
-import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, building, factory, ship, field, water, crowd, mine, flag, crane, container, road, place, stage } from '../kit.js';
+import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, building, factory, ship, field, water, crowd, mine, flag, crane, container, road, place, stage, civic, greenery, plaza, rbox } from '../kit.js?v=20261223a';
 
 // [id, tên, nhóm nguồn gốc, phạm vi, mô tả]
 const RES = {
@@ -50,25 +50,25 @@ export default {
     const { scene, state } = api;
     stage(api, { bg: 0x9cc9e8 });
     const sea = water(60, 40, { color: 0x2e78b7, y: -.15 }); scene.add(sea);
-    const L = new THREE.Group(); scene.add(L);
+    const L = new THREE.Group(); scene.add(L); L.add(greenery(18, 12, { n: 46, s: [.4, .65], y: .02, avoid: [[-8.6, -4.2, .6, 3.8], [-8.4, -4.6, -4.9, -1.5], [-3.8, 6.8, -5.2, -1.4], [-1.2, 2, -2, 1], [1.8, 4.8, -.4, 2.6], [-4.4, 2, 2, 6], [2.8, 9, 2, 6], [-4.6, 5.6, -2.3, -1.4]] }));
     L.add(island(18, 12));
     const rimMats = {}; const seen = { tn: new Set(), xh: new Set() };
     const mark = (id, obj, pos, ly = 1.6, r = 1.1) => {
       const [name, o] = RES[id];
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .05, 8, 40), mat(0xffffff, { basic: true, unique: true })); ring.rotation.x = Math.PI / 2; ring.position.set(pos[0], .08, pos[2]); L.add(ring);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(r - .1, r + .04, 96), mat(0xffffff, { basic: true, unique: true })); ring.rotation.x = Math.PI / 2; ring.position.set(pos[0], .08, pos[2]); L.add(ring);
       rimMats[id] = ring.material;
       const info = { title: name, html: RES[id][3] + `<br><span style="opacity:.8">Nguồn gốc: <b>${ORIGIN[o][0]}</b> · Phạm vi: <b>${SCOPE[RES[id][2]][0]}</b></span>`, id, onPick: () => { if (seen[o]) { seen[o].add(id); if (seen[o].size >= 2) api.done(o); } if (id === 'ext') api.done('ext'); } };
       place(api, L, obj, pos, { info, label: name, ly });
       api.hotspot(ring, info);
     };
     // cảng biển (vị trí)
-    const port = new THREE.Group(); port.add(boxM(3, .3, 1.6, 0x9aa3ab, [0, .15, 0])); const cr = crane(); cr.position.set(-.8, .3, -.3); port.add(cr);
+    const port = new THREE.Group(); port.add(rbox(3, .3, 1.6, 0xb4bcc2, [0, .15, 0], { r: .03 })); const cr = crane(); cr.position.set(-.8, .3, -.3); port.add(cr);
     [0x2e86de, 0xe67e22, 0x27ae60, 0xc0392b].forEach((c, i) => { const k = container({ color: c }); k.position.set(.3 + (i % 2) * .65, .3 + Math.floor(i / 2) * .27, .2); port.add(k); });
     port.scale.setScalar(.75); mark('port', port, [7.4, 0, 3.6], 2.2, 1.4);
     // mỏ
-    const mn = mine(); mn.add(boxM(.3, .2, .2, 0xf1c40f, [.8, .1, .6])); mark('mine', mn, [-6.5, .02, -3.2], 1.2, 1.4);
+    const mn = mine(); mark('mine', mn, [-6.5, .02, -3.2], 1.2, 1.4);
     // ruộng + sông
-    const lnd = new THREE.Group(); const riv = water(8, .9, { color: 0x3a8fd8, y: .03 }); riv.position.set(0, 0, 1.3); lnd.add(riv);
+    const lnd = new THREE.Group(); const riv = water(8, .9, { color: 0x3a8fd8, y: .03 }); riv.position.set(0, .01, 1.3); lnd.add(riv);
     for (let i = 0; i < 3; i++) { const f = field(1.6, 1.4, { color: [0x9cc34a, 0xd8c24a, 0x7fb84a][i] }); f.position.set(-2.2 + i * 1.8, 0, 0); lnd.add(f); }
     mark('land', lnd, [-1.2, 0, 3.6], 1.3, 2.2);
     // rừng
@@ -77,16 +77,16 @@ export default {
     const town = new THREE.Group(); [[-1, 0], [0, -.9], [1, 0], [0, .9], [-1, -1]].forEach(([x, z], i) => { const h = house({ wall: [0xf1e3c8, 0xe8d0b0, 0xf6efe2][i % 3] }); h.position.set(x, 0, z); town.add(h); }); town.add(crowd(10, 2.6, 2.2));
     mark('town', town, [-1.8, 0, -3.3], 1.6, 1.8);
     // ngân hàng (vốn)
-    const bk = new THREE.Group(); bk.add(boxM(1.4, .9, 1, 0xe8e2d4, [0, .45, 0])); for (let i = 0; i < 4; i++) bk.add(cylM(.07, .07, .8, 0xffffff, [-.5 + i * .33, .45, .55])); const pd = mesh(new THREE.ConeGeometry(.95, .35, 4), 0xc9b37e, [0, 1.07, 0]); pd.rotation.y = Math.PI / 4; pd.scale.z = .75; bk.add(pd);
+    const bk = civic('bank');
     mark('bank', bk, [2.6, 0, -3.6], 1.7);
     // khoa học công nghệ
-    const lb = new THREE.Group(); lb.add(building({ w: 1.2, h: 1.2, d: .9, color: 0xd0dde8 })); lb.add(mesh(new THREE.SphereGeometry(.35, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0xffffff, [0, 1.2, 0]));
+    const lb = civic('lab');
     mark('lab', lb, [5.4, 0, -3.4], 2);
     // chính sách
-    const gv = new THREE.Group(); gv.add(boxM(1.3, .8, .9, 0xf5e6c8, [0, .4, 0])); gv.add(mesh(new THREE.SphereGeometry(.3, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0xd4a017, [0, .8, 0])); const fl = flag(); fl.position.set(.7, .8, 0); gv.add(fl);
+    const gv = civic('gov');
     mark('gov', gv, [.4, 0, -.6], 1.8);
     // thị trường
-    const mk = new THREE.Group(); [0xe74c3c, 0x3498db, 0xf39c12].forEach((c, i) => { mk.add(boxM(.55, .45, .5, 0xf6efe2, [-.6 + i * .6, .22, 0])); const aw = boxM(.6, .05, .6, c, [-.6 + i * .6, .5, .05]); aw.rotation.x = .25; mk.add(aw); }); mk.add(crowd(5, 1.8, .6, { seed: 9 }).translateZ(.6));
+    const mk = civic('market'); mk.scale.setScalar(1.15); mk.add(crowd(5, 1.8, .5, { seed: 9 }).translateZ(.62));
     mark('market', mk, [3.2, 0, 1.0], 1.4, 1.3);
     // nhà máy (minh hoạ sản xuất)
     const fac = factory(api); fac.position.set(4.2, 0, 4.2); fac.scale.setScalar(.7); L.add(fac);
@@ -95,7 +95,7 @@ export default {
     const sh = ship({ color: 0x8e44ad, len: 2.6 }); const shG = new THREE.Group(); shG.add(sh); scene.add(shG);
     const extInfo = { title: RES.ext[0], html: RES.ext[3], id: 'ext', onPick: () => api.done('ext') };
     api.hotspot(shG, extInfo); const shL = api.label('Vốn FDI, công nghệ, thị trường quốc tế', { cls: 'sm', pos: vec(0, 1.3, 0), parent: shG, onClick: extInfo });
-    const shRing = new THREE.Mesh(new THREE.TorusGeometry(1.6, .05, 8, 40), mat(0xffffff, { basic: true, unique: true })); shRing.rotation.x = Math.PI / 2; shG.add(shRing); rimMats.ext = shRing.material;
+    const shRing = new THREE.Mesh(new THREE.RingGeometry(1.6 - .1, 1.6 + .04, 96), mat(0xffffff, { basic: true, unique: true })); shRing.rotation.x = Math.PI / 2; shG.add(shRing); rimMats.ext = shRing.material;
     api.onTick((dt, t) => { const k = (Math.sin(t * .25) + 1) / 2; shG.position.set(17 - k * 6, -.1, 5.4); shG.rotation.y = Math.PI; sh.position.y = Math.sin(t * 2) * .04; });
     // phân loại → tô màu viền
     const recolor = v => {

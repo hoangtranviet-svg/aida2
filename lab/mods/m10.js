@@ -1,6 +1,8 @@
 // 3D-10 · Bài 10 – Thực hành: Đọc bản đồ các đới và kiểu khí hậu, phân tích biểu đồ khí hậu
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js';
-import { earthTexture, CLIMATE_ZONES } from '../earth.js';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261223a';
+import { earthTexture, CLIMATE_ZONES } from '../earth.js?v=20261223a';
+import { sunlight } from '../gfx.js?v=20261223a';
+import { rbox } from '../kit.js?v=20261223a';
 
 const ZONE_INFO = {
   'Đới khí hậu xích đạo': 'Nóng ẩm quanh năm, nhiệt độ trung bình trên 25 °C, biên độ nhiệt năm rất nhỏ; mưa nhiều quanh năm (thường trên 2 000 mm/năm).',
@@ -40,9 +42,9 @@ export default {
     { title: 'Việt Nam thuộc đới nào?', html: '<p>Phần lớn lãnh thổ Việt Nam nằm trong <b>đới khí hậu nhiệt đới</b>, kiểu <b>nhiệt đới gió mùa</b>: nóng ẩm, mưa nhiều, có mùa đông lạnh ở miền Bắc. Phần cực Nam (Nam Bộ) mang tính chất <b>cận xích đạo</b>.</p>',
       enter: a => { a.state.show('globe'); a.state.faceLon(106); a.fly([0, 1.6, 5.2], [0, .5, 0]); } },
     { title: 'Đọc biểu đồ khí hậu', html: '<p>Biểu đồ khí hậu gồm: <b>cột</b> – lượng mưa từng tháng (mm), <b>đường</b> – nhiệt độ trung bình từng tháng (°C).</p><p>Cách phân tích: nhiệt độ cao nhất, thấp nhất, biên độ nhiệt năm; tổng lượng mưa, các tháng mưa nhiều/ít → kết luận kiểu khí hậu.</p><div class="tip">Chọn từng trạm, xoay biểu đồ 3D, bấm vào cột để đọc số liệu.</div>',
-      enter: a => { a.state.show('chart'); a.fly([0, 4, 11], [0, 2, 0]); } },
+      enter: a => { a.state.show('chart'); a.fly([.6, 3.6, 11.4], [0, 2.3, 0]); } },
     { title: 'So sánh ba kiểu khí hậu', html: '<ul><li><b>Nhiệt đới gió mùa</b> (Hà Nội): nóng quanh năm, mưa tập trung vào mùa hạ.</li><li><b>Ôn đới lục địa</b> (U-pha): mùa đông rất lạnh (dưới 0 °C), biên độ nhiệt lớn, mưa ít.</li><li><b>Ôn đới hải dương</b> (Va-len-xi-a): ấm áp quanh năm, biên độ nhiệt nhỏ, mưa nhiều vào thu – đông.</li></ul>',
-      enter: a => { a.state.show('chart'); a.set('st', 'all'); a.fly([0, 5, 25], [0, 2, 0]); } },
+      enter: a => { a.state.show('chart'); a.set('st', 'all'); a.fly([0, 4, 20.5], [0, 2.2, 0]); } },
   ],
   tasks: [
     { id: 'zones', text: 'Bấm vào <b>4 đới khí hậu</b> khác nhau.' },
@@ -54,7 +56,7 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     starfield(scene);
-    const key = new THREE.DirectionalLight(0xffffff, 2); key.position.set(4, 6, 10); scene.add(key);
+    sunlight(api, { pos: [5, 8, 11], power: 2.3, area: 14 });
     const tex = await earthTexture({ mode: 'climate' });
     const G = new THREE.Group(), C = new THREE.Group(); scene.add(G, C);
     const GR = 2;
@@ -63,11 +65,11 @@ export default {
     const seenZ = new Set();
     const zl = new THREE.Group(); G.add(zl); // nhãn đứng yên
     CLIMATE_ZONES.forEach(z => {
-      const lat = (z.min + z.max) / 2; const info = { title: z.name, html: ZONE_INFO[z.name] + `<br><small>Khoảng vĩ độ (gần đúng): ${z.min}° – ${z.max}° ở mỗi bán cầu.</small>`, id: z.name, onPick: () => { seenZ.add(z.name); if (seenZ.size >= 4) api.done('zones'); } };
+      const lat = (z.min + z.max) / 2; const info = { title: z.name, html: ZONE_INFO[z.name] + `<br><small>Trung bình trong khoảng vĩ độ ${z.min}° – ${z.max}° ở mỗi bán cầu; ranh giới thực tế uốn lượn theo địa hình, dòng biển và vị trí gần hay xa biển.</small>`, id: z.name, onPick: () => { seenZ.add(z.name); if (seenZ.size >= 4) api.done('zones'); } };
       api.label(z.name.replace('Đới khí hậu ', ''), { cls: 'sm', pos: latLonToVec3(Math.min(lat, 80), -40, GR * 1.04), parent: zl, globe: gc, onClick: info });
       if (lat < 75) api.label(z.name.replace('Đới khí hậu ', ''), { cls: 'sm', pos: latLonToVec3(-lat, -40, GR * 1.04), parent: zl, globe: gc, onClick: info });
     });
-    const vn = new THREE.Mesh(new THREE.SphereGeometry(.035, 12, 8), new THREE.MeshBasicMaterial({ color: 0xff2244 })); vn.position.copy(latLonToVec3(16, 106, GR * 1.01)); globe.add(vn);
+    const vn = new THREE.Mesh(new THREE.SphereGeometry(.022, 20, 14), new THREE.MeshBasicMaterial({ color: 0xff2244, toneMapped: false })); vn.position.copy(latLonToVec3(16, 107, GR * 1.008)); vn.userData.noShadow = true; globe.add(vn);
     api.label('Việt Nam', { cls: 'warm', pos: latLonToVec3(16, 106, GR * 1.08), parent: globe, globe: gc });
     state.faceLon = L => { state.lock = true; globe.rotation.y = -Math.PI / 2 - L * Math.PI / 180; clearTimeout(state.lt); state.lt = setTimeout(() => (state.lock = false), 8000); };
     api.onTick(dt => { if (state.cur === 'globe' && !state.lock && api.get('spin')) globe.rotation.y += dt * .07; });
@@ -79,29 +81,30 @@ export default {
     STATIONS.forEach((S, si) => {
       const g = new THREE.Group(); C.add(g); charts[S.id] = g;
       const z = 0; const x0 = -3.3;
-      const base = new THREE.Mesh(new THREE.BoxGeometry(7.4, .06, 1.6), new THREE.MeshStandardMaterial({ color: 0x33475a })); base.position.set(0, -.03, z); g.add(base);
+      // khung biểu đồ: đế, tấm nền mờ, đường lưới
+      g.add(rbox(8, .16, 1.8, 0x3a536c, [0, -.08, z], { r: .06 })); const panel = new THREE.Mesh(new THREE.PlaneGeometry(7.7, 4.5), new THREE.MeshBasicMaterial({ color: 0x16304a, transparent: true, opacity: .82, depthWrite: false })); panel.position.set(0, 2.18, z - .75); panel.userData.noShadow = true; g.add(panel);
+      const minor = new THREE.Group(); g.add(minor); g.userData.minor = minor;
+      [0, 100, 200, 300].forEach(mm => { const l = new THREE.Mesh(new THREE.BoxGeometry(7.4, .012, .012), new THREE.MeshBasicMaterial({ color: 0x4d6c88 })); l.position.set(0, rainH(mm), z - .73); l.userData.noShadow = true; g.add(l); });
+      const zero = new THREE.Mesh(new THREE.BoxGeometry(7.4, .014, .014), new THREE.MeshBasicMaterial({ color: 0xff9a80 })); zero.position.set(0, tempY(0), z - .72); zero.userData.noShadow = true; g.add(zero);
       S.r.forEach((mm, i) => {
-        const h = Math.max(rainH(mm), .02); const b = new THREE.Mesh(new THREE.BoxGeometry(.42, h, .8), new THREE.MeshStandardMaterial({ color: 0x3b8ee8, roughness: .5 }));
-        b.position.set(x0 + i * .6, h / 2, z); g.add(b);
+        const h = Math.max(rainH(mm), .03); const b = rbox(.44, h, .7, 0x3f97f2, [x0 + i * .6, h / 2, z], { r: .035, rough: .4 }); g.add(b);
         const info = { title: `${S.name} – tháng ${i + 1}`, html: `Lượng mưa: <b>${mm} mm</b><br>Nhiệt độ: <b>${String(S.t[i]).replace('.', ',')} °C</b>`, id: `${S.id}-r${i + 1}`, onPick: () => { if (S.id === 'hn' && mm === Math.max(...S.r)) api.done('hnmax'); } };
         api.hotspot(b, info);
-        api.label(MONTH[i], { cls: 'sm plain', pos: new THREE.Vector3(x0 + i * .6, -.25, z + .9), parent: g });
+        api.label(MONTH[i], { cls: 'sm plain', pos: new THREE.Vector3(x0 + i * .6, -.42, z + .9), parent: i % 3 ? minor : g });
       });
-      const pts = S.t.map((c, i) => new THREE.Vector3(x0 + i * .6, tempY(c), z));
-      g.add(api.tube(pts, .04, 0xff5a3a));
-      S.t.forEach((c, i) => { const s = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), new THREE.MeshStandardMaterial({ color: 0xff5a3a })); s.position.copy(pts[i]); g.add(s);
+      const zt = z + .42, pts = S.t.map((c, i) => new THREE.Vector3(x0 + i * .6, tempY(c), zt)); const tm = new THREE.MeshStandardMaterial({ color: 0xff5a3a, roughness: .35, emissive: 0xff5a3a, emissiveIntensity: .25 });
+      const tb = api.tube(pts, .045, 0xff5a3a, { lit: true, seg: 160 }); g.add(tb);
+      S.t.forEach((c, i) => { const s = new THREE.Mesh(new THREE.SphereGeometry(.1, 28, 20), tm); s.position.copy(pts[i]); g.add(s);
         api.hotspot(s, { title: `${S.name} – tháng ${i + 1}`, html: `Nhiệt độ: <b>${String(c).replace('.', ',')} °C</b>`, id: `${S.id}-t${i + 1}`, onPick: () => { if (S.id === 'up' && c === Math.min(...S.t)) api.done('upcold'); } }); });
-      // trục
-      const ax = (x, col) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 0, z), new THREE.Vector3(x, 4.1, z)]), new THREE.LineBasicMaterial({ color: col })); g.add(l); };
-      ax(x0 - .5, 0xff8a6a); ax(x0 + 11 * .6 + .5, 0x7fb6ff);
-      [-20, -10, 0, 10, 20, 30].forEach(c => api.label(`${c}°`, { cls: 'sm plain', pos: new THREE.Vector3(x0 - .9, tempY(c), z), parent: g }));
-      [0, 100, 200, 300].forEach(mm => api.label(`${mm}`, { cls: 'sm plain', pos: new THREE.Vector3(x0 + 11 * .6 + .95, rainH(mm), z), parent: g }));
+      [-20, -10, 0, 10, 20, 30].forEach(c => api.label(`${c}°`, { cls: 'sm plain', pos: new THREE.Vector3(x0 - .95, tempY(c), z), parent: minor }));
+      [0, 100, 200, 300].forEach(mm => api.label(`${mm}`, { cls: 'sm plain', pos: new THREE.Vector3(x0 + 11 * .6 + .98, rainH(mm), z), parent: minor }));
+      api.label('°C', { cls: 'sm plain', pos: new THREE.Vector3(x0 - .95, 4.55, z), parent: minor }); api.label('mm', { cls: 'sm plain', pos: new THREE.Vector3(x0 + 11 * .6 + .98, 4.55, z), parent: minor });
       const tmin = Math.min(...S.t), tmax = Math.max(...S.t);
-      api.label(`<b>${S.name}</b><br>${S.type} · ${S.total} mm/năm · biên độ ${(tmax - tmin).toFixed(1).replace('.', ',')} °C`, { cls: '', pos: new THREE.Vector3(0, 4.7, z), parent: g });
+      api.label(`<b>${S.name}</b><br>${S.type}<br>${S.total} mm/năm · biên độ ${(tmax - tmin).toFixed(1).replace('.', ',')} °C`, { cls: '', pos: new THREE.Vector3(0, 5.35, z), parent: g });
     });
     const layout = v => {
       const ids = v === 'all' ? ['hn', 'up', 'va'] : [v];
-      Object.entries(charts).forEach(([id, g]) => { const k = ids.indexOf(id); g.visible = k >= 0; g.position.set(v === 'all' ? (k - 1) * 9 : 0, 0, 0); });
+      Object.entries(charts).forEach(([id, g]) => { const k = ids.indexOf(id); g.visible = k >= 0; g.position.set(v === 'all' ? (k - 1) * 8.5 : 0, 0, v === 'all' && k !== 1 ? .9 : 0); g.rotation.y = v === 'all' ? (1 - k) * .2 : 0; g.userData.minor.visible = v !== 'all'; });
       if (v === 'all') api.done('all');
     };
     state.show = n => { state.cur = n; G.visible = n === 'globe'; C.visible = n === 'chart'; cg.style.display = n === 'globe' ? '' : 'none'; cc.style.display = n === 'chart' ? '' : 'none';

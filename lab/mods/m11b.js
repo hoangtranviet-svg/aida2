@@ -1,6 +1,8 @@
 // 3D-11b · Bài 11 – Nguồn gốc hình thành hồ: hồ móng ngựa, hồ kiến tạo, hồ núi lửa
-import { THREE } from '../core.js';
-import { FAM11 } from './fam11.js';
+import { THREE } from '../core.js?v=20261223a';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261223a';
+import { building, house as houseM, field as fieldM } from '../kit.js?v=20261223a';
+import { FAM11 } from './fam11.js?v=20261223a';
 
 const V2 = (x, y) => new THREE.Vector2(x, y);
 const lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp, ss = THREE.MathUtils.smoothstep;
@@ -68,10 +70,11 @@ export default {
   async setup(api) {
     const { scene, state, renderer } = api;
     renderer.localClippingEnabled = true;
-    scene.background = new THREE.Color(0xb3d4ef); scene.fog = new THREE.Fog(0xb3d4ef, 30, 60);
-    const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-6, 12, 9); scene.add(sun);
+    scene.background = new THREE.Color(0xb3d4ef); 
+    const sun = new THREE.DirectionalLight(0xffffff, 2.7); sun.position.set(-6, 12, 9); scene.add(sun);
     scene.add(new THREE.HemisphereLight(0xe0efff, 0x6b5a40, .9));
-    const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? .9, metalness: 0, side: o.side ?? THREE.FrontSide, transparent: !!o.op, opacity: o.op ?? 1, clippingPlanes: o.clip || null });
+    const M = (c, o = {}) => o.r != null && o.r < .2 && !o.clip ? waterMat(api, { color: 0x3a93d2, deep: 0x1b63a2, opacity: o.op ?? .97 }) : o.clip ? M0(c, o) : surf(c, { kind: 'soil', scale: 1.5, amp: .3, rough: o.r ?? .95, side: o.side ?? THREE.FrontSide, opacity: o.op ?? 1 });
+    const M0 = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: o.r ?? .9, metalness: 0, side: o.side ?? THREE.FrontSide, transparent: !!o.op, opacity: o.op ?? 1, clippingPlanes: o.clip || null });
     const WATER = 0x2b80d0;
     const G = { mn: new THREE.Group(), kt: new THREE.Group(), nl: new THREE.Group(), bh: new THREE.Group(), nt: new THREE.Group() }; Object.values(G).forEach(g => scene.add(g));
     const labelsOf = { mn: [], kt: [], nl: [], bh: [], nt: [] }; const m4b = new THREE.Matrix4();
@@ -84,15 +87,15 @@ export default {
       // bãi bồi (đồng bằng) + mặt cắt
       const plain = new THREE.Mesh(new THREE.BoxGeometry(Wp, 1.2, Dp), [M(0x7a5b3c), M(0x7a5b3c), M(0x86b35a), M(0x7a5b3c), M(0x8f6b45), M(0x7a5b3c)]); plain.position.y = -.6; g.add(plain);
       // lớp phù sa ở mặt cắt trước
-      { const al = new THREE.Mesh(new THREE.PlaneGeometry(Wp, .35), new THREE.MeshBasicMaterial({ color: 0xb08a5a })); al.position.set(0, -.2, Dp / 2 + .005); g.add(al); }
-      const fields = new THREE.Group(); g.add(fields);
-      for (let i = 0; i < 26; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.9 + Math.random() * .8, .02, .6 + Math.random() * .5), M([0x9cc45a, 0x7fae46, 0xb7cf6a][i % 3])); const x = (Math.random() - .5) * (Wp - 1), z = Math.random() < .5 ? 2.8 + Math.random() * 1.8 : -4.6 + Math.random() * .8; f.position.set(x, .011, z); fields.add(f); }
-      const water = new THREE.Mesh(new THREE.BufferGeometry(), M(WATER, { r: .15 })); water.position.y = .03; g.add(water);
-      const lakeM = new THREE.Mesh(new THREE.BufferGeometry(), M(0x2f7fb8, { r: .15 })); lakeM.position.y = .028; g.add(lakeM);
-      const barM = new THREE.Mesh(new THREE.BufferGeometry(), M(0xe0c48a, { r: 1 })); barM.position.y = .02; g.add(barM);
+      { const al = new THREE.Mesh(new THREE.PlaneGeometry(Wp, .35), surf(0xc9a268, { kind: 'rock', scale: 1.4, amp: .25 })); al.position.set(0, -.2, Dp / 2 + .005); g.add(al); }
+      const fields = new THREE.Group(); g.add(fields); { const F = [[-6.2, 3.6], [-4.4, 3.6], [-2.4, 3.9], [2.9, 3.4], [4.8, 3.7], [6.6, 3.4], [-6.4, -3.9], [-4.2, -4.1], [4.4, -4], [6.4, -3.8]]; F.forEach(([x, z], i) => { const f = fieldM(1.6, 1.3, { color: [0x9cc34a, 0xd6b84a, 0x7fb03e][i % 3], n: 7 }); f.position.set(x, .02, z); fields.add(f); }); [[-1.1, 3.6], [-.4, 4.1], [.5, 3.6], [1.3, 4]].forEach(([x, z], i) => { const h = houseM({ w: .52, h: .32, d: .42 }); h.position.set(x, 0, z); h.rotation.y = i * .8; fields.add(h); }); const T = scatter(110, { x0: -Wp / 2 + .3, x1: Wp / 2 - .3, z0: -Dp / 2 + .3, z1: Dp / 2 - .3, gap: .4, s: [.38, .62], seed: 9, ok: (x, z) => (Math.abs(z) > 2.6 && !F.some(([a, b]) => Math.abs(a - x) < 1.05 && Math.abs(b - z) < .9) && !(x > -1.7 && x < 1.9 && z > 3)) || (Math.abs(x) > 3.4 && z < -1.2) }); g.add(plant('broad', T)); }
+      for (let i = 0; i < 0; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.9 + Math.random() * .8, .02, .6 + Math.random() * .5), M([0x9cc45a, 0x7fae46, 0xb7cf6a][i % 3])); const x = (Math.random() - .5) * (Wp - 1), z = Math.random() < .5 ? 2.8 + Math.random() * 1.8 : -4.6 + Math.random() * .8; f.position.set(x, .011, z); fields.add(f); }
+      const water = new THREE.Mesh(new THREE.BufferGeometry(), M(WATER, { r: .15 })); water.position.y = .045; g.add(water);
+      const lakeM = new THREE.Mesh(new THREE.BufferGeometry(), M(0x2f7fb8, { r: .15 })); lakeM.position.y = .04; g.add(lakeM);
+      const barM = new THREE.Mesh(new THREE.BufferGeometry(), M(0xe0c48a, { r: 1 })); barM.position.y = .03; g.add(barM);
       const plugM = new THREE.Group(); g.add(plugM);
-      const plugs = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CircleGeometry(.5, 20), M(0xc9a873)); m.rotation.x = -Math.PI / 2; m.position.y = .035; plugM.add(m); return m; });
-      const flowI = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 6, 4), new THREE.MeshBasicMaterial({ color: 0xd9f1ff }), 70); g.add(flowI);
+      const plugs = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CircleGeometry(.5, 20), M(0xc9a873)); m.rotation.x = -Math.PI / 2; m.position.y = .055; plugM.add(m); return m; });
+      const flowI = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0xf0faff }), 70); g.add(flowI);
       const erodeA = []; for (let i = 0; i < 4; i++) { const a = api.arrow(new THREE.Vector3(), new THREE.Vector3(1, 0, 0), 0xff7a45, .28, .16); g.add(a); erodeA.push(a); }
       const m4 = new THREE.Matrix4(); let path = null, flowK = Array.from({ length: 70 }, (_, i) => i / 70);
       const lConcave = L('mn', 'Bờ lõm: xói lở', new THREE.Vector3(), { cls: 'warm', onClick: { title: 'Bờ lõm – nơi xói lở', html: 'Ở khúc uốn, dòng nước chảy mạnh nhất áp sát <b>bờ lõm</b> (phía ngoài khúc uốn), khoét sâu và làm bờ <b>sạt lở</b> → khúc uốn lấn dần ra ngoài.', id: 'lom', onPick: () => bankSeen('lom') } });
@@ -165,7 +168,7 @@ export default {
       const lake = new THREE.Mesh(new THREE.BoxGeometry(1, 1, D - .02), M(WATER, { r: .1, op: .88 })); g.add(lake);
       const streams = [-1, 1].map(s => { const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(new THREE.Vector3(s * lerp(6.5, 2.3, t), .03, lerp(-3.5, -1.2, t) + Math.sin(t * 6) * .3)); } const c = new THREE.CatmullRomCurve3(pts); const m = api.tube(pts, .07, 0x2f86d8); g.add(m); const f = api.flowAlong(c, { count: 12, color: 0xd9f1ff, size: .05, speed: .12, parent: g }); return [m, f]; });
       // rừng trên hai khối nâng
-      for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1; const t = new THREE.Mesh(new THREE.ConeGeometry(.16, .5, 6), M(0x2e6b34)); t.position.set(s * (3 + Math.random() * 3.6), .25, (Math.random() - .5) * (D - 1)); g.add(t); }
+      for (let i = 0; i < 40; i++) { const s = i % 2 ? 1 : -1; const t = new THREE.Mesh(plantGeo(i % 3 ? 'conifer' : 'broad'), plantMat()); t.scale.setScalar(.5 + Math.random() * .25); t.rotation.y = i; t.position.set(s * (3 + Math.random() * 3.6), 0, (Math.random() - .5) * (D - 1)); g.add(t); }
       const lF = L('kt', 'Đứt gãy', new THREE.Vector3(fx(-1, -1) - .5, -.9, D / 2 + .3), { cls: 'warm', onClick: { title: 'Đứt gãy', html: 'Khi lực kéo tách vượt quá độ bền của đá, lớp đá bị <b>đứt gãy</b>; các khối đá dịch chuyển theo mặt đứt gãy.' } });
       const lG = L('kt', 'Khối sụt (địa hào)', new THREE.Vector3(0, -2.2, D / 2 + .3), { onClick: { title: 'Địa hào', html: 'Khối đá nằm giữa hai đường đứt gãy bị <b>sụt xuống</b>, tạo vùng trũng hẹp và dài – nơi hình thành hồ kiến tạo.' } });
       const lP = L('kt', '⟵ Lực kéo tách (nội lực) ⟶', new THREE.Vector3(0, -3.4, D / 2 + .3), { cls: 'sm warm' });
@@ -191,19 +194,21 @@ export default {
         return { pts, Hs, rc, dc };
       };
       const cone = new THREE.Mesh(new THREE.BufferGeometry(), M(0x857a6a, { clip, side: THREE.DoubleSide })); g.add(cone);
-      const ground = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 3.2, 64), [M(0x6e5a48, { clip }), M(0x8fa860, { clip }), M(0x6e5a48, { clip })]); ground.position.y = -1.6; g.add(ground);
-      const face = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0x6f5848 })); face.position.z = .001; g.add(face);
-      const chamber = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0xff5a1f })); chamber.position.set(0, -2.0, .01); g.add(chamber);
-      const conduit = new THREE.Mesh(new THREE.PlaneGeometry(.32, 1), new THREE.MeshBasicMaterial({ color: 0xff7a2f })); conduit.position.z = .012; g.add(conduit);
+      const ground = new THREE.Mesh(new THREE.CylinderGeometry(7, 7, 3.2, 64), [M(0x6e5a48, { clip }), M(0x6f9150, { clip }), M(0x6e5a48, { clip })]); ground.position.y = -1.6; g.add(ground);
+      const face = new THREE.Mesh(new THREE.BufferGeometry(), surf(0x86684f, { kind: 'rock', scale: .9, amp: .42 })); face.position.z = .001; face.userData.noShadow = true; g.add(face);
+      const chamber = new THREE.Mesh(new THREE.CircleGeometry(1, 64), surf(0xffffff, { kind: 'plain', scale: 2.4, amp: .7, emissive: 0xff3c0a, emI: .55 })); chamber.position.set(0, -2.0, .01); g.add(chamber);
+      const conduit = new THREE.Mesh(new THREE.PlaneGeometry(.32, 1), new THREE.MeshBasicMaterial({ color: 0xff8a3a })); conduit.position.z = .012; g.add(conduit);
       const wFace = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0x3a8ad6 })); wFace.position.z = .013; g.add(wFace);
       const wTop = new THREE.Mesh(new THREE.CircleGeometry(1, 48), M(WATER, { r: .1, clip })); wTop.rotation.x = -Math.PI / 2; g.add(wTop);
-      const glowS = api.glow('#ff7a2f', 3); g.add(glowS);
+      const glowS = api.glow('#ff7a2f', 3); g.add(glowS); { // các lớp dung nham, tro xếp chồng trên mặt cắt; cây ở chân núi
+        for (let k = 1; k <= 4; k++) { const pts = []; for (let i = 0; i <= 24; i++) { const t = i / 24; pts.push([lerp(.5, 5.3, t), (4 - k * .62) * Math.pow(1 - t, 1.55) - k * .1]); } [-1, 1].forEach(s => g.add(api.tube(pts.filter(q => q[1] > -.4).map(q => new THREE.Vector3(q[0] * s, q[1], .016)), .022, [0x4d382c, 0xa5805c][k % 2], { opacity: .8 }))); }
+        const T = scatter(150, { x0: -6.6, x1: 6.6, z0: -6.6, z1: -.25, gap: .36, s: [.42, .7], seed: 4, ok: (x, z) => { const r = Math.hypot(x, z); return r > 4.5 && r < 6.7; }, h: (x, z) => { const r = Math.hypot(x, z); return r < 5.4 ? 4 * Math.pow(1 - (r - .45) / 4.95, 1.55) : 0; } }); g.add(plant('conifer', T)); }
       // phun trào: tro, đá, khói
       const N = 160; const ej = new THREE.InstancedMesh(new THREE.SphereGeometry(.09, 6, 4), new THREE.MeshBasicMaterial({ color: 0xff7a2f }), N); g.add(ej);
       const ash = new THREE.InstancedMesh(new THREE.SphereGeometry(.35, 8, 6), new THREE.MeshStandardMaterial({ color: 0x6b6b6b, transparent: true, opacity: .55, roughness: 1 }), 50); g.add(ash);
       const ed = Array.from({ length: N }, () => ({ v: new THREE.Vector3((Math.random() - .5) * 2.4, 3 + Math.random() * 3.5, -Math.random() * 1.6), t: Math.random() * 1.6 }));
       const ad = Array.from({ length: 50 }, () => ({ x: (Math.random() - .5) * 1.4, z: -Math.random() * 1.4, t: Math.random() }));
-      const rain = new THREE.InstancedMesh(new THREE.CylinderGeometry(.015, .015, .25, 4), new THREE.MeshBasicMaterial({ color: 0x5aa7ff }), 160); g.add(rain);
+      const rain = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, .26, 4), new THREE.MeshBasicMaterial({ color: 0x4f93d8, transparent: true, opacity: .7 }), 160); g.add(rain);
       const rd = Array.from({ length: 160 }, () => ({ x: (Math.random() - .5) * 5, z: -Math.random() * 2.5, k: Math.random() }));
       const m4 = new THREE.Matrix4(); let cur = { p: 0, c: 0, prof: prof(0) };
       L('nl', 'Buồng mác-ma', new THREE.Vector3(1.9, -2.3, .3), { cls: 'warm', onClick: { title: 'Buồng mác-ma', html: 'Nơi tích tụ mác-ma nóng chảy ở dưới sâu. Khi phun trào, mác-ma theo <b>ống phun</b> trào lên mặt đất; buồng mác-ma rỗng dần.' } });
@@ -222,7 +227,7 @@ export default {
         }
         const rise = ss(p, 0, .2), erupt = ss(p, .18, .26) * (1 - ss(p, .46, .56)), empty = ss(p, .26, .6);
         const floor = P.Hs - P.dc;
-        chamber.scale.set(1.9 * (1 - .55 * empty), .85 * (1 - .6 * empty), 1); chamber.material.color.setHex(p > .7 ? 0x7a3a26 : 0xff5a1f);
+        chamber.scale.set(1.9 * (1 - .55 * empty), .85 * (1 - .6 * empty), 1); chamber.material.color.setHex(p > .7 ? 0x7a3a26 : 0xff7a35); chamber.material.emissiveIntensity = p > .7 ? .08 : .6;
         const topY = lerp(-1.4, floor, rise); conduit.visible = p < .75; conduit.scale.y = Math.max(.01, topY + 1.4); conduit.position.y = (topY - 1.4) / 2 - .6 + .6; conduit.position.y = (-1.6 + topY) / 2; conduit.scale.y = Math.max(.01, topY + 1.6);
         conduit.material.color.setHex(p > .6 ? 0x5a4a40 : 0xff7a2f);
         glowS.visible = erupt > .02; glowS.position.set(0, floor + .5, -.2); glowS.material.opacity = erupt;
@@ -253,14 +258,14 @@ export default {
         return y; };
       const tGeo = new THREE.PlaneGeometry(X1 - X0, Zh * 2, NX, NZ); tGeo.rotateX(-Math.PI / 2);
       const tP = tGeo.attributes.position; const tC = new Float32Array(tP.count * 3); tGeo.setAttribute('color', new THREE.BufferAttribute(tC, 3));
-      g.add(new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 })));
+      g.add(new THREE.Mesh(tGeo, surf(0xffffff, { vertex: true, kind: 'grass', scale: 1.5, amp: .34 })));
       const sk = new THREE.Mesh(new THREE.BufferGeometry(), M(0x6d5c4b)); g.add(sk);
       const skE = new THREE.Mesh(new THREE.BufferGeometry(), M(0x6d5c4b)); skE.rotation.y = Math.PI / 2; skE.position.x = X1; skE.scale.x = -1; g.add(skE);
       const gGeo = new THREE.PlaneGeometry(1, 1, 110, 44); gGeo.rotateX(-Math.PI / 2); const gP = gGeo.attributes.position;
       const glacier = new THREE.Mesh(gGeo, M(0xa9d8f0, { r: .3 })); g.add(glacier);
       const lake = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), M(0x3f8fc9, { r: .1 })); lake.rotation.x = -Math.PI / 2; g.add(lake);
       const flowA = [-1.2, 1.2].map(z => { const a = api.arrow(new THREE.Vector3(), new THREE.Vector3(1, 0, 0), 0xffffff, .35, .2); g.add(a); a.userData.z = z; return a; });
-      const meltI = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 6, 4), new THREE.MeshBasicMaterial({ color: 0xdff4ff }), 40); g.add(meltI); const mk = Array.from({ length: 40 }, () => ({ k: Math.random(), z: (Math.random() - .5) * 2 }));
+      const meltI = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 6, 4), new THREE.MeshBasicMaterial({ color: 0xdff4ff }), 40); g.add(meltI); const mk = Array.from({ length: 40 }, () => ({ k: Math.random(), z: (Math.random() - .5) * 2 }));
       const c = new THREE.Color(); let xt = -6.5, Tm = 0, lastP = -1, lev = 0;
       const lCarve = L('bh', 'Băng bào mòn, khoét lòng chảo', new THREE.Vector3(.6, 3.2, 0), { cls: 'sm', onClick: { title: 'Băng bào mòn', html: 'Sông băng rất nặng, mang theo đá vụn ở đáy, trượt chậm xuống thung lũng và <b>bào mòn</b> đáy, sườn: thung lũng chữ V thành chữ U, nhiều chỗ bị khoét sâu thành <b>lòng chảo</b>.' } });
       const lMor = L('bh', 'Băng tích chắn ngang', new THREE.Vector3(4.3, 2.0, 2.2), { cls: 'warm', onClick: { title: 'Băng tích', html: 'Đất đá do băng mang theo bị đẩy, bồi lại ở lưỡi băng tạo thành dải <b>băng tích</b> cao, chắn ngang thung lũng như một con đê tự nhiên.' } });
@@ -271,7 +276,7 @@ export default {
         if (Math.abs(p - lastP) > 1e-4) {
           lastP = p; st.carve = ss(p, .05, .45); st.mor = ss(p, .15, .5);
           for (let i = 0; i < tP.count; i++) { const x = tP.getX(i), z = tP.getZ(i); const y = base(x, z); tP.setY(i, y);
-            if (y > 4.2) c.setRGB(.95, .97, 1); else if (y > 2.9) c.setRGB(.55, .53, .5); else c.setRGB(.42, .56, .32).lerp(new THREE.Color(.58, .52, .42), ss(y, 2, 2.9));
+            if (y > 4.2) c.setRGB(.95, .97, 1); else if (y > 2.9 + .5 * noise(x * 2, z * 2)) c.setRGB(.27, .25, .23); else c.setRGB(.19, .35, .11).lerp(new THREE.Color(.30, .25, .17), ss(y, 1.8, 2.9));
             if (st.mor > .05 && Math.abs(x - 4.3) < .6 && Math.abs(z) < 3) c.lerp(new THREE.Color(.62, .55, .45), .7 * st.mor);
             tC.set([c.r, c.g, c.b], i * 3); }
           tP.needsUpdate = true; tGeo.attributes.color.needsUpdate = true; tGeo.computeVertexNormals();
@@ -306,16 +311,16 @@ export default {
       const hT = (x, z) => { const d = Math.abs(z - rz(x)); return floor(x) + .02 * x * 0 + 3.4 * ss(d, .35, 4.2) + .5 * Math.sin(x * .9 + z * .5) * ss(d, 1.5, 4); };
       const tGeo = new THREE.PlaneGeometry(X1 - X0, Zh * 2, 130, 90); tGeo.rotateX(-Math.PI / 2);
       const tP = tGeo.attributes.position; const tC = new Float32Array(tP.count * 3); const c = new THREE.Color();
-      for (let i = 0; i < tP.count; i++) { const x = tP.getX(i), z = tP.getZ(i); const y = hT(x, z); tP.setY(i, y); c.setRGB(.42, .58, .3).lerp(new THREE.Color(.33, .47, .25), ss(y, 1, 3)); if (y < .5) c.lerp(new THREE.Color(.62, .66, .4), .6); tC.set([c.r, c.g, c.b], i * 3); }
+      for (let i = 0; i < tP.count; i++) { const x = tP.getX(i), z = tP.getZ(i); const y = hT(x, z); tP.setY(i, y); c.setRGB(.22, .39, .12).lerp(new THREE.Color(.12, .26, .08), ss(y, 1, 3) * .8 + .3 * fbm(x * 2, z * 2)); if (y < .5) c.lerp(new THREE.Color(.42, .42, .18), .5); tC.set([c.r, c.g, c.b], i * 3); }
       tGeo.setAttribute('color', new THREE.BufferAttribute(tC, 3)); tGeo.computeVertexNormals();
-      g.add(new THREE.Mesh(tGeo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 })));
+      g.add(new THREE.Mesh(tGeo, surf(0xffffff, { vertex: true, kind: 'grass', scale: 1.5, amp: .34 })));
       { const pts = []; for (let i = 0; i <= 80; i++) { const z = -Zh + i / 80 * Zh * 2; pts.push(V2(z, hT(X1, z))); } const m = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([V2(-Zh, -1.2), ...pts, V2(Zh, -1.2)])), M(0x6d5c4b)); m.rotation.y = Math.PI / 2; m.position.x = X1; m.scale.x = -1; g.add(m); }
       { const pts = []; for (let i = 0; i <= 80; i++) { const x = X0 + i / 80 * (X1 - X0); pts.push(V2(x, hT(x, Zh))); } const m = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([V2(X0, -1.2), ...pts, V2(X1, -1.2)])), M(0x6d5c4b)); m.position.z = Zh; g.add(m); }
       // rừng trên sườn đồi
-      for (let i = 0; i < 90; i++) { const x = lerp(X0 + .3, X1 - .3, Math.random()), z = (Math.random() - .5) * (Zh * 2 - .5); const y = hT(x, z); if (y < 1.2 || Math.abs(x - DAM) < .6) continue; const t = new THREE.Mesh(new THREE.ConeGeometry(.15, .45, 6), M(0x2e6b34)); t.position.set(x, y + .22, z); g.add(t); }
+      for (let i = 0; i < 260; i++) { const x = lerp(X0 + .3, X1 - .3, Math.random()), z = (Math.random() - .5) * (Zh * 2 - .5); const y = hT(x, z); if (y < 1.2 || Math.abs(x - DAM) < .6) continue; const t = new THREE.Mesh(plantGeo(i % 3 ? 'conifer' : 'broad'), plantMat()); t.scale.setScalar(.42 + Math.random() * .22); t.rotation.y = i; t.position.set(x, y - .03, z); g.add(t); }
       // làng ven sông (sẽ bị ngập khi tích nước)
       const village = new THREE.Group(); g.add(village);
-      [[-4.6, 1.0], [-3.8, -1.2], [-2.4, 1.3], [-1.3, -1.1], [-4.9, -.9]].forEach(([x, z]) => { const hs = new THREE.Group(); hs.add(new THREE.Mesh(new THREE.BoxGeometry(.38, .26, .32), M(0xf1e3c8))); const r = new THREE.Mesh(new THREE.ConeGeometry(.32, .24, 4), M(0xb5523a)); r.position.y = .24; r.rotation.y = Math.PI / 4; hs.add(r); hs.position.set(x, hT(x, z) + .13, z); village.add(hs); });
+      [[-4.6, 1.0], [-3.8, -1.2], [-2.4, 1.3], [-1.3, -1.1], [-4.9, -.9]].forEach(([x, z]) => { const hs = houseM({ w: .46, h: .26, d: .38 }), r = new THREE.Group(); hs.add(r); hs.position.set(x, hT(x, z) + .13, z); village.add(hs); });
       // mặt nước: sông/hồ phía trên đập và sông phía dưới đập
       const up = new THREE.Mesh(new THREE.PlaneGeometry(DAM - X0 - .05, Zh * 2 - .1), M(WATER, { r: .12 })); up.rotation.x = -Math.PI / 2; up.position.x = (X0 + DAM) / 2; g.add(up);
       const down = new THREE.Mesh(new THREE.PlaneGeometry(X1 - DAM - .1, Zh * 2 - .1), M(WATER, { r: .12 })); down.rotation.x = -Math.PI / 2; down.position.set((DAM + X1) / 2 + .05, -.47, 0); g.add(down);
@@ -327,8 +332,8 @@ export default {
       const pylons = new THREE.Group(); g.add(pylons);
       [[3.2, 2.2], [4.6, 2.9], [6, 3.6]].forEach(([x, z]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.03, .07, 1.3, 6), M(0x9aa3ab)); p.position.set(x, hT(x, z) + .65, z); pylons.add(p); const a = new THREE.Mesh(new THREE.BoxGeometry(.5, .04, .04), M(0x9aa3ab)); a.position.set(x, hT(x, z) + 1.25, z); a.rotation.y = -.5; pylons.add(a); });
       const wire = new THREE.Line(new THREE.BufferGeometry().setFromPoints([[DAM + .75, 0, rz(DAM + .75) + .9], [3.2, 2.2], [4.6, 2.9], [6, 3.6]].map((v, i) => i ? new THREE.Vector3(v[0], hT(v[0], v[1]) + 1.25, v[1]) : new THREE.Vector3(v[0], .05, v[2]))), new THREE.LineBasicMaterial({ color: 0x333a40 })); pylons.add(wire);
-      const outflow = api.flowAlong(new THREE.CatmullRomCurve3([new THREE.Vector3(DAM + .45, -.1, rz(DAM)), new THREE.Vector3(3.5, -.4, rz(3.5)), new THREE.Vector3(6.4, -.42, rz(6.4))]), { count: 22, color: 0xdff4ff, size: .05, speed: .12, parent: g });
-      const upflow = api.flowAlong(new THREE.CatmullRomCurve3([-6.4, -4, -2, 0, DAM + .4].map(x => new THREE.Vector3(x, .1, rz(x)))), { count: 26, color: 0xdff4ff, size: .05, speed: .1, parent: g });
+      const outflow = api.flowAlong(new THREE.CatmullRomCurve3([new THREE.Vector3(DAM + .45, -.1, rz(DAM)), new THREE.Vector3(3.5, -.4, rz(3.5)), new THREE.Vector3(6.4, -.42, rz(6.4))]), { count: 22, color: 0xeffaff, size: .022, speed: .12, parent: g });
+      const upflow = api.flowAlong(new THREE.CatmullRomCurve3([-6.4, -4, -2, 0, DAM + .4].map(x => new THREE.Vector3(x, .1, rz(x)))), { count: 26, color: 0xeffaff, size: .022, speed: .1, parent: g });
       const lDam = L('nt', 'Đập ngăn sông', new THREE.Vector3(DAM, 3.2, -2.6), { cls: 'warm', onClick: { title: 'Đập', html: 'Con người xây <b>đập</b> chắn ngang dòng sông ở chỗ thung lũng hẹp. Nước bị giữ lại phía trên đập, dâng lên và lan rộng thành <b>hồ chứa</b>.' } });
       const lRes = L('nt', 'Hồ chứa (lòng hồ)', new THREE.Vector3(-2.5, 3, 0), { cls: 'big cold', onClick: { title: 'Hồ nhân tạo', html: 'Hồ nhân tạo dùng để <b>phát điện</b>, <b>thuỷ lợi</b> (tưới tiêu), <b>cắt lũ</b> cho hạ du, cấp nước sinh hoạt, nuôi thuỷ sản, giao thông, du lịch.' } });
       const lVil = L('nt', 'Nhà dân, ruộng đất bị ngập → di dân', new THREE.Vector3(-3.6, 1.5, 1.9), { cls: 'sm warm', onClick: { title: 'Mặt trái của hồ nhân tạo', html: 'Lòng hồ làm <b>ngập</b> làng mạc, đất canh tác, rừng → phải <b>di dân, tái định cư</b>. Đập còn giữ lại phù sa, làm thay đổi dòng chảy và hệ sinh thái ở hạ du.' } });

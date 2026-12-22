@@ -1,5 +1,6 @@
 // 3D-31 · Bài 31 – Tác động của công nghiệp đối với môi trường, phát triển năng lượng tái tạo, định hướng phát triển công nghiệp
-import { THREE, vec, mat, boxM, cylM, mesh, factory, turbine, solar, building, house, forest, water, stage, emitter, rng, fmtN } from '../kit.js';
+import { plantGeo } from '../gfx.js?v=20261223a';
+import { THREE, vec, mat, boxM, cylM, mesh, factory, turbine, solar, building, house, forest, water, stage, emitter, rng, fmtN, island, greenery, civic, rbox, plaza } from '../kit.js?v=20261223a';
 
 // IPCC AR5 WGIII, Annex III: phát thải vòng đời trung vị (g CO2 tương đương / kWh)
 const EF = { coal: 820, gas: 490, solar: 48, wind: 11, hydro: 24 };
@@ -37,28 +38,28 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0xa8d4ef });
-    const sky = scene.background; const skyClean = new THREE.Color(0xa8d4ef), skyDirty = new THREE.Color(0xb7ab92);
-    scene.add(water(80, 50, { color: 0x2b78b8, y: -.3 }));
-    scene.add(boxM(28, .5, 16, 0x8a6a45, [0, -.25, 0])); const grd = boxM(28, .04, 16, 0x86b464, [0, 0, 0], { unique: true }); scene.add(grd);
+    const SK = [[0x3f8fd8, 0x7f7a6c], [0x9ccdf0, 0xb2a88f], [0xdceef8, 0xd2c6a8]].map(q => q.map(c => new THREE.Color(c)));
+    scene.add(water(150, 110, { color: 0x2b78b8, y: -.34 })); scene.add(island(28, 16, { color: 0x7fb25c, h: .8 }));
+    scene.add(greenery(28, 16, { n: 90, y: .02, s: [.5, .85], avoid: [[-11.6, -1, -5.6, -.6], [-2.6, -.4, -8, 8], [-6, -2.4, 1.2, 6.4], [.6, 5.6, 3.8, 7.4], [.8, 5.4, -7, -4.4], [5.6, 13.4, -6.4, 5.4], [-12.6, -6.6, 2.4, 6]] }));
     // nhà máy nhiệt điện than
     const plant = new THREE.Group(); plant.position.set(-7, 0, -3); scene.add(plant);
-    plant.add(boxM(3, 1.4, 2, 0x7f8c8d, [0, .7, 0]));
-    const towers = []; for (let i = 0; i < 2; i++) { const t = mesh(new THREE.CylinderGeometry(.75, 1.05, 2.4, 20, 1, true), 0xd5d8dc, [2.4 + i * 1.8, 1.2, .3]); plant.add(t); towers.push(t); }
-    plant.add(cylM(.18, .25, 4.2, 0xb04a3a, [-1, 2.1, -.5]));
-    const smk = [emitter(api, plant, vec(-1, 4.3, -.5), { color: 0x555555, n: 22, rise: 1.6, spread: .9, size: .35 }), emitter(api, plant, vec(2.4, 2.5, .3), { color: 0xf2f2f2, n: 12, rise: 1, spread: .4, size: .4 }), emitter(api, plant, vec(4.2, 2.5, .3), { color: 0xf2f2f2, n: 12, rise: 1, spread: .4, size: .4 })];
-    const coalPile = mesh(new THREE.ConeGeometry(1, .8, 8), 0x222222, [-2.6, .4, 1]); plant.add(coalPile);
+    plant.add(plaza(8.4, 3.6).translateX(1.6)); { const q = civic('plant'); q.scale.setScalar(1.12); plant.add(q); }
+    const towers = []; for (let i = 0; i < 2; i++) { const t = new THREE.Mesh(new THREE.LatheGeometry(Array.from({ length: 21 }, (_, k) => { const y = k / 20; return new THREE.Vector2(.62 + .43 * Math.pow(Math.abs(1 - y * 1.28), 1.7), y * 2.5); }), 56), mat(0xdfe2e4, { side: THREE.DoubleSide, rough: .9 })); t.position.set(2.7 + i * 1.95, 0, .1); plant.add(t); towers.push(t); }
+    plant.add(cylM(.15, .25, 4.2, 0xd9d4ca, [-1, 2.1, -.5])); for (const y of [2.7, 3.3, 3.9]) plant.add(cylM(.178 - (y - 2.7) * .017, .186 - (y - 2.7) * .017, .26, 0xd2473a, [-1, y, -.5]));
+    const smk = [emitter(api, plant, vec(-1, 4.3, -.5), { color: 0x555555, n: 22, rise: 1.6, spread: .9, size: .35 }), emitter(api, plant, vec(2.7, 2.55, .1), { color: 0xf2f2f2, n: 12, rise: 1, spread: .4, size: .4 }), emitter(api, plant, vec(4.65, 2.55, .1), { color: 0xf2f2f2, n: 12, rise: 1, spread: .4, size: .4 })];
+    for (const [x, z, k] of [[-2.7, 1.1, 1], [-2.1, 1.5, .7], [-3.2, .6, .75]]) { const q = new THREE.Mesh(plantGeo('rock'), mat(0x33373d, { rough: .8 })); q.scale.set(5.6 * k, 6.5 * k, 5.4 * k); q.position.set(x, -.04, z); plant.add(q); }
     const smokeInfo = { title: 'Khói thải nhà máy nhiệt điện than', html: 'Chứa bụi, SO₂, NOₓ và CO₂. SO₂, NOₓ kết hợp hơi nước tạo <b>mưa axit</b> làm hại cây trồng, ăn mòn công trình; CO₂ làm tăng <b>hiệu ứng nhà kính</b>.', id: 'acid', onPick: () => api.done('acid') };
-    const smokeHit = mesh(new THREE.SphereGeometry(1.4, 10, 8), 0x000000, [-1, 5.6, -.5], { opacity: .001 }); plant.add(smokeHit);
+    const smokeHit = mesh(new THREE.SphereGeometry(1.4, 10, 8), 0x000000, [-1, 5.6, -.5], { opacity: .001 }); smokeHit.material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }); smokeHit.userData.noShadow = true; plant.add(smokeHit);
     api.hotspot(smokeHit, smokeInfo); api.hotspot(plant, smokeInfo);
     api.label('Nhiệt điện than', { cls: 'sm warm', pos: vec(-7, 4.3, -1.4), onClick: smokeInfo });
     // nhà máy xả nước thải + sông
-    const riv = boxM(1.4, .05, 16, 0x3a8fd8, [-1.5, .04, 0], { unique: true, rough: .2 }); scene.add(riv);
-    const plume = boxM(1.36, .06, 6, 0x4a3b2a, [-1.5, .05, 3], { unique: true, opacity: .85 }); scene.add(plume);
+    const riv = water(1.4, 15.9, { color: 0x3a8fd8, flow: [0, .6] }); riv.position.set(-1.5, .01, 0); scene.add(riv);
+    const pcv = document.createElement('canvas'); pcv.width = 64; pcv.height = 256; { const x = pcv.getContext('2d'); const g1 = x.createLinearGradient(0, 0, 0, 256); g1.addColorStop(0, 'rgba(62,46,30,0)'); g1.addColorStop(.06, 'rgba(62,46,30,.96)'); g1.addColorStop(.6, 'rgba(84,64,42,.8)'); g1.addColorStop(1, 'rgba(110,90,60,.45)'); x.fillStyle = g1; x.fillRect(0, 0, 64, 256); } const plume = new THREE.Mesh(new THREE.PlaneGeometry(1.36, 5.7).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(pcv), transparent: true, depthWrite: false })); plume.position.set(-1.5, .092, 5.05); plume.userData.noShadow = true; plume.renderOrder = 2; scene.add(plume);
     const fac = factory(api, { roof: 0x8e44ad, chimneys: 1 }); fac.position.set(-4, 0, 2.6); scene.add(fac);
     const pipe = cylM(.08, .08, 1.6, 0x555555, [-2.6, .15, 2.6]); pipe.rotation.z = Math.PI / 2; scene.add(pipe);
     const wInfo = () => ({ title: 'Nước thải công nghiệp', html: state.wt ? 'Nước thải đã qua <b>trạm xử lí</b> trước khi xả ra sông → sông sạch hơn, cá tôm sinh sống được.' : 'Nước thải <b>chưa xử lí</b> chứa hoá chất, kim loại nặng → ô nhiễm sông, ảnh hưởng sức khoẻ người dân vùng hạ lưu.' });
     api.hotspot(plume, wInfo); api.hotspot(fac, wInfo); api.label('Nước thải', { cls: 'sm', pos: vec(-1.5, .9, 3.6), onClick: wInfo });
-    const wtp = new THREE.Group(); wtp.position.set(-3.2, 0, 5); scene.add(wtp); for (let i = 0; i < 2; i++) { wtp.add(cylM(.5, .5, .3, 0x95a5a6, [i * 1.1, .15, 0])); wtp.add(cylM(.42, .42, .02, 0x3ad8a0, [i * 1.1, .31, 0], { basic: true })); }
+    const wtp = new THREE.Group(); wtp.position.set(-3.2, 0, 5); scene.add(wtp); for (let i = 0; i < 2; i++) { wtp.add(cylM(.5, .52, .3, 0xb9c1c6, [i * 1.1, .15, 0], { seg: 48 }), cylM(.43, .43, .02, 0x3fbf9a, [i * 1.1, .305, 0], { rough: .15, seg: 48 }), boxM(.94, .03, .05, 0xf0c040, [i * 1.1, .34, 0])); }
     // dân cư
     [[1.5, 5], [2.6, 5.6], [3.6, 4.8], [1.8, 6.4]].forEach(([x, z]) => { const h = house(); h.position.set(x, 0, z); scene.add(h); });
     [[1.8, -5.5, 2.8], [3, -5.8, 3.6], [4.2, -5.4, 2.4]].forEach(([x, z, h]) => { const b = building({ h }); b.position.set(x, 0, z); scene.add(b); });
@@ -74,8 +75,8 @@ export default {
       const r = state.r / 100; const fossil = (.6 * EF.coal + .4 * EF.gas); const ren = (EF.solar + EF.wind + EF.hydro) / 3; const I = (1 - r) * fossil + r * ren; const base = fossil;
       smk[0].rate((1 - r) * (state.filter ? .5 : 1)); smk[1].rate(1 - r); smk[2].rate(1 - r);
       turbs.forEach((t, i) => { t.visible = i < Math.ceil(r * 6) || r > .02 && i === 0; t.userData.setSpeed(1.2 + r * 2); }); panels.forEach((p, i) => (p.visible = i < Math.ceil(r * 4)));
-      sky.copy(skyDirty).lerp(skyClean, Math.min(1, r * 1.2 + (state.filter ? .3 : 0)));
-      riv.material.color.setHex(state.wt ? 0x3a8fd8 : 0x5b7f7a); plume.visible = !state.wt; wtp.visible = state.wt;
+      { const q = 1 - Math.min(1, r * 1.2 + (state.filter ? .3 : 0)); api.dome?.userData.set(...SK.map(([a, b]) => a.clone().lerp(b, q))); }
+      riv.material.color.setHex(state.wt ? 0x3a8fd8 : 0x4f86a0); plume.visible = !state.wt; wtp.visible = state.wt;
       api.readout(`<b>Cơ cấu nguồn điện</b>: hoá thạch ${Math.round((1 - r) * 100)}% · tái tạo ${Math.round(r * 100)}%<br>Phát thải: <b>${fmtN(I, 0)} g CO₂/kWh</b> (giảm ${fmtN((1 - I / base) * 100, 0)}% so với 100% hoá thạch)`);
       if (state.ready && I < base / 2) api.done('renew');
     };

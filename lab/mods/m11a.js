@@ -1,6 +1,7 @@
 // 3D-11a · Bài 11 – Các nhân tố ảnh hưởng đến chế độ nước sông (nguồn cấp nước)
-import { THREE } from '../core.js';
-import { FAM11 } from './fam11.js';
+import { THREE } from '../core.js?v=20261223a';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261223a';
+import { FAM11 } from './fam11.js?v=20261223a';
 
 const W = 20, Dz = 12, X0 = -W / 2;
 const rz = x => 1.1 * Math.sin(x * .33 + .4);                 // tim dòng sông
@@ -86,8 +87,8 @@ export default {
 
   async setup(api) {
     const { scene, state } = api;
-    scene.background = new THREE.Color(0xa9cfee); scene.fog = new THREE.Fog(0xa9cfee, 34, 70);
-    const sunL = new THREE.DirectionalLight(0xffffff, 2.3); sunL.position.set(-8, 14, 9); scene.add(sunL);
+    scene.background = new THREE.Color(0xa9cfee); 
+    const sunL = new THREE.DirectionalLight(0xffffff, 2.7); sunL.position.set(-8, 14, 9); scene.add(sunL);
     scene.add(new THREE.HemisphereLight(0xd9ecff, 0x5a4a30, .85));
     const o = state.o = { clim: 'nd', month: 7, forest: .7, lake: false, perm: false, steep: true, play: true };
     let H = hydro(o);
@@ -96,23 +97,21 @@ export default {
     const geo = new THREE.PlaneGeometry(W, Dz, 200, 120); geo.rotateX(-Math.PI / 2);
     const P = geo.attributes.position; const col = new Float32Array(P.count * 3); const hs = new Float32Array(P.count);
     for (let i = 0; i < P.count; i++) { const y = h(P.getX(i), P.getZ(i)); P.setY(i, y); hs[i] = y; }
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
-    const ground = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 })); scene.add(ground);
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals(); const sl = geo.attributes.normal, nv = Array.from({ length: P.count }, (_, i) => fbm(P.getX(i) * 1.6, P.getZ(i) * 1.6));
+    const ground = new THREE.Mesh(geo, surf(0xffffff, { vertex: true, kind: 'grass', scale: 1.5, amp: .34 })); scene.add(ground);
     const cA = new THREE.Color(), cB = new THREE.Color();
     function paint(snowLine) {
       for (let i = 0; i < P.count; i++) {
         const y = hs[i];
-        if (y > snowLine) cA.setRGB(.95, .97, 1);
-        else if (y > 3.3) cA.setRGB(.52, .5, .46);
-        else if (y > 1.6) cA.setRGB(.36, .48, .27);
-        else cA.setRGB(.5, .63, .33);
-        if (y > snowLine - .35 && y <= snowLine) { cB.setRGB(.82, .86, .9); cA.lerp(cB, (y - snowLine + .35) / .35); }
+        const st = Math.max(0, Math.min(1, (1 - sl.getY(i) - .22) * 4)), hy = Math.max(0, Math.min(1, (y - 2.5) / 1.1));
+        if (y > snowLine) cA.setRGB(.93, .96, 1); else cA.setRGB(...mixC(mixC([.24, .42, .13], [.13, .28, .09], nv[i]), [.27, .24, .20], Math.max(st, hy)));
+        if (y > snowLine - .35 && y <= snowLine) { cB.setRGB(.9, .94, 1); cA.lerp(cB, Math.max(0, (y - snowLine + .35) / .35 - nv[i] * .5)); }
         col.set([cA.r, cA.g, cA.b], i * 3);
       }
       geo.attributes.color.needsUpdate = true;
     }
     // mép khối (đất) cho đẹp
-    const skirtM = new THREE.MeshStandardMaterial({ color: 0x7a5b3c, roughness: 1 });
+    const skirtM = surf(0x94704a, { kind: 'soil', scale: 1.3, side: THREE.DoubleSide });
     [[0, Dz / 2, 0], [0, -Dz / 2, Math.PI]].forEach(([x, z, r]) => {
       const pts = []; for (let i = 0; i <= 120; i++) { const xx = X0 + i / 120 * W; pts.push(new THREE.Vector2(xx, h(xx, z))); }
       const s = new THREE.Shape([new THREE.Vector2(X0, -2.2), ...pts, new THREE.Vector2(-X0, -2.2)]);
@@ -130,7 +129,8 @@ export default {
     const faceTex = new THREE.CanvasTexture(face); faceTex.colorSpace = THREE.SRGBColorSpace;
     const faceM = new THREE.Mesh(new THREE.PlaneGeometry(Dz, yTop - yBot), new THREE.MeshBasicMaterial({ map: faceTex, transparent: true }));
     faceM.rotation.y = -Math.PI / 2; faceM.position.set(X0 - .01, (yTop + yBot) / 2, 0); scene.add(faceM);
-    let wtLevel = 0;
+    let wtLevel = 0; const TX = ['Tầng đất', '', 'Đá không thấm nước', 'Mực nước ngầm'].map(t => api.label(t, { cls: 'sm plain', pos: v3(X0 - .1, 0, 0) }));
+    function placeTxt(a, b) { TX[0].position.set(X0 - .1, -.12, 3.6); TX[1].element.textContent = o.perm ? 'Tầng chứa nước: cát, sỏi, đá vôi (thấm tốt)' : 'Tầng chứa nước mỏng (thấm kém)'; TX[1].position.set(X0 - .1, b + .2, 2.6); TX[2].position.set(X0 - .1, -1.95, 3.4); TX[3].position.set(X0 - .1, wtLevel + .16, -4); }
     function drawFace() {
       fx.clearRect(0, 0, cw, ch);
       const aqTop = -.35, aqBot = o.perm ? -1.75 : -1.05; wtLevel = (o.perm ? .05 : -.3) + (H.out[o.month - 1].gw / (H.max || 1)) * .35;
@@ -142,13 +142,11 @@ export default {
       }
       fx.strokeStyle = 'rgba(160,215,255,.95)'; fx.setLineDash([10, 7]); fx.lineWidth = 3; fx.beginPath();
       for (let i = 0; i < cw; i += 4) { const z = ZZ(cw - 1 - i), top = h(X0, z); const y = YY(Math.min(top - .05, wtLevel)); i ? fx.lineTo(i, y) : fx.moveTo(i, y); } fx.stroke(); fx.setLineDash([]);
-      fx.font = '600 20px Be Vietnam Pro, sans-serif'; fx.fillStyle = 'rgba(255,255,255,.92)';
-      fx.fillText('Tầng đất', 40, YY(-.15)); fx.fillText(o.perm ? 'Tầng chứa nước: cát, sỏi, đá vôi (thấm tốt)' : 'Tầng chứa nước mỏng (thấm kém)', 40, YY(aqBot) - 12);
-      fx.fillText('Đá không thấm nước', 40, YY(-1.95)); fx.fillStyle = 'rgba(190,230,255,.95)'; fx.fillText('Mực nước ngầm', cw - 230, YY(wtLevel) - 10);
+      placeTxt(aqTop, aqBot);
       faceTex.needsUpdate = true;
     }
     // hạt nước ngầm chảy từ hai bên vào lòng sông
-    const gwN = 70; const gwI = new THREE.InstancedMesh(new THREE.SphereGeometry(.06, 8, 6), new THREE.MeshBasicMaterial({ color: 0x8fdcff }), gwN); scene.add(gwI);
+    const gwN = 70; const gwI = new THREE.InstancedMesh(new THREE.SphereGeometry(.045, 10, 8), new THREE.MeshBasicMaterial({ color: 0xd6f3ff }), gwN); scene.add(gwI);
     const gwD = Array.from({ length: gwN }, (_, i) => ({ side: i % 2 ? 1 : -1, k: Math.random(), y: Math.random() }));
 
     // ---------- sông: dải nước đổi bề rộng theo lưu lượng ----------
@@ -157,7 +155,7 @@ export default {
     const rGeo = new THREE.BufferGeometry(); const rPos = new Float32Array((NS + 1) * 2 * 3); const idx = [];
     for (let i = 0; i < NS; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     rGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3)); rGeo.setIndex(idx);
-    const river = new THREE.Mesh(rGeo, new THREE.MeshStandardMaterial({ color: 0x2f86d8, roughness: .15, metalness: .1, side: THREE.DoubleSide, transparent: true, opacity: .93 })); scene.add(river);
+    const river = new THREE.Mesh(rGeo, waterMat(api, { color: 0x3a93d2, deep: 0x1c66a6, side: THREE.DoubleSide, flow: [-1, 0], foam: .3, opacity: .95 })); scene.add(river);
     const bedY = x => { let m = 1e9; for (let d = -.6; d <= .6; d += .2) m = Math.min(m, h(x, rz(x) + d)); return m; };
     const rY = xs.map(x => bedY(x) + .07);
     let curW = .3;
@@ -170,33 +168,33 @@ export default {
       rGeo.attributes.position.needsUpdate = true; rGeo.computeVertexNormals();
     }
     const curve = new THREE.CatmullRomCurve3(xs.filter((_, i) => i % 10 === 0).map((x, k) => new THREE.Vector3(x, rY[k * 10] + .12, rz(x))));
-    const flowN = 60; const flowI = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 6, 4), new THREE.MeshBasicMaterial({ color: 0xd8f1ff }), flowN); scene.add(flowI);
+    const flowN = 60; const flowI = new THREE.InstancedMesh(new THREE.SphereGeometry(.022, 6, 4), new THREE.MeshBasicMaterial({ color: 0xe9f7ff, transparent: true, opacity: .7 }), flowN); scene.add(flowI);
     const flowK = Array.from({ length: flowN }, (_, i) => ({ k: i / flowN, o: (Math.random() - .5) }));
 
     // ---------- hồ trên dòng sông ----------
     const lakeX = -2.2, lakeZ = rz(lakeX);
-    const lake = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshStandardMaterial({ color: 0x2c7fd0, roughness: .1, metalness: .1, transparent: true, opacity: .95 }));
+    const lake = new THREE.Mesh(new THREE.CircleGeometry(1, 48), waterMat(api, { color: 0x3a93d2, deep: 0x1c66a6, opacity: .97 }));
     lake.rotation.x = -Math.PI / 2; lake.scale.set(2.1, 1.35, 1); lake.position.set(lakeX, bedY(lakeX) + .3, lakeZ); scene.add(lake);
     const lakeRim = new THREE.Mesh(new THREE.RingGeometry(1, 1.12, 48), new THREE.MeshStandardMaterial({ color: 0x9ab06a })); lakeRim.rotation.x = -Math.PI / 2; lakeRim.scale.copy(lake.scale); lakeRim.position.copy(lake.position).add(new THREE.Vector3(0, -.01, 0)); scene.add(lakeRim);
 
     // ---------- rừng ----------
-    const maxT = 520; const trees = new THREE.InstancedMesh(new THREE.ConeGeometry(.17, .55, 6), new THREE.MeshStandardMaterial({ color: 0x2c6a33, roughness: .9 }), maxT); scene.add(trees);
+    const maxT = 520; const trees = new THREE.InstancedMesh(plantGeo('conifer'), plantMat(), maxT); scene.add(trees);
     const tPos = []; const m4 = new THREE.Matrix4();
     for (let k = 0; k < 5000 && tPos.length < maxT; k++) { const x = X0 + 1 + Math.random() * (W - 3), z = (Math.random() - .5) * (Dz - 1); const y = h(x, z); if (y > .7 && y < 3.4 && Math.abs(z - rz(x)) > .9 && !(Math.abs(x - lakeX) < 2.6 && Math.abs(z - lakeZ) < 1.8)) tPos.push([x, y, z, .7 + Math.random() * .6]); }
-    tPos.sort(() => Math.random() - .5).forEach(([x, y, z, s], i) => { m4.makeScale(s, s, s).setPosition(x, y + .25 * s, z); trees.setMatrixAt(i, m4); });
+    tPos.sort(() => Math.random() - .5).forEach(([x, y, z, s], i) => { m4.makeScale(s * .62, s * .62, s * .62).setPosition(x, y - .03, z); trees.setMatrixAt(i, m4); });
     // đất trống khi mất rừng
-    const stumps = new THREE.InstancedMesh(new THREE.CylinderGeometry(.05, .06, .1, 5), new THREE.MeshStandardMaterial({ color: 0x8a6440 }), maxT); scene.add(stumps);
-    tPos.forEach(([x, y, z], i) => { m4.makeTranslation(x, y + .04, z); stumps.setMatrixAt(i, m4); });
+    const stumps = new THREE.InstancedMesh(plantGeo('stump'), plantMat(), maxT); scene.add(stumps);
+    tPos.forEach(([x, y, z], i) => { m4.makeTranslation(x, y - .02, z); stumps.setMatrixAt(i, m4); });
 
     // ---------- mây, mưa, tuyết rơi ----------
     const cloudM = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: .95 });
-    const clouds = [[-4, 6.4, -2], [1, 6.8, 2], [5.5, 7.4, -1], [-7, 6.2, 3]].map(p => { const g = new THREE.Group(); for (let i = 0; i < 7; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(.5 + Math.random() * .35, 14, 10), cloudM); s.position.set((i - 3) * .55, Math.random() * .35, (Math.random() - .5) * .8); g.add(s); } g.position.set(...p); scene.add(g); return g; });
-    const dropN = 600; const drops = new THREE.InstancedMesh(new THREE.CylinderGeometry(.014, .014, .26, 4), new THREE.MeshBasicMaterial({ color: 0x5aa7ff }), dropN); scene.add(drops);
+    const clouds = [[-4, 6.4, -2], [1, 6.8, 2], [5.5, 7.4, -1], [-7, 6.2, 3]].map(p => { const g = new THREE.Group(), c = cloud({ w: 4.6, h: 1.5, d: 2.2, n: api.small ? 20 : 30, seed: Math.round(p[0] + 20) }); g.add(c); g.userData.c = c; g.position.set(...p); scene.add(g); return g; });
+    const dropN = 600; const drops = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, .26, 4), new THREE.MeshBasicMaterial({ color: 0x4f93d8, transparent: true, opacity: .7 }), dropN); scene.add(drops);
     const flakes = new THREE.InstancedMesh(new THREE.SphereGeometry(.045, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffffff }), dropN); scene.add(flakes);
     const dD = Array.from({ length: dropN }, (_, i) => ({ c: i % 4, ox: (Math.random() - .5) * 3.4, oz: (Math.random() - .5) * 1.8, k: Math.random() }));
     // nước băng tuyết tan chảy xuống sông
     const meltCurves = [[7.5, -2.6], [6.4, 2.2], [8.4, .9]].map(([x, z]) => { const pts = []; for (let t = 0; t <= 1.0001; t += .1) { const xx = THREE.MathUtils.lerp(x, 5.6, t), zz = THREE.MathUtils.lerp(z, rz(5.6), t); pts.push(new THREE.Vector3(xx, h(xx, zz) + .08, zz)); } return new THREE.CatmullRomCurve3(pts); });
-    const melts = meltCurves.map(cv => { const im = api.flowAlong(cv, { count: 14, color: 0xcff1ff, size: .06, speed: .18 }); return im; });
+    const melts = meltCurves.map(cv => { const im = ribbon(api, cv, { color: 0xc5ecff, width: .22, speed: .7, parent: scene }); return im; });
 
     // ---------- biểu đồ lưu lượng ----------
     const cv = document.createElement('canvas'); cv.width = 640; cv.height = 330; const cx = cv.getContext('2d');
@@ -252,7 +250,7 @@ export default {
       curNorm += (tgtNorm - curNorm) * Math.min(1, dt * 3);
       const w = .12 + .5 * curNorm; if (Math.abs(w - curW) > .002) { curW = w; shapeRiver(w); }
       const v = H.out[o.month - 1]; const rainI = o.clim === 'nd' || v.T >= 0 ? v.P / 320 : 0; const snowI = o.clim === 'od' && v.T < 0 ? v.P / 80 : 0;
-      clouds.forEach((g, i) => { g.position.x += Math.sin(t * .2 + i) * .002; g.scale.setScalar(.5 + .3 * Math.max(rainI, snowI)); g.children.forEach(s => (s.material.opacity = .55 + .4 * Math.max(rainI, snowI))); });
+      clouds.forEach((g, i) => { g.position.x += Math.sin(t * .2 + i) * .002; g.scale.setScalar(.5 + .3 * Math.max(rainI, snowI)); { const k = Math.max(rainI, snowI); g.userData.c.userData.setOpacity(.5 + .5 * k); g.userData.c.userData.setDark(k * .7); } });
       for (let i = 0; i < dropN; i++) {
         const d = dD[i]; const g = clouds[d.c]; const x = g.position.x + d.ox, z = g.position.z + d.oz; const yb = h(x, z);
         const rainOn = i / dropN < rainI, snowOn = i / dropN < snowI;

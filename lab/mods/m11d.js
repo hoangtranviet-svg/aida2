@@ -1,6 +1,8 @@
 // 3D-11d · Bài 11 – Nước ngầm: hình thành, cấp nước cho gì, vai trò và hậu quả khai thác quá mức
-import { THREE } from '../core.js';
-import { FAM11 } from './fam11.js';
+import { THREE } from '../core.js?v=20261223a';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261223a';
+import { building, house as houseM, field as fieldM, rbox, cylM } from '../kit.js?v=20261223a';
+import { FAM11 } from './fam11.js?v=20261223a';
 
 const ss = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
 const XL = -10, XR = 10, ZD = 3, YB = -3.6, YT = 3.6;
@@ -41,8 +43,8 @@ export default {
 
   async setup(api) {
     const { scene, state } = api;
-    scene.background = new THREE.Color(0xbcd9f0); scene.fog = new THREE.Fog(0xbcd9f0, 34, 70);
-    const sun = new THREE.DirectionalLight(0xffffff, 2.1); sun.position.set(-6, 12, 10); scene.add(sun);
+    scene.background = new THREE.Color(0xbcd9f0); 
+    const sun = new THREE.DirectionalLight(0xffffff, 2.7); sun.position.set(-6, 12, 10); scene.add(sun);
     scene.add(new THREE.HemisphereLight(0xe8f3ff, 0x6b5a40, .95));
     const o = state.o = { season: 'r', pump: 20, surf: 'g' };
     const m4 = new THREE.Matrix4();
@@ -62,14 +64,14 @@ export default {
     // ---------- mặt đất 3D ----------
     const NX = 240, NZ = 30; const geo = new THREE.PlaneGeometry(XR - XL, ZD * 2, NX, NZ); geo.rotateX(-Math.PI / 2);
     const P = geo.attributes.position; const col = new Float32Array(P.count * 3); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .95 })); scene.add(terrain);
+    const terrain = new THREE.Mesh(geo, surf(0xffffff, { vertex: true, kind: 'grass', scale: 1.5, amp: .34 })); scene.add(terrain);
     const cc = new THREE.Color();
     function shapeGround() {
       for (let i = 0; i < P.count; i++) {
-        const x = P.getX(i), z = P.getZ(i); const y = ground(x) + (Math.abs(z) < ZD - .2 ? .04 * Math.sin(z * 2 + x) : 0); P.setY(i, y);
-        if (x > COAST + .1) cc.setRGB(.86, .8, .6); else if (x > 3.9 && x < 7) cc.setRGB(o.surf === 'c' ? .55 : .62, o.surf === 'c' ? .56 : .6, o.surf === 'c' ? .58 : .55);
-        else if (x < -4.2) cc.setRGB(.3, .47, .25); else if (Math.abs(x - RIVER) < .7) cc.setRGB(.5, .58, .36); else cc.setRGB(.55, .7, .35);
-        if (o.surf === 'c' && x > -2.6 && x < 3.9 && Math.abs(x - RIVER) > .8) cc.setRGB(.6, .6, .6);
+        const x = P.getX(i), z = P.getZ(i); const y = ground(x) + .22 * (fbm(x * .9, z * .9) - .5) * ss(ZD - Math.abs(z), 0, .8) * (1 - Math.exp(-((x - RIVER) ** 2) / .5)) * (1 - ss(x, COAST - 1, COAST)); P.setY(i, y);
+        if (x > COAST + .1) cc.setRGB(.76, .66, .42); else if (x > 3.9 && x < 7) cc.setRGB(.42, .43, .42);
+        else if (x < -4.2) cc.setRGB(.13, .28, .09); else if (Math.abs(x - RIVER) < .7) cc.setRGB(.30, .34, .15); else cc.setRGB(.25, .42, .13);
+        if (o.surf === 'c' && x > -2.6 && x < 3.9 && Math.abs(x - RIVER) > .8) cc.setRGB(.40, .41, .42);
         col.set([cc.r, cc.g, cc.b], i * 3);
       }
       P.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.computeVertexNormals();
@@ -110,44 +112,43 @@ export default {
       well(WELL_D, WT(WELL_D) - .45, 20, '#9a8c7c'); cx.fillStyle = '#4aa0e0'; cx.fillRect(PX(WELL_D) - 7, PY(WT(WELL_D)), 14, PY(WT(WELL_D) - .45) - PY(WT(WELL_D)));
       well(WELL_K, CONF_B + .25, 10, '#cfd6dc'); cx.fillStyle = '#2f7fc0'; cx.fillRect(PX(WELL_K) - 3, PY(Math.min(WT(WELL_K), ground(WELL_K) - .2)), 6, PY(CONF_B + .25) - PY(Math.min(WT(WELL_K), ground(WELL_K) - .2)));
       // chữ
-      cx.font = '600 21px Be Vietnam Pro, sans-serif'; cx.fillStyle = 'rgba(255,255,255,.95)'; cx.textBaseline = 'middle';
-      cx.fillText('Đất', PX(-9.4), PY(ground(-9.6) - .16));
-      cx.fillStyle = 'rgba(60,40,20,.85)'; cx.fillText('Đất đá thấm nước (vùng thông khí)', PX(-3.6), PY(lerp(WT(-3.4), ground(-3.4) - .32, .5)));
-      cx.fillStyle = 'rgba(255,255,255,.95)'; cx.fillText('Tầng chứa nước ngầm (cát, sỏi bão hoà nước)', PX(-9.4), PY((AQ_BASE + WT(-8)) / 2 - .1));
-      cx.fillText('Tầng sét không thấm nước', PX(-9.4), PY((AQ_BASE + CLAY_B) / 2)); cx.fillText('Tầng chứa nước có áp', PX(-9.4), PY((CLAY_B + CONF_B) / 2)); cx.fillText('Đá gốc', PX(-9.4), PY((CONF_B + YB) / 2));
-      if (o.pump > 55) { cx.fillStyle = 'rgba(210,255,240,.95)'; cx.fillText('Nước mặn', PX(COAST + .2), PY(-.95)); }
+      placeTxt();
       tex.needsUpdate = true;
     }
 
+    const TX = {}; const tx = (k, t) => (TX[k] = api.label(t, { cls: 'sm plain', pos: v3(0, 0, ZD + .05) }));
+    tx('soil', 'Đất'); tx('un', 'Đất đá thấm nước (vùng thông khí)'); tx('aq', 'Tầng chứa nước ngầm (cát, sỏi bão hoà nước)'); tx('clay', 'Tầng sét không thấm nước'); tx('conf', 'Tầng chứa nước có áp'); tx('rock', 'Đá gốc'); tx('salt', 'Nước mặn');
+    function placeTxt() { const p = (k, x, y) => TX[k].position.set(x, y, ZD + .05); p('soil', -9.3, ground(-9.3) - .16); p('un', -3.2, lerp(WT(-3.2), ground(-3.2) - .32, .5)); p('aq', -6.4, (AQ_BASE + WT(-6.4)) / 2 - .1); p('clay', -7.6, (AQ_BASE + CLAY_B) / 2); p('conf', -7.6, (CLAY_B + CONF_B) / 2); p('rock', -7.6, (CONF_B + YB) / 2); p('salt', COAST + .9, -.95); TX.salt.visible = o.pump > 55; }
+
     // ---------- vật thể trên mặt đất ----------
     const top = new THREE.Group(); scene.add(top);
-    const sea = new THREE.Mesh(new THREE.BoxGeometry(XR - COAST + .2, 1.3, ZD * 2), new THREE.MeshStandardMaterial({ color: 0x2f7fc4, transparent: true, opacity: .8, roughness: .15 })); sea.position.set((XR + COAST) / 2 + .1, -.65, 0); scene.add(sea);
-    const river = new THREE.Mesh(new THREE.BoxGeometry(1, .08, ZD * 2), new THREE.MeshStandardMaterial({ color: 0x2f86d8, roughness: .15 })); scene.add(river);
-    const rFlow = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 6, 4), new THREE.MeshBasicMaterial({ color: 0xd9f1ff }), 40); scene.add(rFlow); const rk = Array.from({ length: 40 }, (_, i) => ({ k: i / 40, x: Math.random() - .5 }));
+    const sea = new THREE.Mesh(new THREE.BoxGeometry(XR - COAST + .2, 1.3, ZD * 2), waterMat(api, { color: 0x2f86c6, deep: 0x175a92, opacity: .88 })); sea.position.set((XR + COAST) / 2 + .1, -.65, 0); scene.add(sea);
+    const river = new THREE.Mesh(new THREE.BoxGeometry(1, .08, ZD * 2), waterMat(api, { color: 0x3a93d2, deep: 0x1c66a6, flow: [0, 1], foam: .3, opacity: .97 })); scene.add(river);
+    const rFlow = new THREE.InstancedMesh(new THREE.SphereGeometry(.02, 6, 4), new THREE.MeshBasicMaterial({ color: 0xf0faff }), 40); scene.add(rFlow); const rk = Array.from({ length: 40 }, (_, i) => ({ k: i / 40, x: Math.random() - .5 }));
     // rừng trên đồi
-    const trees = new THREE.InstancedMesh(new THREE.ConeGeometry(.2, .65, 6), new THREE.MeshStandardMaterial({ color: 0x2c6a33 }), 120); top.add(trees);
-    const tp = []; for (let i = 0; i < 120; i++) { const x = lerp(-9.7, -4.4, Math.random()), z = (Math.random() - .5) * (ZD * 2 - .6); tp.push([x, z]); }
+    const trees = new THREE.InstancedMesh(plantGeo('broad'), plantMat(), 120); top.add(trees);
+    const tp = []; scatter(120, { x0: -9.7, x1: -4.4, z0: -ZD + .3, z1: ZD - .3, gap: .34, seed: 4 }).forEach(p => tp.push([p.x, p.z, p.s * .72])); while (tp.length < 120) tp.push([-9, 0, .001]);
     // ruộng, nhà, giếng đào
     const fieldG = new THREE.Group(); top.add(fieldG);
-    for (let i = 0; i < 8; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.8, .03, 1.1), new THREE.MeshStandardMaterial({ color: [0x8fbf4a, 0x6fa63a][i % 2] })); f.userData.x = -3.6 + (i % 4) * .85; f.position.z = -2 + Math.floor(i / 4) * 1.3; fieldG.add(f); }
+    for (let i = 0; i < 8; i++) { const f = fieldM(.78, 1.1, { color: [0x9cc34a, 0x7fb03e][i % 2], n: 5 }); f.userData.x = -3.6 + (i % 4) * .85; f.position.z = -2 + Math.floor(i / 4) * 1.3; fieldG.add(f); }
     const houses = new THREE.Group(); top.add(houses);
-    [[-1.9, -1.2], [-.6, -1.6], [-2.4, .6], [-.3, .3]].forEach(([x, z]) => { const g = new THREE.Group(); g.add(Object.assign(new THREE.Mesh(new THREE.BoxGeometry(.5, .35, .45), new THREE.MeshStandardMaterial({ color: 0xf1e3c8 })), {})); const r = new THREE.Mesh(new THREE.ConeGeometry(.42, .3, 4), new THREE.MeshStandardMaterial({ color: 0xb5523a })); r.position.y = .32; r.rotation.y = Math.PI / 4; g.add(r); g.userData.x = x; g.position.z = z; houses.add(g); });
+    [[-1.9, -1.2], [-.6, -1.6], [-2.4, .6], [-.3, .3]].forEach(([x, z]) => { const g = houseM({ w: .58, h: .34, d: .48 }); g.userData.x = x; g.position.z = z; houses.add(g); });
     const dug = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .25, 20, 1, true), new THREE.MeshStandardMaterial({ color: 0x9a8c7c, side: THREE.DoubleSide })); dug.position.z = ZD - .3; top.add(dug);
     // thành phố + giếng khoan
     const city = new THREE.Group(); top.add(city);
-    for (let i = 0; i < 14; i++) { const hgt = .6 + Math.random() * 1.6; const b = new THREE.Mesh(new THREE.BoxGeometry(.45, hgt, .45), new THREE.MeshStandardMaterial({ color: [0x9fb7c9, 0xc4ccd4, 0x8aa1b4][i % 3] })); b.position.set(lerp(4.2, 6.8, (i % 5) / 4) + (Math.random() - .5) * .1, hgt / 2, -2.3 + Math.floor(i / 5) * 1.25); b.userData.x = b.position.x; city.add(b); }
-    const pumpH = new THREE.Group(); pumpH.add(new THREE.Mesh(new THREE.BoxGeometry(.4, .3, .35), new THREE.MeshStandardMaterial({ color: 0x4f6d84 }))); const pipe = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .5, 10), new THREE.MeshStandardMaterial({ color: 0xcfd6dc })); pipe.position.set(.25, .1, 0); pumpH.add(pipe); pumpH.position.z = ZD - .3; top.add(pumpH);
+    for (let i = 0; i < 14; i++) { const hgt = .6 + Math.random() * 1.6; const b = building({ w: .46, d: .46, h: hgt, color: [0x9fb7c9, 0xd9d3c6, 0x8aa1b4][i % 3] }); b.position.set(lerp(4.2, 6.8, (i % 5) / 4) + (Math.random() - .5) * .1, hgt / 2, -2.3 + Math.floor(i / 5) * 1.25); b.userData.x = b.position.x; city.add(b); }
+    const pumpH = new THREE.Group(); pumpH.add(new THREE.Mesh(new THREE.BoxGeometry(.4, .3, .35), new THREE.MeshStandardMaterial({ color: 0x4f7ca0, roughness: .4, metalness: .3 }))); const pipe = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .5, 10), new THREE.MeshStandardMaterial({ color: 0xcfd6dc })); pipe.position.set(.25, .1, 0); pumpH.add(pipe); pumpH.position.z = ZD - .3; top.add(pumpH);
     function placeTop() {
-      const m = new THREE.Matrix4(); tp.forEach(([x, z], i) => { m.makeTranslation(x, ground(x) + .3, z); trees.setMatrixAt(i, m); }); trees.instanceMatrix.needsUpdate = true;
+      const m = new THREE.Matrix4(); tp.forEach(([x, z, s], i) => { m.makeScale(s, s, s).setPosition(x, ground(x) - .06, z); trees.setMatrixAt(i, m); }); trees.instanceMatrix.needsUpdate = true;
       fieldG.children.forEach(f => (f.position.set(f.userData.x, ground(f.userData.x) + .02, f.position.z)));
-      houses.children.forEach(g => (g.position.set(g.userData.x, ground(g.userData.x) + .17, g.position.z)));
-      city.children.forEach(b => (b.position.y = ground(b.userData.x) + b.geometry.parameters.height / 2));
+      houses.children.forEach(g => (g.position.set(g.userData.x, ground(g.userData.x) - .03, g.position.z)));
+      city.children.forEach(b => (b.position.y = ground(b.userData.x) - .04));
       dug.position.set(WELL_D, ground(WELL_D) + .1, ZD - .3); pumpH.position.set(WELL_K, ground(WELL_K) + .15, ZD - .3);
       const rw = o.season === 'r' ? 1.0 : .62; river.scale.x = rw; river.position.set(RIVER, h0(RIVER) + .07, 0);
     }
 
     // ---------- mưa + hạt nước trên mặt cắt ----------
-    const RN = 300; const rain = new THREE.InstancedMesh(new THREE.CylinderGeometry(.013, .013, .24, 4), new THREE.MeshBasicMaterial({ color: 0x5aa7ff }), RN); scene.add(rain);
+    const RN = 300; const rain = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, .26, 4), new THREE.MeshBasicMaterial({ color: 0x4f93d8, transparent: true, opacity: .7 }), RN); scene.add(rain);
     const rd = Array.from({ length: RN }, () => ({ x: lerp(XL + .3, COAST, Math.random()), z: (Math.random() - .5) * ZD * 2, k: Math.random() }));
     const IN = 70; const inf = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 6, 4), new THREE.MeshBasicMaterial({ color: 0x8fdcff }), IN); scene.add(inf);
     const id = Array.from({ length: IN }, () => ({ x: lerp(XL + .3, COAST - .5, Math.random()), k: Math.random() }));

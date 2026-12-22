@@ -1,5 +1,6 @@
 // 3D-33 · Bài 33 – Cơ cấu, vai trò, đặc điểm, các nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ
-import { THREE, vec, mat, boxM, cylM, mesh, building, house, crowd, road, truck, tower, tree, stage, rng, collector, flag } from '../kit.js';
+import { plant, scatter } from '../gfx.js?v=20261223a';
+import { THREE, vec, mat, boxM, cylM, mesh, building, house, crowd, road, truck, tower, tree, stage, rng, collector, flag, civic, island, greenery, plaza, car } from '../kit.js?v=20261223a';
 
 const GRP = { kd: ['Dịch vụ kinh doanh', 0x3498db, 'cold'], td: ['Dịch vụ tiêu dùng', 0xe67e22, 'warm'], cong: ['Dịch vụ công', 0x2ecc71, ''] };
 // [id, tên, nhóm, x, z, loại mô hình, mô tả]
@@ -49,7 +50,7 @@ export default {
   async setup(api) {
     const { scene, state } = api;
     stage(api, { bg: 0xa8d4ef });
-    scene.add(boxM(60, .3, 40, 0x7aa65a, [0, -.16, 0])); scene.add(boxM(18, .04, 13, 0xc5ccd2, [0, .01, 0]));
+    { const q = island(36, 26, { color: 0x7fb25c, h: 1 }); q.position.y = -.03; scene.add(q); } scene.add(plaza(18, 13)); for (const [w, x, z] of [[7.6, -4.4, .55], [7.6, 5.2, .55], [7.6, -4.4, -.95], [7.6, 5.2, -.95]]) scene.add(plant('grass', scatter(60, { x0: x - w / 2, x1: x + w / 2, z0: z - .12, z1: z + .12, gap: .12, s: [.5, .7], h: () => .045, seed: x + 9 })), plant('broad', [0, 1, 2, 3, 4].map(i => ({ x: x - w / 2 + .5 + i * 1.65, y: .045, z, s: .42 })))); const traffic = Array.from({ length: 7 }, (_, i) => { const c = car(); c.scale.setScalar(1.15); scene.add(c); return c; }); api.onTick((dt, t) => traffic.forEach((c, i) => { const k = (t * .05 + i / 7) % 1; if (i % 2) { c.position.set(-8.6 + k * 17.2, .05, -.09); c.rotation.y = 0; } else { c.position.set(8.6 - k * 17.2, .05, -.33); c.rotation.y = Math.PI; } }));
     scene.add(road(18).translateZ(-.2)); const rv = road(13, { rot: Math.PI / 2 }); rv.position.x = .8; scene.add(rv);
     const seen = { kd: collector(api, 'kd', 2), td: collector(api, 'td', 2), cong: collector(api, 'cong', 1) };
     const rings = [];
@@ -57,19 +58,13 @@ export default {
       const g = new THREE.Group();
       if (k === 'tall') g.add(building({ h: 3.2, w: 1.1, d: 1.1, color: 0x9fb7c9 }));
       else if (k === 'mid') g.add(building({ h: 1.8, w: 1.2, d: 1, color: 0xb8c6d1 }));
-      else if (k === 'ware') { g.add(boxM(2, .9, 1.3, 0xa6acaf, [0, .45, 0])); const t = truck(); t.position.set(1.4, 0, .5); g.add(t); }
+      else if (['ware', 'mall', 'shop', 'hosp', 'school', 'gov', 'fire'].includes(k)) g.add(civic(k));
       else if (k === 'tower') g.add(tower({ h: 3 }));
-      else if (k === 'mall') { g.add(boxM(2.2, 1, 1.5, 0xf6efe2, [0, .5, 0])); g.add(boxM(2.3, .12, 1.6, 0xe74c3c, [0, 1.05, 0])); }
-      else if (k === 'shop') { g.add(boxM(1.1, .6, .8, 0xf6efe2, [0, .3, 0])); const aw = boxM(1.2, .05, .5, 0xf39c12, [0, .62, .4]); aw.rotation.x = .3; g.add(aw); }
-      else if (k === 'hosp') { g.add(boxM(1.8, 1.2, 1.2, 0xffffff, [0, .6, 0])); g.add(boxM(.5, .14, .02, 0xe74c3c, [0, .9, .61], { basic: true })); g.add(boxM(.14, .5, .02, 0xe74c3c, [0, .9, .611], { basic: true })); }
-      else if (k === 'school') { g.add(boxM(2, .9, .9, 0xf7dc6f, [0, .45, 0])); const f = flag(); f.position.set(1.3, 0, .6); g.add(f); }
-      else if (k === 'gov') { g.add(boxM(1.6, 1, 1.1, 0xf5e6c8, [0, .5, 0])); g.add(mesh(new THREE.SphereGeometry(.35, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), 0xd4a017, [0, 1, 0])); const f = flag(); f.position.set(.9, 1, 0); g.add(f); }
-      else if (k === 'fire') { g.add(boxM(1.4, .9, 1, 0xc0392b, [0, .45, 0])); g.add(boxM(.7, .55, .02, 0x34495e, [0, .3, .51])); }
       return g;
     };
     SV.forEach(([id, name, gk, x, z, k, desc]) => {
       const g = model(k); g.position.set(x, 0, z); scene.add(g);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, .05, 8, 36), mat(GRP[gk][1], { basic: true, unique: true })); ring.rotation.x = Math.PI / 2; ring.position.set(x, .08, z); scene.add(ring); rings.push(ring);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(1.25 - .1, 1.25 + .04, 96), mat(GRP[gk][1], { basic: true, unique: true })); ring.rotation.x = Math.PI / 2; ring.position.set(x, .08, z); scene.add(ring); rings.push(ring);
       const info = { title: name, html: `Thuộc nhóm: <b>${GRP[gk][0]}</b><br>${desc}`, id, onPick: () => seen[gk](id) };
       api.hotspot(g, info); api.label(name, { cls: 'sm', pos: vec(x, k === 'tall' ? 3.7 : k === 'tower' ? 3.4 : 2, z), onClick: info });
     });

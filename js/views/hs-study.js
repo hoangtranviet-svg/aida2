@@ -1,10 +1,10 @@
 // HS · Học module: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
-import * as D from '../core/data.js?v=20261222i';
-import { $, $$, esc, toast } from '../core/util.js?v=20261222i';
-import { ic } from '../core/icons.js?v=20261222i';
-import { allQ, MOD, ERR, OBJ, matOf } from '../core/qbank.js?v=20261222i';
-import { moduleProgress } from '../core/insight.js?v=20261222i';
-import { statePill, objChip, L } from './parts.js?v=20261222i';
+import * as D from '../core/data.js?v=20261223a';
+import { $, $$, esc, toast } from '../core/util.js?v=20261223a';
+import { ic } from '../core/icons.js?v=20261223a';
+import { allQ, MOD, ERR, OBJ, matOf } from '../core/qbank.js?v=20261223a';
+import { moduleProgress } from '../core/insight.js?v=20261223a';
+import { statePill, objChip, L } from './parts.js?v=20261223a';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 

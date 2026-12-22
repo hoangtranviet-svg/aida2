@@ -1,5 +1,6 @@
 // 3D-23 · Bài 23 – Vai trò, đặc điểm, các nhân tố ảnh hưởng tới phát triển và phân bố nông nghiệp, lâm nghiệp, thuỷ sản
-import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, field, water, crowd, cow, truck, boat, road, place, stage, collector } from '../kit.js';
+import { sunBall } from '../gfx.js?v=20261223a';
+import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, field, water, crowd, cow, truck, boat, road, place, stage, collector, civic, mountain, greenery, cloud, rbox, plant, scatter } from '../kit.js?v=20261223a';
 
 // mùa vụ lúa (minh hoạ 2 vụ/năm ở đồng bằng sông Hồng): độ cao cây và giai đoạn theo tháng
 const GROW = [.05, .2, .5, .8, 1, .05, .25, .6, .9, 1, .05, .05];
@@ -51,34 +52,32 @@ export default {
     scene.add(water(70, 50, { color: 0x2f7bbd, y: -.15 }));
     const L = new THREE.Group(); scene.add(L); L.add(island(20, 13, { color: 0x79ad5b }));
     // đồi rừng
-    const hill = mesh(new THREE.SphereGeometry(3.2, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), 0x5f8f45, [-6.2, -.3, -3.4], { flat: true }); hill.scale.y = .55; L.add(hill);
-    const fr = forest(26, 4.2, 3.2, { kind: 'cone', seed: 2 }); fr.position.set(-6.2, 1.1, -3.4); L.add(fr);
+    const hill = mountain({ r: 3.4, h: 2.6, seed: 5 }); hill.position.set(-6.2, 0, -3); L.add(hill); { const hh = hill.userData.h, A = { x0: -3.1, x1: 3.1, z0: -3.1, z1: 3.1, h: hh, ok: (x, z) => { const y = hh(x, z); return y > .12 && y < 1.75; }, gap: .42 }; hill.add(plant('conifer', scatter(150, { ...A, s: [.5, .75], seed: 4 })), plant('broad', scatter(36, { ...A, gap: .9, s: [.45, .6], seed: 9 }))); }
+    L.add(greenery(20, 13, { n: 60, s: [.4, .65], y: .02, avoid: [[-9.7, -2.8, -6.4, .4], [-3.4, -1.5, -7, 7], [-1, 9.6, -5.3, 7], [-7.8, -3.4, 1.4, 5], [-1.8, 1, 2.2, 5]] }));
     api.hotspot(hill, { title: 'Rừng trồng và rừng tự nhiên', html: 'Cây rừng có chu kì sinh trưởng dài (keo 5 – 7 năm, gỗ lớn hàng chục năm). Rừng vừa cho gỗ, lâm sản vừa phòng hộ đầu nguồn, chống xói mòn.' });
     api.label('Lâm nghiệp', { cls: 'sm', pos: vec(-6.2, 3.2, -3.4), parent: L });
     // sông
-    const riv = water(1.1, 13, { color: 0x3a8fd8, y: .03 }); riv.position.set(-2.4, 0, 0); L.add(riv);
+    const riv = water(1.1, 12.9, { color: 0x3a8fd8, y: .03, flow: [0, .5] }); riv.position.set(-2.4, 0, 0); L.add(riv);
     // ruộng lúa
     const fields = []; for (let i = 0; i < 6; i++) { const f = field(2.2, 1.8, { color: 0x7fc24a, row: 0x5fa236, n: 5 }); f.position.set(.4 + (i % 3) * 2.5, 0, -3.6 + Math.floor(i / 3) * 2.2); L.add(f); fields.push(f); }
     api.label('Ruộng lúa', { cls: 'sm', pos: vec(2.9, 1.2, -4.8), parent: L });
     // chăn nuôi
-    const pasture = boxM(3.6, .05, 2.6, 0x9fd06a, [-5.5, .03, 3.2]); L.add(pasture); for (let i = 0; i < 6; i++) { const c = cow({ color: i % 2 ? 0xffffff : 0x8b5a2b }); c.position.set(-6.6 + (i % 3) * .9, .02, 2.6 + Math.floor(i / 3) * .9); c.rotation.y = i; L.add(c); }
+    const pasture = rbox(3.6, .06, 2.6, 0x9fd06a, [-5.5, .03, 3.2], { r: .02, unique: true }); L.add(pasture); for (let i = 0; i < 11; i++) for (const z of [1.95, 4.45]) L.add(cylM(.018, .018, .26, 0xb08a5c, [-7.25 + i * .35, .16, z])); for (const z of [1.95, 4.45]) for (const y of [.14, .24]) L.add(boxM(3.5, .018, .018, 0xc9a677, [-5.5, y, z])); for (let i = 0; i < 6; i++) { const c = cow({ color: i % 2 ? 0xffffff : 0x8b5a2b }); c.position.set(-6.6 + (i % 3) * .9, .02, 2.6 + Math.floor(i / 3) * .9); c.rotation.y = i; L.add(c); }
     api.label('Chăn nuôi', { cls: 'sm', pos: vec(-5.5, 1, 3.2), parent: L });
     // ao nuôi thuỷ sản + biển
-    const pond = boxM(2.6, .05, 1.8, 0x2f8fc8, [6.2, .04, 3.8], { rough: .2 }); L.add(pond); for (let i = 0; i < 6; i++) L.add(cylM(.04, .04, .4, 0xc9b27a, [5.1 + i * .44, .2, 3]));
+    L.add(rbox(2.9, .1, 2.1, 0x9a7a50, [6.2, .03, 3.8], { r: .03 })); const pond = water(2.5, 1.7, { color: 0x3a9ad0 }); pond.position.set(6.2, .045, 3.8); L.add(pond); for (let i = 0; i < 6; i++) L.add(cylM(.04, .04, .4, 0xc9b27a, [5.1 + i * .44, .2, 3]));
     api.hotspot(pond, { title: 'Nuôi trồng thuỷ sản', html: 'Ao, đầm nuôi tôm, cá ven biển – phụ thuộc diện tích mặt nước, nguồn nước sạch, con giống, thức ăn.' }); api.label('Nuôi trồng thuỷ sản', { cls: 'sm', pos: vec(6.2, .9, 3.8), parent: L });
     const bt = boat(); bt.position.set(12, -.12, 6); scene.add(bt); api.hotspot(bt, { title: 'Khai thác thuỷ sản', html: 'Đánh bắt cá, tôm, mực ngoài biển – phụ thuộc nguồn lợi thuỷ sản và thời tiết trên biển.' });
     api.onTick((dt, t) => { bt.position.x = 12 + Math.sin(t * .2) * 2; bt.rotation.z = Math.sin(t * 2) * .05; });
     // làng, nhà kính, chợ
     const village = new THREE.Group(); [[0, 0], [.9, .3], [-.8, .4], [.2, 1]].forEach(([x, z]) => { const h = house(); h.position.set(x, 0, z); village.add(h); }); village.add(crowd(6, 2, 1.4).translateZ(.6));
-    const gh = new THREE.Group(); gh.add(boxM(2.5, .9, 1.6, 0xe8f6ff, [0, .45, 0], { opacity: .4 })); gh.add(boxM(2.5, .05, 1.6, 0xffffff, [0, .92, 0], { opacity: .6 })); for (let i = 0; i < 4; i++) gh.add(boxM(2.2, .15, .25, 0x2ecc71, [0, .08, -.5 + i * .33]));
-    const mk = new THREE.Group(); mk.add(boxM(1.4, .6, .9, 0xf6efe2, [0, .3, 0])); mk.add(boxM(1.5, .06, 1, 0xe74c3c, [0, .66, 0])); const tk = truck(); tk.position.set(1.4, 0, .2); mk.add(tk);
-    const office = new THREE.Group(); office.add(boxM(1.1, .8, .8, 0xf5e6c8, [0, .4, 0])); office.add(boxM(.2, .05, .9, 0xda251d, [0, .83, 0]));
+    const gh = civic('green'); const mk = civic('ware'); mk.scale.setScalar(.72); const office = civic('gov'); office.scale.setScalar(.82);
     // vòng nhân tố
     const seen = { tn: collector(api, 'tn', 2), xh: collector(api, 'xh', 2) }; const rings = [];
     const factor = (id, obj, pos, r, ly) => {
       const [name, k, html] = FAC[id];
       if (obj) { obj.position.set(...pos); L.add(obj); }
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .05, 8, 40), mat(k === 'tn' ? 0x3ddc84 : 0xff9f43, { basic: true, unique: true, opacity: .9 })); ring.rotation.x = Math.PI / 2; ring.position.set(pos[0], .1, pos[2]); L.add(ring); rings.push(ring);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(r - .1, r + .04, 96), mat(k === 'tn' ? 0x3ddc84 : 0xff9f43, { basic: true, unique: true, opacity: .9 })); ring.rotation.x = Math.PI / 2; ring.position.set(pos[0], .1, pos[2]); L.add(ring); rings.push(ring);
       const info = { title: name, html: `<span style="opacity:.8">Nhân tố ${k === 'tn' ? 'tự nhiên' : 'kinh tế – xã hội'}</span><br>${html}`, id, onPick: () => seen[k](id) };
       api.hotspot(ring, info); if (obj) api.hotspot(obj, info);
       api.label(name, { cls: 'sm ' + (k === 'tn' ? 'cold' : 'warm'), pos: vec(pos[0], ly, pos[2]), parent: L, onClick: info });
@@ -86,8 +85,8 @@ export default {
     factor('soil', null, [3, 0, -.4], .7, .6);
     factor('river', null, [-2.4, 0, -1], .8, .7);
     factor('bio', null, [-5.5, 0, 3.2], 1.9, 1.6);
-    const sun = mesh(new THREE.SphereGeometry(.6, 20, 14), 0xffd34d, [0, 6.5, -6], { emissive: 0xffb000 }); scene.add(sun); const cloud = new THREE.Group(); [[0, 0], [.5, .1], [-.5, .05], [.2, .35]].forEach(([x, y]) => cloud.add(mesh(new THREE.SphereGeometry(.45, 12, 10), 0xffffff, [x, y, 0]))); cloud.position.set(-3, 5.5, -5); scene.add(cloud);
-    const cInfo = { title: FAC.climate[0], html: FAC.climate[2], id: 'climate', onPick: () => seen.tn('climate') }; api.hotspot(sun, cInfo); api.hotspot(cloud, cInfo); api.label(FAC.climate[0], { cls: 'sm cold', pos: vec(-1.5, 6.6, -5.5), onClick: cInfo });
+    const sun = sunBall(api, .55); sun.position.set(.4, 6, -6); scene.add(sun); const cl = cloud({ w: 3.4, h: 1, d: 1.6, n: 26, seed: 4, dark: .15 }); cl.position.set(-3, 5.2, -5); scene.add(cl);
+    const cInfo = { title: FAC.climate[0], html: FAC.climate[2], id: 'climate', onPick: () => seen.tn('climate') }; api.hotspot(sun, cInfo); api.hotspot(cl, cInfo); api.label(FAC.climate[0], { cls: 'sm cold', pos: vec(-1.5, 6.6, -5.5), onClick: cInfo });
     factor('people', village, [3.2, 0, 2.6], 1.5, 1.6);
     factor('tech', gh, [7.2, 0, -3.2], 1.6, 1.6);
     factor('market', mk, [7.3, 0, .6], 1.3, 1.4);
@@ -98,8 +97,8 @@ export default {
     const paint = () => {
       const g = GROW[state.month - 1]; const ripe = (state.month === 5 || state.month === 10 || state.month === 9 || state.month === 4);
       fields.forEach((f, i) => { const isGH = false; let k = g * (state.dry ? .45 : 1); f.userData.grow(k); f.userData.tint(state.dry ? 0xb59a5a : ripe && g > .85 ? 0xe2c044 : g < .1 ? 0x8b6b3e : 0x7fc24a); });
-      riv.scale.x = state.dry ? .35 : 1; pasture.material = mat(state.dry ? 0xc8b46a : 0x9fd06a); pond.scale.set(state.dry ? .7 : 1, 1, state.dry ? .7 : 1);
-      cloud.visible = !state.dry; sun.scale.setScalar(state.dry ? 1.4 : 1);
+      riv.scale.x = state.dry ? .35 : 1; pasture.material.color.setHex(state.dry ? 0xc8b46a : 0x9fd06a); pond.scale.set(state.dry ? .7 : 1, 1, state.dry ? .7 : 1);
+      cl.visible = !state.dry; sun.scale.setScalar(state.dry ? 1.4 : 1);
       api.readout(`<b>Tháng ${state.month}</b>: ${STAGE[state.month - 1]}${state.dry ? '<br>⚠ <b>Hạn hán</b>: thiếu nước tưới, lúa còi cọc, năng suất giảm mạnh' : ''}`);
     };
     api.heading('Đặc điểm sản xuất');

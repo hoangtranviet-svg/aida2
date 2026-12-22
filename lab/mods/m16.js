@@ -1,41 +1,22 @@
 // 3D-16 · Bài 16 – Thực hành: Phân tích phân bố đất và sinh vật trên thế giới
-import { THREE, latLonToVec3 } from '../core.js';
-import { earthTexture } from '../earth.js';
+import { THREE, latLonToVec3, makeGlobe, starfield } from '../core.js?v=20261223a';
+import { earthTexture } from '../earth.js?v=20261223a';
+import { ribbon } from '../gfx.js?v=20261223a';
 
 // Các kiểu thảm thực vật chính và nhóm đất tương ứng (sơ đồ khái quát theo SGK)
 const Z = [
-  { k: 'ice', veg: 'Hoang mạc lạnh, băng tuyết', soil: 'Hầu như không có đất', cv: [236, 242, 247], cs: [236, 242, 247] },
-  { k: 'tun', veg: 'Đài nguyên', soil: 'Đất đài nguyên', cv: [158, 168, 138], cs: [150, 140, 120] },
-  { k: 'tai', veg: 'Rừng lá kim (tai-ga)', soil: 'Đất pốt-dôn', cv: [44, 96, 70], cs: [176, 168, 150] },
-  { k: 'bro', veg: 'Rừng lá rộng và rừng hỗn hợp ôn đới', soil: 'Đất nâu và xám rừng lá rộng ôn đới', cv: [92, 152, 72], cs: [138, 104, 70] },
-  { k: 'ste', veg: 'Thảo nguyên, cây bụi chịu hạn và đồng cỏ núi cao', soil: 'Đất đen, hạt dẻ thảo nguyên', cv: [186, 196, 104], cs: [52, 44, 38] },
-  { k: 'med', veg: 'Rừng và cây bụi lá cứng cận nhiệt', soil: 'Đất nâu đỏ rừng và cây bụi lá cứng', cv: [130, 150, 70], cs: [160, 86, 56] },
-  { k: 'sub', veg: 'Rừng cận nhiệt ẩm', soil: 'Đất đỏ vàng cận nhiệt ẩm', cv: [70, 140, 80], cs: [206, 138, 62] },
-  { k: 'des', veg: 'Hoang mạc, bán hoang mạc', soil: 'Đất xám hoang mạc, bán hoang mạc', cv: [226, 198, 134], cs: [196, 190, 170] },
-  { k: 'sav', veg: 'Xa van, cây bụi', soil: 'Đất đỏ, nâu đỏ xa van', cv: [176, 172, 78], cs: [176, 74, 50] },
-  { k: 'tro', veg: 'Rừng nhiệt đới, xích đạo', soil: 'Đất đỏ vàng (feralit), đất đen nhiệt đới', cv: [30, 104, 46], cs: [214, 96, 40] },
+  { k: 'ice', veg: 'Hoang mạc lạnh, băng tuyết', soil: 'Hầu như không có đất', cv: [238, 244, 249], cs: [238, 244, 249] },
+  { k: 'tun', veg: 'Đài nguyên', soil: 'Đất đài nguyên', cv: [170, 178, 150], cs: [156, 146, 134] },
+  { k: 'tai', veg: 'Rừng lá kim (tai-ga)', soil: 'Đất pốt-dôn', cv: [48, 108, 84], cs: [196, 188, 170] },
+  { k: 'bro', veg: 'Rừng lá rộng và rừng hỗn hợp ôn đới', soil: 'Đất nâu và xám rừng lá rộng ôn đới', cv: [104, 166, 82], cs: [150, 112, 76] },
+  { k: 'ste', veg: 'Thảo nguyên, cây bụi chịu hạn và đồng cỏ núi cao', soil: 'Đất đen, hạt dẻ thảo nguyên', cv: [206, 212, 118], cs: [66, 56, 50] },
+  { k: 'med', veg: 'Rừng và cây bụi lá cứng cận nhiệt', soil: 'Đất nâu đỏ rừng và cây bụi lá cứng', cv: [150, 150, 66], cs: [170, 92, 60] },
+  { k: 'sub', veg: 'Rừng cận nhiệt ẩm', soil: 'Đất đỏ vàng cận nhiệt ẩm', cv: [66, 150, 104], cs: [222, 150, 72] },
+  { k: 'des', veg: 'Hoang mạc, bán hoang mạc', soil: 'Đất xám hoang mạc, bán hoang mạc', cv: [236, 206, 140], cs: [222, 212, 184] },
+  { k: 'sav', veg: 'Xa van, cây bụi', soil: 'Đất đỏ, nâu đỏ xa van', cv: [206, 180, 72], cs: [186, 80, 54] },
+  { k: 'tro', veg: 'Rừng nhiệt đới, xích đạo', soil: 'Đất đỏ vàng (feralit), đất đen nhiệt đới', cv: [24, 112, 50], cs: [226, 104, 44] },
 ];
 const ZK = Object.fromEntries(Z.map(z => [z.k, z]));
-const box = (lo, la, l0, l1, a0, a1) => lo >= l0 && lo <= l1 && la >= a0 && la <= a1;
-// phân loại khái quát theo vĩ độ + vị trí trong lục địa (đủ để đọc quy luật, không thay bản đồ chính xác)
-function biome(lo, la) {
-  const al = Math.abs(la);
-  if (la < -60 || al > 78 || (lo > -60 && lo < -15 && la > 60)) return 'ice';
-  if (al > 66 || (la > 60 && lo > 140) || (la > 58 && lo < -60 && lo > -170 && la > 64)) return 'tun';
-  const desert = box(lo, la, -17, 35, 15, 32) || box(lo, la, 35, 60, 14, 32) || box(lo, la, 60, 76, 23, 33) || box(lo, la, 50, 75, 36, 46) || box(lo, la, 88, 115, 37, 46)
-    || box(lo, la, 115, 142, -32, -18) || box(lo, la, 12, 24, -28, -17) || box(lo, la, -75, -68, -28, -12) || box(lo, la, -117, -103, 24, 37) || box(lo, la, -72, -64, -50, -38);
-  if (desert) return 'des';
-  if (la > 50) return 'tai';
-  const steppe = box(lo, la, 40, 125, 44, 52) || box(lo, la, -112, -96, 32, 52) || box(lo, la, -66, -56, -40, -28) || box(lo, la, 28, 50, 44, 52);
-  if (steppe) return 'ste';
-  if (al > 44) return 'bro';
-  const med = box(lo, la, -10, 40, 30, 44) || box(lo, la, -125, -115, 30, 42) || box(lo, la, -74, -70, -38, -30) || box(lo, la, 114, 124, -36, -30) || box(lo, la, 17, 28, -35, -32);
-  if (med) return 'med';
-  if (al > 28 || (la > 22 && lo > 100 && lo < 125)) return 'sub';
-  if (al > 10 || box(lo, la, -60, -38, -22, -5) || box(lo, la, 28, 42, -12, 6)) return 'sav';
-  return 'tro';
-}
-
 export default {
   id: '3D-16', code: 'DL10.B16', title: 'Thực hành: Phân bố đất và sinh vật trên thế giới',
   objectives: [
@@ -69,45 +50,32 @@ export default {
   ],
 
   async setup(api) {
-    const { scene, state } = api;
-    scene.background = new THREE.Color(0x07131b);
-    scene.add(new THREE.AmbientLight(0xffffff, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, .9); dl.position.set(3, 2, 4); scene.add(dl);
-    // lấy mặt nạ lục địa rồi tô hai lớp bản đồ
-    const base = await earthTexture({ mode: 'plain', w: 1440, h: 720 }); const mask = base.userData.mask; const W = mask.width, H = mask.height;
-    const paint = key => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); const img = x.createImageData(W, H); const o = img.data;
-      for (let y = 0; y < H; y++) { const la = 90 - (y + .5) / H * 180; for (let i = 0; i < W; i++) { const p = (y * W + i) * 4; const lo = (i + .5) / W * 360 - 180;
-        let col; if (mask.data[p] > 127) { col = ZK[biome(lo, la)][key]; const n = .93 + .07 * Math.sin(i * .9 + y * 1.3); col = col.map(v => v * n); } else col = [24, 62, 104];
-        o[p] = col[0]; o[p + 1] = col[1]; o[p + 2] = col[2]; o[p + 3] = 255; } }
-      x.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
-    const TEX = { veg: paint('cv'), soil: paint('cs') };
-    const mat = new THREE.MeshStandardMaterial({ map: TEX.veg, roughness: .9 });
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), mat); scene.add(globe);
+    const { scene, state } = api; starfield(scene);
+    const [tv, ts] = await Promise.all([earthTexture({ mode: 'veg' }), earthTexture({ mode: 'soil' })]); const TEX = { veg: tv, soil: ts };
+    const dl = new THREE.DirectionalLight(0xffffff, 1.5); dl.position.set(3, 2.4, 4); dl.userData.noShadow = true; const fl = new THREE.DirectionalLight(0xcfe2ff, .8); fl.position.set(-4, 1, -3); scene.add(dl, fl, new THREE.AmbientLight(0xffffff, .75)); api.noShadow = true;
+    const spinG = new THREE.Group(); scene.add(spinG); state.root = spinG;
+    const globe = makeGlobe(api, { radius: 1, texture: tv, lines: [0, 23.45, -23.45] }); spinG.add(globe); const mats = []; globe.traverse(o => { if (o.material?.map === tv) mats.push(o.material); });
     const gc = { center: new THREE.Vector3(), radius: 1 };
-    // lưới kinh vĩ tuyến mờ
-    const gm = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .12 });
-    [-60, -30, 0, 30, 60].forEach(lat => { const pts = []; for (let lo = -180; lo <= 180; lo += 3) pts.push(latLonToVec3(lat, lo, 1.002)); scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lat === 0 ? new THREE.LineBasicMaterial({ color: 0xf0be57, transparent: true, opacity: .5 }) : gm)); });
     // tuyến cắt 20°Đ
-    const trG = new THREE.Group(); scene.add(trG);
-    { const pts = []; for (let la = -2; la <= 72; la += 1) pts.push(latLonToVec3(la, 20, 1.006)); trG.add(api.tube(pts, .006, 0xffd166)); }
+    const trG = new THREE.Group(); spinG.add(trG); { const pts = []; for (let la = -2; la <= 71; la += 2) pts.push(latLonToVec3(la, 20, 1.008)); ribbon(api, new THREE.CatmullRomCurve3(pts), { up: 'sphere', color: 0xffd23f, width: .05, speed: .35, parent: trG }); }
     const TR = [[3, 'tro'], [11, 'sav'], [24, 'des'], [36, 'med'], [48, 'bro'], [60, 'tai'], [69, 'tun']];
-    TR.forEach(([la, k], i) => api.label(`${i + 1}`, { cls: 'sm warm', pos: latLonToVec3(la, 20, 1.03), parent: trG, globe: gc, onClick: { title: `${i + 1}. ${ZK[k].veg}`, html: `Đất tương ứng: <b>${ZK[k].soil}</b>.`, id: 'tr-' + k } }));
+    TR.forEach(([la, k], i) => api.label(`${i + 1}`, { cls: 'sm warm', pos: latLonToVec3(la, 20, 1.03), parent: trG, globe: gc, prio: 4, onClick: { title: `${i + 1}. ${ZK[k].veg}`, html: `Đất tương ứng: <b>${ZK[k].soil}</b>.`, id: 'tr-' + k } }));
     // nhãn các đới
     const seen = new Set();
-    const zoneLbl = (k, la, lo) => api.label(ZK[k].veg, { cls: 'sm', pos: latLonToVec3(la, lo, 1.02), globe: gc, onClick: () => ({ title: ZK[k].veg, html: `<p>Nhóm đất tương ứng: <b>${ZK[k].soil}</b>.</p><p class="muted">Bấm nút <b>Nhóm đất</b> để thấy vùng đất này trên bản đồ.</p>`, id: 'z-' + k, onPick: () => { seen.add(k); if (seen.size >= 3) api.done('z3'); } }) });
-    zoneLbl('tro', -3, -62); zoneLbl('tro', 0, 22); zoneLbl('sav', -15, 28); zoneLbl('des', 23, 10); zoneLbl('des', -25, 132); zoneLbl('med', 38, 15); zoneLbl('sub', 30, 112);
-    zoneLbl('ste', 48, 70); zoneLbl('ste', 42, -102); zoneLbl('bro', 50, 10); zoneLbl('tai', 60, 100); zoneLbl('tai', 56, -100); zoneLbl('tun', 70, 80); zoneLbl('ice', 74, -40);
-    api.label('Việt Nam', { cls: 'warm', pos: latLonToVec3(16, 106.5, 1.03), globe: gc, onClick: { title: 'Việt Nam', html: 'Rừng nhiệt đới ẩm gió mùa trên <b>đất đỏ vàng (feralit)</b>; vùng núi cao có rừng cận nhiệt và đất mùn núi cao.', id: 'vn', onPick: () => api.done('vn') } });
+    const zoneLbl = (k, la, lo) => api.label(ZK[k].veg, { cls: 'sm', pos: latLonToVec3(la, lo, 1.02), parent: spinG, globe: gc, onClick: () => ({ title: ZK[k].veg, html: `<p>Nhóm đất tương ứng: <b>${ZK[k].soil}</b>.</p><p class="muted">Bấm nút <b>Nhóm đất</b> để thấy vùng đất này trên bản đồ.</p>`, id: 'z-' + k, onPick: () => { seen.add(k); if (seen.size >= 3) api.done('z3'); } }) });
+    [['tro', -4, -62], ['tro', 0, 23], ['sav', -9, 29], ['sav', 12, 0], ['des', 23, 10], ['des', -25, 130], ['med', 38, -4], ['sub', 29, 112], ['sub', 33, -86], ['ste', 48, 68], ['ste', 43, -103], ['bro', 50, 12], ['bro', 41, -77], ['tai', 61, 100], ['tai', 56, -105], ['tun', 71, 90], ['tun', 68, -105], ['ice', 74, -40], ['ice', -80, 60]].forEach(a => zoneLbl(...a));
+    api.label('Việt Nam', { cls: 'warm', prio: 5, pos: latLonToVec3(16, 107.5, 1.02), parent: spinG, globe: gc, onClick: { title: 'Việt Nam', html: 'Rừng nhiệt đới ẩm gió mùa trên <b>đất đỏ vàng (feralit)</b>; vùng núi cao có rừng cận nhiệt và đất mùn núi cao.', id: 'vn', onPick: () => api.done('vn') } });
     // điều khiển
     const legend = key => api.legend(Z.map(z => ({ c: `rgb(${(key === 'veg' ? z.cv : z.cs).join(',')})`, t: key === 'veg' ? z.veg : z.soil })));
     const quiet = f => { state.fromStep = true; f(); state.fromStep = false; };
     state.layer = key => quiet(() => api.set('layer', key));
     state.transect = v => quiet(() => api.set('tr', v));
-    state.face = (lon, lat, dist = 3.4) => { api.set('spin', false); const p = latLonToVec3(lat, lon, dist).applyAxisAngle(new THREE.Vector3(0, 1, 0), scene.rotation.y); api.fly([p.x, p.y, p.z], [0, 0, 0]); };
+    state.face = (lon, lat, dist = 3.4) => { api.set('spin', false); const p = latLonToVec3(lat, lon, dist).applyAxisAngle(new THREE.Vector3(0, 1, 0), spinG.rotation.y); api.fly([p.x, p.y, p.z], [0, 0, 0]); };
     api.heading('Lớp bản đồ');
-    api.choice('layer', '', [{ v: 'veg', t: 'Thảm thực vật' }, { v: 'soil', t: 'Nhóm đất' }], 'veg', v => { mat.map = TEX[v]; mat.needsUpdate = true; legend(v); if (v === 'soil' && !state.fromStep) api.done('soil'); });
+    api.choice('layer', '', [{ v: 'veg', t: 'Thảm thực vật' }, { v: 'soil', t: 'Nhóm đất' }], 'veg', v => { mats.forEach(m => { m.map = TEX[v]; m.needsUpdate = true; }); legend(v); if (v === 'soil' && !state.fromStep) api.done('soil'); });
     api.toggle('tr', 'Tuyến cắt theo kinh tuyến 20°Đ', false, v => { trG.visible = v; if (v && !state.fromStep) api.done('tr'); });
     api.toggle('spin', 'Tự xoay quả địa cầu', true, v => (state.spin = v));
-    api.onTick(dt => { if (state.spin && !api.paused) scene.rotation.y += dt * .05 * api.speed; });
+    api.onTick(dt => { if (state.spin) spinG.rotation.y += dt * .05; const c = api.camera.position; dl.position.set(c.x * 1.2 + c.z * .7, c.y + 1.6, c.z * 1.2 - c.x * .7); });
     legend('veg');
   },
 };
