@@ -1,8 +1,8 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261222a';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261222a';
-import { ic } from '../core/icons.js?v=20261222a';
+import * as D from '../core/data.js?v=20261222b';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261222b';
+import { ic } from '../core/icons.js?v=20261222b';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11' };
@@ -20,6 +20,7 @@ const TYPE = {
   6: ['Quy luật địa lí', ['Xác định nội dung thuộc <b>quy luật nào</b>.', 'Nêu khái niệm, nguyên nhân của quy luật.', 'Trình bày biểu hiện → vận dụng để giải thích.']],
   8: ['Đúng/Sai', ['Đọc kĩ từng nhận định a), b), c), d).', 'Đối chiếu với kiến thức hoặc số liệu, <b>tính toán kiểm tra</b> nếu cần.', 'Ghi Đúng hoặc Sai cho từng ý, kèm lí do ngắn.']],
   9: ['Trả lời ngắn', ['Xác định <b>công thức</b> cần dùng.', 'Tính đúng <b>đơn vị</b> và làm tròn theo yêu cầu.', 'Ghi đáp số cuối cùng.']],
+  10: ['Nhận xét và giải thích số liệu', ['Đọc tên bảng, đơn vị, mốc năm; tính thêm <b>hiệu, số lần gấp</b> nếu cần.', 'Nhận xét: khái quát xu hướng chung → từng đối tượng → điểm đặc biệt, <b>có số liệu dẫn chứng</b>.', 'Giải thích: mỗi nhận xét một nguyên nhân tương ứng.']],
   7: ['Bài tập kĩ năng', ['Xử lí số liệu (ghi công thức, đơn vị).', 'Chọn/vẽ biểu đồ phù hợp (tên, chú giải, số liệu).', 'Nhận xét: khái quát → chi tiết, có số liệu dẫn chứng.', 'Giải thích nguyên nhân.']],
 };
 const SELF = { full: ['Đủ ý', 'p-good'], part: ['Thiếu ý', 'p-warn'], miss: ['Chưa đúng', 'p-bad'] };
@@ -73,7 +74,7 @@ export default {
     }
     function qCard(q, k) {
       const r = isDS(q) && !M[q.id]?.ch ? null : M[q.id]; const open = gv ? showAns : !!r; const tp = TYPE[q.type];
-      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${isDS(q) ? '<span class="pill p-open plain">Trắc nghiệm đúng/sai</span>' : q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${r && !gv ? `<span class="pill ${isTN(q) ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${isDS(q) ? `Đúng ${dsN(q, r.ch)}/4 ý` : q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${isDS(q) ? q.lead : q.q}</div>${chartOf(q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
+      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${isDS(q) ? '<span class="pill p-open plain">Trắc nghiệm đúng/sai</span>' : q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${q.src ? `<span class="pill p-good plain">${esc(q.src)}</span>` : ''}${r && !gv ? `<span class="pill ${isTN(q) ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${isDS(q) ? `Đúng ${dsN(q, r.ch)}/4 ý` : q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${isDS(q) ? q.lead : q.q}</div>${chartOf(q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
       let body = '';
       if (isDS(q)) {
         const pick = r?.ch || '';
@@ -100,6 +101,16 @@ export default {
       const seen = new Set(); const rows = L.filter(a => !seen.has(a.s) && seen.add(a.s));
       return `<details class="hsg-tip" open><summary>${ic('users')} Bài làm của học sinh (${rows.length})</summary><div class="hsg-hs">${rows.map(a => `<div class="hsg-hs-i"><div class="row" style="justify-content:space-between"><b>${esc(D.userName(a.s))}</b><span class="muted" style="font-size:12px">${a.self ? SELF[a.self][0] + ' · ' : ''}${rel(a.ts)}</span></div><div>${esc(a.text || '').replace(/\n/g, '<br>')}</div></div>`).join('')}</div></details>`;
     }
+    // câu hỏi xếp theo nhóm kiến thức; câu cùng dạng (vr) nằm gọn dưới câu chính
+    const openVar = new Set();
+    function qList(x, qs) {
+      const inList = new Set(qs.map(([q]) => q.id)); let last = -1;
+      return qs.filter(([q]) => !(q.vr && inList.has(q.vr))).map(([q, k]) => {
+        const hd = x.grp && q.gr !== last ? `<div class="hsg-grp" id="gr-${q.gr}"><span>${q.gr + 1}</span><h3>${esc(x.grp[q.gr])}</h3></div>` : ''; last = q.gr;
+        const V2 = qs.filter(([o]) => o.vr === q.id);
+        return hd + qCard(q, k) + (V2.length ? `<details class="hsg-var" data-var="${q.id}" ${openVar.has(q.id) ? 'open' : ''}><summary>${ic('repeat')} ${V2.length} câu cùng dạng với câu ${k + 1} <span class="muted">· cùng kiến thức, khác cách hỏi</span></summary><div class="stack" style="gap:16px">${V2.map(([o, j]) => qCard(o, j)).join('')}</div></details>` : '');
+      }).join('');
+    }
     function unit() {
       const x = data.units[ui]; const fig = x.fig && FIGS[x.fig];
       const qs = x.qs.map((q, k) => [q, k]).filter(([q]) => filter === 'all' || (filter === 'tl' && !isTN(q)) || (filter === 'tn' && isTN(q)) || (filter === 'todo' && !M[q.id]));
@@ -117,7 +128,8 @@ export default {
         ${x.qs.length ? `<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px"><h3 style="margin:0">Câu hỏi và đáp án mẫu (${x.qs.length} câu)</h3>
           <div class="seg" id="flt">${[['all', 'Tất cả'], ['tl', 'Tự luận'], ['tn', 'Trắc nghiệm'], ...(gv ? [] : [['todo', 'Chưa làm']])].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${t}</button>`).join('')}</div>
           ${gv ? `<button class="btn sm" id="tgl">${showAns ? ic('eye') + ' Ẩn đáp án (trình chiếu)' : ic('eye') + ' Hiện đáp án'}</button>` : ''}</div>
-        ${qs.length ? qs.map(([q, k]) => qCard(q, k)).join('') : `<div class="empty">${ic('check')}<b>Em đã làm hết câu hỏi của bài này</b></div>`}` : ''}
+        ${x.grp && filter !== 'todo' ? `<nav class="hsg-toc" aria-label="Nhóm câu hỏi">${x.grp.map((t, i) => { const n = qs.filter(([q]) => q.gr === i).length; return n ? `<button type="button" data-gr="${i}"><b>${i + 1}</b><span>${esc(t)}</span><em>${n}</em></button>` : ''; }).join('')}</nav>` : ''}
+        ${qs.length ? qList(x, qs) : `<div class="empty">${ic('check')}<b>Em đã làm hết câu hỏi của bài này</b></div>`}` : ''}
         <div class="row" style="justify-content:space-between">${ui > 0 ? `<button class="btn" data-u="${ui - 1}">${ic('chevL')} Bài trước</button>` : '<span></span>'}${ui < data.units.length - 1 ? `<button class="btn pri" data-u="${ui + 1}">Bài sau ${ic('chevR')}</button>` : ''}</div></div>`;
     }
     function paint(keepScroll) {
@@ -135,6 +147,8 @@ export default {
       $('[data-act="exam"]', el) && ($('[data-act="exam"]', el).onclick = () => { mode = mode === 'exam' ? 'learn' : 'exam'; ctx.params.m = mode; paint(); scrollTo({ top: 0 }); });
       if (mode === 'exam') { wireExam(); return; }
       $('[data-act="guide"]', el).onclick = () => modal({ title: 'Các dạng câu hỏi HSG và cách trả lời', wide: true, body: `<div class="hsg-rich">${data.guide || '<p>Đang cập nhật.</p>'}</div>` });
+      $$('[data-gr]', el).forEach(b => (b.onclick = () => $('#gr-' + b.dataset.gr, el)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));
+      $$('.hsg-var', el).forEach(d => d.addEventListener('toggle', () => { d.open ? openVar.add(d.dataset.var) : openVar.delete(d.dataset.var); }));
       $('#tgl', el) && ($('#tgl', el).onclick = () => { showAns = !showAns; paint(true); });
       const labs = $('#labs', el); let lab = labs?.querySelector('button')?.dataset.lab;
       const openLab = () => { $('#labbox', el).innerHTML = `<iframe src="${lab}" title="Học liệu minh hoạ" loading="lazy" allow="fullscreen"></iframe>`; };
