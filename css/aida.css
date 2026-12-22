@@ -1164,3 +1164,20 @@ details.ot-a[open]>summary{margin-bottom:6px}
 
 /* biểu đồ minh hoạ không bị cắt mép */
 .hsg-imgs img[src^="hsg/"],.hsg-imgs img[src^="onthi/"]{height:auto;max-height:420px;object-fit:contain;background:#fff}
+
+/* tóm tắt kiến thức HSG: mỗi bài trong SGK là một mục mở/đóng */
+.hsg-bai{border:1px solid var(--line);margin:10px 0;padding:0 14px}
+.hsg-bai>summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:700;font-size:15px;color:var(--ink);display:flex;gap:10px;align-items:baseline}
+.hsg-bai>summary::-webkit-details-marker{display:none}
+.hsg-bai>summary::before{content:"+";flex:none;width:14px;color:var(--ocean);font-weight:700}
+.hsg-bai[open]>summary::before{content:"–"}
+.hsg-bai[open]{padding-bottom:12px}
+.hsg-bai[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+.hsg-rich ul.hsg-l{margin:4px 0 8px;padding-left:20px}
+.hsg-rich ul.hsg-l li{margin:3px 0}
+.hsg-know .hsg-rich .hsg-dh{background:var(--sunk);border-left:3px solid var(--ocean);padding:8px 12px;margin:10px 0}
+.hsg-know .hsg-rich .hsg-tip{margin:10px 0}
+@media (max-width:640px){.hsg-know .hsg-rich td,.hsg-know .hsg-rich th{min-width:92px}}
+@media (max-width:900px){.hsg-grid{grid-template-columns:minmax(0,1fr)}}
+.hsg-know,.hsg-know .hsg-rich,.hsg-bai{min-width:0;max-width:100%}
+.hsg-know .tbl-wrap{overflow-x:auto;max-width:100%}

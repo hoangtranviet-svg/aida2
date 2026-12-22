@@ -1,9 +1,9 @@
 // Bài giảng: GV tải lên (ảnh slide, PDF, liên kết, soạn nhanh); HS xem theo module đã mở
-import * as D from '../core/data.js?v=20261222c';
-import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261222c';
-import { ic } from '../core/icons.js?v=20261222c';
-import { modsOf, MOD } from '../core/qbank.js?v=20261222c';
-import { confirmInline } from './parts.js?v=20261222c';
+import * as D from '../core/data.js?v=20261222e';
+import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261222e';
+import { ic } from '../core/icons.js?v=20261222e';
+import { modsOf, MOD } from '../core/qbank.js?v=20261222e';
+import { confirmInline } from './parts.js?v=20261222e';
 
 const KIND = { images: 'Ảnh slide', pdf: 'Tệp PDF', link: 'Liên kết', text: 'Soạn nhanh' };
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';

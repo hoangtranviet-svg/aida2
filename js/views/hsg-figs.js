@@ -52,9 +52,9 @@ export const FIGS = {
         ${T(560, 160, 'Mậu dịch', { s: 13, w: 700, c: '#2f7fb8' })}${T(560, 108, 'Tây ôn đới', { s: 13, w: 700, c: '#2f7fb8' })}${T(560, 56, 'Đông cực', { s: 13, w: 700, c: '#2f7fb8' })}`, 'Khí áp và gió'); } },
   // Đới khí hậu
   doikh: { t: 'Các đới khí hậu trên Trái Đất (bán cầu Bắc)', cap: 'Từ Xích đạo về cực: xích đạo – cận xích đạo – nhiệt đới – cận nhiệt – ôn đới – cận cực – cực. Ranh giới không trùng hẳn vĩ tuyến do ảnh hưởng của lục địa, đại dương, địa hình.',
-    svg: () => { const Z = [['Cực', '#e8f4fb', 70, 90], ['Cận cực', '#cfe6f2', 60, 70], ['Ôn đới', '#9fd3bd', 40, 60], ['Cận nhiệt', '#c6df7a', 30, 40], ['Nhiệt đới', '#f6d58a', 15, 30], ['Cận xích đạo', '#f2b06a', 5, 15], ['Xích đạo', '#e98b5c', 0, 5]];
+    svg: () => { const Z = [['Cực', '#e8f4fb', 80, 90], ['Cận cực', '#cfe6f2', 66, 80], ['Ôn đới', '#9fd3bd', 40, 66], ['Cận nhiệt', '#c6df7a', 23.45, 40], ['Nhiệt đới', '#f6d58a', 10, 23.45], ['Cận xích đạo', '#f2b06a', 5, 10], ['Xích đạo', '#e98b5c', 0, 5]];
       const y = l => 330 - l * 3.3;
-      return svg(`${Z.map(([n, c, a, b]) => `<rect x="80" y="${y(b)}" width="420" height="${y(a) - y(b)}" fill="${c}"/>${T(290, (y(a) + y(b)) / 2 + 5, n, { w: 700, s: 13.5 })}${T(510, y(a) + 4, a + '°', { a: 'start', s: 11 })}`).join('')}
+      return svg(`${Z.map(([n, c, a, b]) => `<rect x="80" y="${y(b)}" width="420" height="${y(a) - y(b)}" fill="${c}"/>${T(290, (y(a) + y(b)) / 2 + (b - a > 5 ? 5 : 4), n, { w: 700, s: b - a > 5 ? 13.5 : 11.5 })}${T(510, y(a) + 4, a === 23.45 ? "23°27'" : a + '°', { a: 'start', s: 11 })}`).join('')}
         <path d="M80 330H500" stroke="currentColor" stroke-width="2"/>${T(290, 350, 'Xích đạo', { s: 12, i: 1 })}
         ${T(70, 30, 'Vĩ độ', { a: 'end', s: 11 })}`, 'Đới khí hậu'); } },
   // Vòng tuần hoàn nước
