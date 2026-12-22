@@ -29,9 +29,9 @@ export async function runDeck(id) {
   const sc = $('#scaler'); sc.innerHTML = '';
   const api = { esc, toast, track, answer: (i, ok, extra = {}) => { answered[i] = ok; track('quick_check', { slide: i + 1, correct: ok, ...extra }); paintDots(); checkDone(); } };
   const els = S.map((s, i) => {
-    const el = document.createElement('section'); el.className = 'slide ' + (s.kind === 'cover' ? 'cover ' : '') + (s.kind === 'quiz' || s.kind === 'truefalse' ? 'quiz' : '');
+    const el = document.createElement('section'); el.className = 'slide ' + (s.kind === 'cover' ? 'cover ' : '') + (s.kind === 'quiz' || s.kind === 'truefalse' ? 'quiz' : '') + (s.kind === 'eu' ? ' eu ' + (s.cls || '') : '');
     el.innerHTML = KIND[s.kind] ? KIND[s.kind](s, i, def) : `<div class="in">${s.html || ''}</div>`;
-    if (s.kind !== 'cover' && s.kind !== 'img') el.insertAdjacentHTML('beforeend', `<div class="s-foot"><span class="src">${s.src ? 'Nguồn: ' + esc(s.src) : ''}</span><span>${esc(def.short || def.title)} · ${i + 1}/${N}</span></div>`);
+    if (s.kind !== 'cover' && s.kind !== 'img' && !s.bare) el.insertAdjacentHTML('beforeend', `<div class="s-foot"><span class="src">${s.src ? 'Nguồn: ' + esc(s.src) : ''}</span><span>${esc(def.short || def.title)} · ${i + 1}/${N}</span></div>`);
     sc.append(el); return el;
   });
   els.forEach((el, i) => { const s = S[i]; MOUNT[s.kind]?.(el, s, i, api); s.mount?.(el, api, i); });
@@ -48,13 +48,14 @@ export async function runDeck(id) {
     $('#prev').disabled = cur === 0 && frag === 0; $('#next').disabled = cur === N - 1 && (!present || frag >= frags(cur).length);
     $('#notes').innerHTML = S[cur].notes ? `<b>Ghi chú cho giáo viên</b><div style="margin-top:6px">${S[cur].notes}</div>` : '<b>Ghi chú cho giáo viên</b><div style="margin-top:6px;opacity:.7">Không có ghi chú cho trang này.</div>';
     if (!seen.has(cur)) { seen.add(cur); track('step', { step: bucket(cur), slide: cur + 1 }); }
+    if (S[cur].kind === 'eu') fitText(els[cur]);
     S[cur].onShow?.(els[cur], api);
     paintDots(); checkDone();
     if (!embedded) history.replaceState(null, '', location.pathname + location.search + '#' + def.id + (cur ? '/' + (cur + 1) : ''));
   }
   function next() { const fs = frags(cur); if (present && frag < fs.length) { frag++; fs.forEach((x, k) => x.classList.toggle('shown', k < frag)); $('#next').disabled = cur === N - 1 && frag >= fs.length; $('#prev').disabled = false; return; } if (cur < N - 1) show(cur + 1, 0); }
   function prev() { if (present && frag > 0) { frag--; frags(cur).forEach((x, k) => x.classList.toggle('shown', k < frag)); return; } if (cur > 0) show(cur - 1, present ? frags(cur - 1).length : 0); }
-  const quizIdx = S.map((s, i) => (s.kind === 'quiz' || s.kind === 'truefalse') ? i : -1).filter(i => i >= 0);
+  const quizIdx = S.map((s, i) => (s.kind === 'quiz' || s.kind === 'truefalse' || s.quiz) ? i : -1).filter(i => i >= 0);
   function checkDone() {
     if (completed) return;
     if (seen.size === N && quizIdx.every(i => i in answered)) { completed = true; track('module_complete', { ms: Date.now() - t0, correct: quizIdx.filter(i => answered[i]).length, total: quizIdx.length }); toast('Em đã hoàn thành bài giảng này!'); }
@@ -93,10 +94,17 @@ export async function runDeck(id) {
   window.AIDA_DECK = { show, next, prev, setMode, def };
 }
 
+// chọn cỡ chữ lớn nhất mà nội dung không tràn khung (để đọc rõ từ cuối lớp)
+function fitText(el) {
+  if (el.dataset.fit) return; const bd = el.querySelector('.bd'); if (!bd) return; const B = [bd, ...el.querySelectorAll('.card,.pan,.pg,.pl,.cl,.col,.q1.on,.mt,.tfs')]; const max = el.querySelector('.qz,.cw,.wide') ? 1.15 : 1.4;
+  const over = () => B.some(b => b.offsetParent && (b.scrollHeight > b.clientHeight + 2 || b.scrollWidth > b.clientWidth + 4)) || [...bd.children].some(c => c.offsetTop + c.offsetHeight > bd.offsetTop + bd.clientHeight + 3 && c.offsetParent === bd.offsetParent);
+  let f = max; for (; f > .72; f -= .04) { el.style.setProperty('--f', f.toFixed(2)); if (!over()) break; } el.dataset.fit = f.toFixed(2);
+}
 // ---------- các kiểu slide ----------
 const head = s => `${s.kicker ? `<div class="s-kick">${s.kicker}</div>` : ''}${s.title ? `<h2 class="s-h">${s.title}</h2>` : ''}`;
 const bullets = (b, frag = true) => `<ul class="b">${b.map(x => Array.isArray(x) ? `<li class="${frag ? 'frag' : ''}">${x[0]}<ul>${x.slice(1).map(y => `<li>${y}</li>`).join('')}</ul></li>` : `<li class="${frag ? 'frag' : ''}">${x}</li>`).join('')}</ul>`;
 const KIND = {
+  eu: s => s.bare ? s.body : `<div class="in">${s.kick ? `<div class="k">${s.kick}</div>` : ''}<h2>${s.title}</h2><div class="bd">${s.body}</div></div>`,
   img: (s, i) => `<img class="full" src="${s.src}" alt="${esc(s.alt || '')}" ${i > 2 ? 'loading="lazy"' : ''} draggable="false">${s.video ? `<button class="vbtn" type="button" onclick="const v=this.nextElementSibling;v.hidden=false;this.hidden=true;v.play()">▶ Xem video</button><video class="vid" src="${s.video}" controls preload="none" playsinline hidden></video>` : ''}`,
   cover: (s, i, d) => `${s.art || ''}<div class="in"><div class="s-kick">${s.kicker || ''}</div><h1>${s.title}</h1><div class="sub">${s.sub || ''}</div></div><div class="meta">${s.meta || ''}</div>`,
   goals: s => `<div class="in">${head(s)}<div class="s-body">${bullets(s.items, false)}${s.codes ? `<div style="align-self:end">${s.codes.map(c => `<span class="tag">${c}</span>`).join('')}</div>` : ''}</div></div>`,

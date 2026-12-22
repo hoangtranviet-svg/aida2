@@ -1,6 +1,6 @@
 // 3D-01 · Bài 1 – Môn Địa lí với định hướng nghề nghiệp
-import { THREE, vec, mat, boxM, cylM, rbox, mesh, building, ship, plane, sailboat, person, mountain, satellite, globe, collector } from '../kit.js?v=20261223a';
-import { ribbon, cloud, plant, sunlight } from '../gfx.js?v=20261223a';
+import { THREE, vec, mat, boxM, cylM, rbox, mesh, building, ship, plane, sailboat, person, mountain, satellite, globe, collector } from '../kit.js?v=20261223b';
+import { ribbon, cloud, plant, sunlight } from '../gfx.js?v=20261223b';
 
 // nghề: [id, tên, nhóm (tn: tự nhiên, xh: kinh tế – xã hội, cn: công nghệ địa không gian), sở thích, mô tả]
 const JOBS = [

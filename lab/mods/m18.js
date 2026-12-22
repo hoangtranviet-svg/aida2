@@ -1,9 +1,9 @@
 // 3D-18 · Bài 18 – Quy luật địa đới và quy luật phi địa đới
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261223a';
-import { earthTexture, NATURAL_ZONES } from '../earth.js?v=20261223a';
-import { beltMountain, flora } from '../veg.js?v=20261223a';
-import { v3, fbm, lerp, smooth, clamp, mixC, terrain, ridge, plant, scatter, sky, sunlight, sunBall, cloud, precip, waterMat, arrow3, ribbon } from '../gfx.js?v=20261223a';
-import { cow } from '../kit.js?v=20261223a';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261223b';
+import { earthTexture, NATURAL_ZONES } from '../earth.js?v=20261223b';
+import { beltMountain, flora } from '../veg.js?v=20261223b';
+import { v3, fbm, lerp, smooth, clamp, mixC, terrain, ridge, plant, scatter, sky, sunlight, sunBall, cloud, precip, waterMat, arrow3, ribbon } from '../gfx.js?v=20261223b';
+import { cow } from '../kit.js?v=20261223b';
 
 export default {
   id: '3D-18', code: 'DL10.B18', title: 'Quy luật địa đới và phi địa đới',

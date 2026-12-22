@@ -1,12 +1,12 @@
 // HS · Tiến trình của em
-import * as D from '../core/data.js?v=20261223a';
-import { esc, pct, n1, dueChip, DAY, rel } from '../core/util.js?v=20261223a';
-import { ic } from '../core/icons.js?v=20261223a';
-import { MOD, OBJ } from '../core/qbank.js?v=20261223a';
-import { progress, todos, gradebook, levelCls } from '../core/insight.js?v=20261223a';
-import { studentSummary } from '../../app/analytics.js?v=20261223a';
-import { hbars, line } from '../core/charts.js?v=20261223a';
-import { objChip, modIcon } from './parts.js?v=20261223a';
+import * as D from '../core/data.js?v=20261223b';
+import { esc, pct, n1, dueChip, DAY, rel } from '../core/util.js?v=20261223b';
+import { ic } from '../core/icons.js?v=20261223b';
+import { MOD, OBJ } from '../core/qbank.js?v=20261223b';
+import { progress, todos, gradebook, levelCls } from '../core/insight.js?v=20261223b';
+import { studentSummary } from '../../app/analytics.js?v=20261223b';
+import { hbars, line } from '../core/charts.js?v=20261223b';
+import { objChip, modIcon } from './parts.js?v=20261223b';
 
 export default {
   title: 'Tiến trình của em',
