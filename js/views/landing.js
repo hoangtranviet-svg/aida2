@@ -1,11 +1,11 @@
 // Trang giới thiệu
-import { $ } from '../core/util.js?v=20261222f';
-import { ic, LOGO } from '../core/icons.js?v=20261222f';
-import { MODULES, allQ } from '../core/qbank.js?v=20261222f';
-import { mountGlobe } from '../core/globe.js?v=20261222f';
-import { reveal } from '../core/motion.js?v=20261222f';
-import { PRICES, vnd } from '../core/access.js?v=20261222f';
-import * as D from '../core/data.js?v=20261222f';
+import { $ } from '../core/util.js?v=20261222g';
+import { ic, LOGO } from '../core/icons.js?v=20261222g';
+import { MODULES, allQ } from '../core/qbank.js?v=20261222g';
+import { mountGlobe } from '../core/globe.js?v=20261222g';
+import { reveal } from '../core/motion.js?v=20261222g';
+import { PRICES, vnd } from '../core/access.js?v=20261222g';
+import * as D from '../core/data.js?v=20261222g';
 
 export default {
   bare: true, title: 'Giới thiệu',

@@ -1,10 +1,10 @@
 // HS · Lộ trình module
-import * as D from '../core/data.js?v=20261222f';
-import { GRADES } from '../core/qbank.js?v=20261222f';
-import { esc, dueChip } from '../core/util.js?v=20261222f';
-import { ic } from '../core/icons.js?v=20261222f';
-import { progress } from '../core/insight.js?v=20261222f';
-import { statePill, modIcon } from './parts.js?v=20261222f';
+import * as D from '../core/data.js?v=20261222g';
+import { GRADES } from '../core/qbank.js?v=20261222g';
+import { esc, dueChip } from '../core/util.js?v=20261222g';
+import { ic } from '../core/icons.js?v=20261222g';
+import { progress } from '../core/insight.js?v=20261222g';
+import { statePill, modIcon } from './parts.js?v=20261222g';
 
 export default {
   title: 'Lộ trình module',
