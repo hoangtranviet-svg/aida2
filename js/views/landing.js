@@ -1,11 +1,11 @@
 // Trang giới thiệu
-import { $ } from '../core/util.js?v=20261222b';
-import { ic, LOGO } from '../core/icons.js?v=20261222b';
-import { MODULES, allQ } from '../core/qbank.js?v=20261222b';
-import { mountGlobe } from '../core/globe.js?v=20261222b';
-import { reveal } from '../core/motion.js?v=20261222b';
-import { PRICES, vnd } from '../core/access.js?v=20261222b';
-import * as D from '../core/data.js?v=20261222b';
+import { $ } from '../core/util.js?v=20261222c';
+import { ic, LOGO } from '../core/icons.js?v=20261222c';
+import { MODULES, allQ } from '../core/qbank.js?v=20261222c';
+import { mountGlobe } from '../core/globe.js?v=20261222c';
+import { reveal } from '../core/motion.js?v=20261222c';
+import { PRICES, vnd } from '../core/access.js?v=20261222c';
+import * as D from '../core/data.js?v=20261222c';
 
 export default {
   bare: true, title: 'Giới thiệu',
@@ -63,8 +63,8 @@ export default {
     <section class="band" id="bang-gia">
       <span class="eyebrow">Bảng giá</span>
       <h2 style="margin-top:8px">Dùng thử miễn phí 48 giờ, rồi chọn gói phù hợp</h2>
-      <p class="sub">Đăng kí là dùng thử ngay: học sinh xem toàn bộ nội dung khối của mình (module 3D, bài giảng, Học liệu, Ôn thi học sinh giỏi); giáo viên dùng phần cơ bản với lớp mẫu. Gói tháng hoặc năm mở toàn bộ tính năng.</p>
-      <div class="price-grid">${[['gv', 'Giáo viên', 'Tạo lớp, mở module, ra đề, chấm và phân tích bài kiểm tra, nhận xét, báo cáo phụ huynh'], ['hs', 'Học sinh', 'Toàn bộ module 3D, Học liệu, bài giảng, kiểm tra trực tuyến, kết quả và gợi ý cách học']].map(([k, t, d]) => `<div class="price-card"><h3>${t}</h3><p class="muted" style="margin:0">${d}</p>
+      <p class="sub">Đăng kí là dùng thử ngay: học sinh xem toàn bộ nội dung khối của mình (module 3D, bài giảng, ôn thi học sinh giỏi, ôn thi vào 10 hoặc tốt nghiệp THPT); giáo viên dùng phần cơ bản với lớp mẫu. Gói tháng hoặc năm mở toàn bộ tính năng.</p>
+      <div class="price-grid">${[['gv', 'Giáo viên', 'Tạo lớp, mở module, ra đề, chấm và phân tích bài kiểm tra, nhận xét, báo cáo phụ huynh'], ['hs', 'Học sinh', 'Toàn bộ module 3D, bài giảng, ôn thi, kiểm tra trực tuyến, kết quả và gợi ý cách học']].map(([k, t, d]) => `<div class="price-card"><h3>${t}</h3><p class="muted" style="margin:0">${d}</p>
         <div class="price-row"><span>1 tháng</span><b>${vnd(PRICES[k].thang)}</b></div>
         <div class="price-row"><span>1 năm <small>· tiết kiệm ${vnd(PRICES[k].thang * 12 - PRICES[k].nam)}</small></span><b>${vnd(PRICES[k].nam)}</b></div></div>`).join('')}</div>
       <div class="ctas" style="margin-top:22px"><a class="btn sun lg" href="#dang-ki">Đăng kí dùng thử ${ic('arrowR')}</a></div>

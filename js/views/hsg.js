@@ -1,12 +1,18 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261222b';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261222b';
-import { ic } from '../core/icons.js?v=20261222b';
+import * as D from '../core/data.js?v=20261222c';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261222c';
+import { ic } from '../core/icons.js?v=20261222c';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
-const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11' };
-const READY = [9, 10, 11]; // khối đã có dữ liệu
+const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
+const READY = [9, 10, 11, 12]; // khối đã có dữ liệu
+// Công cụ luyện tập kèm theo từng khối (mã chung ở hl11.js)
+const TOOLS = {
+  9: [['bd', 'Luyện biểu đồ', 'chart']],
+  11: [['lab', 'Phòng số liệu', 'chart'], ['atlas', 'Atlas số', 'globe'], ['sim', 'Mô phỏng ra quyết định', 'target'], ['story', 'Bản đồ kể chuyện', 'map']],
+  12: [['bd', 'Luyện biểu đồ', 'chart']],
+};
 const cache = {};
 const load = g => (cache[g] ||= fetch(`hsg/${g}.json?v=${V}`).then(r => { if (!r.ok) throw new Error('Chưa có dữ liệu ôn thi khối ' + g); return r.json(); }));
 
@@ -41,7 +47,7 @@ export default {
       if (!c) { el.innerHTML = `<div class="empty">${ic('users')}<b>Em chưa vào lớp nào</b><span>Vào lớp bằng mã lớp thầy/cô cung cấp để ôn thi HSG theo khối của mình.</span></div>`; return; }
       if (!READY.includes(c.grade) && !c.open) { el.innerHTML = `<div class="empty">${ic('book')}<b>Chưa có tài liệu ôn thi HSG ${esc(GRADES[c.grade] || 'khối ' + c.grade)}</b><span>Mỗi lớp chỉ ôn đúng khối của mình. Tài liệu khối này đang được biên soạn.</span></div>`; return; }
     }
-    // lớp trải nghiệm công khai: HS chọn khối 9, 10, 11 như giáo viên
+    // lớp trải nghiệm công khai: HS chọn khối như giáo viên
     const pick = gv || !!c?.open;
     const g = !pick ? c.grade : READY.includes(+params.g) ? +params.g : READY.includes(c?.grade) ? c.grade : 10;
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tải tài liệu ôn thi…</b></div>`;
@@ -55,7 +61,8 @@ export default {
     const done = un => un.qs.filter(q => M[q.id] && (!isDS(q) || M[q.id].ch)).length;
     const hsAns = qid => (c?.attempts || []).filter(a => a.kind === 'hsg' && a.qid === qid).sort((a, b) => b.ts - a.ts);
     const unitIdx = Math.max(0, data.units.findIndex(x => x.id === params.u));
-    let ui = unitIdx, filter = params.f || 'all', showAns = gv, mode = params.m === 'exam' && gv ? 'exam' : 'learn';
+    let ui = unitIdx, filter = params.f || 'all', showAns = gv, mode = params.m === 'exam' && gv ? 'exam' : (TOOLS[g] || []).some(t => t[0] === params.m) ? params.m : 'learn';
+    const isTool = () => mode !== 'learn' && mode !== 'exam'; let toolOff = null;
 
     function head() {
       const n = Object.keys(M).filter(k => k.startsWith(g + '-')).length;
@@ -64,7 +71,8 @@ export default {
         <p class="muted" style="margin:0;font-size:13.5px">${gv ? 'Thầy cô xem được đáp án mẫu và bài làm của từng học sinh.' : 'Em viết bài làm (hoặc chọn đáp án) rồi bấm <b>Nộp</b> thì mới mở được đáp án mẫu. Đối chiếu và tự chấm để biết mình còn thiếu ý nào.'}</p></div>
         <div class="row" style="gap:8px">${pick ? Object.entries(GRADES).filter(([k]) => gv || READY.includes(+k)).map(([k, n]) => `<button class="btn ${+k === g ? 'pri' : ''}" data-g="${k}" ${READY.includes(+k) ? '' : 'disabled title="Đang biên soạn"'}>${n}${READY.includes(+k) ? '' : ' (sắp có)'}</button>`).join('') : `<span class="pill p-open plain">${esc(GRADES[g])}</span>`}
           <button class="btn" data-act="guide">${ic('book')} Các dạng câu hỏi & cách trả lời</button>${gv ? `<button class="btn ${mode === 'exam' ? 'pri' : ''}" data-act="exam">${ic('wand')} Soạn đề HSG</button>` : ''}</div></div>
-        ${gv ? '' : `<div class="prog" style="margin-top:14px"><i style="width:${(n / total * 100).toFixed(1)}%"></i></div><div class="muted" style="font-size:12.5px;margin-top:6px">Em đã làm <b>${n}</b>/${total} câu</div>`}</div>`;
+        ${TOOLS[g] ? `<div class="seg hl-tabs" role="tablist" style="margin-top:14px">${[['learn', 'Kiến thức và câu hỏi', 'book'], ...TOOLS[g]].map(([k, t, i]) => `<button role="tab" data-mode="${k}" class="${mode === k ? 'on' : ''}" aria-selected="${mode === k}">${ic(i)} ${t}</button>`).join('')}</div>` : ''}
+        ${gv || isTool() ? '' : `<div class="prog" style="margin-top:14px"><i style="width:${(n / total * 100).toFixed(1)}%"></i></div><div class="muted" style="font-size:12.5px;margin-top:6px">Em đã làm <b>${n}</b>/${total} câu</div>`}</div>`;
     }
     function side() {
       let last = -1;
@@ -125,6 +133,7 @@ export default {
           <div class="hsg-lab" id="labbox"><button class="btn" id="labgo">${ic('play')} Mở ${x.labs.length ? 'mô hình 3D' : 'bài giảng'}</button><span class="muted" style="font-size:12.5px">${x.labs.length ? 'Xoay, phóng to, bấm vào từng bộ phận để xem giải thích.' : 'Xem lại bài giảng có bản đồ, biểu đồ, hình minh hoạ.'}</span></div></div>` : ''}
         ${(x.docs || []).map((d, i) => `<details class="card hsg-know" ${d.hide ? '' : 'open'}><summary><b>${ic(d.hide ? 'check' : 'book')} ${esc(d.t)}</b>${d.hide ? `<span class="muted" style="font-size:12.5px"> · ${gv ? 'bấm để mở' : 'làm bài xong rồi bấm để đối chiếu'}</span>` : ''}</summary><div class="hsg-rich">${d.html}</div></details>`).join('')}
         ${x.know ? `<details class="card hsg-know"><summary><b>${ic('book')} Kiến thức cơ bản và chuyên sâu</b><span class="muted" style="font-size:12.5px"> · bấm để mở</span></summary><div class="hsg-rich">${x.know}</div></details>` : ''}
+        ${(x.ex || []).length ? `<div class="card"><div class="hsg-ans-h">${ic('chart')} Luyện biểu đồ của bài này</div><div class="hsg-toc">${x.ex.map(([id, t]) => `<button type="button" data-toex="${id}" data-tool="${TOOLS[g][0][0]}">${ic('chart')}<span>${esc(t)}</span></button>`).join('')}</div></div>` : ''}
         ${x.qs.length ? `<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px"><h3 style="margin:0">Câu hỏi và đáp án mẫu (${x.qs.length} câu)</h3>
           <div class="seg" id="flt">${[['all', 'Tất cả'], ['tl', 'Tự luận'], ['tn', 'Trắc nghiệm'], ...(gv ? [] : [['todo', 'Chưa làm']])].map(([k, t]) => `<button data-f="${k}" class="${filter === k ? 'on' : ''}">${t}</button>`).join('')}</div>
           ${gv ? `<button class="btn sm" id="tgl">${showAns ? ic('eye') + ' Ẩn đáp án (trình chiếu)' : ic('eye') + ' Hiện đáp án'}</button>` : ''}</div>
@@ -134,17 +143,20 @@ export default {
     }
     function paint(keepScroll) {
       const y = scrollY;
-      el.innerHTML = head() + (mode === 'exam' ? examView() : `<div class="hsg-grid">${side()}<div id="hsgMain">${unit()}</div></div>`);
+      el.innerHTML = head() + (mode === 'exam' ? examView() : isTool() ? '<div id="hsgTool" class="stack" style="gap:16px;min-width:0;margin-top:16px"></div>' : `<div class="hsg-grid">${side()}<div id="hsgMain">${unit()}</div></div>`);
       if (keepScroll) scrollTo(0, y);
       wire();
+      if (isTool()) { const m0 = mode; import('./hl11.js' + (V ? '?v=' + V : '')).then(async M2 => { const box = $('#hsgTool', el); if (!box || mode !== m0) return; toolOff?.(); toolOff = null; const r = await M2.default.render(box, ctx, { ...ctx.params, one: m0 }); if (typeof r === 'function') toolOff = r; }).catch(e => { const box = $('#hsgTool', el); if (box) box.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; }); return; }
       // ghi nhận HS đã mở bài (mỗi bài tối đa 1 lần / 30 phút) để GV theo dõi đội tuyển
       if (!gv && c && mode === 'learn') { const un = data.units[ui].id, vk = KEY + '-v-' + un; if (Date.now() - (store.get(vk) || 0) > 18e5) { store.set(vk, Date.now()); D.act.addAttempt({ kind: 'hsgv', g, unit: un }); } }
     }
     function wire() {
-      $$('[data-g]', el).forEach(b => (b.onclick = () => ctx.go('on-thi-hsg', { g: +b.dataset.g, m: mode })));
+      $$('[data-g]', el).forEach(b => (b.onclick = () => ctx.go('on-thi-hsg', { g: +b.dataset.g, m: mode === 'exam' ? 'exam' : 'learn' })));
       $$('[data-u]', el).forEach(b => (b.onclick = () => { ui = +b.dataset.u; filter = 'all'; Object.assign(ctx.params, { u: data.units[ui].id, f: 'all', g }); paint(); scrollTo({ top: 0 }); }));
       $$('#flt button', el).forEach(b => (b.onclick = () => { filter = b.dataset.f; ctx.params.f = filter; paint(true); }));
       $('[data-act="exam"]', el) && ($('[data-act="exam"]', el).onclick = () => { mode = mode === 'exam' ? 'learn' : 'exam'; ctx.params.m = mode; paint(); scrollTo({ top: 0 }); });
+      $$('[data-mode]', el).forEach(b => (b.onclick = () => { if (mode === b.dataset.mode) return; mode = b.dataset.mode; Object.assign(ctx.params, { m: mode, g, e: undefined }); paint(); }));
+      $$('[data-toex]', el).forEach(b => (b.onclick = () => { mode = b.dataset.tool; Object.assign(ctx.params, { m: mode, g, e: b.dataset.toex }); paint(); scrollTo({ top: 0 }); }));
       if (mode === 'exam') { wireExam(); return; }
       $('[data-act="guide"]', el).onclick = () => modal({ title: 'Các dạng câu hỏi HSG và cách trả lời', wide: true, body: `<div class="hsg-rich">${data.guide || '<p>Đang cập nhật.</p>'}</div>` });
       $$('[data-gr]', el).forEach(b => (b.onclick = () => $('#gr-' + b.dataset.gr, el)?.scrollIntoView({ behavior: 'smooth', block: 'start' })));

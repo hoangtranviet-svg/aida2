@@ -1,12 +1,11 @@
 // Ôn thi vào 10 (học sinh lớp 9) và Ôn thi tốt nghiệp THPT (học sinh lớp 12): đọc theo chủ đề, đáp án ẩn đến khi em bấm xem
-import * as D from '../core/data.js?v=20261222b';
-import { esc, store, toast, toNum } from '../core/util.js?v=20261222b';
-import { ic } from '../core/icons.js?v=20261222b';
+import * as D from '../core/data.js?v=20261222c';
+import { esc, store, toast, toNum } from '../core/util.js?v=20261222c';
+import { ic } from '../core/icons.js?v=20261222c';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const TRACK = {
   vao10: { route: 'on-thi-vao-10', grade: 9, name: 'Ôn thi vào lớp 10', lead: 'Kiến thức trọng tâm Địa lí 9, ngân hàng câu hỏi có lời giải và đề minh hoạ theo cấu trúc đề tuyển sinh vào lớp 10.' },
-  bieudo: { route: 'hoc-lieu-11', grade: null, name: 'Biểu đồ K9 + K12 ôn tập', lead: '20 bài tập biểu đồ theo số liệu mới (SGK Lịch sử và Địa lí 9, Niên giám thống kê 2024): nhận dạng – xử lí số liệu – vẽ – nhận xét, có biểu đồ mẫu và hướng dẫn giải.' },
   thpt: { route: 'on-thi-thpt', grade: 12, name: 'Ôn thi tốt nghiệp THPT', lead: '24 chuyên đề Địa lí 12 (kiến thức, luyện tập, đáp án), công thức trả lời ngắn và đề luyện theo cấu trúc đề tốt nghiệp THPT từ năm 2025.' },
 };
 const cache = {};

@@ -1,9 +1,9 @@
 // Phiếu báo cáo học tập gửi phụ huynh (2 trang A4) – xem trên màn hình và xuất PDF
-import * as D from '../core/data.js?v=20261222b';
-import { esc, n1, pct, dd, dfull, avg, DAY } from '../core/util.js?v=20261222b';
-import { MODULES, MOD, OBJ, ERR, allQ, qOf } from '../core/qbank.js?v=20261222b';
-import { gradebook, testResults, objectiveScores, progress, remedies, draftComment, todos, levelOf } from '../core/insight.js?v=20261222b';
-import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261222b';
+import * as D from '../core/data.js?v=20261222c';
+import { esc, n1, pct, dd, dfull, avg, DAY } from '../core/util.js?v=20261222c';
+import { MODULES, MOD, OBJ, ERR, allQ, qOf } from '../core/qbank.js?v=20261222c';
+import { gradebook, testResults, objectiveScores, progress, remedies, draftComment, todos, levelOf } from '../core/insight.js?v=20261222c';
+import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261222c';
 
 // màu cố định (in ấn, không phụ thuộc giao diện sáng/tối)
 const K = { ink: '#14283b', mute: '#5d6f80', line: '#d9e1e7', soft: '#f3f6f8', blue: '#1f5f8b', blue2: '#6fa8d1', sun: '#e8913a', green: '#2e9b62', red: '#c0392b', gray: '#c3ccd4' };
@@ -183,7 +183,7 @@ export function previewHTML(d, scale = .62) {
 let h2c = null;
 const loadH2C = () => h2c ||= new Promise((res, rej) => { if (window.html2canvas) return res(); const s = document.createElement('script'); s.src = new URL('../lib/html2canvas.min.js', import.meta.url).href; s.onload = res; s.onerror = () => rej(new Error('Không tải được bộ dựng ảnh trang')); document.head.append(s); });
 export async function exportPDF(c, sids, onProgress) {
-  await loadH2C(); const { jpegPagesToPdf, canvasToJpegPage } = await import('../lib/pdf.js?v=20261222b');
+  await loadH2C(); const { jpegPagesToPdf, canvasToJpegPage } = await import('../lib/pdf.js?v=20261222c');
   try { await document.fonts?.ready; } catch (e) { /* */ }
   const host = document.createElement('div'); host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;z-index:-1'; host.innerHTML = `<style>${CSS}</style>`; document.body.append(host);
   const pages = [];

@@ -1,8 +1,8 @@
 // GV · Theo dõi đội tuyển HSG: học sinh đã mở bài nào, làm câu nào (tự luận, trắc nghiệm), tự đánh giá ra sao,
-// đã làm bài biểu đồ nào trong Học liệu. Dữ liệu lấy từ nhật kí lớp đang chọn (attempts kind hsg / hsgv / hl11).
-import * as D from '../core/data.js?v=20261222b';
-import { $, $$, esc, modal, dfull, dtime, rel, initials } from '../core/util.js?v=20261222b';
-import { ic } from '../core/icons.js?v=20261222b';
+// đã làm bài luyện biểu đồ nào. Dữ liệu lấy từ nhật kí lớp đang chọn (attempts kind hsg / hsgv / hl11).
+import * as D from '../core/data.js?v=20261222c';
+import { $, $$, esc, modal, dfull, dtime, rel, initials } from '../core/util.js?v=20261222c';
+import { ic } from '../core/icons.js?v=20261222c';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const cache = {};
@@ -11,7 +11,7 @@ const getJ = u => fetch(`${u}?v=${V}`).then(r => (r.ok ? r.json() : null)).catch
 // bài biểu đồ: Phòng số liệu (Địa lí 11) + Biểu đồ K9 + K12 ôn tập
 const loadHl = () => (cache.hl ||= Promise.all([getJ('hl11/data.json'), getJ('onthi/bieudo/lab.json')]).then(([a, b]) => ({ ex: [...(a?.ex || []), ...(b?.ex || [])] })));
 const SELF = { full: ['Đủ ý', 'p-good'], part: ['Thiếu ý', 'p-warn'], miss: ['Chưa đúng', 'p-bad'] };
-const TYPE = { 1: 'So sánh', 2: 'Phân tích đặc điểm', 3: 'Phân tích tác động', 4: 'Mối quan hệ', 5: 'Giải thích', 6: 'Quy luật', 7: 'Kĩ năng' };
+const TYPE = { 1: 'So sánh', 2: 'Phân tích đặc điểm', 3: 'Phân tích tác động', 4: 'Mối quan hệ', 5: 'Giải thích', 6: 'Quy luật', 7: 'Kĩ năng', 10: 'Nhận xét số liệu' };
 const strip = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 export default {
@@ -20,7 +20,7 @@ export default {
   async render(el, ctx, params) {
     const c = D.cls();
     if (!c) { el.innerHTML = `<div class="empty">${ic('users')}<b>Chưa chọn lớp</b><span>Chọn lớp (hoặc lớp đội tuyển HSG) ở góc trái để theo dõi.</span></div>`; return; }
-    const g = [9, 10, 11].includes(+params.g) ? +params.g : [9, 10, 11].includes(c.grade) ? c.grade : 10;
+    const g = [9, 10, 11, 12].includes(+params.g) ? +params.g : [9, 10, 11, 12].includes(c.grade) ? c.grade : 10;
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tổng hợp dữ liệu ôn thi…</b></div>`;
     const [data, hl] = await Promise.all([loadHsg(g), loadHl()]);
     if (!data) { el.innerHTML = `<div class="empty">${ic('alert')}<b>Chưa có dữ liệu ôn thi khối ${g}</b></div>`; return; }
@@ -53,7 +53,7 @@ export default {
       const untouched = data.units.filter(u => !A.some(p => p.units.has(u.id)));
       el.innerHTML = `<div class="lead"><p>Theo dõi việc ôn thi của đội tuyển trong lớp <b>${esc(c.name)}</b>: em nào đã mở bài nào, làm câu nào, tự đánh giá ra sao, đã luyện bài biểu đồ nào. Bấm tên học sinh để xem chi tiết từng câu và bài làm; bấm ô trong bảng nhiệt để mở bài đó.</p></div>
       <div class="card" style="margin-bottom:16px"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <div class="seg" id="gsel">${[9, 10, 11].map(x => `<button class="${x === g ? 'on' : ''}" data-g="${x}">Đội tuyển khối ${x}</button>`).join('')}</div>
+        <div class="seg" id="gsel">${[9, 10, 11, 12].map(x => `<button class="${x === g ? 'on' : ''}" data-g="${x}">Đội tuyển khối ${x}</button>`).join('')}</div>
         <label class="row" style="gap:6px;font-size:13.5px;cursor:pointer"><input type="checkbox" id="onlyAct" ${onlyAct ? 'checked' : ''}> Chỉ hiện học sinh có ôn HSG</label></div></div>
       <div class="kpis">
         <div class="kpi"><span class="k">Học sinh đang ôn</span><span class="v num">${A.length}<small>/${S.length}</small></span><span class="d">${act7} em hoạt động trong 7 ngày</span></div>
@@ -92,7 +92,7 @@ export default {
         ${byU.length ? byU.map(x => `<details class="hsg-tip" ${x.rec.length ? 'open' : ''}><summary><b>Bài ${x.i + 1}. ${esc(x.u.title)}</b> <span class="muted">· ${x.rec.length}/${x.u.qs.length} câu · mở ${x.opens.length} lần${x.opens.length ? ', gần nhất ' + dtime(Math.max(...x.opens.map(a => a.ts))) : ''}</span></summary>
           ${x.rec.length ? `<div class="stack" style="gap:8px;margin-top:8px">${x.rec.map(a => { const qq = Q[a.qid]; return `<div class="hsgt-r"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><span><b>Câu ${qq.k + 1}</b> <span class="pill ${qq.q.tn || qq.q.items ? 'p-open' : 'p-review'} plain">${qq.q.items ? 'Đúng/sai' : qq.q.tn ? 'Trắc nghiệm' : TYPE[qq.q.type] || 'Tự luận'}</span> ${qq.q.items ? `<span class="pill ${a.ok ? 'p-good' : 'p-bad'} plain">${[...(a.choice || '')].filter((v, i) => v === qq.q.dkey[i]).length}/4 ý (chọn ${esc(a.choice || '?')})</span>` : qq.q.tn ? `<span class="pill ${a.ok ? 'p-good' : 'p-bad'} plain">${a.ok ? 'Đúng' : 'Sai'} (chọn ${esc(a.choice || '?')})</span>` : a.self ? `<span class="pill ${SELF[a.self][1]} plain">${SELF[a.self][0]}</span>` : '<span class="pill plain">Chưa tự đánh giá</span>'}</span><span class="muted" style="font-size:12px">${dtime(a.ts)}</span></div>
             <div class="muted" style="font-size:12.5px;margin:4px 0">${esc(strip(qq.q.q).slice(0, 220))}</div>${!qq.q.tn && !qq.q.items && a.text ? `<details><summary style="cursor:pointer;font-size:12.5px">Xem bài làm (${a.text.length} kí tự)</summary><div class="hsg-mine-t" style="margin-top:6px">${esc(a.text).replace(/\n/g, '<br>')}</div></details>` : ''}</div>`; }).join('')}</div>` : '<p class="muted" style="margin:6px 0 0">Đã mở bài, chưa làm câu nào.</p>'}</details>`).join('') : '<p class="muted">Em chưa mở bài ôn HSG nào.</p>'}
-        ${p.hx.length ? `<h4 style="margin:14px 0 6px">Bài biểu đồ đã làm (Học liệu · Phòng số liệu)</h4><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bài tập</th><th class="r">Điểm</th><th>Ngày</th></tr></thead><tbody>${p.hx.sort((a, b) => b.ts - a.ts).map(a => `<tr><td>${esc(strip(EXT[a.ex].task).slice(0, 120))}</td><td class="r num"><b>${(+a.score || 0).toFixed(1).replace('.', ',')}</b></td><td>${dfull(a.ts)}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
+        ${p.hx.length ? `<h4 style="margin:14px 0 6px">Bài luyện biểu đồ đã làm</h4><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Bài tập</th><th class="r">Điểm</th><th>Ngày</th></tr></thead><tbody>${p.hx.sort((a, b) => b.ts - a.ts).map(a => `<tr><td>${esc(strip(EXT[a.ex].task).slice(0, 120))}</td><td class="r num"><b>${(+a.score || 0).toFixed(1).replace('.', ',')}</b></td><td>${dfull(a.ts)}</td></tr>`).join('')}</tbody></table></div>` : ''}`;
       modal({ title: `${p.name} · ôn HSG khối ${g}`, wide: true, body });
     }
     paint();

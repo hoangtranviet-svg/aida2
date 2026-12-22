@@ -1,8 +1,8 @@
 // Gia hạn tài khoản: thời hạn hiện tại, bảng giá, chuyển khoản qua mã QR, gửi ảnh xác nhận
-import * as D from '../core/data.js?v=20261222b';
-import { esc, toast, dtime } from '../core/util.js?v=20261222b';
-import { ic } from '../core/icons.js?v=20261222b';
-import { access, PRICES, PLAN_NAME, BANK, ZALO, vnd, refCode, leftText, lastDay, dday } from '../core/access.js?v=20261222b';
+import * as D from '../core/data.js?v=20261222c';
+import { esc, toast, dtime } from '../core/util.js?v=20261222c';
+import { ic } from '../core/icons.js?v=20261222c';
+import { access, PRICES, PLAN_NAME, BANK, ZALO, vnd, refCode, leftText, lastDay, dday } from '../core/access.js?v=20261222c';
 
 const ST = { pending: ['Chờ xác nhận', 'p-warn'], ok: ['Đã xác nhận', 'p-good'], rejected: ['Chưa hợp lệ', 'p-bad'] };
 let plan = 'nam';
@@ -29,7 +29,7 @@ function statusBox(u, a, locked, ctx) {
   const who = u.role === 'gv' ? 'thầy/cô' : 'em';
   if (a.state === 'trialOver') return `<div class="acc-notice bad"><span class="eyebrow">Hết thời gian dùng thử</span><h2>Đã hết 48 giờ dùng thử</h2><p>Đăng kí gói sử dụng để ${who} tiếp tục học và dùng toàn bộ AIDA 2.0. Dữ liệu học tập của ${who} vẫn được giữ nguyên.</p><a class="btn sun lg" href="#goi" data-scroll>Đăng kí ngay ${ic('arrowR')}</a></div>`;
   if (a.state === 'expired') return `<div class="acc-notice bad"><span class="eyebrow">Tài khoản đang bị hạn chế</span><h2>${a.startsLater ? `Thời hạn sử dụng bắt đầu từ ngày ${dday(a.from)}` : `Tài khoản đã hết hạn ngày ${lastDay(a.until)}`}</h2><p>Gia hạn để ${who} tiếp tục sử dụng. Dữ liệu học tập vẫn được giữ nguyên.</p><a class="btn sun lg" href="#goi" data-scroll>Gia hạn ngay ${ic('arrowR')}</a></div>`;
-  if (a.state === 'trial') return `<div class="acc-notice"><span class="eyebrow">Đang dùng thử</span><h2>Còn ${leftText(a.left)} dùng thử</h2>${locked ? `<p><b>${esc(ctx.navTitle(locked) || 'Mục này')}</b> có trong bản đầy đủ.</p>` : ''}<p>Bản dùng thử mở ${u.role === 'gv' ? 'Tổng quan, Lớp & học sinh, Module & lịch mở, Bảng tin, Ôn thi HSG, Theo dõi HSG và lớp mẫu' : 'toàn bộ nội dung khối của em: các module 3D, bài giảng, Học liệu, Ôn thi HSG, cùng Tiến trình, Việc cần làm và Bảng tin'}. Đăng kí để dùng toàn bộ${u.role === 'gv' ? ', tạo lớp thật cho học sinh' : ', làm bài kiểm tra, xem kết quả và gợi ý cách học'}.</p><a class="btn sun lg" href="#goi" data-scroll>Đăng kí ngay ${ic('arrowR')}</a></div>`;
+  if (a.state === 'trial') return `<div class="acc-notice"><span class="eyebrow">Đang dùng thử</span><h2>Còn ${leftText(a.left)} dùng thử</h2>${locked ? `<p><b>${esc(ctx.navTitle(locked) || 'Mục này')}</b> có trong bản đầy đủ.</p>` : ''}<p>Bản dùng thử mở ${u.role === 'gv' ? 'Tổng quan, Lớp & học sinh, Module & lịch mở, Bảng tin, Ôn thi HSG, Theo dõi HSG và lớp mẫu' : 'toàn bộ nội dung khối của em: các module 3D, bài giảng, ôn thi, cùng Tiến trình, Việc cần làm và Bảng tin'}. Đăng kí để dùng toàn bộ${u.role === 'gv' ? ', tạo lớp thật cho học sinh' : ', làm bài kiểm tra, xem kết quả và gợi ý cách học'}.</p><a class="btn sun lg" href="#goi" data-scroll>Đăng kí ngay ${ic('arrowR')}</a></div>`;
   if (a.state === 'active') return `<div class="acc-notice ok"><span class="eyebrow">Tài khoản đang sử dụng</span><h2>Dùng được đến hết ngày ${lastDay(a.until)}</h2><p>Còn ${leftText(a.left)}. Gia hạn trước khi hết hạn để không bị gián đoạn; thời gian mới được cộng nối tiếp.</p></div>`;
   return `<div class="acc-notice ok"><span class="eyebrow">Tài khoản không giới hạn</span><h2>Tài khoản quản trị / tài khoản mẫu</h2><p>Không cần gia hạn.</p></div>`;
 }

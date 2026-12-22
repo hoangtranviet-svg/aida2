@@ -1,8 +1,8 @@
-// Học liệu Địa lí 11 (Kết nối tri thức): Phòng số liệu (vẽ & phân tích biểu đồ từ bảng số liệu SGK), Atlas số,
+// Công cụ luyện tập trong Ôn thi HSG – lớp 11: Phòng số liệu (vẽ & phân tích biểu đồ từ bảng số liệu SGK), Atlas số,
 // Mô phỏng ra quyết định (Đông Nam Á) và Bản đồ kể chuyện (dầu khí Tây Nam Á). Số liệu lấy đúng từ SGK Địa lí 11.
-import * as D from '../core/data.js?v=20261222b';
-import { $, $$, esc, toast, store, modal, rel } from '../core/util.js?v=20261222b';
-import { ic } from '../core/icons.js?v=20261222b';
+import * as D from '../core/data.js?v=20261222c';
+import { $, $$, esc, toast, store, modal, rel } from '../core/util.js?v=20261222c';
+import { ic } from '../core/icons.js?v=20261222c';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 let DATA = null;
@@ -10,7 +10,7 @@ const load = () => (DATA ||= fetch(`hl11/data.json?v=${V}`).then(r => { if (!r.o
 // Bộ bài tập "Biểu đồ K9 + K12 ôn tập" – cùng khuôn với Phòng số liệu (số liệu Việt Nam, SGK Lịch sử và Địa lí 9, Niên giám thống kê)
 let BDD = null;
 const loadBd = () => (BDD ||= fetch(`onthi/bieudo/lab.json?v=${V}`).then(r => { if (!r.ok) throw new Error('Không tải được bài tập biểu đồ'); return r.json(); }));
-const TABS0 = [['lab', 'Phòng số liệu', 'chart'], ['atlas', 'Atlas số', 'globe'], ['sim', 'Mô phỏng ra quyết định', 'target'], ['story', 'Bản đồ kể chuyện', 'map'], ['bd', 'Biểu đồ K9 + K12 ôn tập', 'chart']];
+const TABS0 = [['lab', 'Phòng số liệu', 'chart'], ['atlas', 'Atlas số', 'globe'], ['sim', 'Mô phỏng ra quyết định', 'target'], ['story', 'Bản đồ kể chuyện', 'map'], ['bd', 'Luyện biểu đồ', 'chart']];
 let TABS = TABS0;
 const TIP = {
   cot: 'Biểu đồ cột dùng để so sánh <b>quy mô, độ lớn</b> giữa các đối tượng hoặc qua một số năm.',
@@ -39,15 +39,16 @@ export function scoreOf(e, s) {
   return Math.round(p / w * 100) / 10;
 }
 
+export const TOOL_TABS = TABS0;
 export default {
-  title: 'Học liệu',
+  title: 'Ôn thi học sinh giỏi',
   onData: (why, local) => (why.type === 'attempt' && !local) || why.type === 'switch',
   async render(el, ctx, params) {
     const u = D.me(); const c = D.cls(); const gv = u.role === 'gv';
     // embed: nhúng vào trang học module (hs-study) – chỉ các bài tập của module, không có khung trang
     const embed = !!params.embed; const ONLY = embed && params.only?.length ? params.only : null;
-    // lớp 9, 12: chỉ có phần Biểu đồ K9 + K12 ôn tập; lớp 10, 11: đủ học liệu Địa lí 11 và phần biểu đồ
-    const onlyBd = !gv && !embed && ![10, 11].includes(c?.grade); TABS = onlyBd ? TABS0.filter(t => t[0] === 'bd') : TABS0;
+    // one: mở đúng một công cụ (lab, atlas, sim, story, bd) bên trong trang Ôn thi HSG
+    const one = params.one || null; TABS = one ? TABS0.filter(t => t[0] === one) : TABS0;
     el.innerHTML = `<div class="empty">${ic('book')}<b>Đang tải học liệu…</b></div>`;
     let data, bd, CH; try { [data, bd, CH] = await Promise.all([load(), embed ? null : loadBd(), import('./hl11-chart.js' + (V ? '?v=' + V : ''))]); } catch (e) { el.innerHTML = `<div class="empty">${ic('alert')}<b>${esc(e.message)}</b></div>`; return; }
     const KEY = 'aida2-hl11-' + u.uid;
@@ -57,8 +58,8 @@ export default {
     const save = () => store.set(KEY, S);
     const send = (ex, score, extra = {}) => { const st = ex === 'sim' ? S.sim : ex === 'story' ? S.story : S.ex[ex]; st.ts = Date.now(); save(); if (c && !gv) D.act.addAttempt({ kind: 'hl11', ex, score, st: JSON.parse(JSON.stringify(st)), ...extra }); };
     const HEXI = Object.fromEntries(data.ex.map(e => [e.id, e])); // bài tập Địa lí 11 (dùng cho Atlas số)
-    let tab = TABS.some(t => t[0] === params.t) ? params.t : onlyBd ? 'bd' : 'lab';
-    // LD: bộ bài tập đang mở – 'lab' (Phòng số liệu Địa lí 11) hoặc 'bd' (Biểu đồ K9 + K12 ôn tập); hai tab dùng chung một khuôn
+    let tab = one || (TABS.some(t => t[0] === params.t) ? params.t : 'lab');
+    // LD: bộ bài tập đang mở – 'lab' (Phòng số liệu Địa lí 11) hoặc 'bd' (Luyện biểu đồ lớp 9, 12); hai tab dùng chung một khuôn
     let LD = data, EXI = HEXI, EXL = data.ex, cur = null; const CUR = {};
     const useLab = t => { LD = t === 'bd' ? bd : data; EXI = Object.fromEntries(LD.ex.map(e => [e.id, e])); EXL = t === 'lab' && ONLY ? LD.ex.filter(e => ONLY.includes(e.id)) : LD.ex; cur = CUR[t] || (EXI[params.e] ? params.e : EXL[0].id); CUR[t] = cur; };
     const isLab = () => tab === 'lab' || tab === 'bd';
@@ -71,12 +72,9 @@ export default {
     const top0 = () => { if (!embed) scrollTo({ top: 0 }); else el.scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     function head() {
       if (embed) return '';
-      const done = LD.ex.filter(e => S.ex[e.id]?.cm?.t).length;
-      return `<div class="card hsg-hero hl-hero"><div class="row" style="justify-content:space-between;gap:14px;flex-wrap:wrap"><div class="stack" style="gap:6px;min-width:0">
-        <span class="eyebrow">Học liệu số${tab === 'bd' ? ' · Biểu đồ K9 + K12 ôn tập' : ' · Địa lí 11 (Kết nối tri thức)'}</span><h2 style="margin:0">${tab === 'bd' ? 'Rèn kĩ năng biểu đồ địa lí Việt Nam' : 'Học địa lí thế giới qua số liệu, bản đồ và tình huống'}</h2>
-        <p class="muted" style="margin:0;font-size:13.5px">${tab === 'bd' ? `20 bài tập biểu đồ số liệu Việt Nam (SGK Lịch sử và Địa lí 9, Niên giám thống kê 2024) cho ôn thi HSG 9, vào lớp 10 và tốt nghiệp THPT: em tự chọn dạng, xử lí số liệu, kéo vẽ biểu đồ rồi viết nhận xét. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${done}</b>/${LD.ex.length} bài.`}` : `Số liệu lấy từ bảng, hình trong SGK Địa lí 11; một số bài mở rộng dùng nguồn ghi kèm dưới bảng. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${done}</b>/${LD.ex.length} bài luyện vẽ biểu đồ.`}`}</p></div>
-        <button class="btn" data-act="skill">${ic('book')} Kĩ năng biểu đồ: chọn – vẽ – nhận xét</button></div>
-        <div class="seg hl-tabs" role="tablist" style="margin-top:14px">${TABS.map(([k, t, i]) => `<button role="tab" data-tab="${k}" class="${tab === k ? 'on' : ''}" aria-selected="${tab === k}">${ic(i)} ${t}</button>`).join('')}</div></div>`;
+      if (one) { if (!isLab()) return ''; const dn = LD.ex.filter(e => S.ex[e.id]?.cm?.t).length;
+        return `<div class="card hl-bar"><div style="min-width:0"><h3 style="margin:0 0 4px">${one === 'bd' ? 'Luyện biểu đồ địa lí Việt Nam' : 'Phòng số liệu Địa lí 11'}</h3><p class="muted" style="margin:0;font-size:13.5px">Chọn dạng biểu đồ, xử lí số liệu, kéo vẽ rồi viết nhận xét. ${gv ? 'Thầy cô xem được đáp án, biểu đồ mẫu và kết quả của từng học sinh.' : `Em đã hoàn thành <b>${dn}</b>/${LD.ex.length} bài.`}</p></div><button class="btn" data-act="skill">${ic('book')} Kĩ năng biểu đồ: chọn – vẽ – nhận xét</button></div>`; }
+      return '';
     }
 
     // ================= PHÒNG SỐ LIỆU =================
@@ -248,7 +246,7 @@ export default {
       $$('[data-tab]', el).forEach(b => (b.onclick = () => { tab = b.dataset.tab; if (isLab()) useLab(tab); go({ t: tab, e: isLab() ? cur : undefined }); paint(); top0(); }));
       $('[data-act="skill"]', el) && ($('[data-act="skill"]', el).onclick = skillGuide);
       $('#tgl', el) && ($('#tgl', el).onclick = () => { showAns = !showAns; paint(true); });
-      $$('[data-goex]', el).forEach(b => (b.onclick = () => { tab = 'lab'; useLab('lab'); cur = CUR.lab = b.dataset.goex; go({ t: 'lab', e: cur }); paint(); top0(); }));
+      $$('[data-goex]', el).forEach(b => (b.onclick = () => { if (one) { ctx.go('on-thi-hsg', { g: 11, m: 'lab', e: b.dataset.goex }); return; } tab = 'lab'; useLab('lab'); cur = CUR.lab = b.dataset.goex; go({ t: 'lab', e: cur }); paint(); top0(); }));
       if (isLab()) wireLab(); else if (tab === 'atlas') wireAtlas(); else if (tab === 'sim') wireSim(); else wireStory();
     }
     function wireLab() {
