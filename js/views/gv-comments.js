@@ -1,8 +1,8 @@
 // GV · Nhận xét học sinh (tham chiếu Thông tư 22/2021/TT-BGDĐT)
-import * as D from '../core/data.js?v=20261222e';
-import { $, esc, n1, toast, getSample, dfull, initials } from '../core/util.js?v=20261222e';
-import { ic } from '../core/icons.js?v=20261222e';
-import { draftComment, levelCls } from '../core/insight.js?v=20261222e';
+import * as D from '../core/data.js?v=20261222f';
+import { $, esc, n1, toast, getSample, dfull, initials } from '../core/util.js?v=20261222f';
+import { ic } from '../core/icons.js?v=20261222f';
+import { draftComment, levelCls } from '../core/insight.js?v=20261222f';
 
 let filter = 'all';
 export default {

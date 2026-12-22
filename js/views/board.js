@@ -1,8 +1,8 @@
 // Bảng tin lớp (GV đăng, HS xem)
-import * as D from '../core/data.js?v=20261222e';
-import { $, esc, rel, toast } from '../core/util.js?v=20261222e';
-import { ic } from '../core/icons.js?v=20261222e';
-import { confirmInline } from './parts.js?v=20261222e';
+import * as D from '../core/data.js?v=20261222f';
+import { $, esc, rel, toast } from '../core/util.js?v=20261222f';
+import { ic } from '../core/icons.js?v=20261222f';
+import { confirmInline } from './parts.js?v=20261222f';
 
 export default {
   title: 'Bảng tin lớp',

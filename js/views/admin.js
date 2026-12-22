@@ -1,8 +1,8 @@
 // Quản trị · Tài khoản & thanh toán: thời hạn sử dụng của từng tài khoản, xác nhận ảnh chuyển khoản
-import * as D from '../core/data.js?v=20261222e';
-import { esc, dtime, toast, initials, modal, rel } from '../core/util.js?v=20261222e';
-import { ic } from '../core/icons.js?v=20261222e';
-import { access, extend, PLAN_NAME, vnd, dday, lastDay, startOfDay, DAY, leftText } from '../core/access.js?v=20261222e';
+import * as D from '../core/data.js?v=20261222f';
+import { esc, dtime, toast, initials, modal, rel } from '../core/util.js?v=20261222f';
+import { ic } from '../core/icons.js?v=20261222f';
+import { access, extend, PLAN_NAME, vnd, dday, lastDay, startOfDay, DAY, leftText } from '../core/access.js?v=20261222f';
 
 const LABEL = { free: ['Không giới hạn', 'p-info'], active: ['Đang sử dụng', 'p-good'], soon: ['Sắp hết hạn', 'p-warn'], trial: ['Dùng thử', 'p-open'], trialOver: ['Hết dùng thử', 'p-bad'], expired: ['Hết hạn', 'p-bad'] };
 const F = [['all', 'Tất cả'], ['trial', 'Dùng thử'], ['active', 'Đang sử dụng'], ['soon', 'Sắp hết hạn'], ['off', 'Hết hạn / hết dùng thử']];
@@ -81,7 +81,7 @@ export default {
 
     const $ = s => el.querySelector(s); const rerender = () => this.render(el);
     $('#ocMake')?.addEventListener('click', async e => { e.currentTarget.disabled = true; try { const c = await D.createOpenClass({ code: $('#ocCode').value }); toast(`Đã tạo ${c.name} – mã ${c.code}`, 'check'); rerender(); } catch (er) { toast(er.message, 'alert'); e.currentTarget.disabled = false; } });
-    $('#ocInvite')?.addEventListener('click', async () => { const oc = D.myClasses().find(c => c.open); if (D.cls()?.id !== oc.id) await D.switchClass(oc.id); const J = await import('./join-ui.js?v=20261222e'); J.inviteModal(D.cls()); });
+    $('#ocInvite')?.addEventListener('click', async () => { const oc = D.myClasses().find(c => c.open); if (D.cls()?.id !== oc.id) await D.switchClass(oc.id); const J = await import('./join-ui.js?v=20261222f'); J.inviteModal(D.cls()); });
     const userOf = id => U.find(x => x.u.uid === id)?.u;
     const save = async (ids, mk, msg) => { try { for (const id of ids) { const u = userOf(id); if (u) await D.setAccess(id, mk(u)); } toast(msg, 'check'); sel.clear(); rerender(); } catch (e) { toast(e.message, 'alert'); } };
     const plus = (ids, p) => save(ids, u => extend(u, p, Date.now()), `Đã gia hạn ${ids.length} tài khoản thêm ${PLAN_NAME[p]}`);

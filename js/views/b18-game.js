@@ -1,8 +1,8 @@
 // Bài 18 · Trò chơi “Phá án 4 hồ sơ”: ôn quy luật địa đới – phi địa đới theo 4 hồ sơ của video khởi động, có tính điểm và bảng xếp hạng lớp
-import * as D from '../core/data.js?v=20261222e';
-import { $, $$, esc, toast } from '../core/util.js?v=20261222e';
-import { ic } from '../core/icons.js?v=20261222e';
-import { B18, CASES, SUSPECTS, QCOUNT, QTIME, MAXSCORE, rankOf } from '../core/b18.js?v=20261222e';
+import * as D from '../core/data.js?v=20261222f';
+import { $, $$, esc, toast } from '../core/util.js?v=20261222f';
+import { ic } from '../core/icons.js?v=20261222f';
+import { B18, CASES, SUSPECTS, QCOUNT, QTIME, MAXSCORE, rankOf } from '../core/b18.js?v=20261222f';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const sameSet = (a, b) => a.length === b.length && a.every(x => b.includes(x));
