@@ -1,12 +1,12 @@
 // GV · Báo cáo & xuất điểm (Excel cho vnEdu/SMAS, phiếu gửi phụ huynh)
-import * as D from '../core/data.js?v=20261223d';
-import { $, esc, n1, pct, dd, dfull, saveFile, toast } from '../core/util.js?v=20261223d';
-import { ic } from '../core/icons.js?v=20261223d';
-import { MOD, OBJ } from '../core/qbank.js?v=20261223d';
-import { gradebook, testResults, parentReport, levelCls } from '../core/insight.js?v=20261223d';
-import { buildXlsx, buildDocx, toBlob, csv } from '../lib/office.js?v=20261223d';
-import { STRATEGIES } from '../../app/analytics.js?v=20261223d';
-import { dossier, previewHTML, exportPDF, fileName } from './parent-report.js?v=20261223d';
+import * as D from '../core/data.js?v=20261223e';
+import { $, esc, n1, pct, dd, dfull, saveFile, toast } from '../core/util.js?v=20261223e';
+import { ic } from '../core/icons.js?v=20261223e';
+import { MOD, OBJ } from '../core/qbank.js?v=20261223e';
+import { gradebook, testResults, parentReport, levelCls } from '../core/insight.js?v=20261223e';
+import { buildXlsx, buildDocx, toBlob, csv } from '../lib/office.js?v=20261223e';
+import { STRATEGIES } from '../../app/analytics.js?v=20261223e';
+import { dossier, previewHTML, exportPDF, fileName } from './parent-report.js?v=20261223e';
 
 let pick = null;
 export default {
@@ -38,7 +38,7 @@ export default {
       saveFile(`Bang_diem_${c.name.replace(/\s/g, '_')}.xlsx`, toBlob(buildXlsx([{ name: 'Bảng điểm', header: true, freeze: 'C2', widths: [5, 24, 24, ...tests.map(() => 14), 9, 9, 60], rows: [head, ...rows] }]), 'xlsx'));
     };
     $('#xm').onclick = async () => {
-      const { studentSummary } = await import('../../app/analytics.js?v=20261223d'); const view = D.analyticsView(c);
+      const { studentSummary } = await import('../../app/analytics.js?v=20261223e'); const view = D.analyticsView(c);
       const per = S.map(s => ({ s, m: studentSummary(view, s.id).mastery })); const objs = [...new Set(per.flatMap(p => Object.keys(p.m)))].sort();
       saveFile(`Muc_nam_vung_${c.name.replace(/\s/g, '_')}.xlsx`, toBlob(buildXlsx([{ name: 'Nắm vững', header: true, freeze: 'B2', widths: [24, ...objs.map(() => 11)], rows: [['Học sinh', ...objs], ...per.map(p => [p.s.name, ...objs.map(o => p.m[o] ? Math.round(p.m[o].score * 100) / 100 : null)])] },
         { name: 'Mã mục tiêu', header: true, widths: [12, 100], rows: [['Mã', 'Yêu cầu cần đạt'], ...objs.map(o => [o, OBJ[o] || ''])] }]), 'xlsx'));

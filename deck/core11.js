@@ -209,4 +209,115 @@ export const CORE = {
       ['map-pin', 'Phân bố, đô thị', ['49 người/km² (2020); tập trung ở đông bắc, duyên hải đông và nam.', 'Dân thành thị 67,4%; đô thị hoá nhanh, nhiều đô thị hình thành từ khu mỏ: Johannesburg, Cape Town, Durban.']],
       ['music', 'Xã hội', ['Văn hoá kết hợp truyền thống châu Phi với châu Âu, châu Á: ẩm thực, ngôn ngữ, tôn giáo, lễ hội.', 'Người dân có trình độ kĩ thuật, giàu kinh nghiệm khai khoáng; đời sống được nâng cao.']],
       ['triangle-alert', 'Vấn đề', ['Dịch bệnh (HIV/AIDS), thất nghiệp cao, chênh lệch giàu nghèo, tuổi thọ thấp; sức ép việc làm và an sinh.']]]]],
+  19: [[1, 'I', 'Hoa Kỳ: nền kinh tế hàng đầu thế giới', [
+      ['trophy', 'Biểu hiện', ['GDP lớn nhất thế giới; GDP/người hơn 63 nghìn USD (2020).', 'Cơ cấu đa dạng, dịch vụ chiếm tỉ trọng rất cao; tập trung vào khoa học – công nghệ cao, nghiên cứu và phát triển.']],
+      ['globe', 'Ảnh hưởng', ['Chi phối kinh tế thế giới qua thị trường tài chính, xuất nhập khẩu.', 'Dẫn đầu về công nghệ thông tin, hàng không – vũ trụ, dược phẩm; vai trò lớn trong nhiều tổ chức, diễn đàn kinh tế.']],
+      ['lightbulb', 'Nguyên nhân: nguồn lực', ['Vị trí thuận lợi giao thương; tài nguyên phong phú.', 'Lao động dồi dào, trình độ kĩ thuật, năng suất cao.']],
+      ['rocket', 'Nguyên nhân: cách phát triển', ['Tham gia toàn cầu hoá, phát triển kinh tế tri thức, kinh tế thị trường ở mức rất cao.', 'Sản xuất gắn với nghiên cứu khoa học – kĩ thuật.']]]],
+    [2, 'II.1 – II.2', 'Nông nghiệp và công nghiệp Hoa Kỳ', [
+      ['wheat', 'Nông nghiệp', ['0,9% GDP, gần 1% lao động nhưng sản lượng đứng đầu thế giới; trang trại lớn, máy móc hiện đại.', 'Phía nam Ngũ Hồ: cây thực phẩm, bò sữa. Đồng bằng Trung tâm: lúa mì, ngô. Phía nam, ven vịnh Mexico: lúa gạo, bông, đậu tương, cây ăn quả. Đồng bằng Lớn: bò thịt.']],
+      ['trees', 'Lâm nghiệp, thuỷ sản', ['429,7 triệu m³ gỗ tròn (2020), lớn nhất thế giới; vùng Rocky, ven vịnh Mexico; chú trọng trồng rừng.', 'Khai thác 4,3 triệu tấn (2020), thứ sáu thế giới; nuôi trồng 0,5 triệu tấn, đang tăng.']],
+      ['factory', 'Công nghiệp chung', ['18,4% GDP, khoảng 10% lao động (2020, gồm xây dựng).', 'Mạnh nhất ở Đông Bắc; từ cuối thế kỉ XX chuyển xuống phía nam, ven Thái Bình Dương: Vành đai Mặt Trời.']],
+      ['zap', 'Các ngành công nghiệp', ['Năng lượng: than (Appalachian); dầu khí (Texas, vịnh Mexico, Alaska); điện đứng thứ hai thế giới; dẫn đầu năng lượng tái tạo.', 'Chế biến: giảm ngành truyền thống, tăng công nghệ cao.', 'Hàng không – vũ trụ: Houston, Dallas, Los Angeles, Seattle. Điện tử – tin học: Đông Bắc, phía Tây.']]]],
+    [2, 'II.3', 'Dịch vụ Hoa Kỳ', [
+      ['shopping-cart', 'Thương mại', ['Dịch vụ: 80,1% GDP, khoảng 80% lao động (2020).', 'Nội thương lớn nhất thế giới. Ngoại thương: 10,7% toàn cầu; đối tác: Canada, Mexico, EU, Trung Quốc, Nhật Bản.', 'Xuất: đậu tương, ngô, hoá chất, máy móc, dược phẩm. Nhập: thuỷ sản, dầu thô, hàng tiêu dùng.']],
+      ['plane', 'Giao thông vận tải', ['Hiện đại bậc nhất: ô tô giữ vai trò chủ yếu; nhiều sân bay nhất (Atlanta, Chicago, Los Angeles, Dallas); đường sắt dài nhất.', 'Đường sông, hồ trên 41 nghìn km. Cảng: New Orleans, Los Angeles, Houston, New York.']],
+      ['banknote', 'Tài chính, ngân hàng', ['Hơn 20% GDP, khoảng 4% lao động (2020).', 'New York là trung tâm quan trọng nhất.']],
+      ['camera', 'Du lịch', ['79,4 triệu lượt khách quốc tế (2019), thứ ba thế giới.', 'Doanh thu 193,3 tỉ USD, đứng đầu thế giới.']]]],
+    [3, 'III', 'Các vùng kinh tế Hoa Kỳ', [
+      ['building-2', 'Đông Bắc', ['Phát triển sớm, mạnh nhất: dệt, luyện kim, hoá chất, chế tạo máy, đóng tàu; tài chính, bảo hiểm.', 'New York, Philadelphia, Boston.']],
+      ['wheat', 'Trung Tây', ['Vành đai rau, bò sữa phía nam Ngũ Hồ; vành đai ngô, lúa mì; công nghiệp chế biến.', 'Detroit, Chicago, Kansas City.']],
+      ['sun', 'Nam', ['Phát triển mạnh từ cuối thế kỉ XX; nông sản nhiệt đới, cận nhiệt; dầu khí, hàng không – vũ trụ, điện tử, phần mềm.', 'Atlanta, Houston, Miami.']],
+      ['cpu', 'Tây, Alaska, Hawaii', ['Tây nam: nông nghiệp hàng đầu; tây bắc: hải sản; Silicon: công nghệ thông tin. Los Angeles, San Francisco, Seattle.', 'Alaska: dầu khí, đánh cá, gỗ, tuần lộc. Hawaii: du lịch, cây công nghiệp nhiệt đới.']]]]],
+  21: [[1, 'I', 'Tình hình phát triển kinh tế Liên bang Nga', [
+      ['banknote', 'Quy mô', ['Khoảng 1,5 nghìn tỉ USD (2020), 1,7% GDP toàn cầu.']],
+      ['chart-line', 'Tốc độ', ['Tăng trưởng GDP không ổn định qua các năm.', 'Chịu tác động của giá năng lượng, cấm vận, khủng hoảng, dịch bệnh.']],
+      ['chart-pie', 'Cơ cấu', ['Tăng tỉ trọng dịch vụ và các ngành công nghệ cao.', 'Dịch vụ 56,1%; công nghiệp, xây dựng khoảng 30%; nông, lâm, thuỷ sản 4,0% (2020).']]]],
+    [2, 'II.1', 'Nông nghiệp, lâm nghiệp, thuỷ sản nước Nga', [
+      ['wheat', 'Trồng trọt', ['Khoảng 40% giá trị nông nghiệp; vùng chính là đồng bằng Đông Âu.', 'Lúa mì, ngô, khoai tây; củ cải đường, thuốc lá, hướng dương; cây ăn quả.']],
+      ['beef', 'Chăn nuôi', ['Khá phát triển: lợn, bò, cừu; hươu, tuần lộc ở xứ lạnh.', 'Cả khu vực I: 4,0% GDP, khoảng 6% lao động (2020).']],
+      ['trees', 'Lâm nghiệp', ['Rừng lớn nhất thế giới: khoảng 815 triệu ha, gần 50% lãnh thổ.', '217,0 triệu m³ gỗ tròn (2020), thứ tư thế giới; gỗ là hàng xuất khẩu chính.']],
+      ['fish', 'Thuỷ sản', ['Khai thác 6,1% sản lượng thế giới (2020); ngư trường Viễn Đông, phía Nam, biển Caspi.', 'Cá hồi, cá thu, cá trích, cá tuyết; nuôi trồng tăng nhưng tỉ trọng nhỏ.']]]],
+    [2, 'II.2', 'Công nghiệp nước Nga', [
+      ['factory', 'Đặc điểm chung', ['Vai trò chủ đạo: 30% GDP, khoảng 27% lao động (2020, gồm xây dựng).', 'Khai thác, sơ chế ở miền Đông; chế biến, công nghệ cao ở miền Tây.', 'Trung tâm: đồng bằng Đông Âu, Ural, Tây Siberia, dọc các tuyến giao thông.']],
+      ['fuel', 'Năng lượng', ['Dầu mỏ, khí tự nhiên thứ hai thế giới (2020): Ural, Tây Siberia.', 'Than thứ năm, 5,2% thế giới: Siberia, Viễn Đông.', 'Điện khoảng 4% thế giới, thứ tư.']],
+      ['rocket', 'Chế tạo', ['Động lực phát triển kinh tế.', 'Tàu vũ trụ, tên lửa, máy bay, tàu ngầm, tàu phá băng, ô tô, máy công cụ, máy kéo.']],
+      ['hammer', 'Luyện kim', ['Lịch sử lâu đời; thép quan trọng nhất, 3,8% thế giới (2020).', 'Tây Siberia, Ural, vùng Trung ương.']]]],
+    [2, 'II.3', 'Dịch vụ nước Nga', [
+      ['shopping-cart', 'Thương mại', ['Nội thương rộng khắp. Ngoại thương luôn xuất siêu.', 'Xuất: dầu khí, kim loại, hoá chất, thực phẩm, gỗ. Nhập: máy móc, ô tô, rau quả, dệt may.', 'Đối tác: Trung Quốc, Ấn Độ, Hoa Kỳ, một số nước Đông Nam Á.']],
+      ['train-front', 'Giao thông vận tải', ['Đường sắt trên 87 000 km; đường bộ trên 1 triệu km; đường sông trên 100 nghìn km, nhất là sông Volga.', 'Đường ống dài thứ hai thế giới; trên 1 200 sân bay. Cảng: St. Petersburg, Vladivostok, Magadan.']],
+      ['camera', 'Du lịch', ['24,6 triệu khách quốc tế, doanh thu 11 tỉ USD (2019).', 'Hồ Baikal, nhà thờ Thánh Basil, cung điện Kremlin.']],
+      ['banknote', 'Tài chính, ngân hàng', ['Trái phiếu, chứng khoán, tín dụng.', 'Moscow, St. Petersburg là trung tâm lớn nhất của cả ngành dịch vụ.']]]],
+    [3, 'III', 'Bốn trong số 12 vùng kinh tế quan trọng', [
+      ['landmark', 'Vùng Trung ương', ['482,3 nghìn km², trung tâm phần châu Âu; lâu đời, phát triển nhất.', 'Dệt may, hoá chất, chế tạo máy. Moscow, Smolensk, Tula.']],
+      ['sprout', 'Trung tâm đất đen', ['167 nghìn km²; đất đen phì nhiêu, đủ nước.', 'Nông nghiệp, công nghiệp phục vụ nông nghiệp. Voronezh, Belgorod.']],
+      ['mountain', 'Vùng Ural', ['832,3 nghìn km²; than, sắt, kim cương, vàng, đồng.', 'Khai khoáng, luyện kim, cơ khí, hoá chất, gỗ. Yekaterinburg, Magnitogorsk.']],
+      ['ship', 'Vùng Viễn Đông', ['6 900 nghìn km²; giàu than, rừng.', 'Khai khoáng, gỗ, đóng tàu, cơ khí, thuỷ sản. Vladivostok, Khabarovsk.']]]]],
+  24: [[1, 'I', 'Tình hình phát triển kinh tế Nhật Bản', [
+      ['trending-up', '1955 – 1972', ['Tái thiết thành công; GDP tăng bình quân khoảng 10%/năm, trở thành nước phát triển.', 'Từ năm 1968 đứng thứ hai thế giới, sau Hoa Kỳ.']],
+      ['trending-down', '1973 – 1992', ['Khủng hoảng năng lượng những năm 70, “thời kì bong bóng kinh tế” (1991).', 'Kinh tế trì trệ kéo dài.']],
+      ['chart-line', 'Từ 1992 đến nay', ['Tăng khá giai đoạn 2002 – 2006; giảm do khủng hoảng tài chính 2007 – 2008, thiên tai, dịch bệnh.', 'Năm 2020 thứ ba thế giới; thành viên G7, G20.']],
+      ['chart-pie', 'Cơ cấu, thách thức, hướng đi', ['Dịch vụ gần 70%, nông nghiệp khoảng 1%.', 'Dân số già, nợ công cao, phụ thuộc nguyên liệu nhập, cạnh tranh, thiên tai.', 'Tập trung kinh tế số: rô-bốt, trí tuệ nhân tạo, thực tế ảo.']]]],
+    [2, 'II.1 – II.2', 'Nông nghiệp và công nghiệp Nhật Bản', [
+      ['wheat', 'Nông nghiệp', ['Thâm canh quy mô nhỏ, công nghệ tiên tiến. Trồng trọt hơn 60% giá trị: lúa gạo, lúa mì, rau, cây ăn quả.', 'Vùng trồng: Hokkaido, Kumamoto, Kagawa, Akita. Chăn nuôi: bò, lợn, gia cầm; bò sữa ở Hokkaido.']],
+      ['fish', 'Lâm nghiệp, thuỷ sản', ['Rừng trồng khoảng 40% diện tích rừng; vẫn nhập gỗ.', 'Khai thác 3,2 triệu tấn (2020), thứ tám thế giới, chủ yếu xa bờ; nuôi trồng 1 triệu tấn: tôm, rong biển, trai ngọc, hàu.']],
+      ['factory', 'Công nghiệp chung', ['Khoảng 29% GDP, 27% lao động (2020); ngành xuất khẩu lớn nhất.', 'Trung tâm ven biển: Tokyo, Nagoya, Osaka, Fukuoka, Sapporo, Kochi.', 'Đầu tư mạnh: hạt nhân, tái tạo, vũ trụ, sinh học, dược phẩm.']],
+      ['bot', 'Ngành nổi bật', ['Chế tạo: khoảng 40% giá trị hàng công nghiệp xuất khẩu; 20% tàu biển, 10% ô tô thế giới.', 'Điện tử – tin học: khoảng 10% chất bán dẫn, 45% rô-bốt thế giới.']]]],
+    [2, 'II.3', 'Dịch vụ Nhật Bản', [
+      ['shopping-cart', 'Thương mại', ['Dịch vụ: 69,5% GDP, 72,9% lao động (2020). Nội thương 13 – 14% GDP.', 'Ngoại thương trên 1 500 tỉ USD; xuất phương tiện, máy móc, điện tử; nhập năng lượng, nguyên liệu, nông sản.']],
+      ['train-front', 'Giao thông vận tải', ['Shinkansen; hơn 1,2 triệu km đường bộ, chở hơn 90% hàng nội địa.', '176 sân bay: Haneda, Narita, Kansai. Cảng: Tokyo, Osaka, Kobe.']],
+      ['banknote', 'Tài chính, ngân hàng', ['Một trong những trung tâm tài chính quan trọng của thế giới.', 'Tokyo: trụ sở nhiều ngân hàng, công ty bảo hiểm lớn.']],
+      ['camera', 'Du lịch', ['Khoảng 7% GDP (2019); 31,8 triệu khách quốc tế, 46,1 tỉ USD.', 'Niseko, Furano, Matsushima, Hakuba, Kanazawa, núi Phú Sĩ.']]]],
+    [3, 'III', 'Bốn vùng kinh tế Nhật Bản', [
+      ['snowflake', 'Hokkaido', ['83,4 nghìn km², 3,4% GDP; giá trị nông, lâm, thuỷ sản lớn nhất.', 'Lúa mì, khoai tây, thịt bò, rong biển; chế biến thực phẩm, gỗ, giấy, luyện kim đen; du lịch. Sapporo, Kushiro.']],
+      ['building-2', 'Honshu', ['231,2 nghìn km², khoảng 60% diện tích; đông dân, phát triển nhất; gồm Tohoku, Kanto, Chubu, Kansai, Chugoku.', 'Công nghiệp ven Thái Bình Dương; Tokyo, Yokohama, Kawasaki, Osaka, Kobe, Kyoto.']],
+      ['cpu', 'Shikoku', ['Khoảng 5% diện tích, 3% GDP.', 'Nông nghiệp quan trọng; điện tử, đóng tàu, công nghệ sinh học, nano. Kochi, Matsuyama.']],
+      ['car', 'Kyushu', ['42,2 nghìn km², khoảng 10% GDP.', 'Lúa gạo, thuốc lá, cây ăn quả; ô tô, bán dẫn; thương mại, vận tải biển. Fukuoka, Nagasaki.']]]]],
+  26: [[1, 'I', 'Phạm vi lãnh thổ và vị trí địa lí Trung Quốc', [
+      ['map', 'Phạm vi', ['Khoảng 9,6 triệu km², thuộc Đông Á.', 'Đất liền từ khoảng 20°B đến 53°B, 73°Đ đến 135°Đ; có vùng biển rộng, nhiều đảo, quần đảo.']],
+      ['compass', 'Tiếp giáp', ['14 quốc gia ở phía bắc, tây và nam.', 'Phía đông giáp biển: Hoàng Hải, Hoa Đông thuộc Thái Bình Dương.']],
+      ['star', 'Ảnh hưởng', ['Thiên nhiên phân hoá, tài nguyên phong phú; thuận lợi giao thương, phát triển kinh tế biển.', 'Biên giới núi cao hiểm trở gây khó khăn cho giao thương.']]]],
+    [2, 'II.1 – II.3', 'Địa hình, đất, khí hậu, sông hồ Trung Quốc', [
+      ['mountain', 'Địa hình, đất', ['Núi, sơn nguyên, cao nguyên hơn 70%; thấp dần từ tây sang đông; ranh giới 105°Đ.', 'Miền Đông: đồng bằng Đông Bắc, Hoa Bắc, Hoa Trung, Hoa Nam, đất phù sa; đồi núi thấp, đất feralit.', 'Miền Tây: Himalaya, Côn Luân, Thiên Sơn; cao nguyên Tây Tạng, Vân Quý; bồn địa Tarim; hoang mạc Taklamakan, Gobi.']],
+      ['cloud-rain', 'Khí hậu', ['Phần lớn ôn đới; phía nam cận nhiệt.', 'Miền Đông: gió mùa, mưa 750 – 2 000 mm/năm.', 'Miền Tây: ôn đới lục địa khắc nghiệt, mưa khoảng 250 mm, có nơi dưới 100 mm.']],
+      ['waves', 'Sông', ['Hàng nghìn sông: Hoàng Hà, Trường Giang, Hắc Long Giang, Châu Giang; phần lớn từ núi phía tây chảy ra biển phía đông.', 'Miền Tây giàu thuỷ điện; miền Đông cấp nước, giao thông nhưng dễ lũ mùa hạ.']],
+      ['droplets', 'Hồ', ['Nước ngọt: Động Đình, Phiên Dương (thuỷ lợi, du lịch).', 'Nước mặn: Thanh Hải, Nam-so (du lịch).']]]],
+    [2, 'II.4 – II.6', 'Sinh vật, khoáng sản, biển Trung Quốc', [
+      ['trees', 'Sinh vật', ['Rừng tập trung ở miền Đông: từ nam lên bắc là rừng nhiệt đới, lá rộng, lá kim.', 'Miền Tây: hoang mạc, bán hoang mạc, thảo nguyên.', 'Hơn 100 loài đặc hữu, quý hiếm: gấu trúc, bò Tây Tạng.']],
+      ['gem', 'Khoáng sản', ['Gần 150 loại; than hơn 143 tỉ tấn, trên 13% thế giới; dầu khí ở Đông Bắc, Hoa Nam, Tứ Xuyên.', 'Đất hiếm 44 triệu tấn, đứng đầu thế giới; đồng, thiếc, bô-xít ở đông nam; sắt, man-gan.']],
+      ['anchor', 'Biển', ['Dầu mỏ ở Hoàng Hải; khí ở Hoa Đông, gần đảo Hải Nam.', 'Nhiều hải sản; nhiều vũng vịnh xây cảng; du lịch biển, đảo.']]]],
+    [3, 'III', 'Dân cư và xã hội Trung Quốc', [
+      ['users', 'Quy mô, cơ cấu', ['Hơn 1,4 tỉ người (2020), hơn 18% dân số thế giới; tăng tự nhiên đang giảm.', 'Cơ cấu dân số vàng nhưng đang già hoá; nam 51,3%, nữ 48,7%.']],
+      ['languages', 'Dân tộc', ['Hơn 50 dân tộc; người Hán trên 90%.', 'Choang, Uyghur, Tạng, Hồi, Mông Cổ… sống ở vùng núi, biên giới.']],
+      ['building-2', 'Phân bố, đô thị', ['Khoảng 150 người/km²; khoảng 90% dân số ở phía đông.', 'Dân thành thị 61% (2020); Thượng Hải, Bắc Kinh, Trùng Khánh, Quảng Châu, Thiên Tân trên 10 triệu dân.']],
+      ['graduation-cap', 'Xã hội', ['Một trong những cái nôi văn minh thế giới.', 'HDI 0,764; GNI/người 10 530 USD (2020); hơn 1,3 tỉ người có bảo hiểm y tế.', 'Còn chênh lệch giữa miền Đông và miền Tây, nông thôn và thành thị.']]]]],
+  27: [[1, 'I', 'Đặc điểm chung của kinh tế Trung Quốc', [
+      ['trophy', 'Vị thế', ['Cải cách, mở cửa từ năm 1978; đóng góp trung bình hơn 30% tăng trưởng toàn cầu.', 'Năm 2010 vượt Nhật Bản, thứ hai thế giới; 17,3% GDP thế giới (2020).']],
+      ['chart-line', 'Thành tựu', ['GDP tăng nhanh, liên tục; tăng tỉ trọng công nghiệp – xây dựng, dịch vụ.', 'Xuất, nhập khẩu 5 080,4 tỉ USD (2020), đứng đầu; luôn xuất siêu; FDI 163 tỉ USD (2020).']],
+      ['users', 'Nguyên nhân: nguồn lực', ['Tự nhiên đa dạng; lao động dồi dào, trình độ tăng; thu hút nhân lực chất lượng cao.', 'Hạ tầng phát triển; thị trường rộng lớn, năng động.']],
+      ['lightbulb', 'Nguyên nhân: chính sách', ['Chính sách năng động, điều chỉnh kịp thời; quan trọng nhất là mở cửa, thu hút FDI, lập đặc khu kinh tế.', 'Ứng dụng khoa học – công nghệ, chuyển đổi cơ cấu sản xuất.']]]],
+    [2, 'II.1', 'Nông nghiệp, lâm nghiệp, thuỷ sản Trung Quốc', [
+      ['wheat', 'Trồng trọt', ['Hơn 60% giá trị nông nghiệp; cây lương thực quan trọng nhất.', 'Đồng bằng Đông Bắc, Hoa Bắc, Hoa Trung, Hoa Nam.']],
+      ['beef', 'Chăn nuôi', ['Lợn, bò, gia cầm ở đồng bằng.', 'Cừu, dê ở Đông Bắc, Hoa Bắc, các khu tự trị phía tây.', 'Cả khu vực I: 7,7% GDP, khoảng 22% lao động (2020).']],
+      ['trees', 'Lâm nghiệp', ['350,6 triệu m³ gỗ tròn (2020), thứ ba thế giới.', 'Kiểm soát khai thác rừng tự nhiên, trồng rừng để tăng độ che phủ.']],
+      ['fish', 'Thuỷ sản', ['Khai thác và nuôi trồng đứng đầu thế giới.', 'Ngư trường Hoa Đông, Hoa Nam; cá, tôm, trai ngọc, rong biển.']]]],
+    [2, 'II.2', 'Công nghiệp Trung Quốc', [
+      ['factory', 'Đặc điểm chung', ['37,8% GDP (2020, gồm xây dựng); quy mô lớn, cơ cấu đa dạng, đang hiện đại hoá.', 'Tập trung ở miền Đông, duyên hải: Thượng Hải, Thâm Quyến, Bắc Kinh, Quảng Châu, Thiên Tân.']],
+      ['car', 'Chế tạo, luyện kim', ['Máy chính xác, máy nông nghiệp, ô tô (khoảng 30% thế giới), tàu biển.', 'Thép 56,5% sản lượng thế giới (2020).']],
+      ['zap', 'Năng lượng', ['Than thường trên 50% sản lượng toàn cầu.', 'Điện khoảng 29% thế giới; tăng năng lượng tái tạo, hạt nhân.']],
+      ['cpu', 'Điện tử – tin học', ['Ngành mũi nhọn, phát triển nhanh.', 'Đứng đầu về máy tính, điện tử tiêu dùng, thiết bị viễn thông.']]]],
+    [2, 'II.3', 'Dịch vụ Trung Quốc', [
+      ['shopping-cart', 'Thương mại', ['Dịch vụ 54,5% GDP (2020). Bán lẻ, dịch vụ trong nước khoảng 5 400 tỉ USD.', 'Ngoại thương 11,5% toàn cầu; buôn bán với hơn 200 nước, vùng lãnh thổ.']],
+      ['train-front', 'Giao thông vận tải', ['Đường sắt hơn 130 nghìn km, trong đó hơn 40 nghìn km cao tốc; đường bộ khoảng 5 triệu km, 150 nghìn km cao tốc.', 'Cảng Thượng Hải, Ninh Ba – Chu Sơn, Thâm Quyến; sân bay Bắc Kinh, Phố Đông.']],
+      ['camera', 'Du lịch', ['Thứ tư thế giới về khách quốc tế (2019).', 'Vạn Lí Trường Thành, Tử Cấm Thành, lăng mộ Tần Thuỷ Hoàng, bến Thượng Hải.']],
+      ['banknote', 'Tài chính, ngân hàng', ['Doanh thu 1 071 tỉ USD (2020), tăng liên tục.', 'Trung tâm: Thượng Hải, Thiên Tân, Thâm Quyến.']]]]],
+  31: [[1, 'I', 'Tình hình phát triển kinh tế Nam Phi', [
+      ['trophy', 'Vị thế', ['Một trong ba nền kinh tế lớn nhất châu Phi; nước châu Phi duy nhất thuộc G20.', 'Khoa học – công nghệ phát triển nhất châu lục, hạ tầng hiện đại.']],
+      ['banknote', 'Thu hút đầu tư', ['Khoảng 3 tỉ USD vốn FDI (2020), thứ ba châu Phi.', 'Từ Hoa Kỳ, Anh, Pháp, Đức, Nhật Bản.']],
+      ['chart-pie', 'Cơ cấu', ['Tăng tỉ trọng dịch vụ, giảm nông nghiệp và công nghiệp.', 'Dịch vụ 64,6%, công nghiệp – xây dựng 23,4% GDP (2020).']]]],
+    [2, 'II', 'Các ngành kinh tế Nam Phi', [
+      ['pickaxe', 'Công nghiệp', ['Phát triển nhất châu Phi; 23,4% GDP, khoảng 25% lao động (2020).', 'Khai khoáng quan trọng nhất: 451,4 nghìn lao động (2020); đứng đầu về bạch kim, vàng, crôm.', 'Ô tô, luyện kim, dệt may, hoá chất, thực phẩm, chế biến gỗ.']],
+      ['wheat', 'Nông nghiệp', ['Hình thức chủ yếu là trang trại; ngô là cây quan trọng hàng đầu; cam, quýt xuất khẩu thứ hai thế giới (2020).', 'Chăn nuôi quảng canh chiếm 4/5 đất nông nghiệp; cừu nổi tiếng, thuộc 10 nước xuất khẩu len hàng đầu.']],
+      ['ship', 'Giao thông vận tải', ['Đường bộ là chính; đường sắt dài thứ 10 thế giới.', 'Cảng: Cape Town, Port Elizabeth, Durban. Sân bay: Pretoria, Johannesburg, Cape Town.']],
+      ['shopping-cart', 'Thương mại, du lịch', ['Xuất khẩu 93,2; nhập khẩu 78,3 tỉ USD (2020); thường xuất siêu, trừ năm 2005, 2015.', 'Du lịch hấp dẫn nhờ thiên nhiên hoang dã, văn hoá đa dạng.']]]]],
 };
