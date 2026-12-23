@@ -1,7 +1,7 @@
 // Bài 1 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223g';
-import W from '../geo/world.js?v=20261223g';
-import { INC, paint } from '../geo/groups.js?v=20261223g';
+import * as K from '../kit.js?v=20261223h';
+import W from '../geo/world.js?v=20261223h';
+import { INC, paint } from '../geo/groups.js?v=20261223h';
 const inc = paint([INC[1], '#1f5fae'], [INC[2], '#5bb3a6'], [INC[3], '#f2b632'], [INC[4], '#dd6b2c']);
 const LG = [['#1f5fae', 'Thu nhập cao'], ['#5bb3a6', 'Trung bình cao'], ['#f2b632', 'Trung bình thấp'], ['#dd6b2c', 'Thấp']];
 const N = ['Đức', 'Hoa Kỳ', 'Nhật Bản', 'Brazil', 'CH Nam Phi', 'Việt Nam'];

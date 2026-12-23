@@ -1,6 +1,6 @@
 // 3D-23 · Bài 23 – Vai trò, đặc điểm, các nhân tố ảnh hưởng tới phát triển và phân bố nông nghiệp, lâm nghiệp, thuỷ sản
-import { sunBall } from '../gfx.js?v=20261223g';
-import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, field, water, crowd, cow, truck, boat, road, place, stage, collector, civic, mountain, greenery, cloud, rbox, plant, scatter } from '../kit.js?v=20261223g';
+import { sunBall } from '../gfx.js?v=20261223h';
+import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, field, water, crowd, cow, truck, boat, road, place, stage, collector, civic, mountain, greenery, cloud, rbox, plant, scatter } from '../kit.js?v=20261223h';
 
 // mùa vụ lúa (minh hoạ 2 vụ/năm ở đồng bằng sông Hồng): độ cao cây và giai đoạn theo tháng
 const GROW = [.05, .2, .5, .8, 1, .05, .25, .6, .9, 1, .05, .05];

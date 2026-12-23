@@ -1,6 +1,6 @@
 // Bài 22 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223g';
-import G from '../geo/russia.js?v=20261223g';
+import * as K from '../kit.js?v=20261223h';
+import G from '../geo/russia.js?v=20261223h';
 const Y = ['2000', '2005', '2010', '2015', '2020'];
 export default K.deck(22, 'Thực hành: Tìm hiểu về công nghiệp khai thác dầu khí của Liên bang Nga', [
   K.crossword('Giải ô chữ: vùng đất vàng đen của nước Nga', 'SIBERIA', [
