@@ -1,5 +1,5 @@
 // 3D-27 · Bài 27 – Thực hành: Vẽ và nhận xét biểu đồ về sản lượng lương thực của thế giới
-import { THREE, vec, mat, boxM, donut, stack, stage, fmtN, rbox } from '../kit.js?v=20261223f';
+import { THREE, vec, mat, boxM, donut, stack, stage, fmtN, rbox } from '../kit.js?v=20261223g';
 
 // SGK Địa lí 10 – KNTT, Bài 27: sản lượng lương thực thế giới (triệu tấn)
 const CROPS = ['Lúa gạo', 'Lúa mì', 'Ngô', 'Cây lương thực khác'];

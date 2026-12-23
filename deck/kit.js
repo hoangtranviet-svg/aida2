@@ -1,13 +1,13 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20261223f';
-import { themeOf } from './theme.js?v=20261223f';
-import { PH, CR, SET } from './photos.js?v=20261223f';
-import { CORE } from './core11.js?v=20261223f';
-import { ANS } from './answers11.js?v=20261223f';
-import { makeGame } from './games.js?v=20261223f';
-import { CM } from './commons.js?v=20261223f';
+import { ICON } from './icons.js?v=20261223g';
+import { themeOf } from './theme.js?v=20261223g';
+import { PH, CR, SET } from './photos.js?v=20261223g';
+import { CORE } from './core11.js?v=20261223g';
+import { ANS } from './answers11.js?v=20261223g';
+import { makeGame } from './games.js?v=20261223g';
+import { CM } from './commons.js?v=20261223g';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };
@@ -90,7 +90,7 @@ const T = (x, y, t, o = '') => `<text x="${x}" y="${y}" ${o}>${t}</text>`;
 const nice = m => { const p = Math.pow(10, Math.floor(Math.log10(m))); for (const k of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (k * p >= m) return k * p; return m; };
 const wrap = (x, y, t, n, o = '', lh = 17) => { const w = String(t).split(' '), L = ['']; w.forEach(q => { const k = L.length - 1; if ((L[k] + ' ' + q).trim().length > n && L[k]) L.push(q); else L[k] = (L[k] + ' ' + q).trim(); }); return `<text x="${x}" y="${y}" ${o}>${L.map((l, k) => `<tspan x="${x}" dy="${k ? lh : 0}">${l}</tspan>`).join('')}</text>`; };
 const ttl = (t, w) => (t ? T(w / 2, 22, t, 'text-anchor="middle" class="ct-t"') : '');
-const lgd = (ns, cs, w, y, line = []) => { const tot = ns.reduce((s, n) => s + 34 + n.length * 7.8, 0); let x = (w - tot) / 2; return ns.map((n, i) => { const g = (line.includes(i) ? `<path d="M${x} ${y - 5}h22" stroke="${cs[i]}" stroke-width="4"/><circle cx="${x + 11}" cy="${y - 5}" r="5" fill="${cs[i]}"/>` : `<rect x="${x + 4}" y="${y - 12}" width="14" height="14" rx="3" fill="${cs[i]}"/>`) + T(x + 26, y, n, 'class="ct-l"'); x += 34 + n.length * 7.8; return g; }).join(''); };
+const lgd = (ns, cs, w, y, line = []) => { const nc = ns.reduce((s, n) => s + n.length, 0), cw = Math.min(9, (w - 10 - 34 * ns.length) / nc), tot = 34 * ns.length + nc * cw; let x = (w - tot) / 2; return ns.map((n, i) => { const g = (line.includes(i) ? `<path d="M${x} ${y - 5}h22" stroke="${cs[i]}" stroke-width="4"/><circle cx="${x + 11}" cy="${y - 5}" r="5" fill="${cs[i]}"/>` : `<rect x="${x + 4}" y="${y - 12}" width="14" height="14" rx="3" fill="${cs[i]}"/>`) + T(x + 26, y, n, 'class="ct-l"'); x += 34 + n.length * cw; return g; }).join(''); };
 // cột (đơn/nhóm) + đường (trục phải): {t,x:[],s:[{n,v:[],c,line:1}],u,u2,h}
 export function bar({ t, x, s, u = '', u2 = '', w = 860, h = 500, d, hi, max, min: mn, lab = true }) {
   const L = 64, R = s.some(q => q.line && !q.same) ? 64 : 24, B = s.length > 1 ? 78 : 50, Tp = 62, pw = w - L - R, ph = h - Tp - B; const bs = s.filter(q => !q.line), ls = s.filter(q => q.line);

@@ -1,7 +1,7 @@
 // Bài 18 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223f';
-import U from '../geo/usa.js?v=20261223f';
-import UF from '../geo/usfull.js?v=20261223f';
+import * as K from '../kit.js?v=20261223g';
+import U from '../geo/usa.js?v=20261223g';
+import UF from '../geo/usfull.js?v=20261223g';
 const ST = Object.keys(U.c).filter(n => !['Canada', 'Mexico', 'Cuba', 'Bahamas'].includes(n));
 const F = (a, c) => Object.fromEntries(a.map(n => [n, c]));
 const SEA = [[-121.6, 30.5, 'THÁI|BÌNH DƯƠNG', 'w', 19], [-70.5, 33, 'ĐẠI|TÂY DƯƠNG', 'w', 20], [-90, 26, 'Vịnh Mexico', 'w', 18]];

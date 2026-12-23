@@ -1,6 +1,6 @@
 // Bài 8 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223f';
-import G from '../geo/brazil.js?v=20261223f';
+import * as K from '../kit.js?v=20261223g';
+import G from '../geo/brazil.js?v=20261223g';
 const Y = ['2000', '2005', '2010', '2015', '2019', '2020'];
 const seaL = [[-37, -28, 'ĐẠI|TÂY DƯƠNG', 'w', 24]];
 export default K.deck(8, 'Thực hành: Viết báo cáo về tình hình phát triển kinh tế – xã hội ở Cộng hoà Liên bang Brazil', [

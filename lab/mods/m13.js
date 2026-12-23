@@ -1,7 +1,7 @@
 // 3D-13 · Bài 13 – Thực hành: Phân tích chế độ nước của sông Hồng
-import { THREE } from '../core.js?v=20261223f';
-import { v3, fbm, lerp, smooth, clamp, mixC, terrain, plant, scatter, sunlight, waterMat, cloud, precip } from '../gfx.js?v=20261223f';
-import { rbox, house, field, boat } from '../kit.js?v=20261223f';
+import { THREE } from '../core.js?v=20261223g';
+import { v3, fbm, lerp, smooth, clamp, mixC, terrain, plant, scatter, sunlight, waterMat, cloud, precip } from '../gfx.js?v=20261223g';
+import { rbox, house, field, boat } from '../kit.js?v=20261223g';
 
 // Lưu lượng nước trung bình tháng của sông Hồng tại trạm Sơn Tây (m³/s) và lượng mưa trung bình tháng ở Hà Nội (mm)
 // Số liệu tham khảo dùng phổ biến trong SGK Địa lí (NXB Giáo dục Việt Nam).
