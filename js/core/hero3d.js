@@ -1,7 +1,7 @@
 // Màn hình đăng nhập: mô hình 3D theo hình nền AIDA 2.0
 // Quả địa cầu chấm (Natural Earth 1:50m), Việt Nam và hai quần đảo Hoàng Sa, Trường Sa, 5 tầng khí quyển (độ dày phóng đại),
 // hai quỹ đạo: 3 mức độ nhận thức (Biết – Hiểu – Vận dụng) và học liệu 3D – AI.
-import { LAND, VN, decode } from './landmask.js?v=20261223i';
+import { LAND, VN, decode } from './landmask.js?v=20261223k';
 
 const R = Math.PI / 180;
 const C0 = { lat: 13, lon: 106.5 }; // tâm hình ban đầu

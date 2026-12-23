@@ -1,7 +1,7 @@
 // 3D-19 · Bài 19 – Quy mô dân số, gia tăng dân số và cơ cấu dân số thế giới
-import { THREE } from '../core.js?v=20261223i';
-import { sunlight } from '../gfx.js?v=20261223i';
-import { rbox } from '../kit.js?v=20261223i';
+import { THREE } from '../core.js?v=20261223k';
+import { sunlight } from '../gfx.js?v=20261223k';
+import { rbox } from '../kit.js?v=20261223k';
 
 const AGES = Array.from({ length: 17 }, (_, i) => (i < 16 ? `${i * 5}–${i * 5 + 4}` : '80+'));
 // ba dạng tháp tiêu biểu (tỉ lệ tương đối theo nhóm tuổi – dạng mô phỏng)

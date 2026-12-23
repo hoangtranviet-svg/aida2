@@ -1,5 +1,5 @@
 // Bài 33 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 163 – 171
-import * as K from '../kit12.js?v=20261223i';
+import * as K from '../kit12.js?v=20261223k';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 33';
 export default K.deck(33, 'Phát triển kinh tế và đảm bảo quốc phòng, an ninh ở Biển Đông và các đảo, quần đảo', [
   K.gold('Đào vàng: biển bạc', 'Biển Đông và các đảo, quần đảo', [

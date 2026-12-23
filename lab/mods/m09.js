@@ -1,8 +1,8 @@
 // 3D-09 · Bài 9 – Khí quyển, các yếu tố khí hậu
-import { THREE, makeGlobe, geoCurve, starfield, latLonToVec3 } from '../core.js?v=20261223i';
-import { earthTexture, cloudTexture, moonTexture } from '../earth.js?v=20261223i';
-import { v3, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, plant, scatter, ribbon, sky, cloud, precip, puffTex, sunBall, rnd } from '../gfx.js?v=20261223i';
-import { building, house, sailboat } from '../kit.js?v=20261223i';
+import { THREE, makeGlobe, geoCurve, starfield, latLonToVec3 } from '../core.js?v=20261223k';
+import { earthTexture, cloudTexture, moonTexture } from '../earth.js?v=20261223k';
+import { v3, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, plant, scatter, ribbon, sky, cloud, precip, puffTex, sunBall, rnd } from '../gfx.js?v=20261223k';
+import { building, house, sailboat } from '../kit.js?v=20261223k';
 
 // thang độ cao “nén” để nhìn được cả tầng đối lưu (vài km) lẫn tầng nhiệt (hàng trăm km)
 const H = [[0, 0], [16, 2.2], [55, 3.6], [85, 4.5], [800, 6.2], [1200, 6.9]];

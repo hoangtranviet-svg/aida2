@@ -1,5 +1,5 @@
 // Bài 12 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 51 – 58
-import * as K from '../kit12.js?v=20261223i';
+import * as K from '../kit12.js?v=20261223k';
 const { V } = K;
 export default K.deck(12, 'Vấn đề phát triển ngành nông nghiệp', [
   K.pic('Đuổi hình bắt chữ: nông sản Việt Nam', 'Ngành nông nghiệp', [['v-caphe', 'Cà phê', 'Cây công nghiệp giúp Việt Nam đứng hàng đầu thế giới về xuất khẩu.'], ['v-thanhlong', 'Thanh long', 'Loại quả vỏ hồng, trồng nhiều ở Lâm Đồng.'], ['v-hotieu', 'Hồ tiêu', 'Cây dây leo cho hạt cay, “vàng đen” của Tây Nguyên.', ['Tiêu', 'Hạt tiêu']], ['v-vit', 'Vịt', 'Vật nuôi nhiều nhất ở Đồng bằng sông Cửu Long, gắn với ruộng lúa.', ['Chăn vịt', 'Đàn vịt']]]),

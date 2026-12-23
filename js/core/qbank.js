@@ -1,10 +1,10 @@
 // Ngân hàng câu hỏi hợp nhất + chấm điểm + sinh đề theo ma trận (CV 7991)
-import { BANK, ERR as ERR10, MODULES as M10 } from '../../app/bank.js?v=20261223i';
-import { BANK11, ERR11 } from '../../app/bank11.js?v=20261223i';
-import { MODULES_9, MODULES_11, MODULES_12, OBJ_11_12, GRADES } from '../../app/curriculum.js?v=20261223i';
-import { EXTRA, LEVEL, LEVEL_NAME, TYPE_NAME } from '../../app/bank2.js?v=20261223i';
-import { OBJ as OBJ10, CHAP } from '../../app/objectives.js?v=20261223i';
-import { toNum } from './util.js?v=20261223i';
+import { BANK, ERR as ERR10, MODULES as M10 } from '../../app/bank.js?v=20261223k';
+import { BANK11, ERR11 } from '../../app/bank11.js?v=20261223k';
+import { MODULES_9, MODULES_11, MODULES_12, OBJ_11_12, GRADES } from '../../app/curriculum.js?v=20261223k';
+import { EXTRA, LEVEL, LEVEL_NAME, TYPE_NAME } from '../../app/bank2.js?v=20261223k';
+import { OBJ as OBJ10, CHAP } from '../../app/objectives.js?v=20261223k';
+import { toNum } from './util.js?v=20261223k';
 // Module theo khối lớp. MODULES giữ nguyên là lớp 10 (dữ liệu mẫu, trang giới thiệu).
 const MODULES = M10.map(m => ({ ...m, grade: 10 }));
 export const ALL_MODULES = [...MODULES_9, ...MODULES, ...MODULES_11, ...MODULES_12];

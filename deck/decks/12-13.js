@@ -1,5 +1,5 @@
 // Bài 13 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 59 – 65
-import * as K from '../kit12.js?v=20261223i';
+import * as K from '../kit12.js?v=20261223k';
 const { V } = K;
 const LN = K.lv([['#1f9d6b', 'Lào Cai,Tuyên Quang,Phú Thọ,Thanh Hoá,Nghệ An,Quảng Ngãi,Đồng Nai'], ['#6cc199', 'Thái Nguyên,Lạng Sơn,Quảng Trị,Đà Nẵng,Gia Lai'], ['#b5dfbd', 'Sơn La,Bắc Ninh,Quảng Ninh,Hà Tĩnh,Huế,Đắk Lắk,Lâm Đồng,Tây Ninh,Đồng Tháp,An Giang,Vĩnh Long,Cần Thơ,Cà Mau'], ['#eef4d6', 'Lai Châu,Điện Biên,Cao Bằng,Hà Nội,Hải Phòng,Hưng Yên,Ninh Bình,Khánh Hoà,TP. Hồ Chí Minh']]);
 export default K.deck(13, 'Vấn đề phát triển ngành lâm nghiệp và thuỷ sản', [

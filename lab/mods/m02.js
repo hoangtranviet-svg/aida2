@@ -1,9 +1,9 @@
 // 3D-02 · Bài 2 – Một số phương pháp biểu hiện các đối tượng địa lí trên bản đồ
-import { THREE } from '../core.js?v=20261223i';
-import { FRAME, VN, ZONES, DOTS } from '../vnmap.js?v=20261223i';
-import { loadTex } from '../earth.js?v=20261223i';
-import { v3, sunlight, ribbon } from '../gfx.js?v=20261223i';
-import { rbox, boxM, cylM } from '../kit.js?v=20261223i';
+import { THREE } from '../core.js?v=20261223k';
+import { FRAME, VN, ZONES, DOTS } from '../vnmap.js?v=20261223k';
+import { loadTex } from '../earth.js?v=20261223k';
+import { v3, sunlight, ribbon } from '../gfx.js?v=20261223k';
+import { rbox, boxM, cylM } from '../kit.js?v=20261223k';
 
 const K = .9; // 1° ≈ 0,9 đơn vị mô hình
 const P = (lat, lon, y = 0) => new THREE.Vector3((lon - 106) * K, y, -(lat - 16) * K);

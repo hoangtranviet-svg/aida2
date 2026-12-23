@@ -1,8 +1,8 @@
 // Bài 17 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 74 – 82
-import * as K from '../kit12.js?v=20261223i';
+import * as K from '../kit12.js?v=20261223k';
 const { V } = K;
 export default K.deck(17, 'Một số ngành công nghiệp', [
-  K.pic('Đuổi hình bắt chữ: nguồn năng lượng nào?', 'Một số ngành công nghiệp', [['v-giobl', 'Điện gió', 'Nguồn điện sạch ở ven biển Bạc Liêu.', ['Phong điện', 'Năng lượng gió']], ['v-sonla', 'Thuỷ điện', 'Nhà máy lớn nhất Đông Nam Á nằm trên sông Đà.', ['Thuỷ điện Sơn La', 'Thủy điện']], ['v-daukhi', 'Dầu khí', 'Ngành khai thác ngoài khơi thềm lục địa phía nam.', ['Khai thác dầu', 'Giàn khoan', 'Dầu mỏ']], ['v-mothan', 'Than', 'Khoáng sản “vàng đen” của Quảng Ninh.', ['Khai thác than', 'Mỏ than']]]),
+  K.pic('Đuổi hình bắt chữ: nguồn năng lượng nào?', 'Một số ngành công nghiệp', [['v-giobl', 'Điện gió', 'Nguồn điện sạch ở ven biển Cà Mau (Bạc Liêu cũ).', ['Phong điện', 'Năng lượng gió']], ['v-sonla', 'Thuỷ điện', 'Nhà máy lớn nhất Đông Nam Á nằm trên sông Đà.', ['Thuỷ điện Sơn La', 'Thủy điện']], ['v-daukhi', 'Dầu khí', 'Ngành khai thác ngoài khơi thềm lục địa phía nam.', ['Khai thác dầu', 'Giàn khoan', 'Dầu mỏ']], ['v-mothan', 'Than', 'Khoáng sản “vàng đen” của Quảng Ninh.', ['Khai thác than', 'Mỏ than']]]),
   K.cover('Tiết 30 – 32 · Bài 17', 'Một số ngành công nghiệp'),
   K.problem('Từ mỏ than đến phòng sạch', [['pickaxe', 'Than, dầu khí, điện: nền tảng năng lượng phát triển ra sao?'], ['cpu', 'Vì sao điện tử là ngành tăng trưởng nhanh?'], ['shirt', 'Thực phẩm, đồ uống, dệt may, giày dép phân bố ở đâu?']], 'Nước ta có điều kiện thuận lợi để phát triển nền công nghiệp đa ngành. Mỗi ngành phụ thuộc vào nhiều yếu tố khác nhau.', '', { ph: 'v-tdhb2' }),
   K.goals([['Trình bày được đặc điểm phát triển, phân bố ngành khai thác than, dầu, khí, sản xuất điện.', 'giải thích sự thay đổi sản lượng.'], ['Trình bày được ngành điện tử, thực phẩm, đồ uống, dệt may, giày dép.', 'so sánh nhân tố phân bố.'], ['Khai thác được bản đồ, bảng số liệu.', 'lập bảng tóm tắt, tính tốc độ tăng.']], ['DL12.17.01', 'DL12.17.02', 'DL12.17.03'], { ph: 'v-than v-chip v-giay' }),

@@ -1,5 +1,5 @@
 // Bài 23 – Thực hành: Tìm hiểu sự phát triển một số ngành dịch vụ (SGK tr. 102)
-import * as K from '../kit12.js?v=20261223i';
+import * as K from '../kit12.js?v=20261223k';
 const SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 21, 22';
 export default K.deck(23, 'Thực hành: Tìm hiểu sự phát triển một số ngành dịch vụ', [
   K.bee('Ong tìm chữ: thế giới dịch vụ', 'Thực hành về dịch vụ', [['Nội thương', 'Hoạt động buôn bán trong nước.'], ['Xuất siêu', 'Khi trị giá xuất khẩu lớn hơn nhập khẩu.'], ['Đường bộ', 'Loại hình vận tải quan trọng nhất nước ta.'], ['Internet', 'Loại thuê bao tăng nhanh nhất hiện nay.'], ['Di sản', 'Hạ Long, Tràng An, Hội An là … thế giới.']], 'v-hoian'),

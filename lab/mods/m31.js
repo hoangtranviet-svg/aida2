@@ -1,6 +1,6 @@
 // 3D-31 · Bài 31 – Tác động của công nghiệp đối với môi trường, phát triển năng lượng tái tạo, định hướng phát triển công nghiệp
-import { plantGeo } from '../gfx.js?v=20261223i';
-import { THREE, vec, mat, boxM, cylM, mesh, factory, turbine, solar, building, house, forest, water, stage, emitter, rng, fmtN, island, greenery, civic, rbox, plaza } from '../kit.js?v=20261223i';
+import { plantGeo } from '../gfx.js?v=20261223k';
+import { THREE, vec, mat, boxM, cylM, mesh, factory, turbine, solar, building, house, forest, water, stage, emitter, rng, fmtN, island, greenery, civic, rbox, plaza } from '../kit.js?v=20261223k';
 
 // IPCC AR5 WGIII, Annex III: phát thải vòng đời trung vị (g CO2 tương đương / kWh)
 const EF = { coal: 820, gas: 490, solar: 48, wind: 11, hydro: 24 };

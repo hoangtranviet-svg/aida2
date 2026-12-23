@@ -1,5 +1,5 @@
 // Bài 26 – Thực hành: Tìm hiểu vấn đề phát triển kinh tế biển ở Đồng bằng sông Hồng (SGK tr. 118)
-import * as K from '../kit12.js?v=20261223i';
+import * as K from '../kit12.js?v=20261223k';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 21, 25';
 export default K.deck(26, 'Thực hành: Tìm hiểu vấn đề phát triển kinh tế biển ở Đồng bằng sông Hồng', [
   K.pic('Đuổi hình bắt chữ: vịnh Bắc Bộ', 'Kinh tế biển Đồng bằng sông Hồng', [['v-halong', 'Hạ Long', 'Vịnh có hàng nghìn đảo đá, Di sản thiên nhiên thế giới.', ['Vịnh Hạ Long']], ['v-canghp', 'Cảng Hải Phòng', 'Cảng biển loại đặc biệt ở phía Bắc.', ['Hải Phòng', 'Cảng']], ['v-longbe', 'Nuôi cá lồng', 'Hoạt động thuỷ sản trên vịnh ở Cát Bà.', ['Lồng bè', 'Nuôi cá', 'Nuôi hải sản']], ['v-catba', 'Cát Bà', 'Quần đảo lớn thuộc Hải Phòng.', ['Đảo Cát Bà']]]),
