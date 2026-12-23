@@ -11,10 +11,10 @@ export async function runDeck(id) {
   if (embedded) document.body.classList.add('embed');
   let present = q.get('mode') === 'present' && !embedded;
   let def;
-  try { def = (await import(`./decks/${id}.js?v=20261223h`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
+  try { def = (await import(`./decks/${id}.js?v=20261223i`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
   document.title = def.title + ' – AIDA 2.0';
   $('#bar h1').textContent = def.title;
-  if (def.pptx && !embedded) { const a = document.createElement('a'); a.className = 'btn'; a.href = def.pptx; a.download = ''; a.textContent = 'Tải PPTX'; a.title = 'Tải tệp PowerPoint gốc'; $('#fullBtn').before(a); } $('#bar .code').textContent = def.code;
+  if (def.pptx && !embedded) { const a = document.createElement('a'); a.className = 'btn'; a.href = def.pptx; a.download = ''; a.textContent = 'Tải PPTX'; a.title = 'Tải tệp PowerPoint gốc'; $('#fullBtn').before(a); if (q.has('ppt')) setTimeout(() => a.click(), 900); } $('#bar .code').textContent = def.code;
   const S = def.slides; const N = S.length; let cur = 0, frag = 0;
   const seen = new Set(), answered = {}; let completed = false; const t0 = Date.now();
 
@@ -29,14 +29,22 @@ export async function runDeck(id) {
   const sc = $('#scaler'); sc.innerHTML = '';
   if (def.theme) { const T = def.theme; for (const [k, v] of Object.entries({ n: T.n, n2: T.n2, y: T.y, b: T.b, bt: T.bt, r: T.r, l: T.l, s1: T.st[0], s2: T.st[1], s3: T.st[2] })) sc.style.setProperty('--t' + k, v); }
   const api = { esc, toast, track, refit: el => { delete el.dataset.fit; el.fills = []; fitText(el); }, answer: (i, ok, extra = {}) => { answered[i] = ok; track('quick_check', { slide: i + 1, correct: ok, ...extra }); paintDots(); checkDone(); } };
-  const els = S.map((s, i) => {
+  const make = (s, i, n = N) => {
     const el = document.createElement('section'); el.className = 'slide ' + (s.kind === 'cover' ? 'cover ' : '') + (s.kind === 'quiz' || s.kind === 'truefalse' ? 'quiz' : '') + (s.kind === 'eu' ? ' eu ' + (s.cls || '') : '');
     el.innerHTML = KIND[s.kind] ? KIND[s.kind](s, i, def) : `<div class="in">${s.html || ''}</div>`;
-    if (s.kind !== 'cover' && s.kind !== 'img' && !s.bare) el.insertAdjacentHTML('beforeend', `<div class="s-foot"><span class="src">${s.src ? 'Nguồn: ' + esc(s.src) : ''}</span><span>${esc(def.short || def.title)} · ${i + 1}/${N}</span></div>`);
-    el.fills = s.fills; sc.append(el); return el;
-  });
+    if (s.kind !== 'cover' && s.kind !== 'img' && !s.bare) el.insertAdjacentHTML('beforeend', `<div class="s-foot"><span class="src">${s.src ? 'Nguồn: ' + esc(s.src) : ''}</span><span>${esc(def.short || def.title)} · ${i + 1}/${n}</span></div>`);
+    if (s.kind === 'eu') { const w = document.createTreeWalker(el, 4); while (w.nextNode()) { const t = w.currentNode, v = t.data.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0'); if (v !== t.data) t.data = v; } }   // giữ số có dấu cách hàng nghìn trên cùng một dòng
+    el.fills = s.fills; return el;
+  };
+  const els = S.map((s, i) => { const el = make(s, i); sc.append(el); return el; });
   els.forEach((el, i) => { const s = S[i]; MOUNT[s.kind]?.(el, s, i, api); s.mount?.(el, api, i); });
   $('#loading')?.remove();
+  // tải bài giảng về máy dạng PowerPoint (tạo ngay trên trình duyệt)
+  if (!def.pptx && !embedded && S.some(s => s.kind === 'eu')) {
+    const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.id = 'pptBtn'; b.textContent = 'Tải PowerPoint'; b.title = 'Tải bài giảng về máy (.pptx), chữ và bảng sửa được'; $('#fullBtn').before(b);
+    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20261223i')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
+    if (q.has('ppt')) setTimeout(() => b.click(), 900);
+  }
 
   // ---------- điều hướng ----------
   const frags = i => [...els[i].querySelectorAll('.frag')];
@@ -104,11 +112,11 @@ function fitText(el) {
 }
 // chèn ảnh minh hoạ vào khoảng trống còn lại trong thẻ, cột, dưới biểu đồ (ảnh lấy từ s.fills)
 function fillGaps(el) {
-  const F = [...(el.fills || [])]; if (!F.length) return; const k = el.getBoundingClientRect().width / (el.offsetWidth || 1600) || 1, MIN = 118;
+  const F = [...(el.fills || [])]; if (!F.length) return; const k = el.getBoundingClientRect().width / (el.offsetWidth || 1600) || 1, MIN = 86;
   const put = (box, h) => { const t = document.createElement('div'); t.innerHTML = F.shift(); const f = t.firstElementChild; f.style.cssText = `flex:none;height:${Math.round(h)}px;margin-top:14px`; f.querySelector('img')?.setAttribute('loading', 'eager'); box.append(f); };
   const gap = c => { const cs = getComputedStyle(c), R = c.getBoundingClientRect(), z = [...c.children].filter(x => x.offsetParent && getComputedStyle(x).position !== 'absolute'); if (!z.length) return 0; return (R.bottom - Math.max(...z.map(x => x.getBoundingClientRect().bottom))) / k - parseFloat(cs.paddingBottom); };
   for (const c of el.querySelectorAll('.g2.fill>.card,.gn.fill>.card,.core>.card,.pan,.cl')) { if (!F.length) return; if (c.querySelector('.pf') || !c.offsetParent) continue; if (c.classList.contains('cl')) c.classList.add('pk'); const g = gap(c); const rg = parseFloat(getComputedStyle(c).rowGap) || 0; if (g - rg >= MIN + 14) put(c, Math.min(g - 16 - rg, 470)); else c.classList.remove('pk'); }
-  const ch = el.querySelector('.bd>.gn.fill>.figc>svg.ct') && el.querySelector('.bd>.gn.fill'); if (ch) { const fs = [...ch.querySelectorAll('.figc')], used = Math.max(...fs.map(x => { const v = x.querySelector('svg.ct'); if (!v) return 1e4; const b = v.viewBox.baseVal, w = v.getBoundingClientRect().width / k; return Math.min(x.offsetHeight, w * b.height / b.width + 40); })); const g = ch.offsetHeight - used; if (g >= MIN + 20) { const d = document.createElement('div'), n = Math.min(3, F.length); d.className = 'sp n' + n; d.style.flexBasis = Math.round(g - 20) + 'px'; d.innerHTML = F.splice(0, n).join(''); ch.after(d); } }
+  const ch = el.querySelector('.bd>.gn.fill>.figc>svg.ct') && el.querySelector('.bd>.gn.fill'); if (ch) { const fs = [...ch.querySelectorAll('.figc')], used = Math.max(...fs.map(x => { const v = x.querySelector('svg.ct'); if (!v) return 1e4; const b = v.viewBox.baseVal, w = v.getBoundingClientRect().width / k; return Math.min(x.offsetHeight, w * b.height / b.width + 40); })); const g = ch.offsetHeight - used; if (g >= 138) { const d = document.createElement('div'), n = Math.min(3, F.length); d.className = 'sp n' + n; d.style.flexBasis = Math.round(g - 20) + 'px'; d.innerHTML = F.splice(0, n).join(''); ch.after(d); } }
 }
 // ---------- các kiểu slide ----------
 const head = s => `${s.kicker ? `<div class="s-kick">${s.kicker}</div>` : ''}${s.title ? `<h2 class="s-h">${s.title}</h2>` : ''}`;

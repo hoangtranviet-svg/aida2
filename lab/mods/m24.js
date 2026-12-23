@@ -1,5 +1,5 @@
 // 3D-24 · Bài 24 – Địa lí ngành nông nghiệp (trồng trọt, chăn nuôi)
-import { THREE, vec, globe, latLonToVec3 } from '../kit.js?v=20261223h';
+import { THREE, vec, globe, latLonToVec3 } from '../kit.js?v=20261223i';
 
 // toạ độ đại diện của một số nước
 const C = {

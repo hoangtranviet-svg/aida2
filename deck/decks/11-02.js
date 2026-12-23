@@ -1,7 +1,7 @@
 // Bài 2 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223h';
-import W from '../geo/world.js?v=20261223h';
-import { ORG, paint } from '../geo/groups.js?v=20261223h';
+import * as K from '../kit.js?v=20261223i';
+import W from '../geo/world.js?v=20261223i';
+import { ORG, paint } from '../geo/groups.js?v=20261223i';
 const Y = ['2000', '2005', '2010', '2015', '2019', '2020'], XK = [8034.8, 12981, 19149.6, 21280.8, 24791.1, 22350.6], NK = [8003.7, 12812.6, 18769.3, 20746, 24348.1, 21720.7];
 export default K.deck(2, 'Toàn cầu hoá và khu vực hoá kinh tế', [
   K.crossword('Giải ô chữ để tìm chủ đề bài học', 'TOÀN CẦU HOÁ', [

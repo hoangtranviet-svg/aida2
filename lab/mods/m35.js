@@ -1,5 +1,5 @@
 // 3D-35 · Bài 35 – Địa lí ngành bưu chính viễn thông
-import { THREE, vec, mat, boxM, mesh, globe, latLonToVec3, fmtN, satellite, cylM } from '../kit.js?v=20261223h';
+import { THREE, vec, mat, boxM, mesh, globe, latLonToVec3, fmtN, satellite, cylM } from '../kit.js?v=20261223i';
 
 const HN = [21.03, 105.85], PR = [48.86, 2.35];
 const CABLES = [

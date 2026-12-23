@@ -1,5 +1,5 @@
 // 3D-28 · Bài 28 – Vai trò, đặc điểm, cơ cấu ngành công nghiệp, các nhân tố ảnh hưởng tới phát triển và phân bố
-import { THREE, vec, mat, boxM, cylM, mesh, forest, house, building, factory, field, water, crowd, mine, ship, crane, container, road, stage, emitter, mountain, island, greenery, rbox } from '../kit.js?v=20261223h';
+import { THREE, vec, mat, boxM, cylM, mesh, forest, house, building, factory, field, water, crowd, mine, ship, crane, container, road, stage, emitter, mountain, island, greenery, rbox } from '../kit.js?v=20261223i';
 
 // ngành công nghiệp thử đặt nhà máy và mức phù hợp tại từng địa điểm (3: rất phù hợp, 0: không phù hợp)
 const IND = {

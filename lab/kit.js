@@ -1,10 +1,10 @@
 // Bộ dựng hình dùng chung cho các module Địa lí kinh tế – xã hội (Bài 1, 21 – 40):
 // cảnh mô hình thu nhỏ (diorama), biểu đồ 3D, quả địa cầu có ghim và cung nối.
 // Một số nhà phố, ô tô, đèn đường: “KayKit City Builder Bits” – Kay Lousberg, giấy phép CC0 (assets/).
-import { THREE, makeGlobe, latLonToVec3, starfield } from './core.js?v=20261223h';
-import { earthTexture } from './earth.js?v=20261223h';
+import { THREE, makeGlobe, latLonToVec3, starfield } from './core.js?v=20261223i';
+import { earthTexture } from './earth.js?v=20261223i';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { surf, waterMat, plant, plantGeo, plantMat, vapor, puffTex, sky as skyDome, arrow3, ribbon, scatter, fbm, ridge, noise, terrain, cloud, mergeGeometries } from './gfx.js?v=20261223h';
+import { surf, waterMat, plant, plantGeo, plantMat, vapor, puffTex, sky as skyDome, arrow3, ribbon, scatter, fbm, ridge, noise, terrain, cloud, mergeGeometries } from './gfx.js?v=20261223i';
 
 export { THREE, latLonToVec3, surf, plant, scatter, ribbon, cloud };
 export const vec = (x, y, z) => new THREE.Vector3(x, y, z);

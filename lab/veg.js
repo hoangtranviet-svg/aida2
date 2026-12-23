@@ -1,6 +1,6 @@
 // Núi có các vành đai thực vật theo độ cao (dùng chung cho module 15 và 18)
 import * as THREE from 'three';
-import { terrain, plant, scatter, fbm, ridge, noise, smooth, lerp, clamp, mixC, rnd } from './gfx.js?v=20261223h';
+import { terrain, plant, scatter, fbm, ridge, noise, smooth, lerp, clamp, mixC, rnd } from './gfx.js?v=20261223i';
 
 // kiểu thảm thực vật → loại cây, khoảng cách, kích thước
 export const FLORA = {

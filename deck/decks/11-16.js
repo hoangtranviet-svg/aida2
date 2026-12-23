@@ -1,6 +1,6 @@
 // Bài 16 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223h';
-import G from '../geo/wasia.js?v=20261223h';
+import * as K from '../kit.js?v=20261223i';
+import G from '../geo/wasia.js?v=20261223i';
 const SEA = [[31, 34, 'Địa Trung Hải', 'w', 15], [34.5, 43.3, 'Biển Đen', 'w', 16], [37.6, 21.5, 'Biển Đỏ', 'w', 15, 60], [62.5, 17, 'Arabian Sea|(biển A-ráp)', 'w', 18]];
 export default K.deck(16, 'Kinh tế khu vực Tây Nam Á', [
   K.crossword('Giải ô chữ: tổ chức chi phối giá dầu', 'OPEC', [

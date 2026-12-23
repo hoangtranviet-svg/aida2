@@ -1,7 +1,7 @@
 // 3D-11 · Bài 11 – Thuỷ quyển, nước trên lục địa
-import { THREE } from '../core.js?v=20261223h';
-import { FAM11 } from './fam11.js?v=20261223h';
-import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, waterMat, plant, scatter, river, sky, sunlight, sunBall, cloud, precip, vapor, ribbon } from '../gfx.js?v=20261223h';
+import { THREE } from '../core.js?v=20261223i';
+import { FAM11 } from './fam11.js?v=20261223i';
+import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, waterMat, plant, scatter, river, sky, sunlight, sunBall, cloud, precip, vapor, ribbon } from '../gfx.js?v=20261223i';
 
 const W = 18, Dz = 8;
 // địa hình: biển phía tây (x < −3), đồng bằng, núi cao phía đông

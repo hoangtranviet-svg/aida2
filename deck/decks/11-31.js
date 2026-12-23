@@ -1,6 +1,6 @@
 // Bài 31 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223h';
-import G from '../geo/safrica.js?v=20261223h';
+import * as K from '../kit.js?v=20261223i';
+import G from '../geo/safrica.js?v=20261223i';
 const SEA = [[14.8, -32.6, 'ĐẠI TÂY|DƯƠNG', 'w', 18], [32.8, -33, 'ẤN ĐỘ|DƯƠNG', 'w', 19]];
 const Y = ['2000', '2005', '2010', '2015', '2020', '2021'];
 export default K.deck(31, 'Kinh tế Cộng hoà Nam Phi', [

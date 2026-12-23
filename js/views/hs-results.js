@@ -1,11 +1,11 @@
 // HS · Kết quả & nhận xét
-import * as D from '../core/data.js?v=20261223h';
-import { esc, n1, pct, dd, dfull } from '../core/util.js?v=20261223h';
-import { ic } from '../core/icons.js?v=20261223h';
-import { OBJ } from '../core/qbank.js?v=20261223h';
-import { gradebook, testResults, objectiveScores, remedies, levelCls } from '../core/insight.js?v=20261223h';
-import { line, hbars } from '../core/charts.js?v=20261223h';
-import { objChip } from './parts.js?v=20261223h';
+import * as D from '../core/data.js?v=20261223i';
+import { esc, n1, pct, dd, dfull } from '../core/util.js?v=20261223i';
+import { ic } from '../core/icons.js?v=20261223i';
+import { OBJ } from '../core/qbank.js?v=20261223i';
+import { gradebook, testResults, objectiveScores, remedies, levelCls } from '../core/insight.js?v=20261223i';
+import { line, hbars } from '../core/charts.js?v=20261223i';
+import { objChip } from './parts.js?v=20261223i';
 
 export default {
   title: 'Kết quả & nhận xét',

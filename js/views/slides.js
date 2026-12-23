@@ -1,9 +1,9 @@
 // Bài giảng: GV tải lên (ảnh slide, PDF, liên kết, soạn nhanh); HS xem theo module đã mở
-import * as D from '../core/data.js?v=20261223h';
-import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261223h';
-import { ic } from '../core/icons.js?v=20261223h';
-import { modsOf, MOD } from '../core/qbank.js?v=20261223h';
-import { confirmInline } from './parts.js?v=20261223h';
+import * as D from '../core/data.js?v=20261223i';
+import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261223i';
+import { ic } from '../core/icons.js?v=20261223i';
+import { modsOf, MOD } from '../core/qbank.js?v=20261223i';
+import { confirmInline } from './parts.js?v=20261223i';
 
 const KIND = { images: 'Ảnh slide', pdf: 'Tệp PDF', link: 'Liên kết', text: 'Soạn nhanh' };
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
@@ -17,6 +17,7 @@ export default {
     el.innerHTML = `<div class="lead"><p>${gv ? 'Đưa bài giảng lên theo từng module. Học sinh chỉ thấy bài giảng của module đã mở. Xuất slide PowerPoint thành ảnh (Tệp → Xuất → PNG) hoặc PDF để hiển thị đẹp trên mọi thiết bị.' : 'Bài giảng của các module thầy cô đã mở.'}</p>
       ${gv ? `<div class="acts"><button class="btn pri" id="add">${ic('upload')} Thêm bài giảng</button></div>` : ''}</div>
       ${builtIn(c, gv)}
+      ${gv ? webDecks(c) : ''}
       ${list.length || BI(c, gv).length ? `<h2 style="font-size:17px;margin:18px 0 10px">Bài giảng thầy cô tải lên</h2>` : ''}
       ${list.length ? `<div class="g3 grid">${list.map(s => `<div class="card" style="display:flex;flex-direction:column;gap:10px">
         <div class="mod" style="padding:0;border:0;box-shadow:none"><div class="thumb">${ic(s.kind === 'link' ? 'arrowR' : s.kind === 'pdf' ? 'file' : 'slides')}</div></div>
@@ -32,9 +33,17 @@ export default {
 };
 
 // bài giảng PowerPoint của GV đã chuyển thành trình chiếu web và gắn sẵn vào module (HS chỉ thấy module đã mở)
-const PPT_DECKS = ['11-09', '12-11'];
+const PPT_DECKS = ['11-09'];
 const BI = (c, gv) => modsOf(c.grade).filter(m => gv || (c.modules[m.code]?.state || 'locked') !== 'locked').flatMap(m => [
   ...(PPT_DECKS.includes(m.deck) ? [[m, m.deck, 'Toàn bài']] : []), ...(m.tdecks || []).map(([id, lb]) => [m, id, lb])]);
+// bộ slide của AIDA cho lớp 11, 12: trình chiếu trên web hoặc tải về máy dạng PowerPoint
+function webDecks(c) {
+  const L = modsOf(c.grade).filter(m => /^1[12]-\d\d$/.test(m.deck || '')); if (!L.length) return '';
+  return `<h2 style="font-size:17px;margin:18px 0 4px">${ic('slides')} Slide theo SGK lớp ${c.grade} <span class="muted" style="font-size:13px;font-weight:500">(${L.length} bài)</span></h2>
+    <p class="muted" style="font-size:13px;margin:0 0 10px">Trình chiếu ngay trên web hoặc tải tệp PowerPoint về máy: chữ, bảng sửa được; bản đồ, biểu đồ là ảnh nét cao; mỗi trò chơi, câu hỏi có trang đáp án.</p>
+    <div class="card pad0"><div class="list">${L.map(m => `<div class="li" style="padding:11px 16px;flex-wrap:wrap"><div class="t" style="min-width:220px"><b>${esc(m.bai)}: ${esc(m.title)}</b></div>
+      <div class="row" style="gap:8px"><a class="btn sm ghost" href="deck.html?mode=present#${m.deck}" target="_blank" rel="noopener">${ic('play')} Trình chiếu</a><a class="btn sm" href="deck.html?ppt=1#${m.deck}" target="_blank" rel="noopener">${ic('download')} Tải PowerPoint</a></div></div>`).join('')}</div></div>`;
+}
 function builtIn(c, gv) {
   const L = BI(c, gv); if (!L.length) return '';
   return `<h2 style="font-size:17px;margin:6px 0 10px">${ic('slides')} Bài giảng PowerPoint của thầy · đã gắn vào module <span class="muted" style="font-size:13px;font-weight:500">(${L.length} bài giảng)</span></h2>
