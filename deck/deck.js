@@ -11,7 +11,7 @@ export async function runDeck(id) {
   if (embedded) document.body.classList.add('embed');
   let present = q.get('mode') === 'present' && !embedded;
   let def;
-  try { def = (await import(`./decks/${id}.js`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
+  try { def = (await import(`./decks/${id}.js?v=20261223f`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
   document.title = def.title + ' – AIDA 2.0';
   $('#bar h1').textContent = def.title;
   if (def.pptx && !embedded) { const a = document.createElement('a'); a.className = 'btn'; a.href = def.pptx; a.download = ''; a.textContent = 'Tải PPTX'; a.title = 'Tải tệp PowerPoint gốc'; $('#fullBtn').before(a); } $('#bar .code').textContent = def.code;

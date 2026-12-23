@@ -1,8 +1,8 @@
 // Phân tích: kết quả kiểm tra, độ khó/độ phân biệt, tiến trình học, việc cần làm, nhận xét theo TT 22
-import { allQ, qOf, modsOf, MOD, ERR, OBJ, gradeItem } from './qbank.js?v=20261223e';
-import { students } from './data.js?v=20261223e';
-import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261223e';
-import { avg, DAY } from './util.js?v=20261223e';
+import { allQ, qOf, modsOf, MOD, ERR, OBJ, gradeItem } from './qbank.js?v=20261223f';
+import { students } from './data.js?v=20261223f';
+import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261223f';
+import { avg, DAY } from './util.js?v=20261223f';
 
 // ---------- kết quả bài kiểm tra ----------
 export function finalSub(c, tid, sid) { return c.subs.filter(s => s.tid === tid && s.uid === sid && s.end).sort((a, b) => b.end - a.end)[0] || null; }

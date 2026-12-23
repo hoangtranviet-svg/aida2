@@ -1,11 +1,11 @@
 // Đăng nhập, đăng kí, bắt đầu (tạo lớp / vào lớp)
-import * as D from '../core/data.js?v=20261223e';
-import { $, esc, toast, initials } from '../core/util.js?v=20261223e';
-import { ic, LOGO } from '../core/icons.js?v=20261223e';
-import { DEMO } from '../core/seed.js?v=20261223e';
-import { mountHero } from '../core/hero3d.js?v=20261223e';
-import { access } from '../core/access.js?v=20261223e';
-import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261223e';
+import * as D from '../core/data.js?v=20261223f';
+import { $, esc, toast, initials } from '../core/util.js?v=20261223f';
+import { ic, LOGO } from '../core/icons.js?v=20261223f';
+import { DEMO } from '../core/seed.js?v=20261223f';
+import { mountHero } from '../core/hero3d.js?v=20261223f';
+import { access } from '../core/access.js?v=20261223f';
+import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261223f';
 
 // Màn hình chờ đăng nhập: hình nền AIDA 2.0 dựng thành mô hình 3D (js/core/hero3d.js)
 const HERO = `<div class="si-hud si-top"><span>Hình 1 · Mô hình 3D Trái Đất</span><span>tâm hình <b id="hudc">13°B · 106,5°Đ</b></span></div>

@@ -1,13 +1,13 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20261223e';
-import { themeOf } from './theme.js?v=20261223e';
-import { PH, CR, SET } from './photos.js?v=20261223e';
-import { CORE } from './core11.js?v=20261223e';
-import { ANS } from './answers11.js?v=20261223e';
-import { makeGame } from './games.js?v=20261223e';
-import { CM } from './commons.js?v=20261223e';
+import { ICON } from './icons.js?v=20261223f';
+import { themeOf } from './theme.js?v=20261223f';
+import { PH, CR, SET } from './photos.js?v=20261223f';
+import { CORE } from './core11.js?v=20261223f';
+import { ANS } from './answers11.js?v=20261223f';
+import { makeGame } from './games.js?v=20261223f';
+import { CM } from './commons.js?v=20261223f';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };
@@ -149,7 +149,7 @@ const X = { S, fig, bare, ico, img: IMG, cap };
 // kiểu slide suy từ khung nội dung, để đặt ảnh đúng chỗ
 const TYPE = [['an', 'fill an"'], ['gm', 'fill gm"'], ['gm', 'class="gm mine'], ['cover', 'class="cv-l"'], ['sec', 'class="rom"'], ['bye', 'class="nx"'], ['cw', 'class="cw"'], ['prob', 'class="art"'], ['goals', 'class="adv"'], ['jr', 'class="jr '], ['task', 'Nhiệm vụ cơ bản'], ['apply', 'Cấu trúc sản phẩm'], ['r321', 'class="big321'], ['case', 'Tình huống</span>'], ['know', 'Khái niệm</span>'], ['note', 'class="nb"'], ['tf', 'class="tfs '], ['mt', 'class="mt"'], ['qz', 'class="qz"'], ['pc', 'class="card pc ok"'], ['tl', 'class="tl"'], ['fl', 'class="fl '], ['cols', '<div class="cl">'], ['tem', 'class="tem"'], ['map', 'class="figc map"'], ['stats', '<div class="gst c'], ['charts', '"><div class="figc">'], ['split', 'class="figc"'], ['tb', '<table class="tb'], ['cards', '<div class="gc c'], ['st', 'class="card tall"']];
 const typeOf = b => (TYPE.find(([, k]) => b.includes(k)) || ['x'])[0];
-const AUTO = { prob: 1, goals: 3, jr: 3, task: 2, an: 2, apply: 2, r321: 3, case: 1, know: 1, note: 4, core: 0, cols: 0, cards: 1, tf: 1, mt: 1, qz: 1, cw: 1, st: 4, tb: 0, bye: 1, sec: 1, stats: 1, pc: 1, fl: 3 };
+const AUTO = { prob: 1, goals: 3, jr: 3, task: 2, an: 2, apply: 2, r321: 3, case: 1, know: 1, note: 4, core: 0, cols: 0, cards: 1, tf: 1, mt: 1, qz: 1, cw: 1, st: 4, tb: 0, bye: 1, sec: 1, stats: 1, pc: 1, fl: 3, tl: 3 };
 function dress(s, T, set, next) {
   const t = s.t = s.co ? 'core' : typeOf(s.body); let P = set.s?.[s.i] ? set.s[s.i].split(' ') : []; const nc = (s.body.match(/class="card tall/g) || []).length, need = t === 'goals' || t === 'st' || (t === 'an' && nc) ? nc : t === 'jr' ? (s.body.match(/class="st"/g) || []).length : AUTO[t]; const auto = !P.length;
   if (auto && need && !(t === 'tb' && !/Tự đánh giá/.test(s.kick))) P = next(need); if (t === 'tb' && auto && /Tự đánh giá/.test(s.kick)) P = next(1); if (t === 'cover') P = [set.h || P[0]].filter(Boolean);
@@ -175,7 +175,7 @@ function dress(s, T, set, next) {
     case 'qz': s.body = side('w'); break;
     default: s.body = side('sm');
   }
-  { const U = [...new Set((set.pool || []).filter(id => PH[id] && !P.includes(id)))], o = U.length ? (String(s.i).length * 5 + (+s.i || 3) * 3) % U.length : 0; s.fills = ['qz', 'cover', 'sec', 'bye', 'gm', 'cw'].includes(t) ? [] : [...U.slice(o), ...U.slice(0, o)].slice(0, 5).map(id => fig(id)); }
+  { const U = [...new Set((set.pool || []).filter(id => PH[id] && !P.includes(id)))], o = U.length ? (String(s.i).length * 5 + (+s.i || 3) * 3) % U.length : 0; s.fills = ['qz', 'cover', 'sec', 'bye', 'gm', 'cw'].includes(t) ? [] : [...new Set([...(set.f?.[s.i] || '').split(' ').filter(id => PH[id]), ...U.slice(o), ...U.slice(0, o)])].slice(0, 5).map(id => fig(id)); }
   const bg = P[0] || (set.pool?.length && set.pool[(+s.i || s.title.length) % set.pool.length]) || set.h; const full = ['cover', 'sec', 'bye'].includes(t), geo = set.g && (!bg || (full && !set.h)) ? `deck/geo/${set.g}.webp` : '';
   s.bg = `<div class="bgb ${full ? 'full' : ''} ${geo ? 'geo' : bg ? '' : 'plain'}">${geo || bg ? `<i style="background-image:url('${geo || (full ? IMG(bg, 1280) : SM(bg))}')"></i>` : ''}</div>` + (T.f.length ? `<div class="flg ${full ? 'big' : ''}">${T.f.slice(0, full ? 6 : T.m || 1).map(c => `<img src="deck/flags/${c}.svg" alt="" loading="lazy">`).join('')}</div>` : '') + (full && bg && !geo ? `<div class="bcap">Ảnh: ${cap(bg)}</div>` : '');
 }

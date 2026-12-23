@@ -1,6 +1,6 @@
 // Bài 30 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223e';
-import G from '../geo/safrica.js?v=20261223e';
+import * as K from '../kit.js?v=20261223f';
+import G from '../geo/safrica.js?v=20261223f';
 const S = { 'South Africa': '#e0a800' };
 const NB = [[18, -23, 'Namibia', '', 17], [23.6, -23.2, 'Botswana', '', 17], [31, -21.4, 'Zimbabwe', '', 14], [33.6, -23.6, 'Mozambique', '', 14], [28.3, -29.6, 'Lesotho', '', 13], [31.5, -26.55, 'Eswatini', '', 11]];
 const SEA = [[15.9, -33.2, 'ĐẠI TÂY|DƯƠNG', 'w', 16], [32.6, -33, 'ẤN ĐỘ|DƯƠNG', 'w', 19]];

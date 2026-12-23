@@ -1,11 +1,11 @@
 // GV · Module & lịch mở (thời gian thực)
-import * as D from '../core/data.js?v=20261223e';
-import { esc, dd, toast, modal, DAY } from '../core/util.js?v=20261223e';
-import { ic } from '../core/icons.js?v=20261223e';
-import { modsOf, matOf } from '../core/qbank.js?v=20261223e';
-import { progress } from '../core/insight.js?v=20261223e';
-import { statePill, modIcon } from './parts.js?v=20261223e';
-import { moduleDetail } from './module-detail.js?v=20261223e';
+import * as D from '../core/data.js?v=20261223f';
+import { esc, dd, toast, modal, DAY } from '../core/util.js?v=20261223f';
+import { ic } from '../core/icons.js?v=20261223f';
+import { modsOf, matOf } from '../core/qbank.js?v=20261223f';
+import { progress } from '../core/insight.js?v=20261223f';
+import { statePill, modIcon } from './parts.js?v=20261223f';
+import { moduleDetail } from './module-detail.js?v=20261223f';
 
 const toLocal = ts => { const d = new Date(ts - new Date().getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 16); };
 

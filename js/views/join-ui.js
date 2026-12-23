@@ -1,8 +1,8 @@
 // Vào lớp bằng mã: xem trước tên lớp để HS xác nhận đúng lớp; GV mời HS bằng link và mã QR
-import * as D from '../core/data.js?v=20261223e';
-import { $, esc, toast, modal } from '../core/util.js?v=20261223e';
-import { ic } from '../core/icons.js?v=20261223e';
-import qrcode from '../lib/qrcode.mjs?v=20261223e';
+import * as D from '../core/data.js?v=20261223f';
+import { $, esc, toast, modal } from '../core/util.js?v=20261223f';
+import { ic } from '../core/icons.js?v=20261223f';
+import qrcode from '../lib/qrcode.mjs?v=20261223f';
 
 const SUBJ = { 9: 'Lịch sử và Địa lí 9 (phần Địa lí)', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
 export const codeFromUrl = () => { const m = new URLSearchParams(location.search).get('ma'); return m && /^[A-Za-z0-9]{6,8}$/.test(m) ? m.toUpperCase() : ''; };

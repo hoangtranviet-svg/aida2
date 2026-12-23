@@ -404,7 +404,7 @@ body:not(.present) .eu .frag{opacity:1;transform:none}
 .eu .pf figcaption{line-height:1.22;padding:5px 13px}
 .eu .tk .card,.eu .an .card,.eu .lead+.g2 .card{display:flex;flex-direction:column;gap:14px}
 .eu .card>.pf.fx{flex:1 1 170px;min-height:150px;margin-top:4px}.eu .card>.pf.fx.au{flex:1 1 130px;min-height:120px}
-.eu .an .card ul.e{margin-top:4px}.eu .an .card.hp ul.e li{font-size:calc(20px*var(--f,1));line-height:1.38}
+.eu .an .card ul.e{margin-top:4px}.eu .an .card.hp ul.e li{font-size:calc(21px*var(--f,1));line-height:1.38}
 .eu .an .pf.hd{flex:0 1 150px;min-height:90px}
 .eu .pg{display:flex;flex-direction:column}.eu .pgi{flex:1 1 150px;min-height:130px;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}.eu .pgi:not(:has(.pf)){display:none}
 .eu .col>.pf.au{flex:1 1 130px;min-height:120px}
@@ -428,7 +428,7 @@ body:not(.present) .eu .frag{opacity:1;transform:none}
 .eu .myst{position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;border:3px solid #fff;background:linear-gradient(140deg,var(--n2),var(--n));box-shadow:0 22px 44px -24px rgba(10,20,45,.6)}.eu .myst img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(var(--bl,60px));transform:scale(1.18);transition:filter .6s,transform .6s}.eu .myst>span{position:absolute;inset:0;display:grid;place-items:center;font:800 150px var(--font);color:#fff;text-shadow:0 6px 26px rgba(0,0,0,.5)}.eu .myst.b1{--bl:46px}.eu .myst.b2{--bl:34px}.eu .myst.b3{--bl:23px}.eu .myst.b4{--bl:14px}.eu .myst.b5{--bl:7px}.eu .myst.fin{--bl:0px}.eu .myst.fin img{transform:none}.eu .myst.fin>span{display:none}
 .eu .gm .col{gap:18px;min-height:0}.eu .gm .ky-t{flex:none;font-style:normal;padding:18px 24px}
 .eu .sp.n5{grid-template-columns:repeat(5,1fr)}.eu .sp.n6{grid-template-columns:repeat(6,1fr)}.eu .sp.n5 figcaption,.eu .sp.n6 figcaption{font-size:14.5px}.eu .sp.n5 .cre,.eu .sp.n6 .cre{display:none}
-.eu .pf.hd{max-height:none;flex:1 1 190px}.eu .an .pf.hd{flex:1 1 130px}
+.eu .pf.hd{max-height:none;flex:1 1 190px}.eu .an .pf.hd{flex:1 1 90px;min-height:74px}
 .eu .cl.pk>.card{flex:0 0 auto}.eu .cl{min-height:0}
 .eu .g2.fill>.card:has(>.pf.fx){display:flex;flex-direction:column;gap:12px}
 .eu .gc.c1{grid-template-columns:1fr}
