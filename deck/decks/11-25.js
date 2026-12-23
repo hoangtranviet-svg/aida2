@@ -1,6 +1,6 @@
 // Bài 25 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223c';
-import W from '../geo/world.js?v=20261223c';
+import * as K from '../kit.js?v=20261223d';
+import W from '../geo/world.js?v=20261223d';
 export default K.deck(25, 'Thực hành: Viết báo cáo về hoạt động kinh tế đối ngoại của Nhật Bản', [
   K.crossword('Giải ô chữ: hoạt động hỗ trợ các nước nghèo', 'VIỆN TRỢ', [
     ['Vốn vay', 'ODA gồm viện trợ không hoàn lại và … ưu đãi.'],

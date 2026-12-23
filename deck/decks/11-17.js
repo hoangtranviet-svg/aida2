@@ -1,8 +1,8 @@
 // Bài 17 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223c';
-import G from '../geo/wasia.js?v=20261223c';
+import * as K from '../kit.js?v=20261223d';
+import G from '../geo/wasia.js?v=20261223d';
 const SEA = [[31, 34, 'Địa Trung Hải', 'w', 15], [37.6, 21.5, 'Biển Đỏ', 'w', 15, 60], [62.5, 17, 'Arabian Sea|(biển A-ráp)', 'w', 18]];
-export default K.deck(17, 'Thực hành: Viết báo cáo về vấn đề dầu mỏ của khu vực Tây Nam Á', [
+export default K.deck(17, 'Thực hành: Viết báo cáo về vấn đề dầu khí của khu vực Tây Nam Á', [
   K.crossword('Giải ô chữ: tên gọi khác của dầu mỏ', 'VÀNG ĐEN', [
     ['Vịnh Persian', 'Nơi tập trung nhiều mỏ dầu nhất thế giới.'],
     ['Ghawar', 'Mỏ dầu trên đất liền lớn nhất thế giới, ở Saudi Arabia.'],
@@ -11,7 +11,7 @@ export default K.deck(17, 'Thực hành: Viết báo cáo về vấn đề dầu
     ['Dầu thô', 'Dầu mỏ mới khai thác, chưa qua chế biến.'],
     ['Yemen', 'Quốc gia ở cực nam bán đảo A-ráp, có cảng Aden.'],
     ['Năng lượng', 'Dầu mỏ là nguồn … quan trọng nhất của thế giới hiện nay.']]),
-  K.cover('Tiết 26 · Bài 17 · Thực hành', 'Viết báo cáo về vấn đề dầu mỏ của khu vực Tây Nam Á', K.map(G, { vb: [40, 62, 18, 38], fit: 'slice', zones: [{ p: [[46.5, 31.5], [48.6, 31.8], [51.5, 29], [53.5, 26.6], [55.5, 25.4], [54, 23.4], [51, 23.8], [48.2, 25.4], [46.6, 28.6]], c: '#111111', o: .45 }] })),
+  K.cover('Tiết 26 · Bài 17 · Thực hành', 'Viết báo cáo về vấn đề dầu khí của khu vực Tây Nam Á', K.map(G, { vb: [40, 62, 18, 38], fit: 'slice', zones: [{ p: [[46.5, 31.5], [48.6, 31.8], [51.5, 29], [53.5, 26.6], [55.5, 25.4], [54, 23.4], [51, 23.8], [48.2, 25.4], [46.6, 28.6]], c: '#111111', o: .45 }] })),
   K.problem('Thùng dầu làm rung chuyển thế giới', [['fuel', 'Tây Nam Á có bao nhiêu dầu, phân bố ở đâu?'], ['ship', 'Khai thác, xuất khẩu ra sao, đi đâu?'], ['triangle-alert', 'Dầu mỏ đem lại phúc hay hoạ?']], 'Khi eo biển Hormuz căng thẳng, giá xăng ở Hà Nội cũng thay đổi. Vì sao một eo biển cách ta hơn 5 000 km lại tác động đến từng gia đình?', K.art(['fuel', 'ship', 'chart-line', 'globe'])),
   K.goals([['Tìm kiếm, chọn lọc tư liệu về dầu mỏ Tây Nam Á.', 'xử lí số liệu, tính tỉ lệ xuất khẩu.'], ['Viết được báo cáo về vấn đề dầu mỏ của khu vực.', 'đánh giá tác động đến kinh tế thế giới, Việt Nam.']], ['DL11.17.01', 'DL11.17.02']),
   K.journey(45, [[5, 'puzzle', 'Khởi động', 'Ô chữ, đặt vấn đề'], [8, 'list-checks', 'Lập dàn ý', 'Phân công'], [12, 'chart-column', 'Xử lí số liệu', 'Bảng 15.1, Bảng 17'], [15, 'pencil', 'Viết báo cáo', 'Theo nhóm'], [5, 'presentation', 'Chia sẻ', 'Đánh giá chéo']]),
@@ -30,7 +30,7 @@ export default K.deck(17, 'Thực hành: Viết báo cáo về vấn đề dầu
   K.split('Bài viết mẫu', 'Một đoạn báo cáo đạt yêu cầu', '<div class="pan" style="height:100%;width:100%"><p style="font-size:calc(24px*var(--f,1));line-height:1.6">Tây Nam Á là khu vực giàu dầu mỏ nhất thế giới. <b>Năm 2020, trữ lượng dầu mỏ khoảng 113,2 tỉ tấn, tập trung quanh vịnh Persian; riêng Saudi Arabia có 40,9 tỉ tấn, chiếm 17,2% thế giới.</b> Sản lượng khai thác đạt 1 297,3 triệu tấn, trong đó khoảng 67% để xuất khẩu. Nguồn thu từ dầu mỏ giúp nhiều nước giàu lên nhanh chóng, nhưng cũng khiến nền kinh tế phụ thuộc vào giá dầu và là một trong những nguyên nhân gây tranh chấp kéo dài. Vì vậy, các nước đang đẩy mạnh đa dạng hoá kinh tế, phát triển năng lượng tái tạo.</p></div>', ['<b>Vị thế</b> → <b>số liệu</b> → <b>phân bố</b>.', 'Có phép tính <b>tỉ lệ xuất khẩu</b>.', 'Nêu <b>hai mặt</b> của dầu mỏ.', 'Kết bằng <b>xu hướng</b>.'], { h: 'Vì sao đoạn này tốt?' }),
   K.tf('Củng cố · Đúng hay sai?', 'Dựa vào Bảng 17', [['Tây Nam Á xuất khẩu khoảng 2/3 lượng dầu khai thác.', 1, '874,9 : 1 297,3 ≈ 67,4%.'], ['Phần lớn khí tự nhiên khai thác được để xuất khẩu.', 0, 'Chỉ khoảng 19,6%.'], ['OPEC được thành lập năm 1960.', 1, 'Điều phối giá và sản lượng dầu.'], ['Dầu mỏ được phát hiện đầu tiên ở Tây Nam Á tại Kuwait.', 0, 'Ở Iran năm 1908.']]),
   K.quiz([['Dầu mỏ của Tây Nam Á tập trung chủ yếu ở', ['ven Biển Đen', 'quanh vịnh Persian', 'sơn nguyên Anatolia', 'ven Địa Trung Hải'], 1, 'Các mỏ lớn nhất đều nằm quanh vịnh.'], ['Tổ chức điều phối chính sách giá dầu, hạn ngạch sản xuất là', ['WTO', 'APEC', 'OPEC', 'IMF'], 2, 'Tổ chức các nước xuất khẩu dầu mỏ.'], ['Năm 2020, tỉ lệ dầu xuất khẩu so với khai thác của Tây Nam Á khoảng', ['20%', '35%', '67%', '90%'], 2, '874,9 : 1 297,3 × 100.'], ['Giải pháp lâu dài để các nước Tây Nam Á phát triển bền vững là', ['khai thác dầu nhanh hơn', 'đa dạng hoá kinh tế, phát triển năng lượng tái tạo', 'tăng giá dầu', 'ngừng thương mại'], 1, 'Giảm phụ thuộc vào tài nguyên hữu hạn.']], { title: 'Kiểm tra nhanh' }),
-  K.apply('Nộp báo cáo', 'Hoàn thiện báo cáo về vấn đề dầu mỏ của khu vực Tây Nam Á.', ['Trữ lượng, phân bố (biểu đồ hoặc lược đồ).', 'Khai thác, xuất khẩu (tính tỉ lệ).', 'Vấn đề đặt ra và hướng giải quyết.', 'Liên hệ Việt Nam.'], ['Đủ nội dung, số liệu đúng (4 điểm).', 'Biểu đồ, lược đồ (3 điểm).', 'Phân tích hai mặt (2 điểm).', 'Trình bày (1 điểm).']),
+  K.apply('Nộp báo cáo', 'Hoàn thiện báo cáo về vấn đề dầu khí của khu vực Tây Nam Á.', ['Trữ lượng, phân bố (biểu đồ hoặc lược đồ).', 'Khai thác, xuất khẩu (tính tỉ lệ).', 'Vấn đề đặt ra và hướng giải quyết.', 'Liên hệ Việt Nam.'], ['Đủ nội dung, số liệu đúng (4 điểm).', 'Biểu đồ, lược đồ (3 điểm).', 'Phân tích hai mặt (2 điểm).', 'Trình bày (1 điểm).']),
   K.rubric([['Tư liệu', 'Dùng đúng Bảng 15.1, 17', 'Bổ sung nguồn mới, đối chiếu'], ['Xử lí số liệu', 'Tính được tỉ lệ xuất khẩu', 'Vẽ biểu đồ, so sánh dầu và khí'], ['Lập luận', 'Nêu được hai mặt', 'Phân tích tác động toàn cầu'], ['Liên hệ', 'Nêu một ảnh hưởng tới Việt Nam', 'Đề xuất giải pháp an ninh năng lượng']]),
   K.bye(['Hoàn thiện, nộp báo cáo.', 'Ôn tập chủ đề Tây Nam Á (Bài 15 – 17).', 'Tìm hiểu: vì sao Hoa Kỳ là siêu cường kinh tế?'], 'Bài 18: Hoa Kỳ: vị trí, tự nhiên, dân cư, xã hội'),
 ]);

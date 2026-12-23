@@ -1,7 +1,7 @@
 // 3D-20 · Bài 20 – Phân bố dân cư và đô thị hoá trên thế giới
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261223c';
-import { earthTexture } from '../earth.js?v=20261223c';
-import { CITIES } from '../geo.js?v=20261223c';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261223d';
+import { earthTexture } from '../earth.js?v=20261223d';
+import { CITIES } from '../geo.js?v=20261223d';
 
 const GR = 2;
 export default {

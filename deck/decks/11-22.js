@@ -1,8 +1,8 @@
 // Bài 22 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223c';
-import G from '../geo/russia.js?v=20261223c';
+import * as K from '../kit.js?v=20261223d';
+import G from '../geo/russia.js?v=20261223d';
 const Y = ['2000', '2005', '2010', '2015', '2020'];
-export default K.deck(22, 'Thực hành: Tìm hiểu về công nghiệp khai thác của Liên bang Nga', [
+export default K.deck(22, 'Thực hành: Tìm hiểu về công nghiệp khai thác dầu khí của Liên bang Nga', [
   K.crossword('Giải ô chữ: vùng đất vàng đen của nước Nga', 'SIBERIA', [
     ['Sản lượng', 'Khối lượng sản phẩm làm ra trong một năm.'],
     ['Khí tự nhiên', 'Nhiên liệu mà Nga có trữ lượng lớn nhất thế giới.'],
@@ -11,7 +11,7 @@ export default K.deck(22, 'Thực hành: Tìm hiểu về công nghiệp khai th
     ['Trữ lượng', 'Lượng khoáng sản còn nằm trong lòng đất.'],
     ['Dầu khí', 'Tên gọi chung của dầu mỏ và khí tự nhiên.'],
     ['Yamal', 'Bán đảo ở tây bắc Siberia có những mỏ khí khổng lồ.']]),
-  K.cover('Tiết 35 · Bài 22 · Thực hành', 'Tìm hiểu về công nghiệp khai thác của Liên bang Nga', K.map(G, { vb: [40, 110, 44, 78], fit: 'slice', zones: [{ p: [[62, 66], [78, 67.5], [82, 62], [74, 58.6], [64, 60]], c: '#111111', o: .5 }] })),
+  K.cover('Tiết 35 · Bài 22 · Thực hành', 'Tìm hiểu về công nghiệp khai thác dầu khí của Liên bang Nga', K.map(G, { vb: [40, 110, 44, 78], fit: 'slice', zones: [{ p: [[62, 66], [78, 67.5], [82, 62], [74, 58.6], [64, 60]], c: '#111111', o: .5 }] })),
   K.problem('Van khoá năng lượng của thế giới', [['fuel', 'Sản lượng dầu khí của Nga thay đổi ra sao từ năm 2000?'], ['chart-line', 'Vẽ biểu đồ nào để so sánh dầu và khí?'], ['ship', 'Dầu khí Nga đi đến những đâu?']], 'Nga có trữ lượng khí tự nhiên lớn nhất thế giới. Mỗi khi van đường ống thay đổi, giá điện ở nhiều nước cũng biến động theo.', K.art(['fuel', 'flame', 'spline', 'globe'])),
   K.goals([['Vẽ được biểu đồ sản lượng dầu mỏ, khí tự nhiên.', 'chọn dạng biểu đồ phù hợp, giải thích lí do.'], ['Nhận xét được sự phát triển công nghiệp khai thác dầu khí.', 'giải thích biến động, đánh giá vai trò.']], ['DL11.22.01', 'DL11.22.02']),
   K.journey(45, [[5, 'puzzle', 'Khởi động', 'Ô chữ, đặt vấn đề'], [15, 'chart-column', 'Nhiệm vụ 1', 'Vẽ biểu đồ'], [18, 'pencil', 'Nhiệm vụ 2', 'Nhận xét, giải thích'], [7, 'presentation', 'Chia sẻ', 'Đánh giá chéo']]),

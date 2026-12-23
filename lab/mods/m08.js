@@ -1,8 +1,8 @@
 // 3D-08 · Bài 8 – Thực hành: Sự phân bố các vành đai động đất, núi lửa
-import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261223c';
-import { earthTexture } from '../earth.js?v=20261223c';
-import { ribbon, v3, puffTex } from '../gfx.js?v=20261223c';
-import { BOUNDARIES, PLATES, VOLCANOES, QUAKES } from '../geo.js?v=20261223c';
+import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261223d';
+import { earthTexture } from '../earth.js?v=20261223d';
+import { ribbon, v3, puffTex } from '../gfx.js?v=20261223d';
+import { BOUNDARIES, PLATES, VOLCANOES, QUAKES } from '../geo.js?v=20261223d';
 
 const GR = 2;
 export default {

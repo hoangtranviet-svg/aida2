@@ -1,6 +1,6 @@
 // Bài 16 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223c';
-import G from '../geo/wasia.js?v=20261223c';
+import * as K from '../kit.js?v=20261223d';
+import G from '../geo/wasia.js?v=20261223d';
 const SEA = [[31, 34, 'Địa Trung Hải', 'w', 15], [34.5, 43.3, 'Biển Đen', 'w', 16], [37.6, 21.5, 'Biển Đỏ', 'w', 15, 60], [62.5, 17, 'Arabian Sea|(biển A-ráp)', 'w', 18]];
 export default K.deck(16, 'Kinh tế khu vực Tây Nam Á', [
   K.crossword('Giải ô chữ: tổ chức chi phối giá dầu', 'OPEC', [
@@ -35,5 +35,5 @@ export default K.deck(16, 'Kinh tế khu vực Tây Nam Á', [
   K.apply('Dự án “Hậu dầu mỏ”', 'Nhóm em là chuyên gia tư vấn. Đề xuất kế hoạch phát triển cho một nước Tây Nam Á khi dầu mỏ cạn dần.', ['Hiện trạng kinh tế nước đó (số liệu).', 'Lợi thế ngoài dầu mỏ.', 'Hai ngành ưu tiên, lí do.', 'Rủi ro và cách khắc phục.'], ['Phân tích đúng hiện trạng (4 điểm).', 'Giải pháp phù hợp tự nhiên, xã hội (3 điểm).', 'Lập luận thuyết phục (2 điểm).', 'Trình bày (1 điểm).']),
   K.rubric([['Tình hình chung', 'Nhận xét đúng ba bảng số liệu', 'Tính tỉ trọng, số lần, giải thích'], ['Các ngành', 'Nêu được ngành, sản phẩm', 'Đánh giá vai trò, xu hướng'], ['Bản đồ', 'Xác định vùng dầu khí', 'Giải thích phân bố'], ['Tư duy', 'Nêu được hạn chế', 'Đề xuất hướng phát triển']]),
   K.r321(['về kinh tế Tây Nam Á', 'về một quốc gia', 'về tương lai của dầu mỏ']),
-  K.bye(['Hoàn thành dự án “Hậu dầu mỏ”.', 'Vẽ biểu đồ Bảng 16.1.', 'Sưu tầm tư liệu về dầu mỏ: OPEC, giá dầu, tuyến vận chuyển.'], 'Bài 17: Thực hành: Viết báo cáo về vấn đề dầu mỏ'),
+  K.bye(['Hoàn thành dự án “Hậu dầu mỏ”.', 'Vẽ biểu đồ Bảng 16.1.', 'Sưu tầm tư liệu về dầu mỏ: OPEC, giá dầu, tuyến vận chuyển.'], 'Bài 17: Thực hành: Viết báo cáo về vấn đề dầu khí'),
 ]);

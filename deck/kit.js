@@ -1,7 +1,10 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20261223c';
+import { ICON } from './icons.js?v=20261223d';
+import { themeOf } from './theme.js?v=20261223d';
+import { PH, CR, SET } from './photos.js?v=20261223d';
+import { CORE } from './core11.js?v=20261223d';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };
@@ -40,6 +43,8 @@ export const caseS = (kick, title, story, q, ans, o = {}) => S(kick, title, `<di
 export const know = (kick, title, term, def, ex, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card dk ct"><span class="pill y">Khái niệm</span><h3>${term}</h3><p class="big">${def}</p></div><div class="col">${ex.map(([i, t, d]) => `<div class="card row frag">${disc(i)}<div><b class="nv">${t}</b><p>${d}</p></div></div>`).join('')}</div></div>`, o);
 export const note = (sec, title, blocks, o = {}) => S(`Ghi bài · ${sec} · HS chép vào vở`, 'Ghi bài', `<div class="nb"><div class="pg"><h3>${title}</h3>${blocks.map(([h, t]) => `<b>${h}</b><p>${t}</p>`).join('')}</div><div class="nb-s">${disc('pencil')}<i>Chép ngắn gọn, đủ ý chính. Gạch chân từ khoá.</i></div></div>`, { cls: 'notebk', ...o });
 export const vn = (title, fig, pts, o = {}) => split('Liên hệ Việt Nam', title, fig, pts, { h: 'Liên hệ', ...o });
+
+export const core = (muc, title, bl, o = {}) => S(`Kiến thức SGK · Mục ${muc}`, title, `<div class="gn n${bl.length > 4 ? 3 : bl.length === 4 ? 2 : bl.length} core">${bl.map(([i, h, a]) => `<div class="card co frag"><div class="hh">${disc(i)}<b class="nv">${h}</b></div>${li(a, 0)}</div>`).join('')}</div>`, { co: 1, ...o });
 
 // ---------- tương tác ----------
 export const tf = (kick, title, items, o = {}) => ({ ...S(kick, title, `<div class="tfs c${items.length > 4 ? 2 : 1}">${items.map(([t, ok, why], k) => `<div class="card tfr" data-k="${k}"><span class="num s">${k + 1}</span><div class="tx">${t}<div class="why">${ok ? '✔ Đúng' : '✘ Sai'} – ${why}</div></div><button type="button" data-v="1">Đ</button><button type="button" data-v="0">S</button></div>`).join('')}</div><div class="act"><button type="button" class="bt" data-a="check">Kiểm tra</button><button type="button" class="bt gh" data-a="show">Hiện đáp án</button><span class="sc"></span></div>`, o), quiz: 1, mount(el, api, i) {
@@ -125,8 +130,43 @@ export function map(G, o = {}) {
 }
 
 // ---------- đóng gói bài ----------
-const NOTE = [[/^Khởi động/, 'GV cho HS chơi theo tổ, mỗi tổ chọn một hàng ngang; đoán được từ khoá thì cộng điểm. Dùng kết quả để dẫn vào bài.'], [/^Đặt vấn đề/, 'Nêu ba câu hỏi, mời 2 – 3 HS dự đoán nhanh. Ghi ý kiến ở góc bảng để cuối bài đối chiếu.'], [/^Mục tiêu/, 'Nói rõ mức cơ bản mọi HS cần đạt và mức nâng cao dành cho HS khá, giỏi, đội tuyển HSG.'], [/^Tiến trình/, 'Thông báo thời gian từng chặng, hình thức làm việc và sản phẩm cần nộp.'], [/^Nhiệm vụ/, 'Chia nhóm, giao phiếu, đặt đồng hồ. Đi quanh lớp hỗ trợ; HS xong sớm làm phần nâng cao.'], [/^Ghi bài/, 'Dành 2 – 3 phút cho HS chép. Nhắc HS chừa lề để bổ sung số liệu, ví dụ.'], [/^Liên hệ Việt Nam/, 'Cho HS trao đổi cặp đôi 1 phút trước khi GV chốt; khuyến khích ví dụ ở địa phương.'], [/^Luyện tập/, 'HS trả lời cá nhân bằng thẻ A, B, C, D hoặc bấm trực tiếp; GV giải thích phương án gây nhiễu.'], [/^Vận dụng/, 'Giao sản phẩm, thống nhất hạn nộp và tiêu chí chấm trước khi HS làm.'], [/^Tự đánh giá/, 'HS tự đánh dấu mức đạt được; GV gặp riêng HS chưa đạt để hướng dẫn ôn lại.'], [/^Suy ngẫm/, 'HS viết vào giấy nhớ 1 phút, dán lên bảng trước khi ra về.']];
+const NOTE = [[/^Khởi động/, 'GV cho HS chơi theo tổ, mỗi tổ chọn một hàng ngang; đoán được từ khoá thì cộng điểm. Dùng kết quả để dẫn vào bài.'], [/^Đặt vấn đề/, 'Nêu ba câu hỏi, mời 2 – 3 HS dự đoán nhanh. Ghi ý kiến ở góc bảng để cuối bài đối chiếu.'], [/^Mục tiêu/, 'Nói rõ mức cơ bản mọi HS cần đạt và mức nâng cao dành cho HS khá, giỏi, đội tuyển HSG.'], [/^Tiến trình/, 'Thông báo thời gian từng chặng, hình thức làm việc và sản phẩm cần nộp.'], [/^Nhiệm vụ/, 'Chia nhóm, giao phiếu, đặt đồng hồ. Đi quanh lớp hỗ trợ; HS xong sớm làm phần nâng cao.'], [/^Kiến thức SGK/, 'Chốt kiến thức đúng theo SGK sau khi HS báo cáo. Mỗi thẻ cho một HS đọc, GV nhấn từ khoá, số liệu.'], [/^Ghi bài/, 'Dành 2 – 3 phút cho HS chép. Nhắc HS chừa lề để bổ sung số liệu, ví dụ.'], [/^Liên hệ Việt Nam/, 'Cho HS trao đổi cặp đôi 1 phút trước khi GV chốt; khuyến khích ví dụ ở địa phương.'], [/^Luyện tập/, 'HS trả lời cá nhân bằng thẻ A, B, C, D hoặc bấm trực tiếp; GV giải thích phương án gây nhiễu.'], [/^Vận dụng/, 'Giao sản phẩm, thống nhất hạn nộp và tiêu chí chấm trước khi HS làm.'], [/^Tự đánh giá/, 'HS tự đánh dấu mức đạt được; GV gặp riêng HS chưa đạt để hướng dẫn ôn lại.'], [/^Suy ngẫm/, 'HS viết vào giấy nhớ 1 phút, dán lên bảng trước khi ra về.']];
+const IMG = id => (/^https?:/.test(id) ? id : `deck/ph/${id}.webp`), SM = id => `deck/ph/s/${id}.webp`;
+const fig = (id, c = '') => `<figure class="pf ${c}"><img src="${IMG(id)}" alt="${PH[id]}" loading="lazy" decoding="async" onerror="this.closest('.pf').remove()"><figcaption>${PH[id]}</figcaption></figure>`;
+// kiểu slide suy từ khung nội dung, để đặt ảnh đúng chỗ
+const TYPE = [['cover', 'class="cv-l"'], ['sec', 'class="rom"'], ['bye', 'class="nx"'], ['cw', 'class="cw"'], ['prob', 'class="art"'], ['goals', 'class="adv"'], ['jr', 'class="jr '], ['task', 'Nhiệm vụ cơ bản'], ['apply', 'Cấu trúc sản phẩm'], ['r321', 'class="big321'], ['case', 'Tình huống</span>'], ['know', 'Khái niệm</span>'], ['note', 'class="nb"'], ['tf', 'class="tfs '], ['mt', 'class="mt"'], ['qz', 'class="qz"'], ['pc', 'class="card pc ok"'], ['tl', 'class="tl"'], ['fl', 'class="fl '], ['cols', '<div class="cl">'], ['tem', 'class="tem"'], ['map', 'class="figc map"'], ['stats', '<div class="gst c'], ['charts', '"><div class="figc">'], ['split', 'class="figc"'], ['tb', '<table class="tb'], ['cards', '<div class="gc c'], ['st', 'class="card tall"']];
+const typeOf = b => (TYPE.find(([, k]) => b.includes(k)) || ['x'])[0];
+const AUTO = { prob: 1, goals: 3, jr: 3, task: 1, apply: 1, r321: 3, case: 1, know: 1, note: 2, tf: 1, mt: 1, qz: 1, cw: 1, st: 4, tb: 0, bye: 1, sec: 1, stats: 1, pc: 1, fl: 3 };
+function dress(s, T, set, next) {
+  const t = s.t = s.co ? 'core' : typeOf(s.body); let P = set.s?.[s.i] ? set.s[s.i].split(' ') : []; const need = t === 'goals' || t === 'st' ? (s.body.match(/class="card tall/g) || []).length : AUTO[t]; const auto = !P.length;
+  if (auto && need && !(t === 'tb' && !/Tự đánh giá/.test(s.kick))) P = next(need); if (t === 'tb' && auto && /Tự đánh giá/.test(s.kick)) P = next(1); if (t === 'cover') P = [set.h || P[0]].filter(Boolean);
+  if ((t === 'goals' || t === 'st') && P.length && P.length < need) { let g = 0; while (P.length < need && g++ < 30) { const [x] = next(1); if (!x) break; if (!P.includes(x)) P = [...P, x]; } } P = P.filter(id => PH[id]); const side = (c = '') => `<div class="wp ${c}"><div class="wp-m">${s.body}</div><div class="wp-s">${P.map(id => fig(id)).join('')}</div></div>`;
+  const heads = b => { let k = 0; return b.replace(/<div class="card tall[^"]*">/g, m => { const id = P[k++]; return id ? m.replace('card tall', 'card tall hp') + fig(id, 'hd') : m; }); };
+  if (P.length) switch (t) {
+    case 'cover': case 'sec': case 'bye': break;
+    case 'prob': s.body = s.body.replace(/<div class="art">[\s\S]*?<\/div><div class="lead">/, `<div class="art">${fig(P[0])}</div><div class="lead">`); break;
+    case 'goals': case 'st': case 'r321': s.body = heads(s.body); break;
+    case 'jr': case 'fl': case 'tl': s.body += `<div class="sp n${P.length}">${P.map(id => fig(id)).join('')}</div>`; break;
+    case 'note': s.body = s.body.replace(/<div class="nb-s">[\s\S]*$/, `<div class="nb-s">${P.map(id => fig(id)).join('')}<i>${ico('pencil')} Chép đủ ý chính, gạch chân từ khoá.</i></div></div>`); break;
+    case 'cw': s.body = s.body.replace('<div class="lead ky-t">', `${fig(P[0], 'fx')}<div class="lead ky-t">`); break;
+    case 'case': s.body = s.body.replace('<div class="card dk">', `<div class="card dk hp">${fig(P[0], 'hd')}`); break;
+    case 'know': s.body = s.body.replace('<div class="card dk ct">', `<div class="card dk ct hp">${fig(P[0], 'hd')}`); break;
+    case 'split': case 'map': case 'charts': if (!/<div class="pan/.test(s.body)) break; s.body = s.body.replace(/<div class="pan( gr)?">/, m => `<div class="${m.includes('gr') ? 'col1' : 'col'}">${fig(P[0], 'fx')}` + m) + ''; s.body = s.body.replace(/<\/div><\/div>(<div class="bar2">[\s\S]*)?$/, m => '</div>' + m); break;
+    case 'cards': s.body = s.body.replace('gc c3', 'gc c2 dense'); s.body = side(); break;
+    case 'stats': s.body = s.body.replace('gst c3', 'gst c2'); s.body = side(); break;
+    case 'task': case 'pc': s.body = side('lf'); break;
+    case 'qz': s.body = side('w'); break;
+    default: s.body = side('sm');
+  }
+  const bg = P[0] || (set.pool?.length && set.pool[(+s.i || s.title.length) % set.pool.length]) || set.h; const full = ['cover', 'sec', 'bye'].includes(t), geo = set.g && (!bg || (full && !set.h)) ? `deck/geo/${set.g}.webp` : '';
+  s.bg = `<div class="bgb ${full ? 'full' : ''} ${geo ? 'geo' : bg ? '' : 'plain'}">${geo || bg ? `<i style="background-image:url('${geo || (full ? IMG(bg) : SM(bg))}')"></i>` : ''}</div>` + (T.f.length ? `<div class="flg ${full ? 'big' : ''}">${T.f.slice(0, full ? 6 : T.m || 1).map(c => `<img src="deck/flags/${c}.svg" alt="" loading="lazy">`).join('')}</div>` : '') + (full && bg && !geo ? `<div class="bcap">Ảnh: ${PH[bg]}</div>` : '');
+}
+const RC = T => { const M = { '#003399': T.c[0], '#ffcc00': T.c[1], '#5b8def': T.c[2], '#1b4db3': T.c[0], '#a9b8dd': T.c[0] + '70', '#7f9ad6': T.c[0] + '90', '#14213d': T.c2t || '#14213d' }; return b => b.replace(/#003399|#ffcc00|#5b8def|#1b4db3|#a9b8dd|#7f9ad6|#14213d/gi, m => M[m.toLowerCase()]); };
 export function deck(n, title, slides, src = []) {
+  const T = themeOf(n), set = SET[n] || {}, rc = RC(T); let q = 0; const pool = set.pool || []; const next = k => { const o = []; while (o.length < k && o.length < pool.length) o.push(pool[q++ % pool.length]); return o; };
+  slides.forEach((s, i) => { s.i = i + 1; });
+  const notes = slides.filter(s => /^Ghi bài/.test(s.kick || '')); for (const [k, muc, tt, bl] of CORE[n] || []) { const c = core(muc, tt, bl, { sr: `SGK Địa lí 11 (KNTT), Bài ${n}${n > 18 ? ' (đối chiếu qua bản tóm tắt trên VietJack)' : ''}` }); c.i = 'c' + tt; slides.splice(slides.indexOf(notes[k - 1]), 0, c); }
+  slides.forEach(s => { s.body = rc(s.body); dress(s, T, set, next); });
   const id = '11-' + String(n).padStart(2, '0'); slides.forEach(s => { s.notes ||= s.n || NOTE.find(([r]) => r.test(s.kick || ''))?.[1]; s.src ||= s.sr || (/Bảng|Hình|SGK/.test(s.kick || '') ? `SGK Địa lí 11 (KNTT), Bài ${n}` : ''); });
-  return { id, code: `DL11.B${String(n).padStart(2, '0')}`, grade: 11, short: `Địa lí 11 · Bài ${n}`, title: `Bài ${n}: ${title}`, sources: [`SGK Địa lí 11 – Kết nối tri thức với cuộc sống, Bài ${n}`, ...src, 'Lược đồ: AIDA biên tập trên nền Natural Earth (phạm vi công cộng); sông ngòi WDBII/GSHHG'], slides };
+  return { id, code: `DL11.B${String(n).padStart(2, '0')}`, grade: 11, short: `Địa lí 11 · Bài ${n}`, title: `Bài ${n}: ${title}`, sources: [`SGK Địa lí 11 – Kết nối tri thức với cuộc sống, Bài ${n}`, ...src, 'Lược đồ: AIDA biên tập trên nền Natural Earth (phạm vi công cộng); sông ngòi WDBII/GSHHG', ...(pool.length ? ['Ảnh: tư liệu trong bài giảng PowerPoint của thầy Trần Việt Hoàng' + (Object.keys(CR).length ? '; Wikimedia Commons' : '')] : [])], slides, theme: T };
 }

@@ -27,6 +27,7 @@ export async function runDeck(id) {
 
   // ---------- dựng slide ----------
   const sc = $('#scaler'); sc.innerHTML = '';
+  if (def.theme) { const T = def.theme; for (const [k, v] of Object.entries({ n: T.n, n2: T.n2, y: T.y, b: T.b, bt: T.bt, r: T.r, l: T.l, s1: T.st[0], s2: T.st[1], s3: T.st[2] })) sc.style.setProperty('--t' + k, v); }
   const api = { esc, toast, track, answer: (i, ok, extra = {}) => { answered[i] = ok; track('quick_check', { slide: i + 1, correct: ok, ...extra }); paintDots(); checkDone(); } };
   const els = S.map((s, i) => {
     const el = document.createElement('section'); el.className = 'slide ' + (s.kind === 'cover' ? 'cover ' : '') + (s.kind === 'quiz' || s.kind === 'truefalse' ? 'quiz' : '') + (s.kind === 'eu' ? ' eu ' + (s.cls || '') : '');
@@ -49,6 +50,7 @@ export async function runDeck(id) {
     $('#notes').innerHTML = S[cur].notes ? `<b>Ghi chú cho giáo viên</b><div style="margin-top:6px">${S[cur].notes}</div>` : '<b>Ghi chú cho giáo viên</b><div style="margin-top:6px;opacity:.7">Không có ghi chú cho trang này.</div>';
     if (!seen.has(cur)) { seen.add(cur); track('step', { step: bucket(cur), slide: cur + 1 }); }
     if (S[cur].kind === 'eu') fitText(els[cur]);
+    els[cur + 1]?.querySelectorAll('img[loading=lazy]').forEach(m => (m.loading = 'eager'));
     S[cur].onShow?.(els[cur], api);
     paintDots(); checkDone();
     if (!embedded) history.replaceState(null, '', location.pathname + location.search + '#' + def.id + (cur ? '/' + (cur + 1) : ''));
@@ -96,15 +98,15 @@ export async function runDeck(id) {
 
 // chọn cỡ chữ lớn nhất mà nội dung không tràn khung (để đọc rõ từ cuối lớp)
 function fitText(el) {
-  if (el.dataset.fit) return; const bd = el.querySelector('.bd'); if (!bd) return; const B = [bd, ...el.querySelectorAll('.card,.pan,.pg,.pl,.cl,.col,.q1.on,.mt,.tfs')]; const max = el.querySelector('.qz,.cw,.wide') ? 1.15 : 1.4;
-  const over = () => B.some(b => b.offsetParent && (b.scrollHeight > b.clientHeight + 2 || b.scrollWidth > b.clientWidth + 4)) || [...bd.children].some(c => c.offsetTop + c.offsetHeight > bd.offsetTop + bd.clientHeight + 3 && c.offsetParent === bd.offsetParent);
+  if (el.dataset.fit) return; const bd = el.querySelector('.bd'); if (!bd) return; const B = [bd, ...el.querySelectorAll('.card,.pan,.pg,.pl,.cl,.col,.col1,.q1.on,.mt,.tfs,.wp-m')]; const max = el.querySelector('.qz,.cw,.wide') ? 1.15 : 1.4;
+  const over = () => B.some(b => b.offsetParent && (b.scrollHeight > b.clientHeight + 2 || b.scrollWidth > b.clientWidth + 4)) || [...bd.children].some(c => c.offsetTop + c.offsetHeight > bd.offsetTop + bd.clientHeight + 3 && c.offsetParent === bd.offsetParent) || [...el.querySelectorAll('.ev .card')].some(c => c.offsetTop < -2 || c.offsetTop + c.offsetHeight > c.offsetParent.clientHeight + 2) || [...el.querySelectorAll('.kvl b')].some(b => b.scrollWidth > b.clientWidth + 2);
   let f = max; for (; f > .72; f -= .04) { el.style.setProperty('--f', f.toFixed(2)); if (!over()) break; } el.dataset.fit = f.toFixed(2);
 }
 // ---------- các kiểu slide ----------
 const head = s => `${s.kicker ? `<div class="s-kick">${s.kicker}</div>` : ''}${s.title ? `<h2 class="s-h">${s.title}</h2>` : ''}`;
 const bullets = (b, frag = true) => `<ul class="b">${b.map(x => Array.isArray(x) ? `<li class="${frag ? 'frag' : ''}">${x[0]}<ul>${x.slice(1).map(y => `<li>${y}</li>`).join('')}</ul></li>` : `<li class="${frag ? 'frag' : ''}">${x}</li>`).join('')}</ul>`;
 const KIND = {
-  eu: s => s.bare ? s.body : `<div class="in">${s.kick ? `<div class="k">${s.kick}</div>` : ''}<h2>${s.title}</h2><div class="bd">${s.body}</div></div>`,
+  eu: s => (s.bg || '') + (s.bare ? s.body : `<div class="in">${s.kick ? `<div class="k">${s.kick}</div>` : ''}<h2>${s.title}</h2><div class="bd">${s.body}</div></div>`),
   img: (s, i) => `<img class="full" src="${s.src}" alt="${esc(s.alt || '')}" ${i > 2 ? 'loading="lazy"' : ''} draggable="false">${s.video ? `<button class="vbtn" type="button" onclick="const v=this.nextElementSibling;v.hidden=false;this.hidden=true;v.play()">▶ Xem video</button><video class="vid" src="${s.video}" controls preload="none" playsinline hidden></video>` : ''}`,
   cover: (s, i, d) => `${s.art || ''}<div class="in"><div class="s-kick">${s.kicker || ''}</div><h1>${s.title}</h1><div class="sub">${s.sub || ''}</div></div><div class="meta">${s.meta || ''}</div>`,
   goals: s => `<div class="in">${head(s)}<div class="s-body">${bullets(s.items, false)}${s.codes ? `<div style="align-self:end">${s.codes.map(c => `<span class="tag">${c}</span>`).join('')}</div>` : ''}</div></div>`,
