@@ -1,10 +1,10 @@
 // GV · Ngân hàng câu hỏi
-import * as D from '../core/data.js?v=20261223k';
-import { $, esc, toast, modal, uid, saveFile } from '../core/util.js?v=20261223k';
-import { ic } from '../core/icons.js?v=20261223k';
-import { allQ, modsOf, MOD, TYPE_NAME, LEVEL_NAME, OBJ, ERR } from '../core/qbank.js?v=20261223k';
-import { qHTML, lvChip, objChip, confirmInline } from './parts.js?v=20261223k';
-import { buildXlsx, toBlob } from '../lib/office.js?v=20261223k';
+import * as D from '../core/data.js?v=20261223l';
+import { $, esc, toast, modal, uid, saveFile } from '../core/util.js?v=20261223l';
+import { ic } from '../core/icons.js?v=20261223l';
+import { allQ, modsOf, MOD, TYPE_NAME, LEVEL_NAME, OBJ, ERR } from '../core/qbank.js?v=20261223l';
+import { qHTML, lvChip, objChip, confirmInline } from './parts.js?v=20261223l';
+import { buildXlsx, toBlob } from '../lib/office.js?v=20261223l';
 
 let F = { m: '', t: '', lv: '', q: '' }; let open = null;
 

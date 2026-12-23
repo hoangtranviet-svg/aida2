@@ -1,13 +1,13 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20261223k';
-import { themeOf } from './theme.js?v=20261223k';
-import { PH, CR, SET } from './photos.js?v=20261223k';
-import { CORE } from './core11.js?v=20261223k';
-import { ANS } from './answers11.js?v=20261223k';
-import { makeGame } from './games.js?v=20261223k';
-import { CM } from './commons.js?v=20261223k';
+import { ICON } from './icons.js?v=20261223l';
+import { themeOf } from './theme.js?v=20261223l';
+import { PH, CR, SET } from './photos.js?v=20261223l';
+import { CORE } from './core11.js?v=20261223l';
+import { ANS } from './answers11.js?v=20261223l';
+import { makeGame } from './games.js?v=20261223l';
+import { CM } from './commons.js?v=20261223l';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };
@@ -92,13 +92,13 @@ const wrap = (x, y, t, n, o = '', lh = 17) => { const w = String(t).split(' '), 
 const ttl = (t, w) => (t ? T(w / 2, 22, t, 'text-anchor="middle" class="ct-t"') : '');
 const lgd = (ns, cs, w, y, line = []) => { const nc = ns.reduce((s, n) => s + n.length, 0), cw = Math.min(9, (w - 10 - 34 * ns.length) / nc), tot = 34 * ns.length + nc * cw; let x = (w - tot) / 2; return ns.map((n, i) => { const g = (line.includes(i) ? `<path d="M${x} ${y - 5}h22" stroke="${cs[i]}" stroke-width="4"/><circle cx="${x + 11}" cy="${y - 5}" r="5" fill="${cs[i]}"/>` : `<rect x="${x + 4}" y="${y - 12}" width="14" height="14" rx="3" fill="${cs[i]}"/>`) + T(x + 26, y, n, 'class="ct-l"'); x += 34 + n.length * cw; return g; }).join(''); };
 // cột (đơn/nhóm) + đường (trục phải): {t,x:[],s:[{n,v:[],c,line:1}],u,u2,h}
-export function bar({ t, x, s, u = '', u2 = '', w = 860, h = 500, d, hi, max, min: mn, lab = true }) {
+export function bar({ t, x, s, u = '', u2 = '', w = 860, h = 500, d, hi, max, min: mn, lab = true, stk = false }) {   // stk: cột chồng giá trị tuyệt đối, ghi tổng trên đỉnh cột
   const L = 64, R = s.some(q => q.line && !q.same) ? 64 : 24, B = s.length > 1 ? 78 : 50, Tp = 62, pw = w - L - R, ph = h - Tp - B; const bs = s.filter(q => !q.line), ls = s.filter(q => q.line);
   const all = (bs.length ? bs : ls).concat(ls.filter(q => q.same)).flatMap(q => q.v).filter(v => v != null); const mx = max || nice(Math.max(...all) * 1.04), lo = mn ?? (Math.min(...all) < 0 ? -nice(-Math.min(...all) * 1.04) : 0); const Y = v => Tp + ph * (1 - (v - lo) / (mx - lo)); const sep = ls.filter(q => !q.same); const m2 = sep.length && bs.length ? nice(Math.max(...sep.flatMap(q => q.v)) * 1.04) : mx, l2 = sep.length && bs.length ? Math.min(0, ...sep.flatMap(q => q.v)) : lo; const Y2 = q => v => (q.same || !bs.length ? Y(v) : Tp + ph * (1 - (v - l2) / (m2 - l2)));
-  const cw = pw / x.length, bw = Math.min(74, cw * .74 / Math.max(1, bs.length)); const col = (q, i, k) => (hi != null && bs.length === 1 ? (A(hi).includes(i) ? pal[0] : '#a9b8dd') : q.c || pal[k]); let g = ttl(t, w);
+  const cw = pw / x.length, bw = stk ? Math.min(96, cw * .5) : Math.min(74, cw * .74 / Math.max(1, bs.length)); const col = (q, i, k) => (hi != null && bs.length === 1 ? (A(hi).includes(i) ? pal[0] : '#a9b8dd') : q.c || pal[k]); let g = ttl(t, w);
   for (let i = 0; i <= 5; i++) { const v = lo + (mx - lo) * i / 5; g += `<path d="M${L} ${Y(v)}h${pw}" class="ct-g"/>` + T(L - 8, Y(v) + 5, vi(v, Number.isInteger(+v.toFixed(6)) ? 0 : 1), 'text-anchor="end" class="ct-a"'); if (sep.length && bs.length) { const z = l2 + (m2 - l2) * i / 5; g += T(w - R + 8, Y(v) + 5, vi(z, Number.isInteger(+z.toFixed(6)) ? 0 : 1), 'class="ct-a"'); } }
   g += T(L - 50, 46, u, 'class="ct-u"') + (u2 ? T(w - 8, 46, u2, 'text-anchor="end" class="ct-u"') : '');
-  x.forEach((n, i) => { const cx = L + cw * (i + .5); g += wrap(cx, h - B + 22, n, Math.max(6, Math.floor(cw / 8.4)), 'text-anchor="middle" class="ct-x"', 16); bs.forEach((q, k) => { const v = q.v[i]; if (v == null) return; const X = cx - bw * bs.length / 2 + k * bw, y0 = Y(Math.max(0, lo)), y1 = Y(v); g += `<rect x="${X + 1.5}" y="${Math.min(y0, y1)}" width="${bw - 3}" height="${Math.max(1, Math.abs(y1 - y0))}" rx="3" fill="${col(q, i, k)}"/>`; if (lab) g += T(X + bw / 2, v < 0 ? y1 + 17 : y1 - 6, vi(v, q.d ?? d), `text-anchor="middle" class="ct-v" ${bw < 34 ? 'style="font-size:12.5px"' : ''}`); }); });
+  x.forEach((n, i) => { const cx = L + cw * (i + .5); g += wrap(cx, h - B + 22, n, Math.max(6, Math.floor(cw / 8.4)), 'text-anchor="middle" class="ct-x"', 16); if (stk) { let a = 0; bs.forEach((q, k) => { const v = q.v[i], y1 = Y(a + v), y0 = Y(a); a += v; g += `<rect x="${cx - bw / 2}" y="${y1}" width="${bw}" height="${Math.max(1, y0 - y1)}" fill="${col(q, i, k)}"/>` + T(cx, (y0 + y1) / 2 + 6, vi(v, q.d ?? d), `text-anchor="middle" class="ct-v" style="fill:${q.tc || '#fff'}"`); }); g += T(cx, Y(a) - 8, vi(a, bs[0].d ?? d), 'text-anchor="middle" class="ct-v"'); } else bs.forEach((q, k) => { const v = q.v[i]; if (v == null) return; const X = cx - bw * bs.length / 2 + k * bw, y0 = Y(Math.max(0, lo)), y1 = Y(v); g += `<rect x="${X + 1.5}" y="${Math.min(y0, y1)}" width="${bw - 3}" height="${Math.max(1, Math.abs(y1 - y0))}" rx="3" fill="${col(q, i, k)}"/>`; if (lab) g += T(X + bw / 2, v < 0 ? y1 + 17 : y1 - 6, vi(v, q.d ?? d), `text-anchor="middle" class="ct-v" ${bw < 34 ? 'style="font-size:12.5px"' : ''}`); }); });
   ls.forEach((q, k) => { const c = q.c || (bs.length ? '#e0a800' : pal[k]), f = Y2(q); const P = q.v.map((v, i) => (v == null ? null : [L + cw * (i + .5), f(v)])).filter(Boolean); g += `<path d="M${P.map(p => p.join(' ')).join('L')}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>` + P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}" stroke="#fff" stroke-width="2"/>`).join(''); if (lab) q.v.forEach((v, i) => { if (v != null) { const lt = vi(v, q.d ?? d), lx = L + cw * (i + .5), oth = ls.filter(z => z !== q).map(z => z.v[i]), ly = f(v) + (!bs.length && oth.length && (Math.max(...oth) > v || (Math.max(...oth) === v && k % 2)) ? 26 : -14); g += (bs.length ? `<rect x="${lx - lt.length * 5.2 - 5}" y="${ly - 16}" width="${lt.length * 10.4 + 10}" height="21" rx="5" fill="#fff" stroke="${c}" stroke-width="1.2"/>` : '') + T(lx, ly, lt, `text-anchor="middle" class="ct-v ln" ${bs.length ? `fill="${c === '#e0a800' ? '#8a6200' : c}"` : ''}`); }; }); });
   if (s.length > 1) g += lgd(s.map(q => q.n), s.map((q, i) => q.c || (q.line ? (bs.length ? '#e0a800' : pal[ls.indexOf(q)]) : pal[bs.indexOf(q)])), w, h - 12, s.map((q, i) => (q.line ? i : -1)));
   return `<svg class="ct" viewBox="0 0 ${w} ${h}">${g}</svg>`;
@@ -177,7 +177,7 @@ function dress(s, T, set, next) {
     case 'qz': s.body = side('w'); break;
     default: s.body = side('sm');
   }
-  { const U = [...new Set((set.pool || []).filter(id => PH[id] && !P.includes(id)))], o = U.length ? (String(s.i).length * 5 + (+s.i || 3) * 3) % U.length : 0; s.fills = ['qz', 'cover', 'sec', 'bye', 'gm', 'cw'].includes(t) ? [] : [...new Set([...(s.fl || set.f?.[s.i] || '').split(' ').filter(id => PH[id]), ...U.slice(o), ...U.slice(0, o)])].slice(0, 5).map(id => fig(id)); }
+  { const U = [...new Set((set.pool || []).filter(id => PH[id] && !P.includes(id) && id !== s.px))], o = U.length ? (String(s.i).length * 5 + (+s.i || 3) * 3) % U.length : 0; s.fills = ['qz', 'cover', 'sec', 'bye', 'gm', 'cw'].includes(t) ? [] : [...new Set([...(s.fl || set.f?.[s.i] || '').split(' ').filter(id => PH[id]), ...(s.fc || '').split(' ').filter(id => PH[id]), ...U.slice(o), ...U.slice(0, o)])].slice(0, s.fc ? 8 : 5).map(id => fig(id)); if (s.fc) s.fillc = s.fc.split(' ').map(id => (PH[id] ? fig(id) : '')); }
   const bg = P[0] || (set.pool?.length && set.pool[(+s.i || s.title.length) % set.pool.length]) || set.h; const full = ['cover', 'sec', 'bye'].includes(t), geo = set.g && (!bg || (full && !set.h)) ? `deck/geo/${set.g}.webp` : '';
   s.bg = `<div class="bgb ${full ? 'full' : ''} ${geo ? 'geo' : bg ? '' : 'plain'}">${geo || bg ? `<i style="background-image:url('${geo || (full ? IMG(bg, 1280) : SM(bg))}')"></i>` : ''}</div>` + (T.f.length ? `<div class="flg ${full ? 'big' : ''}">${T.f.slice(0, full ? 6 : T.m || 1).map(c => `<img src="deck/flags/${c}.svg" alt="" loading="lazy">`).join('')}</div>` : '') + (full && bg && !geo ? `<div class="bcap">Ảnh: ${cap(bg)}</div>` : '');
 }

@@ -1,6 +1,6 @@
 // Bài 6 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223k';
-import G from '../geo/latin.js?v=20261223k';
+import * as K from '../kit.js?v=20261223l';
+import G from '../geo/latin.js?v=20261223l';
 const LA = ['Mexico', 'Guatemala', 'Belize', 'Honduras', 'El Salvador', 'Nicaragua', 'Costa Rica', 'Panama', 'Cuba', 'Haiti', 'Dominican Rep.', 'Jamaica', 'Puerto Rico', 'Trinidad and Tobago', 'Bahamas', 'Colombia', 'Venezuela', 'Guyana', 'Suriname', 'France', 'Ecuador', 'Peru', 'Brazil', 'Bolivia', 'Paraguay', 'Uruguay', 'Argentina', 'Chile'];
 const F = c => Object.fromEntries(LA.map(n => [n, c]));
 const nat = [[-102, 24, 'Mexico', 'n', 22], [-53, -9, 'Brazil', 'n', 26], [-65, -35, 'Argentina', 'n', 22], [-73, 3.6, 'Colombia', 'n', 15], [-75, -10, 'Peru', 'n', 18], [-65, 7, 'Venezuela', 'n', 15], [-64, -17, 'Bolivia', 'n', 17]];

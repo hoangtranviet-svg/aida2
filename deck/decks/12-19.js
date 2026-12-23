@@ -1,5 +1,5 @@
 // Bài 19 – Thực hành: Vẽ biểu đồ, nhận xét và giải thích tình hình phát triển ngành công nghiệp (SGK tr. 86)
-import * as K from '../kit12.js?v=20261223k';
+import * as K from '../kit12.js?v=20261223l';
 export default K.deck(19, 'Thực hành: Vẽ biểu đồ, nhận xét và giải thích tình hình phát triển ngành công nghiệp', [
   K.gold('Đào vàng: chọn đúng biểu đồ', 'Vẽ biểu đồ ngành công nghiệp', [
     ['Thể hiện giá trị sản xuất công nghiệp qua các năm, nên vẽ biểu đồ', ['cột', 'tròn', 'miền', 'thanh ngang chồng'], 'Một đại lượng, giá trị tuyệt đối, ít năm.'],

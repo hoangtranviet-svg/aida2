@@ -1,6 +1,6 @@
 // Bài 20 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223k';
-import G from '../geo/russia.js?v=20261223k';
+import * as K from '../kit.js?v=20261223l';
+import G from '../geo/russia.js?v=20261223l';
 const R = { Russia: '#c0392b' };
 const SEA = [[156, 76, 'BẮC BĂNG DƯƠNG', 'w', 22], [172, 50, 'THÁI|BÌNH DƯƠNG', 'w', 20]];
 export default K.deck(20, 'Vị trí địa lí, điều kiện tự nhiên, dân cư và xã hội Liên bang Nga', [

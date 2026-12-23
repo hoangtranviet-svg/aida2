@@ -1,5 +1,5 @@
 // Bài 17 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 74 – 82
-import * as K from '../kit12.js?v=20261223k';
+import * as K from '../kit12.js?v=20261223l';
 const { V } = K;
 export default K.deck(17, 'Một số ngành công nghiệp', [
   K.pic('Đuổi hình bắt chữ: nguồn năng lượng nào?', 'Một số ngành công nghiệp', [['v-giobl', 'Điện gió', 'Nguồn điện sạch ở ven biển Cà Mau (Bạc Liêu cũ).', ['Phong điện', 'Năng lượng gió']], ['v-sonla', 'Thuỷ điện', 'Nhà máy lớn nhất Đông Nam Á nằm trên sông Đà.', ['Thuỷ điện Sơn La', 'Thủy điện']], ['v-daukhi', 'Dầu khí', 'Ngành khai thác ngoài khơi thềm lục địa phía nam.', ['Khai thác dầu', 'Giàn khoan', 'Dầu mỏ']], ['v-mothan', 'Than', 'Khoáng sản “vàng đen” của Quảng Ninh.', ['Khai thác than', 'Mỏ than']]]),

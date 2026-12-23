@@ -4,7 +4,7 @@
 const PX = 120, PT = .6;   // 1600 px = 13,333 inch → 120 px/inch; 1 px = 0,6 pt
 const FONT = 'Arial';
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const lib = () => new Promise((ok, no) => { if (window.PptxGenJS) return ok(window.PptxGenJS); const s = document.createElement('script'); s.src = 'deck/lib/pptxgen.js?v=20261223k'; s.onload = () => ok(window.PptxGenJS); s.onerror = () => no(new Error('Không tải được bộ tạo PowerPoint.')); document.head.append(s); });
+const lib = () => new Promise((ok, no) => { if (window.PptxGenJS) return ok(window.PptxGenJS); const s = document.createElement('script'); s.src = 'deck/lib/pptxgen.js?v=20261223l'; s.onload = () => ok(window.PptxGenJS); s.onerror = () => no(new Error('Không tải được bộ tạo PowerPoint.')); document.head.append(s); });
 
 // ---------- màu ----------
 const hex = a => a.slice(0, 3).map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();
@@ -129,7 +129,7 @@ async function build(sl, el) {
 // ---------- slide tương tác → các trang dạy được trong PowerPoint ----------
 const AL = 'ABCD';
 function expand(s) {
-  const mk = (kick, title, body, o = {}) => ({ kind: 'eu', kick, title, body, bg: s.bg, cls: s.cls, src: s.src, fills: [...(s.fills || [])], ...o }), ul = a => `<ul class="e">${a.map(t => `<li>${t}</li>`).join('')}</ul>`, x = s.x || {};
+  const mk = (kick, title, body, o = {}) => ({ kind: 'eu', kick, title, body, bg: s.bg, cls: s.cls, src: s.src, fills: [...(s.fills || [])], fillc: s.fillc, ...o }), ul = a => `<ul class="e">${a.map(t => `<li>${t}</li>`).join('')}</ul>`, x = s.x || {};
   const K = s.kick, card = (n, h, b = '') => `<div class="card tall"><span class="num">${n}</span><b class="nv">${h}</b>${b}</div>`, grid = (a, n = a.length) => `<div class="gn n${n} fill">${a.join('')}</div>`, row = (n, h, b, y) => `<div class="card row"><span class="num ${y ? 'y' : ''}">${n}</span><div class="tx"><b class="nv">${h}</b><p>${b}</p></div></div>`, rows = a => `<div class="gc c2">${a.join('')}</div>`;
   if (x.words) return [mk(K, s.title, rows(x.words.map(([w, c], i) => row(i + 1, `${[...w.replace(/[\s\-–.]/g, '')].length} chữ cái`, c)))), mk('Đáp án · Khởi động', s.title, rows(x.words.map(([w, c], i) => row(i + 1, w, c, 1))) + `<div class="bar2">Chủ đề bài học: <b>${x.topic}</b></div>`)];
   if (x.mc) { const Q = x.mc.map(([q, a, why], k) => { const p = (k * 3 + q.length) % a.length, o = a.slice(1); o.splice(p, 0, a[0]); return { q, o, p, why }; }), out = []; for (let i = 0; i < Q.length; i += 3) out.push(mk(K, `${s.title} (${i + 1} – ${Math.min(i + 3, Q.length)})`, grid(Q.slice(i, i + 3).map((z, j) => card(i + j + 1, z.q, `<div>${z.o.map((t, m) => `<p><b>${AL[m]}.</b> ${t}</p>`).join('')}</div>`)), 3))); out.push(mk('Đáp án · Khởi động', s.title, rows(Q.map((z, i) => row(i + 1, `${AL[z.p]}. ${z.o[z.p]}`, z.why || '', 1))) + `<div class="bar2">Chủ đề bài học: <b>${x.topic}</b></div>`)); return out; }
@@ -149,7 +149,7 @@ export async function exportPptx(def, { make, fit, toast, host }) {
     const P = await lib(), px = new P(); px.defineLayout({ name: 'AIDA', width: 1600 / PX, height: 900 / PX }); px.layout = 'AIDA'; px.title = def.title; px.author = 'ThS. Trần Việt Hoàng – AIDA 2.0'; px.company = 'AIDA 2.0'; px.theme = { headFontFace: FONT, bodyFontFace: FONT };
     const S = def.slides.flatMap(expand), N = S.length;
     // tải trước ảnh, tối đa 5 ảnh một lúc
-    const urls = [...new Set(S.flatMap(s => [...((s.bg || '') + (s.body || '') + (s.fills || []).slice(0, 4).join('')).matchAll(/<img[^>]*src="([^"]+)"|url\('([^']+)'\)/g)].map(m => new URL((m[1] || m[2]).replace(/&amp;/g, '&'), location.href).href)))]; let d = 0; const q = [...urls]; await Promise.all(Array.from({ length: 5 }, async () => { while (q.length) { await getImg(q.shift()); say(`Đang tải ảnh ${++d}/${urls.length}`, d / urls.length * 45); } }));
+    const urls = [...new Set(S.flatMap(s => [...((s.bg || '') + (s.body || '') + (s.fills || []).slice(0, s.fillc ? 8 : 4).join('')).matchAll(/<img[^>]*src="([^"]+)"|url\('([^']+)'\)/g)].map(m => new URL((m[1] || m[2]).replace(/&amp;/g, '&'), location.href).href)))]; let d = 0; const q = [...urls]; await Promise.all(Array.from({ length: 5 }, async () => { while (q.length) { await getImg(q.shift()); say(`Đang tải ảnh ${++d}/${urls.length}`, d / urls.length * 45); } }));
     for (let i = 0; i < N; i++) {
       const s = S[i], el = make(s, i, N); el.classList.add('on', 'xp'); el.style.animation = 'none'; host.append(el); el.querySelectorAll('.frag').forEach(x => x.classList.add('shown')); el.querySelectorAll('img').forEach(m => (m.loading = 'eager'));
       s.mount?.(el, { toast() {}, track() {}, answer() {}, refit: z => { delete z.dataset.fit; fit(z); } }, 0); s.post?.(el); delete el.dataset.fit; fit(el); el.querySelectorAll('.card,.pf,.figc').forEach(x => (x.style.transition = 'none'));

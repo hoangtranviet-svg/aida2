@@ -1,5 +1,5 @@
 // 3D-26 · Bài 26 – Tổ chức lãnh thổ nông nghiệp, một số vấn đề phát triển nông nghiệp hiện đại, định hướng tương lai
-import { THREE, vec, mat, boxM, cylM, mesh, house, field, forest, factory, truck, road, cow, crowd, water, solar, stage, rng, collector, civic, island, greenery, rbox, plant, scatter } from '../kit.js?v=20261223k';
+import { THREE, vec, mat, boxM, cylM, mesh, house, field, forest, factory, truck, road, cow, crowd, water, solar, stage, rng, collector, civic, island, greenery, rbox, plant, scatter } from '../kit.js?v=20261223l';
 
 const LEVELS = [
   ['farm', 'Trang trại', [6, 5, 7], [0, 0, 0]],

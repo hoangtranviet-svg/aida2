@@ -5,8 +5,8 @@ export let MODE = 'demo';
 export let CAN = { reset: true, files: 'local' };
 
 export async function init() {
-  let cfg = null, admins = []; try { const K = await import('../config.js?v=20261223k'); cfg = K.FIREBASE; admins = K.ADMINS || []; } catch (e) { cfg = null; }
-  B = cfg ? await import('./data-fb.js?v=20261223k') : await import('./data-demo.js?v=20261223k');
+  let cfg = null, admins = []; try { const K = await import('../config.js?v=20261223l'); cfg = K.FIREBASE; admins = K.ADMINS || []; } catch (e) { cfg = null; }
+  B = cfg ? await import('./data-fb.js?v=20261223l') : await import('./data-demo.js?v=20261223l');
   MODE = B.MODE; CAN = B.CAN;
   B.subscribe((why, local) => subs.forEach(fn => fn(why, local)));
   return B.init(cfg, admins);
