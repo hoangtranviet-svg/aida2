@@ -1,10 +1,10 @@
 // HS · Phòng thi trực tuyến: đếm giờ, lưu tự động, ghi số lần rời trang, chấm tự động
-import * as D from '../core/data.js?v=20261223l';
-import { $, esc, n1, n2, dtime, toast, modal, uid } from '../core/util.js?v=20261223l';
-import { ic } from '../core/icons.js?v=20261223l';
-import { qOf, gradeItem, PART_NAME, TYPE_NAME } from '../core/qbank.js?v=20261223l';
-import { finalSub } from '../core/insight.js?v=20261223l';
-import { qHTML, bindQ } from './parts.js?v=20261223l';
+import * as D from '../core/data.js?v=20261224a';
+import { $, esc, n1, n2, dtime, toast, modal, uid } from '../core/util.js?v=20261224a';
+import { ic } from '../core/icons.js?v=20261224a';
+import { qOf, gradeItem, PART_NAME, TYPE_NAME } from '../core/qbank.js?v=20261224a';
+import { finalSub } from '../core/insight.js?v=20261224a';
+import { qHTML, bindQ } from './parts.js?v=20261224a';
 
 const mmss = ms => { ms = Math.max(0, ms); const m = Math.floor(ms / 6e4), s = Math.floor(ms % 6e4 / 1e3); return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`; };
 

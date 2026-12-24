@@ -1,12 +1,12 @@
 // Quả địa cầu 3D cho trang giới thiệu và trang đăng nhập (Three.js, kết cấu bề mặt vẽ ngay trên trình duyệt)
 export async function mountGlobe(box, { tilt = 23.4, speed = 0.08, markers = [], zoom = 3.1, mode = 'natural' } = {}) {
   let THREE, earthTexture;
-  try { THREE = await import('three'); ({ earthTexture } = await import('../../lab/earth.js?v=20261223l')); } catch (e) { box.classList.add('no3d'); return () => {}; }
+  try { THREE = await import('three'); ({ earthTexture } = await import('../../lab/earth.js?v=20261224a')); } catch (e) { box.classList.add('no3d'); return () => {}; }
   const canvas = document.createElement('canvas'); box.prepend(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(35, 1, .1, 100); cam.position.set(0, 0, zoom);
-  scene.add(new THREE.AmbientLight(0xffffff, .55)); const sun = new THREE.DirectionalLight(0xfff4e0, 2.1); sun.position.set(-3, 1.4, 2.5); scene.add(sun);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.35)); const sun = new THREE.DirectionalLight(0xfff4e0, 2.1); sun.position.set(-3, 1.4, 2.5); scene.add(sun);
   const earth = new THREE.Group(); earth.rotation.z = -tilt * Math.PI / 180; scene.add(earth);
   const spin = new THREE.Group(); earth.add(spin);
   let tex = null; try { tex = await earthTexture({ mode, w: 1536, h: 768 }); } catch (e) { /* dùng màu trơn */ }
@@ -19,7 +19,7 @@ export async function mountGlobe(box, { tilt = 23.4, speed = 0.08, markers = [],
   // quầng khí quyển
   const atm = new THREE.Mesh(new THREE.SphereGeometry(1.06, 64, 48), new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false,
     vertexShader: 'varying vec3 n; void main(){ n = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: 'varying vec3 n; void main(){ float i = pow(.72 - dot(n, vec3(0.,0.,1.)), 3.); gl_FragColor = vec4(.42,.75,1.,1.)*i*1.6; }' }));
+    fragmentShader: 'varying vec3 n; void main(){ float i = pow(.72 - dot(n, vec3(0.,0.,1.)), 3.); gl_FragColor = vec4(.36,.68,.98, clamp(i*1.1,0.,.7)); }' }));
   scene.add(atm);
   // điểm đánh dấu
   const v3 = (lat, lon, r = 1) => { const p = (90 - lat) * Math.PI / 180, t = (lon + 180) * Math.PI / 180; return new THREE.Vector3(-r * Math.sin(p) * Math.cos(t), r * Math.cos(p), r * Math.sin(p) * Math.sin(t)); };
@@ -27,8 +27,6 @@ export async function mountGlobe(box, { tilt = 23.4, speed = 0.08, markers = [],
     const ring = new THREE.Mesh(new THREE.RingGeometry(.025, .034, 32), new THREE.MeshBasicMaterial({ color: 0xf0be57, transparent: true, opacity: .8, side: THREE.DoubleSide })); ring.position.copy(v3(m.lat, m.lon, 1.012)); ring.lookAt(v3(m.lat, m.lon, 2)); spin.add(ring); return { ...m, s, ring }; });
   // hướng Việt Nam về phía người xem lúc đầu
   const vn = v3(16, 106); spin.rotation.y = Math.atan2(-vn.x, vn.z) - .5;
-  const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(Array.from({ length: 1800 }, () => (Math.random() - .5) * 60), 3)), new THREE.PointsMaterial({ color: 0xbfd8e6, size: .045, transparent: true, opacity: .7 }));
-  scene.add(stars);
   const size = () => { const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const ro = new ResizeObserver(size); ro.observe(box); size();
   let drag = null, vel = speed, raf = 0, visible = true, t0 = performance.now();

@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bài giảng – AIDA 2.0</title>
+<script>try{const t=JSON.parse(localStorage.getItem('aida2-theme'));if(t!=='auto')document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="deck/deck.css?v=20261223l">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Inter:opsz,wght@14..32,400..800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck/deck.css?v=20261224a">
 </head>
 <body>
 <div id="app">
@@ -34,7 +35,7 @@
   </footer>
 </div>
 <script type="module">
-  import { runDeck } from './deck/deck.js?v=20261223l';
+  import { runDeck } from './deck/deck.js?v=20261224a';
   const q = new URLSearchParams(location.search);
   const id = (q.get('d') || location.hash.replace('#', '').split('/')[0] || '').replace(/[^0-9a-z-]/gi, '');
   runDeck(id || '11-11');

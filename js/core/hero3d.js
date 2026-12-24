@@ -1,18 +1,18 @@
 // Màn hình đăng nhập: mô hình 3D theo hình nền AIDA 2.0
 // Quả địa cầu chấm (Natural Earth 1:50m), Việt Nam và hai quần đảo Hoàng Sa, Trường Sa, 5 tầng khí quyển (độ dày phóng đại),
 // hai quỹ đạo: 3 mức độ nhận thức (Biết – Hiểu – Vận dụng) và học liệu 3D – AI.
-import { LAND, VN, decode } from './landmask.js?v=20261223l';
+import { LAND, VN, decode } from './landmask.js?v=20261224a';
 
 const R = Math.PI / 180;
 const C0 = { lat: 13, lon: 106.5 }; // tâm hình ban đầu
 
 // Tên tầng và độ cao theo SGK Địa lí 10 (KNTT) – thống nhất với module Bài 9 trong kho học liệu
 export const LAYERS = [
-  { r: 1.032, name: 'Tầng đối lưu', alt: '0 – 8/16 km', col: '#5ec8ff' },
-  { r: 1.062, name: 'Tầng bình lưu', alt: '≈ 16 – 50 km', col: '#7f9cff' },
-  { r: 1.090, name: 'Tầng giữa', alt: '≈ 50 – 80 km', col: '#9a7fff' },
-  { r: 1.126, name: 'Tầng nhiệt', alt: '≈ 80 – 800 km', col: '#d17fff' },
-  { r: 1.172, name: 'Tầng khuếch tán', alt: 'trên 800 km', col: '#a9b4ec' },
+  { r: 1.032, name: 'Tầng đối lưu', alt: '0 – 8/16 km', col: '#3f9be8' },
+  { r: 1.062, name: 'Tầng bình lưu', alt: '≈ 16 – 50 km', col: '#4f7fe0' },
+  { r: 1.090, name: 'Tầng giữa', alt: '≈ 50 – 80 km', col: '#8a72d8' },
+  { r: 1.126, name: 'Tầng nhiệt', alt: '≈ 80 – 800 km', col: '#d06a9a' },
+  { r: 1.172, name: 'Tầng khuếch tán', alt: 'trên 800 km', col: '#e08a72' },
 ];
 
 // Đảo chính của hai quần đảo (toạ độ gần đúng)
@@ -27,8 +27,8 @@ const PLACES = [
 ];
 
 const ORBITS = [
-  { r: 1.36, tilt: [-64, 0, 22], speed: .045, col: 0xbcd0ff, items: [{ t: 'Biết', a: 3.3 }, { t: 'Hiểu', a: 2.55 }, { t: 'Vận dụng', a: 1.25, cls: 'gold' }] },
-  { r: 1.58, tilt: [-72, 0, -16], speed: -.032, col: 0x9fb4ff, items: [{ t: 'Học liệu 3D', a: 2.2 }, { t: 'AI', a: 5.35, cls: 'red' }] },
+  { r: 1.36, tilt: [-64, 0, 22], speed: .045, col: 0x0b3a75, items: [{ t: 'Biết', a: 3.3 }, { t: 'Hiểu', a: 2.55 }, { t: 'Vận dụng', a: 1.25, cls: 'gold' }] },
+  { r: 1.58, tilt: [-72, 0, -16], speed: -.032, col: 0x13a37f, items: [{ t: 'Học liệu 3D', a: 2.2 }, { t: 'AI', a: 5.35, cls: 'red' }] },
 ];
 
 const xyz = (lat, lon, r = 1) => [r * Math.cos(lat * R) * Math.sin(lon * R), r * Math.sin(lat * R), r * Math.cos(lat * R) * Math.cos(lon * R)];
@@ -42,7 +42,7 @@ function dots() {
   const st = .9;
   for (let lat = -84 + st / 2; lat < 84; lat += st) {
     const n = Math.max(1, Math.round(360 * Math.cos(lat * R) / st));
-    for (let i = 0; i < n; i++) { const lon = -180 + (i + .5) * 360 / n; if (land(lat, lon) && !inVN(lat, lon)) add(lat, lon, [.78, .84, 1], .0088); }
+    for (let i = 0; i < n; i++) { const lon = -180 + (i + .5) * 360 / n; if (land(lat, lon) && !inVN(lat, lon)) add(lat, lon, [.88, .95, 1], .0092); }
   }
   const gold = [1, .78, .25];
   for (let lat = 8.4; lat < 23.5; lat += .26) for (let lon = 102.1; lon < 110; lon += .26) if (vn(lat, lon)) add(lat, lon, gold, .0052);
@@ -71,9 +71,9 @@ export async function mountHero(box, { layout, hud } = {}) {
     fragmentShader: `varying vec3 vN; varying vec3 vV; void main(){
       float f = clamp(dot(vN, vV), 0., 1.);
       float l = clamp(dot(vN, normalize(vec3(-.45,.55,.7))), 0., 1.);
-      vec3 deep = vec3(.035,.06,.30), mid = vec3(.09,.16,.62);
-      vec3 c = mix(deep, mid, pow(f, 1.4)) + vec3(.03,.06,.2)*pow(l,3.);
-      c += vec3(.25,.4,1.)*pow(1.-f, 4.)*.9;
+      vec3 deep = vec3(.03,.20,.46), mid = vec3(.02,.42,.88);
+      vec3 c = mix(deep, mid, pow(f, 1.4)) + vec3(.10,.16,.12)*pow(l,3.);
+      c += vec3(.45,.62,.55)*pow(1.-f, 3.)*.8;
       gl_FragColor = vec4(c, 1.); }`,
   }));
   spin.add(body);
@@ -81,7 +81,7 @@ export async function mountHero(box, { layout, hud } = {}) {
   const gpts = [];
   for (let lat = -75; lat <= 75; lat += 15) for (let i = 0; i < 180; i++) { gpts.push(...xyz(lat, i * 2, 1.0015), ...xyz(lat, i * 2 + 2, 1.0015)); }
   for (let lon = 0; lon < 360; lon += 15) for (let i = -88; i < 88; i += 2) { gpts.push(...xyz(i, lon, 1.0015), ...xyz(i + 2, lon, 1.0015)); }
-  const grid = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(gpts, 3)), new THREE.LineBasicMaterial({ color: 0x8fa8ff, transparent: true, opacity: .07, depthWrite: false }));
+  const grid = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(gpts, 3)), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .12, depthWrite: false }));
   spin.add(grid);
   // chấm lục địa
   const D = dots();
@@ -103,14 +103,14 @@ export async function mountHero(box, { layout, hud } = {}) {
   const shellG = new THREE.Group(); scene.add(shellG);
   const shells = LAYERS.map((L, i) => {
     const col = new THREE.Color(L.col);
-    const line = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .32 }));
-    const band = new THREE.Mesh(new THREE.RingGeometry(1, 1.01, 160, 1), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .07, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
-    shellG.add(band, line); return { L, line, band, base: [.32, .07], hi: 0 };
+    const line = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .55 }));
+    const band = new THREE.Mesh(new THREE.RingGeometry(1, 1.01, 160, 1), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide }));
+    shellG.add(band, line); return { L, line, band, base: [.55, .16], hi: 0 };
   });
   // quầng sáng
-  const halo = new THREE.Mesh(new THREE.SphereGeometry(1.2, 64, 48), new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+  const halo = new THREE.Mesh(new THREE.SphereGeometry(1.2, 64, 48), new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false,
     vertexShader: 'varying vec3 n; void main(){ n = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: 'varying vec3 n; void main(){ float i = pow(max(.0, .62 - dot(n, vec3(0.,0.,1.))), 2.4); gl_FragColor = vec4(.3,.45,1.,1.)*i*.55; }' }));
+    fragmentShader: 'varying vec3 n; void main(){ float i = pow(max(.0, .62 - dot(n, vec3(0.,0.,1.))), 2.4); gl_FragColor = vec4(.36,.66,.98, clamp(i*.55,0.,.6)); }' }));
   scene.add(halo);
 
   // quỹ đạo
@@ -118,13 +118,9 @@ export async function mountHero(box, { layout, hud } = {}) {
   const orbits = ORBITS.map(o => {
     const g = new THREE.Group(); g.rotation.set(o.tilt[0] * R, o.tilt[1] * R, o.tilt[2] * R); orbG.add(g);
     const pts = []; for (let i = 0; i <= 256; i++) { const a = i / 256 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * o.r, Math.sin(a) * o.r, 0)); }
-    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: o.col, transparent: true, opacity: .26 })));
+    g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: o.col, transparent: true, opacity: .55 })));
     return { ...o, g, phase: 0 };
   });
-  // sao
-  const sp = []; for (let i = 0; i < 900; i++) { const a = Math.random() * Math.PI * 2, z = -20 - Math.random() * 40, d = 6 + Math.random() * 40; sp.push(Math.cos(a) * d, Math.sin(a) * d * .7, z); }
-  const stars = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)), new THREE.PointsMaterial({ color: 0xc9d6ff, size: 1.3, sizeAttenuation: false, transparent: true, opacity: .55 }));
-  scene.add(stars);
 
   // nhãn HTML
   const mk = (cls, html) => { const d = document.createElement('div'); d.className = 'h3-l ' + cls; d.innerHTML = html; lay.append(d); return d; };
@@ -210,8 +206,7 @@ export async function mountHero(box, { layout, hud } = {}) {
     spin.rotation.y = -(lon + par.x * 4) * R; tiltG.rotation.x = lat * R;
     orbG.rotation.set(par.y * .06, par.x * .08, 0);
     orbits.forEach(o => (o.phase = T * o.speed));
-    shells.forEach(s => { const k = s.hi ? 1 : 0; s.line.material.opacity += ((k ? .9 : s.base[0]) - s.line.material.opacity) * .2; s.band.material.opacity += ((k ? .22 : s.base[1]) - s.band.material.opacity) * .2; });
-    stars.rotation.z = T * .004;
+    shells.forEach(s => { const k = s.hi ? 1 : 0; s.line.material.opacity += ((k ? .9 : s.base[0]) - s.line.material.opacity) * .2; s.band.material.opacity += ((k ? .42 : s.base[1]) - s.band.material.opacity) * .2; });
     renderer.render(scene, cam);
     // nhãn trên bề mặt
     scene.updateMatrixWorld();

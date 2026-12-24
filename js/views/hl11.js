@@ -1,8 +1,8 @@
 // Công cụ luyện tập trong Ôn thi HSG – lớp 11: Phòng số liệu (vẽ & phân tích biểu đồ từ bảng số liệu SGK), Atlas số,
 // Mô phỏng ra quyết định (Đông Nam Á) và Bản đồ kể chuyện (dầu khí Tây Nam Á). Số liệu lấy đúng từ SGK Địa lí 11.
-import * as D from '../core/data.js?v=20261223l';
-import { $, $$, esc, toast, store, modal, rel } from '../core/util.js?v=20261223l';
-import { ic } from '../core/icons.js?v=20261223l';
+import * as D from '../core/data.js?v=20261224a';
+import { $, $$, esc, toast, store, modal, rel } from '../core/util.js?v=20261224a';
+import { ic } from '../core/icons.js?v=20261224a';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 let DATA = null;

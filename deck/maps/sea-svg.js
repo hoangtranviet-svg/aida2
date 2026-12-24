@@ -1,5 +1,5 @@
 // Vẽ bản đồ Đông Nam Á dạng SVG (dùng trong bài giảng). Dữ liệu biên giới: Natural Earth 1:50m.
-import { VB, P, C, RIV, LAKE } from './sea.js?v=20261223l';
+import { VB, P, C, RIV, LAKE } from './sea.js?v=20261224a';
 
 export const SEA11 = ['VNM', 'LAO', 'KHM', 'THA', 'MMR', 'MYS', 'SGP', 'IDN', 'BRN', 'PHL', 'TLS'];
 export const NAME = Object.fromEntries(Object.entries(C).map(([k, v]) => [k, v.n]));

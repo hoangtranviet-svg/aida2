@@ -1,6 +1,6 @@
 // Bài 21 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223l';
-import G from '../geo/russia.js?v=20261223l';
+import * as K from '../kit.js?v=20261224a';
+import G from '../geo/russia.js?v=20261224a';
 const V = [4, 201, 41.3, 81];
 const Y = ['2000', '2005', '2010', '2015', '2019', '2020'];
 export default K.deck(21, 'Kinh tế Liên bang Nga', [

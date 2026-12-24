@@ -1,6 +1,6 @@
 // Bài 24 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261223l';
-import G from '../geo/japan.js?v=20261223l';
+import * as K from '../kit.js?v=20261224a';
+import G from '../geo/japan.js?v=20261224a';
 const SEA = [[133.4, 40, 'BIỂN|NHẬT BẢN', 'w', 21], [144.4, 33.4, 'THÁI|BÌNH DƯƠNG', 'w', 21]];
 export default K.deck(24, 'Kinh tế Nhật Bản', [
   K.crossword('Giải ô chữ: tinh thần cải tiến của người Nhật', 'KAIZEN', [

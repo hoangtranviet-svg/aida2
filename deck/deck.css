@@ -155,7 +155,6 @@ body.present .reveal{display:inline-block}
 .mind .node h4{margin:0 0 6px;font-size:25px;color:var(--accent)}
 .mind .node p{margin:0;font-size:21px;line-height:1.4;color:#33434e}
 
-@media (prefers-color-scheme: dark){ #bar,#nav{background:#070d16} }
 
 /* trang ảnh (bài giảng chuyển từ PowerPoint) */
 .slide img.full{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;user-select:none}
@@ -438,3 +437,27 @@ body:not(.present) .eu .frag{opacity:1;transform:none}
 
 /* ảnh lấp ô trống trong lưới thẻ kiến thức (lớp 12) */
 .eu .core>.pf.cellp{height:100%;min-height:0;margin:0}
+
+/* ===== khung ngoài kiểu kính (đồng bộ với web); khi chiếu toàn màn hình nền trở về tối ===== */
+:root{--ui:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--u-ink:#1d1d1f;--u-mut:#5f5f65;--u-blue:#0064d6;--u-btn:rgba(255,255,255,.8);--u-hair:rgba(255,255,255,.95);--u-dot:rgba(29,29,31,.2)}
+:root[data-theme="dark"]{--u-ink:#f5f5f7;--u-mut:#a1a1a9;--u-blue:#5aa9ff;--u-btn:rgba(255,255,255,.1);--u-hair:rgba(255,255,255,.14);--u-dot:rgba(255,255,255,.26)}
+html{background:radial-gradient(42% 46% at 0% 6%,#9adcbf 0,rgba(154,220,191,.75) 38%,rgba(154,220,191,0) 100%),radial-gradient(30% 34% at 74% 14%,rgba(249,222,158,.85) 0,rgba(249,222,158,0) 100%),radial-gradient(34% 38% at 100% 56%,rgba(240,178,178,.8) 0,rgba(240,178,178,0) 100%),radial-gradient(34% 30% at 96% 100%,rgba(205,188,232,.85) 0,rgba(205,188,232,0) 100%),radial-gradient(44% 28% at 34% 104%,rgba(249,222,158,.75) 0,rgba(249,222,158,0) 100%),#f3eee6}
+html[data-theme="dark"]{background:radial-gradient(42% 46% at 0% 6%,rgba(22,110,82,.6) 0,rgba(22,110,82,0) 100%),radial-gradient(34% 38% at 100% 56%,rgba(120,45,50,.45) 0,rgba(120,45,50,0) 100%),radial-gradient(34% 30% at 96% 100%,rgba(75,55,125,.55) 0,rgba(75,55,125,0) 100%),#0f1216}
+body{background:none}
+#bar,#nav{background:none;border:0;color:var(--u-ink);font-family:var(--ui)}
+#bar{padding:12px 20px 0}#nav{padding:0 20px 12px}
+#bar .back{color:var(--u-blue);font:600 14px var(--ui)}
+#bar .code{background:var(--u-btn);color:var(--u-blue);font:600 12px var(--ui);border-radius:999px;padding:5px 11px}
+#bar h1{font-size:17px;font-weight:700;letter-spacing:-.022em}
+#bar .btn,#nav .btn{background:var(--u-btn);border:1px solid var(--u-hair);color:var(--u-ink);border-radius:999px;padding:8px 15px;font:600 13.5px var(--ui)}
+#bar .btn:hover,#nav .btn:hover:not(:disabled){border-color:var(--u-blue)}
+#bar .btn.on{background:var(--u-blue);border-color:var(--u-blue);color:#fff}
+#dots button{background:var(--u-dot)}#dots button.seen{background:color-mix(in srgb,var(--u-blue) 45%,var(--u-dot))}#dots button.on{background:var(--u-blue)}
+#count{color:var(--u-mut);font:600 13px var(--ui)}
+#loading{color:var(--u-mut)}
+#prog{background:var(--u-blue);border-radius:0 3px 3px 0}
+.slide{border-radius:26px;box-shadow:0 24px 60px rgba(60,45,25,.2)}
+:root:fullscreen,:root:fullscreen body,:fullscreen #app,#app:fullscreen{background:#0b1320}
+:fullscreen{--u-ink:#f5f5f7;--u-mut:#a1a1a9;--u-blue:#7dbbff;--u-btn:rgba(255,255,255,.12);--u-hair:rgba(255,255,255,.16);--u-dot:rgba(255,255,255,.28)}
+@media (max-aspect-ratio:3/4){html[data-theme="light"]{background:radial-gradient(95% 30% at 0% 4%,#9adcbf 0,rgba(154,220,191,.7) 40%,rgba(154,220,191,0) 100%),radial-gradient(90% 24% at 96% 17%,rgba(249,222,158,.85) 0,rgba(249,222,158,0) 100%),radial-gradient(80% 20% at 0% 44%,rgba(248,214,142,.7) 0,rgba(248,214,142,0) 100%),radial-gradient(90% 24% at 100% 58%,rgba(240,178,178,.72) 0,rgba(240,178,178,0) 100%),radial-gradient(80% 18% at 12% 74%,rgba(170,214,204,.5) 0,rgba(170,214,204,0) 100%),radial-gradient(90% 20% at 100% 98%,rgba(205,188,232,.8) 0,rgba(205,188,232,0) 100%),radial-gradient(90% 16% at 10% 101%,rgba(249,222,158,.7) 0,rgba(249,222,158,0) 100%),#f3eee6}}
+@media (max-width:700px){#bar{padding:10px 12px 0;gap:7px;justify-content:space-between}#bar h1,#bar .code{display:none}#bar .btn,#nav .btn{padding:7px 11px;font-size:12.5px}#nav{padding:0 12px 10px}#stage::after{color:var(--u-mut)!important}}

@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phòng thí nghiệm 3D</title>
+<script>try{const t=JSON.parse(localStorage.getItem('aida2-theme'));if(t!=='auto')document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lab/lab.css?v=20261223l">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Inter:opsz,wght@14..32,400..800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lab/lab.css?v=20261224a">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
@@ -49,8 +50,8 @@
   const raw = (q.get('m') || location.hash.replace('#', '') || '09').toLowerCase().replace(/[^0-9a-z]/g, '');
   const m2 = raw.match(/^(\d+)([a-z]?)$/); const id = m2 ? m2[1].padStart(2, '0') + m2[2] : '09';
   try {
-    const { runLab } = await import('./lab/core.js?v=20261223l');
-    const mod = await import(`./lab/mods/m${id}.js?v=20261223l`);
+    const { runLab } = await import('./lab/core.js?v=20261224a');
+    const mod = await import(`./lab/mods/m${id}.js?v=20261224a`);
     await runLab(mod.default);
   } catch (e) {
     console.error(e);
