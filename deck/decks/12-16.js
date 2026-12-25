@@ -1,5 +1,5 @@
 // Bài 16 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 70 – 73
-import * as K from '../kit12.js?v=20261225e';
+import * as K from '../kit12.js?v=20261225f';
 const { V } = K;
 export const CN = K.lv([['#ef7a3c', 'Thái Nguyên,Bắc Ninh,Hà Nội,Hải Phòng,TP. Hồ Chí Minh,Đồng Nai'], ['#f9b56b', 'Phú Thọ,Hưng Yên,Ninh Bình,Tây Ninh'], ['#fbdfa3', 'Quảng Ninh,Thanh Hoá,Nghệ An,Đà Nẵng,Quảng Ngãi,Đồng Tháp,An Giang,Vĩnh Long,Cần Thơ'], ['#fffbe6', 'Lai Châu,Điện Biên,Sơn La,Lào Cai,Tuyên Quang,Cao Bằng,Lạng Sơn,Hà Tĩnh,Quảng Trị,Huế,Gia Lai,Đắk Lắk,Khánh Hoà,Lâm Đồng,Cà Mau']]);
 export default K.deck(16, 'Chuyển dịch cơ cấu ngành công nghiệp', [

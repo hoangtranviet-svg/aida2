@@ -1,5 +1,5 @@
 // Bài 19 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 205 – 212
-import * as K from '../kit9.js?v=20261225e';
+import * as K from '../kit9.js?v=20261225f';
 const { V } = K, B = K.VB.cl, F = c => K.fillR('cl', c), Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(19, 'Vùng Đồng bằng sông Cửu Long', [
   K.pic('Đuổi hình bắt chữ: miền sông nước', 'Vùng Đồng bằng sông Cửu Long', [['v-cairang', 'Chợ nổi', 'Chợ họp trên sông, nét văn hoá đặc trưng miền Tây.', ['Chợ nổi Cái Răng', 'Cái Răng']], ['v-trasu', 'Rừng tràm', 'Rừng mọc ở vùng đất phèn, ngập nước.', ['Rừng tràm Trà Sư', 'Trà Sư']], ['v-mui', 'Mũi Cà Mau', 'Điểm cực Nam trên đất liền của Tổ quốc.', ['Đất Mũi', 'Cà Mau', 'Mũi Cà mau']], ['v-dua2', 'Dừa', 'Cây trồng nổi tiếng ở Bến Tre cũ, nay thuộc tỉnh Vĩnh Long.', ['Trái dừa', 'Quả dừa', 'Dừa khô']]]),

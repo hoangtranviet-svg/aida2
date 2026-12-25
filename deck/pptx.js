@@ -4,7 +4,7 @@
 const PX = 120, PT = .6;   // 1600 px = 13,333 inch → 120 px/inch; 1 px = 0,6 pt
 const FONT = 'Arial';
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const lib = () => new Promise((ok, no) => { if (window.PptxGenJS) return ok(window.PptxGenJS); const s = document.createElement('script'); s.src = 'deck/lib/pptxgen.js?v=20261225e'; s.onload = () => ok(window.PptxGenJS); s.onerror = () => no(new Error('Không tải được bộ tạo PowerPoint.')); document.head.append(s); });
+const lib = () => new Promise((ok, no) => { if (window.PptxGenJS) return ok(window.PptxGenJS); const s = document.createElement('script'); s.src = 'deck/lib/pptxgen.js?v=20261225f'; s.onload = () => ok(window.PptxGenJS); s.onerror = () => no(new Error('Không tải được bộ tạo PowerPoint.')); document.head.append(s); });
 
 // ---------- màu ----------
 const hex = a => a.slice(0, 3).map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('').toUpperCase();

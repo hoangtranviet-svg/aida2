@@ -1,5 +1,5 @@
 // Bài 21 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 90 – 95
-import * as K from '../kit12.js?v=20261225e';
+import * as K from '../kit12.js?v=20261225f';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 21';
 export default K.deck(21, 'Giao thông vận tải và bưu chính viễn thông', [
   K.pic('Đuổi hình bắt chữ: đi khắp Việt Nam', 'Giao thông vận tải', [['v-haivan', 'Đèo Hải Vân', 'Con đèo nối Huế với Đà Nẵng.', ['Hải Vân']], ['v-metro', 'Tàu điện', 'Tuyến Cát Linh – Hà Đông dùng phương tiện này.', ['Metro', 'Đường sắt đô thị']], ['v-canghp', 'Cảng biển', 'Nơi tàu công-te-nơ cập bến ở Hải Phòng.', ['Cảng Hải Phòng', 'Cảng']], ['v-vienthong', 'Viễn thông', 'Cột cao này phát sóng điện thoại, internet.', ['Trạm phát sóng', 'Cột phát sóng', 'BTS']]]),

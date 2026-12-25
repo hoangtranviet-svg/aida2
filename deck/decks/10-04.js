@@ -1,5 +1,5 @@
 // Bài 4 – SGK Địa lí 10 (KNTT): tr. 15 – 16
-import * as K from '../kit10.js?v=20261225e';
+import * as K from '../kit10.js?v=20261225f';
 export default K.deck(4, 'Sự hình thành Trái Đất, vỏ Trái Đất và vật liệu cấu tạo vỏ Trái Đất', [
   K.gold('Rung chuông vàng: Trái Đất của chúng ta', 'Trái Đất', [['Trái Đất là hành tinh thứ mấy tính từ Mặt Trời?', ['Thứ ba', 'Thứ hai', 'Thứ tư', 'Thứ năm'], 'Sau Thuỷ tinh, Kim tinh.'], ['Trái Đất hình thành cách đây khoảng bao lâu?', ['4,5 tỉ năm', '4,5 triệu năm', '45 triệu năm', '450 nghìn năm'], 'Lịch sử Trái Đất bắt đầu từ khoảng 4,5 tỉ năm trước.'], ['Lớp ngoài cùng của Trái Đất gọi là gì?', ['Vỏ Trái Đất', 'Manti', 'Nhân ngoài', 'Nhân trong'], 'Là lớp mỏng nhất.'], ['Đá vôi thuộc nhóm đá nào?', ['Trầm tích', 'Macma', 'Biến chất', 'Núi lửa'], 'Hình thành do lắng đọng.'], ['Khi bị nung nóng, nén ép, đá vôi biến thành đá gì?', ['Đá hoa', 'Đá granit', 'Đá badan', 'Sa thạch'], 'Còn gọi là cẩm thạch.'], ['Mặt Trời nằm trong thiên hà nào?', ['Ngân Hà', 'Tiên Nữ', 'Tam Giác', 'Xoáy Nước'], 'Dải Ngân Hà.']]),
   K.cover('Phần hai · Địa lí tự nhiên · Chương 2: Trái Đất', 'Sự hình thành Trái Đất, vỏ Trái Đất và vật liệu cấu tạo vỏ Trái Đất', '04-2'),

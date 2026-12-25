@@ -1,5 +1,5 @@
 // Bài 13 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 166 – 175
-import * as K from '../kit9.js?v=20261225e';
+import * as K from '../kit9.js?v=20261225f';
 const { V } = K, B = K.VB.hong, F = c => K.fillR('hong', c), Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(13, 'Vùng Đồng bằng sông Hồng', [
   K.bee('Ong tìm chữ: miền châu thổ', 'Vùng Đồng bằng sông Hồng', [['Phù sa', 'Loại đất màu mỡ do sông bồi đắp, hợp trồng lúa.'], ['Hạ Long', 'Vịnh biển ở Quảng Ninh, di sản thiên nhiên thế giới.'], ['Cổ Loa', 'Toà thành hình xoắn ốc, đô thị đầu tiên của nước ta.'], ['Vụ đông', 'Vụ rau đặc trưng của vùng khi trời lạnh.'], ['Hải Phòng', 'Thành phố cảng, trung tâm logistics của vùng.']], 'v-halong2'),

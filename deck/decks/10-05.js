@@ -1,5 +1,5 @@
 // Bài 5 – SGK Địa lí 10 (KNTT): tr. 17 – 20
-import * as K from '../kit10.js?v=20261225e';
+import * as K from '../kit10.js?v=20261225f';
 const { G } = K;
 export default K.deck(5, 'Hệ quả địa lí các chuyển động của Trái Đất', [
   K.pic('Đuổi hình bắt chữ: Trái Đất chuyển động', 'Chuyển động của Trái Đất', [['t-term', 'Ngày và đêm', 'Nửa sáng, nửa tối của Trái Đất.', ['Ngày đêm', 'Đường sáng tối']], ['t-midsun', 'Đêm trắng', 'Mặt Trời gần như không lặn vào mùa hạ ở vùng gần cực.', ['Mặt trời lúc nửa đêm', 'Mặt trời nửa đêm']], ['t-clock', 'Múi giờ', 'Mỗi nơi trên thế giới một giờ khác nhau.', ['Giờ', 'Giờ quốc tế', 'Đồng hồ']], ['t-stoneh', 'Hạ chí', 'Ngày dài nhất trong năm ở bán cầu Bắc, 22 – 6.', ['Ngày hạ chí', 'Đông chí']]]),

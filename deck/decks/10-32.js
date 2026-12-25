@@ -1,5 +1,5 @@
 // Bài 32 – SGK Địa lí 10 (KNTT): tr. 90
-import * as K from '../kit10.js?v=20261225e';
+import * as K from '../kit10.js?v=20261225f';
 export default K.deck(32, 'Thực hành: Viết báo cáo tìm hiểu một vấn đề về công nghiệp', [
   K.bee('Vua tiếng Việt: hành trang nhà báo', 'Viết báo cáo', [['đề tài', 'Vấn đề em chọn để tìm hiểu.'], ['đề cương', 'Bộ khung các ý chính trước khi viết.'], ['số liệu', 'Những con số làm bằng chứng cho nhận xét.'], ['nguồn', 'Nơi lấy thông tin, phải ghi rõ để người đọc tin.'], ['kết luận', 'Phần cuối, rút ra điều quan trọng nhất.']], 'v-kcn3'),
   K.cover('Chương 11 · Địa lí ngành công nghiệp · Thực hành', 'Thực hành: Viết báo cáo tìm hiểu một vấn đề về công nghiệp', '32-1'),

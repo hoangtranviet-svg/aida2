@@ -1,6 +1,6 @@
 // 3D-07 · Bài 7 – Nội lực và ngoại lực
-import { THREE } from '../core.js?v=20261225e';
-import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, plant, plantGeo, plantMat, scatter, river, arrow3, sky, sunlight, rnd, cloud, precip } from '../gfx.js?v=20261225e';
+import { THREE } from '../core.js?v=20261225f';
+import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, plant, plantGeo, plantMat, scatter, river, arrow3, sky, sunlight, rnd, cloud, precip } from '../gfx.js?v=20261225f';
 
 const LAYER_COLS = [0xd9c08a, 0xb98a5a, 0xe2d2a8, 0x9c6b45, 0xcbb07a, 0x8a5a3a];
 

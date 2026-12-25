@@ -1,5 +1,5 @@
 // Bài 20 – SGK Địa lí 10 (KNTT): tr. 60 – 62
-import * as K from '../kit10.js?v=20261225e';
+import * as K from '../kit10.js?v=20261225f';
 const { G } = K;
 export default K.deck(20, 'Phân bố dân cư và đô thị hoá trên thế giới', [
   K.pic('Đuổi hình bắt chữ: những thành phố khổng lồ', 'Đô thị thế giới', [['t-shib', 'Tô-ky-ô', 'Siêu đô thị đông dân bậc nhất thế giới, có ngã tư Si-bu-y-a.', ['Tokyo', 'Tô ky ô', 'Tô-ki-ô']], ['t-paris', 'Pa-ri', 'Kinh đô ánh sáng, bên dòng sông Xen.', ['Paris']], ['t-metro', 'Tàu điện ngầm', 'Phương tiện chở hàng triệu người dưới lòng đất mỗi ngày.', ['Metro', 'Tàu ngầm đô thị']], ['t-smog', 'Ô nhiễm không khí', 'Mặt trái của đô thị: bầu trời mờ đục.', ['Khói bụi', 'Sương khói']]]),

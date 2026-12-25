@@ -1,5 +1,5 @@
 // Bài 35 – Thực hành: Tìm hiểu Địa lí địa phương (SGK tr. 172 – 173)
-import * as K from '../kit12.js?v=20261225e';
+import * as K from '../kit12.js?v=20261225f';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 25';
 export default K.deck(35, 'Thực hành: Tìm hiểu Địa lí địa phương', [
   K.pic('Đuổi hình bắt chữ: quê hương tôi', 'Địa lí địa phương', [['v-longbien', 'Hà Nội', 'Cây cầu Long Biên ở thành phố nào?', ['Thủ đô Hà Nội', 'Cầu Long Biên']], ['v-danang', 'Đà Nẵng', 'Thành phố có cầu Rồng phun lửa.', ['Cầu Rồng']], ['v-chetn', 'Thái Nguyên', 'Tỉnh nổi tiếng nhất về chè.', ['Đồi chè', 'Chè Thái Nguyên']], ['v-mui', 'Cà Mau', 'Tỉnh có điểm cực Nam trên đất liền.', ['Mũi Cà Mau', 'Đất Mũi']]]),

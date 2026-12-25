@@ -1,5 +1,5 @@
 // Bài 17 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 195 – 203
-import * as K from '../kit9.js?v=20261225e';
+import * as K from '../kit9.js?v=20261225f';
 const { V } = K, B = K.VB.dnb, F = c => K.fillR('dnb', c);
 export default K.deck(17, 'Vùng Đông Nam Bộ', [
   K.gold('Đào vàng: khám phá Đông Nam Bộ', 'Vùng Đông Nam Bộ', [['Đô thị lớn nhất nước ta là', ['Thành phố Hồ Chí Minh', 'Hà Nội', 'Đà Nẵng', 'Cần Thơ'], 'Siêu đô thị ở Đông Nam Bộ.'], ['Hồ nước nhân tạo lớn ở Tây Ninh là', ['Dầu Tiếng', 'Ba Bể', 'Kẻ Gỗ', 'Hồ Tây'], 'Công trình thuỷ lợi lớn.'], ['Cây công nghiệp có diện tích lớn nhất vùng là', ['cao su', 'chè', 'cà phê', 'dừa'], 'Chiếm 59,1% cả nước (2024).'], ['Khoáng sản quan trọng nhất trên thềm lục địa của vùng là', ['dầu khí', 'than đá', 'a-pa-tít', 'bô-xít'], 'Các mỏ Bạch Hổ, Rồng…'], ['Rừng ngập mặn, khu dự trữ sinh quyển thế giới của vùng là', ['Cần Giờ', 'Cúc Phương', 'Xuân Thuỷ', 'Bạch Mã'], 'Thuộc Thành phố Hồ Chí Minh.'], ['Sân bay quốc tế mới đang được xây dựng, hoàn thiện ở Đồng Nai là', ['Long Thành', 'Nội Bài', 'Phú Bài', 'Cam Ranh'], 'Cùng với Tân Sơn Nhất.']]),

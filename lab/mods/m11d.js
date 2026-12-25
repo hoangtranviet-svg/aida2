@@ -1,8 +1,8 @@
 // 3D-11d · Bài 11 – Nước ngầm: hình thành, cấp nước cho gì, vai trò và hậu quả khai thác quá mức
-import { THREE } from '../core.js?v=20261225e';
-import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225e';
-import { building, house as houseM, field as fieldM, rbox, cylM } from '../kit.js?v=20261225e';
-import { FAM11 } from './fam11.js?v=20261225e';
+import { THREE } from '../core.js?v=20261225f';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225f';
+import { building, house as houseM, field as fieldM, rbox, cylM } from '../kit.js?v=20261225f';
+import { FAM11 } from './fam11.js?v=20261225f';
 
 const ss = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
 const XL = -10, XR = 10, ZD = 3, YB = -3.6, YT = 3.6;

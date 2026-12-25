@@ -323,9 +323,9 @@ export const EXTRA = [
     [true, false, true, true], ['E44', 'E27', 'E57', 'E57'], "a) Đúng: số khách là giá trị tuyệt đối theo năm, hợp với biểu đồ cột. b) Sai: năm 2021 thấp nhất do đóng cửa biên giới vì COVID-19. c) Đúng: ghi nguồn để người đọc kiểm tra được. d) Đúng: kết luận gồm đánh giá và đề xuất.", 3),
   TL('DL10.B38', 'DL10.12.04', 'V', 'Khách quốc tế đến Việt Nam năm 2019 là 18,0 triệu lượt, năm 2024 là 17,6 triệu lượt. Năm 2024 bằng bao nhiêu % năm 2019? (làm tròn đến một chữ số thập phân)', '97,8', 0.3, '%', '17,6 ÷ 18,0 × 100 ≈ 97,8% (số liệu chính xác: 97,6%).', 4),
   // ===== Bài 39
-  DS('DL10.B39', 'DL10.13.01', 'H', 'Phân loại tài nguyên thiên nhiên theo khả năng bị hao kiệt.',
-    ['Than đá là tài nguyên không khôi phục được.', 'Năng lượng Mặt Trời là tài nguyên bị hao kiệt.', 'Rừng là tài nguyên có thể khôi phục nếu khai thác hợp lí.', 'Đất trồng có thể phục hồi độ phì nếu canh tác hợp lí.'],
-    [true, false, true, true], ['E54', 'E54', 'E54', 'E54'], "a) Đúng: than cần hàng triệu năm mới hình thành. b) Sai: năng lượng Mặt Trời không bị hao kiệt. c) Đúng: khai thác vừa phải, trồng mới thì rừng phục hồi. d) Đúng: bón phân hữu cơ, luân canh giúp đất phục hồi độ phì.", 3),
+  DS('DL10.B39', 'DL10.13.01', 'H', 'Phân loại tài nguyên thiên nhiên theo khả năng tái tạo.',
+    ['Than đá là tài nguyên hữu hạn, không thể tái tạo.', 'Năng lượng mặt trời là tài nguyên hữu hạn.', 'Rừng là tài nguyên có thể tái tạo nếu khai thác hợp lí.', 'Đất trồng có thể phục hồi độ phì nếu canh tác hợp lí.'],
+    [true, false, true, true], ['E54', 'E54', 'E54', 'E54'], "a) Đúng: than cần hàng triệu năm mới hình thành. b) Sai: năng lượng mặt trời là tài nguyên vô hạn. c) Đúng: khai thác vừa phải, trồng mới thì rừng phục hồi. d) Đúng: bón phân hữu cơ, luân canh giúp đất phục hồi độ phì.", 3),
   TU('DL10.B39', 'DL10.13.02', 'H', 'Trình bày vai trò của môi trường đối với sự phát triển xã hội loài người.',
     [['Là không gian sống của con người.', 0.25, ['khong gian song']], ['Là nơi cung cấp tài nguyên thiên nhiên.', 0.25, ['cung cap', 'tai nguyen']], ['Là nơi chứa đựng, phân huỷ chất thải.', 0.25, ['chat thai', 'phan huy', 'chua dung']], ['Môi trường có vai trò rất quan trọng nhưng không có vai trò quyết định sự phát triển xã hội.', 0.25, ['khong quyet dinh', 'khong co vai tro quyet dinh']]],
     'Không gian sống; cung cấp tài nguyên; chứa đựng, phân huỷ chất thải; quan trọng nhưng không quyết định.', 2),

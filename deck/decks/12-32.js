@@ -1,5 +1,5 @@
 // Bài 32 – Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long (SGK tr. 162)
-import * as K from '../kit12.js?v=20261225e';
+import * as K from '../kit12.js?v=20261225f';
 const { V } = K;
 export default K.deck(32, 'Thực hành: Viết báo cáo về biến đổi khí hậu ở Đồng bằng sông Cửu Long', [
   K.clue('Năm manh mối: vị khách không mời', 'Xâm nhập mặn', ['Nó đến vào mùa khô, theo con nước triều.', 'Nó làm lúa cháy lá, vườn cây rụng trái.', 'Nó khiến người dân phải mua nước ngọt.', 'Nó vào sâu trong sông Tiền, sông Hậu.', 'Đó là khi nước biển lấn vào đất liền.'], 'v-han', ['Nước mặn', 'Hạn mặn', 'Nhiễm mặn']),

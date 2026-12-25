@@ -1,6 +1,6 @@
 // Bài 2 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 10 – 16
-import * as K from '../kit12.js?v=20261225e';
-import SEA from '../geo/sea.js?v=20261225e';
+import * as K from '../kit12.js?v=20261225f';
+import SEA from '../geo/sea.js?v=20261225f';
 const { V } = K, vb = [92, 132, -6, 28];
 const wind = (lines, pts) => K.map(SEA, { vb, fill: { Vietnam: '#ffcd00' }, op: .75, lines, pts, lbl: [[99, 24.5, 'TRUNG QUỐC', '', 17], [112.5, -1.5, 'INDONESIA', '', 16], [94.6, 12, 'ẤN ĐỘ|DƯƠNG', 'w', 16], [127, 18.5, 'THÁI BÌNH|DƯƠNG', 'w', 16]] });
 export default K.deck(2, 'Thiên nhiên nhiệt đới ẩm gió mùa', [

@@ -1,5 +1,5 @@
 // 3D-22 · Bài 22 – Cơ cấu kinh tế, tổng sản phẩm trong nước (GDP) và tổng thu nhập quốc gia (GNI)
-import { THREE, vec, mat, boxM, cylM, island, factory, crowd, stack, stage, fmtN, person, building } from '../kit.js?v=20261225e';
+import { THREE, vec, mat, boxM, cylM, island, factory, crowd, stack, stage, fmtN, person, building } from '../kit.js?v=20261225f';
 
 const VN2019 = [{ t: 'Nông, lâm nghiệp và thuỷ sản', v: 15.5, c: 0x6cc24a }, { t: 'Công nghiệp và xây dựng', v: 38.3, c: 0xf39c3d }, { t: 'Dịch vụ', v: 46.2, c: 0x4f9cff }];
 // mô phỏng xu hướng chuyển dịch cơ cấu ngành theo trình độ phát triển (không phải số liệu một nước cụ thể)

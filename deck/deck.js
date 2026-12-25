@@ -11,7 +11,7 @@ export async function runDeck(id) {
   if (embedded) document.body.classList.add('embed');
   let present = q.get('mode') === 'present' && !embedded;
   let def;
-  try { def = (await import(`./decks/${id}.js?v=20261225e`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
+  try { def = (await import(`./decks/${id}.js?v=20261225f`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
   document.title = def.title + ' – AIDA 2.0';
   $('#bar h1').textContent = def.title;
   if (def.pptx && !embedded) { const a = document.createElement('a'); a.className = 'btn'; a.href = def.pptx; a.download = ''; a.textContent = 'Tải PPTX'; a.title = 'Tải tệp PowerPoint gốc'; $('#fullBtn').before(a); if (q.has('ppt')) setTimeout(() => a.click(), 900); } $('#bar .code').textContent = def.code;
@@ -42,7 +42,7 @@ export async function runDeck(id) {
   // tải bài giảng về máy dạng PowerPoint (tạo ngay trên trình duyệt)
   if (!def.pptx && !embedded && S.some(s => s.kind === 'eu')) {
     const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.id = 'pptBtn'; b.textContent = 'Tải PowerPoint'; b.title = 'Tải bài giảng về máy (.pptx), chữ và bảng sửa được'; $('#fullBtn').before(b);
-    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20261225e')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
+    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20261225f')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
     if (q.has('ppt')) setTimeout(() => b.click(), 900);
   }
 

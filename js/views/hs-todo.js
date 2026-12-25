@@ -1,8 +1,8 @@
 // HS · Việc cần làm
-import * as D from '../core/data.js?v=20261225e';
-import { esc, dueChip, DAY } from '../core/util.js?v=20261225e';
-import { ic } from '../core/icons.js?v=20261225e';
-import { todos } from '../core/insight.js?v=20261225e';
+import * as D from '../core/data.js?v=20261225f';
+import { esc, dueChip, DAY } from '../core/util.js?v=20261225f';
+import { ic } from '../core/icons.js?v=20261225f';
+import { todos } from '../core/insight.js?v=20261225f';
 
 const KIC = { module: ['cube', 'sun'], test: ['test', 'bad'], remedy: ['target', ''], review: ['repeat', 'good'] };
 const KNAME = { module: 'Module', test: 'Kiểm tra', remedy: 'Cải thiện', review: 'Ôn tập' };
