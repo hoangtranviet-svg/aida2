@@ -1,10 +1,10 @@
 // AIDA 2.0 – bộ khung slide lớp 12 (SGK Địa lí 12 – KNTT, bản tái bản có chỉnh lí, bổ sung: 34 tỉnh, thành phố, số liệu 2024).
 // Dùng chung khung với lớp 11 (kit.js); mỗi bài tự khai báo trò chơi, ảnh, đáp án ngay trong tệp của mình.
-import * as K from './kit.js?v=20261225k';
-import { CM } from './commons12.js?v=20261225k';
-import { bee as B, gold as Go, pic as P, clue as C } from './games.js?v=20261225k';
-import VNG from './geo/vn.js?v=20261225k';
-export * from './kit.js?v=20261225k';
+import * as K from './kit.js?v=20261225l';
+import { CM } from './commons12.js?v=20261225l';
+import { bee as B, gold as Go, pic as P, clue as C } from './games.js?v=20261225l';
+import VNG from './geo/vn.js?v=20261225l';
+export * from './kit.js?v=20261225l';
 K.addPhotos(CM);
 export const bee = (...a) => B(K.X, ...a), gold = (...a) => Go(K.X, ...a), pic = (...a) => P(K.X, ...a), clue = (...a) => C(K.X, ...a);
 

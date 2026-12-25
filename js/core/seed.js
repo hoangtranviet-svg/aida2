@@ -1,8 +1,8 @@
 // Dữ liệu mẫu cho bản chạy thử: 1 giáo viên; lớp mẫu 10KHXH5 (41 HS, đến sau kiểm tra giữa kì I) và lớp 10A1 (30 HS, tên giả lập).
-import { BANK, MODULES } from '../../app/bank.js?v=20261225k';
-import { emptyClass } from './data-demo.js?v=20261225k';
-import { generate, allQ, gradeItem, makeVariants } from './qbank.js?v=20261225k';
-import { buildSample } from './sample.js?v=20261225k';
+import { BANK, MODULES } from '../../app/bank.js?v=20261225l';
+import { emptyClass } from './data-demo.js?v=20261225l';
+import { generate, allQ, gradeItem, makeVariants } from './qbank.js?v=20261225l';
+import { buildSample } from './sample.js?v=20261225l';
 
 const DAY = 864e5;
 const NAMES = ['Nguyễn Minh Anh', 'Trần Gia Bảo', 'Lê Ngọc Châu', 'Phạm Đức Duy', 'Hoàng Thu Giang', 'Vũ Minh Hiếu', 'Đặng Khánh Huyền', 'Bùi Quang Huy', 'Đỗ Mai Khanh', 'Ngô Tuấn Kiệt',

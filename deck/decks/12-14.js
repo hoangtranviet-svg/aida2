@@ -1,5 +1,5 @@
 // Bài 14 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 66 – 68
-import * as K from '../kit12.js?v=20261225k';
+import * as K from '../kit12.js?v=20261225l';
 const { V } = K, PT = [['Trồng trọt', 43, 30.8], ['Chăn nuôi', 31.2, 54.6], ['Nuôi trồng thuỷ sản', 22.1, 11.4], ['Trang trại khác', 3.7, 3.2]];
 export default K.deck(14, 'Tổ chức lãnh thổ nông nghiệp', [
   K.clue('Năm manh mối: hình thức sản xuất nào?', 'Trang trại', ['Chủ của nó là một người độc lập, tự quyết định sản xuất.', 'Quy mô ruộng đất, vốn đủ lớn để làm ra hàng hoá.', 'Năm 2024 nước ta có 26 111 đơn vị như thế.', 'Hơn một nửa trong số đó chuyên chăn nuôi.', 'Tên gọi có hai tiếng, tiếng đầu là “trang”.'], 'v-lon', ['Trang trai']),

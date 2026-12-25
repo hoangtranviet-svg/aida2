@@ -1,5 +1,5 @@
 // Bài 7 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 141
-import * as K from '../kit9.js?v=20261225k';
+import * as K from '../kit9.js?v=20261225l';
 export default K.deck(7, 'Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả', [
   K.pic('Đuổi hình bắt chữ: mô hình nông nghiệp', 'Mô hình nông nghiệp hiệu quả', [['v-nhakinh', 'Thuỷ canh', 'Trồng cây trong dung dịch dinh dưỡng, không cần đất.', ['Trồng thuỷ canh', 'Nhà kính']], ['v-drone', 'Máy bay không người lái', 'Thiết bị bay phun thuốc, bón phân, gieo sạ trên ruộng lúa.', ['Drone', 'Flycam', 'Thiết bị bay không người lái']], ['v-longca', 'Nuôi lồng biển', 'Cá được nuôi trong những vòng tròn lớn ngoài khơi.', ['Lồng nuôi cá', 'Nuôi cá lồng', 'Nuôi biển']], ['v-vit', 'Lúa vịt', 'Vịt ăn sâu, cỏ, bón phân cho ruộng.', ['Nuôi vịt', 'Lúa – vịt', 'Vịt']]]),
   K.cover('Chương 2 · Địa lí các ngành kinh tế · Thực hành', 'Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả'),

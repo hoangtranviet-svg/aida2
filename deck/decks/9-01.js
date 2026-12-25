@@ -1,5 +1,5 @@
 // Bài 1 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 117 – 119
-import * as K from '../kit9.js?v=20261225k';
+import * as K from '../kit9.js?v=20261225l';
 const { V } = K, Y = ['1999', '2009', '2019', '2024'];
 export default K.deck(1, 'Dân tộc và dân số', [
   K.pic('Đuổi hình bắt chữ: sắc màu các dân tộc', 'Dân tộc và dân số', [['v-congchieng', 'Cồng chiêng', 'Nhạc cụ, không gian văn hoá nổi tiếng của các dân tộc Tây Nguyên.', ['Cồng chiêng Tây Nguyên']], ['v-phunumong', 'Thổ cẩm', 'Loại vải dệt, thêu tay nhiều màu sắc của đồng bào vùng cao.', ['Vải thổ cẩm', 'Thêu thổ cẩm']], ['v-nharong', 'Nhà rông', 'Ngôi nhà chung cao vút giữa buôn làng Tây Nguyên.', ['Nhà rông Tây Nguyên']], ['v-khmer', 'Khơ-me', 'Dân tộc có nhiều ngôi chùa mái cong, vàng rực ở đồng bằng sông Cửu Long.', ['Khơ me', 'Khmer', 'Người Khơ-me']]]),

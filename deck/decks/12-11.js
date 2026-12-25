@@ -1,5 +1,5 @@
 // Bài 11 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 47 – 50
-import * as K from '../kit12.js?v=20261225k';
+import * as K from '../kit12.js?v=20261225l';
 const { V } = K, C3 = ['#1457a8', '#f2b600', '#d8372e', '#8a97ad'];
 export default K.deck(11, 'Chuyển dịch cơ cấu kinh tế', [
   K.bee('Ong tìm chữ: những bánh răng của nền kinh tế', 'Chuyển dịch cơ cấu kinh tế', [['Dịch vụ', 'Khu vực chiếm tỉ trọng lớn nhất trong GDP nước ta.'], ['Đổi mới', 'Công cuộc bắt đầu năm 1986.'], ['Hội nhập', 'Mở cửa, tham gia vào kinh tế khu vực, thế giới.'], ['Nhà nước', 'Thành phần kinh tế giữ vai trò chủ đạo.'], ['Công nghiệp', 'Động lực chính của tăng trưởng kinh tế.']], 'v-kcn3'),

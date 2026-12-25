@@ -1,6 +1,6 @@
 // Khung dùng chung cho bài thực hành “Viết báo cáo” (Bài 32, Bài 38):
 // các tấm bảng 3D là các bước viết báo cáo, ở giữa là biểu đồ số liệu mẫu, kèm ô tự tính.
-import { THREE, vec, boxM, cylM, rbox, bars, stage } from './kit.js?v=20261225k';
+import { THREE, vec, boxM, cylM, rbox, bars, stage } from './kit.js?v=20261225l';
 
 export const REPORT_STEPS = [
   ['Chọn đề tài', 'Chọn vấn đề cụ thể, vừa sức, có nguồn tư liệu; đặt tên đề tài ngắn gọn, rõ phạm vi (không gian, thời gian).'],

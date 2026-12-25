@@ -1,5 +1,5 @@
 // Bài 6 – Thực hành: Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương (SGK tr. 33)
-import * as K from '../kit12.js?v=20261225k';
+import * as K from '../kit12.js?v=20261225l';
 export default K.deck(6, 'Thực hành: Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương', [
   K.pic('Đuổi hình bắt chữ: chuyện gì đang xảy ra?', 'Bảo vệ tài nguyên, môi trường', [['v-racnhua', 'Rác thải nhựa', 'Loại rác tồn tại hàng trăm năm ở bãi biển.', ['Rác nhựa', 'Rác thải']], ['v-ongkhoi', 'Ô nhiễm không khí', 'Vấn đề do khói nhà máy, xe cộ gây ra.', ['Khí thải', 'Khói bụi']], ['v-han', 'Hạn hán', 'Đất nứt nẻ vì thiếu nước lâu ngày.', ['Khô hạn']], ['v-trongcay', 'Trồng cây', 'Việc làm xanh các bạn học sinh đang thực hiện.', ['Trồng rừng', 'Trồng cây xanh']]]),
   K.cover('Tiết 13 · Bài 6 · Thực hành', 'Tuyên truyền sử dụng hợp lí tài nguyên thiên nhiên hoặc bảo vệ môi trường ở địa phương'),

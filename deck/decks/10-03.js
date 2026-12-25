@@ -1,5 +1,5 @@
 // Bài 3 – SGK Địa lí 10 (KNTT): tr. 12 – 14
-import * as K from '../kit10.js?v=20261225k';
+import * as K from '../kit10.js?v=20261225l';
 export default K.deck(3, 'Sử dụng bản đồ trong học tập và đời sống, một số ứng dụng của GPS và bản đồ số trong đời sống', [
   K.clue('Truy tìm vật bí ẩn', 'GPS', ['Tôi do Bộ Quốc phòng Hoa Kỳ xây dựng.', 'Từ những năm 1980, tôi phục vụ cả mục đích dân sự.', 'Tôi cần các vệ tinh bay quanh Trái Đất.', 'Tôi có mặt trong điện thoại, ô tô, đồng hồ thông minh.', 'Tôi cho em biết: “Bạn đang ở đây”.'], 't-gps', ['Hệ thống định vị toàn cầu', 'Định vị toàn cầu', 'Định vị', 'Vệ tinh GPS']),
   K.cover('Chương 1 · Sử dụng bản đồ', 'Sử dụng bản đồ, một số ứng dụng của GPS và bản đồ số trong đời sống', '03-1'),

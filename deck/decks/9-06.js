@@ -1,5 +1,5 @@
 // Bài 6 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 136 – 140
-import * as K from '../kit9.js?v=20261225k';
+import * as K from '../kit9.js?v=20261225l';
 const { V } = K, Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(6, 'Lâm nghiệp và thuỷ sản', [
   K.bee('Ong tìm chữ: rừng và biển', 'Lâm nghiệp và thuỷ sản', [['Rừng phòng hộ', 'Loại rừng chắn gió, chắn sóng, giữ đất, giữ nước.'], ['Vườn quốc gia', 'Nơi bảo tồn thiên nhiên như Cúc Phương, Cát Tiên.'], ['Nuôi trồng', 'Hoạt động tạo ra gần 60% sản lượng thuỷ sản nước ta.'], ['Tôm', 'Thuỷ sản nuôi nhiều ở Cà Mau, xuất khẩu chủ lực.'], ['Đánh bắt xa bờ', 'Hoạt động khai thác hải sản ngoài khơi, gắn với bảo vệ chủ quyền biển đảo.']], 'v-rungcp'),

@@ -1,12 +1,12 @@
 // GV · Tổng quan lớp
-import * as D from '../core/data.js?v=20261225k';
-import { esc, pct, dd, rel, n1, avg, initials } from '../core/util.js?v=20261225k';
-import { ic } from '../core/icons.js?v=20261225k';
-import { modsOf, MOD, ERR } from '../core/qbank.js?v=20261225k';
-import { classSummary } from '../../app/analytics.js?v=20261225k';
-import { progress, testResults } from '../core/insight.js?v=20261225k';
-import { heatColor, heatText, line } from '../core/charts.js?v=20261225k';
-import { studentDrawer } from './parts.js?v=20261225k';
+import * as D from '../core/data.js?v=20261225l';
+import { esc, pct, dd, rel, n1, avg, initials } from '../core/util.js?v=20261225l';
+import { ic } from '../core/icons.js?v=20261225l';
+import { modsOf, MOD, ERR } from '../core/qbank.js?v=20261225l';
+import { classSummary } from '../../app/analytics.js?v=20261225l';
+import { progress, testResults } from '../core/insight.js?v=20261225l';
+import { heatColor, heatText, line } from '../core/charts.js?v=20261225l';
+import { studentDrawer } from './parts.js?v=20261225l';
 
 export default {
   title: 'Tổng quan lớp',

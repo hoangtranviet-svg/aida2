@@ -1,6 +1,6 @@
 // Bài 28 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225k';
-import G from '../geo/coast.js?v=20261225k';
+import * as K from '../kit.js?v=20261225l';
+import G from '../geo/coast.js?v=20261225l';
 const VN = [[105.6, 20.4, 'Việt Nam', 'v', 14]];
 export default K.deck(28, 'Thực hành: Viết báo cáo về sự thay đổi của kinh tế vùng duyên hải Trung Quốc', [
   K.crossword('Giải ô chữ: từ khoá của sự thay đổi', 'ĐẶC KHU', [
