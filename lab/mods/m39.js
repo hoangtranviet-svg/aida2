@@ -1,6 +1,6 @@
 // 3D-39 · Bài 39 – Môi trường và tài nguyên thiên nhiên
-import { sunBall, plant, plantGeo } from '../gfx.js?v=20261225g';
-import { THREE, vec, mat, boxM, cylM, mesh, tree, forest, house, building, water, stage, rng, fmtN, emitter, island, greenery, rbox, turbine } from '../kit.js?v=20261225g';
+import { sunBall, plant, plantGeo } from '../gfx.js?v=20261225h';
+import { THREE, vec, mat, boxM, cylM, mesh, tree, forest, house, building, water, stage, rng, fmtN, emitter, island, greenery, rbox, turbine } from '../kit.js?v=20261225h';
 
 // tài nguyên để phân loại theo khả năng bị hao kiệt
 const BINS = { non: ['Hữu hạn, không thể tái tạo', 0xc0392b], re: ['Hữu hạn, có thể tái tạo', 0x27ae60], inf: ['Vô hạn', 0xf1c40f] };

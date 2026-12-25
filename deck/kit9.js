@@ -1,8 +1,8 @@
 // AIDA 2.0 – bộ khung slide Địa lí 9 (SGK Lịch sử và Địa lí 9 – KNTT, bản chỉnh lí: 34 tỉnh, thành phố, số liệu 2024).
 // Dùng chung khung, lược đồ, ảnh với lớp 12 (kit12.js).
-import * as K from './kit12.js?v=20261225g';
-import * as K0 from './kit.js?v=20261225g';
-export * from './kit12.js?v=20261225g';
+import * as K from './kit12.js?v=20261225h';
+import * as K0 from './kit.js?v=20261225h';
+export * from './kit12.js?v=20261225h';
 const PART = n => (n <= 4 ? 2 : n <= 11 ? 3 : n <= 20 ? 4 : 1);
 export const cover = (tiet, title, art = '', o = {}) => { const s = K.cover(tiet, title, art, o); s.body = s.body.replace('Địa lí 12 ·', 'Lịch sử và Địa lí 9 (phần Địa lí) ·'); return s; };
 export function deck(n, title, slides, o = {}) {

@@ -1,5 +1,5 @@
 // 3D-29 · Bài 29 – Địa lí một số ngành công nghiệp
-import { THREE, vec, globe, donut, latLonToVec3, fmtN } from '../kit.js?v=20261225g';
+import { THREE, vec, globe, donut, latLonToVec3, fmtN } from '../kit.js?v=20261225h';
 
 const C = {
   CN: ['Trung Quốc', 34, 108], IN: ['Ấn Độ', 22, 79], ID: ['In-đô-nê-xi-a', -2, 113], US: ['Hoa Kỳ', 39, -97], AU: ['Ô-xtrây-li-a', -25, 130], RU: ['Liên bang Nga', 60, 80],

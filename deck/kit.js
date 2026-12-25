@@ -1,13 +1,13 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20261225g';
-import { themeOf } from './theme.js?v=20261225g';
-import { PH, CR, SET } from './photos.js?v=20261225g';
-import { CORE } from './core11.js?v=20261225g';
-import { ANS } from './answers11.js?v=20261225g';
-import { makeGame } from './games.js?v=20261225g';
-import { CM } from './commons.js?v=20261225g';
+import { ICON } from './icons.js?v=20261225h';
+import { themeOf } from './theme.js?v=20261225h';
+import { PH, CR, SET } from './photos.js?v=20261225h';
+import { CORE } from './core11.js?v=20261225h';
+import { ANS } from './answers11.js?v=20261225h';
+import { makeGame } from './games.js?v=20261225h';
+import { CM } from './commons.js?v=20261225h';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };
@@ -186,12 +186,12 @@ function dress(s, T, set, next) {
 const RC = T => { const M = { '#003399': T.c[0], '#ffcc00': T.c[1], '#5b8def': T.c[2], '#1b4db3': T.c[0], '#a9b8dd': T.c[0] + '70', '#7f9ad6': T.c[0] + '90', '#14213d': T.c2t || '#14213d' }; return b => b.replace(/#003399|#ffcc00|#5b8def|#1b4db3|#a9b8dd|#7f9ad6|#14213d/gi, m => M[m.toLowerCase()]); };
 export function deck(n, title, slides, src = [], D = {}) {
   const GR = D.g || 11, T = D.theme || themeOf(n), set = D.set || (GR === 11 && SET[n]) || {}, rc = RC(T); let q = 0; const pool = set.pool || []; const next = k => { const o = []; while (o.length < k && o.length < pool.length) o.push(pool[q++ % pool.length]); return o; };
-  slides.forEach((s, i) => { s.i = i + 1; });
+  { let a = 0, b = 0; slides.forEach(s => { s.i = s.nx ? 'n' + (++b) : ++a; }); }   // nx: slide thêm sau, không làm lệch ảnh đã gắn theo số thứ tự
   const game = D.game || (GR === 11 ? makeGame(X, n) : null); if (game && slides[0]?.body.includes('class="cw"')) { game.i = 1; slides[0] = game; }
   { const tp = slides.map(s => typeOf(s.body)), at = t => slides[tp.indexOf(t)], hd = ['cover', 'goals', 'jr', 'prob'].map(at).filter(Boolean), g0 = slides[0]; slides = [g0, ...hd, ...slides.slice(1).filter(s => !hd.includes(s))] }
   { const jr = slides.find(s => typeOf(s.body) === 'jr'); if (jr && game) jr.body = jr.body.replace(/Ô chữ( ôn bài)?/, game.gm); }
   let ka = 0; for (const t of slides.filter(s => ['task', 'st'].includes(typeOf(s.body)))) { const A = t.ans || (GR === 11 && (ANS[n] || [])[ka]); ka++; if (A) { const q = ansOf(t, A); q.i = 'a' + ka; if (t.aph) q.ph = t.aph; slides.splice(slides.indexOf(t) + 1, 0, q); } }
-  const notes = slides.filter(s => /^Ghi bài/.test(s.kick || '')); for (const [k, muc, tt, bl] of (GR === 11 && CORE[n]) || []) { const c = core(muc, tt, bl, { sr: `SGK Địa lí 11 (KNTT), Bài ${n}${n > 18 ? ' (đối chiếu qua bản tóm tắt trên VietJack)' : ''}` }); c.i = 'c' + tt; slides.splice(slides.indexOf(notes[k - 1]), 0, c); }
+  const notes = slides.filter(s => /^Ghi bài/.test(s.kick || '')); for (const [k, muc, tt, bl] of (GR === 11 && CORE[n]) || []) { const c = core(muc, tt, bl, { sr: `SGK Địa lí 11 (KNTT), Bài ${n}` }); c.i = 'c' + tt; slides.splice(slides.indexOf(notes[k - 1]), 0, c); }
   slides.forEach(s => { s.body = rc(s.body); dress(s, T, set, next); });
   const id = `${GR}-` + String(n).padStart(2, '0'); slides.forEach(s => { s.notes ||= s.n || NOTE.find(([r]) => r.test(s.kick || ''))?.[1]; s.src ||= s.sr || (/Bảng|Hình|SGK/.test(s.kick || '') ? `SGK Địa lí ${GR} (KNTT), Bài ${n}` : ''); });
   return { id, code: `DL${GR}.B${String(n).padStart(2, '0')}`, grade: GR, short: `Địa lí ${GR} · Bài ${n}`, title: `Bài ${n}: ${title}`, sources: [`SGK Địa lí ${GR} – Kết nối tri thức với cuộc sống, Bài ${n}`, ...src, 'Lược đồ: AIDA biên tập trên nền Natural Earth (phạm vi công cộng); sông ngòi WDBII/GSHHG', ...(pool.length ? ['Ảnh: tư liệu trong bài giảng PowerPoint của thầy Trần Việt Hoàng' + (Object.keys(CR).length ? '; Wikimedia Commons' : '')] : [])], slides, theme: T };

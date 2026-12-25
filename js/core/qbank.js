@@ -1,11 +1,11 @@
 // Ngân hàng câu hỏi hợp nhất + chấm điểm + sinh đề theo ma trận (CV 7991)
-import { BANK, ERR as ERR10, MODULES as M10 } from '../../app/bank.js?v=20261225g';
-import { BANK11, ERR11 } from '../../app/bank11.js?v=20261225g';
-import { MODULES_9, MODULES_11, MODULES_12, OBJ_11_12, GRADES } from '../../app/curriculum.js?v=20261225g';
-import { EXTRA, LEVEL, LEVEL_NAME, TYPE_NAME } from '../../app/bank2.js?v=20261225g';
-import { OBJ as OBJ10, CHAP } from '../../app/objectives.js?v=20261225g';
-import { OBJ12, ERR12 } from '../../app/obj12.js?v=20261225g';
-import { toNum } from './util.js?v=20261225g';
+import { BANK, ERR as ERR10, MODULES as M10 } from '../../app/bank.js?v=20261225h';
+import { BANK11, ERR11 } from '../../app/bank11.js?v=20261225h';
+import { MODULES_9, MODULES_11, MODULES_12, OBJ_11_12, GRADES } from '../../app/curriculum.js?v=20261225h';
+import { EXTRA, LEVEL, LEVEL_NAME, TYPE_NAME } from '../../app/bank2.js?v=20261225h';
+import { OBJ as OBJ10, CHAP } from '../../app/objectives.js?v=20261225h';
+import { OBJ12, ERR12 } from '../../app/obj12.js?v=20261225h';
+import { toNum } from './util.js?v=20261225h';
 // Module theo khối lớp. MODULES giữ nguyên là lớp 10 (dữ liệu mẫu, trang giới thiệu).
 const MODULES = M10.map(m => ({ ...m, grade: 10 }));
 export const ALL_MODULES = [...MODULES_9, ...MODULES, ...MODULES_11, ...MODULES_12];
@@ -25,7 +25,7 @@ const BASE = [...BANK.map(q => ({ ...q, t: 'mc', lv: LEVEL[q.id], src: 'bank' })
 let p12 = null, ok12 = false;
 export function loadBank(g) {
   if (+g !== 12 || ok12) return null;
-  return (p12 ||= import('../../app/bank12.js?v=20261225g').then(m => { BASE.push(...m.BANK12.map(q => ({ ...q, src: 'bank' }))); ok12 = true; cacheKey = null; }).catch(e => { p12 = null; console.error(e); }));
+  return (p12 ||= import('../../app/bank12.js?v=20261225h').then(m => { BASE.push(...m.BANK12.map(q => ({ ...q, src: 'bank' }))); ok12 = true; cacheKey = null; }).catch(e => { p12 = null; console.error(e); }));
 }
 let cacheKey = null, cache = null;
 // Danh sách câu hỏi của một lớp = ngân hàng chung + câu GV tự thêm, áp mức độ GV chỉnh

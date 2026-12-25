@@ -1,5 +1,5 @@
 // Bài 19 – SGK Địa lí 10 (KNTT): tr. 55 – 59
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 const Y = ['1950', '2000', '2020', '2050 (dự báo)'];
 export default K.deck(19, 'Quy mô dân số, gia tăng dân số và cơ cấu dân số thế giới', [
   K.gold('Rung chuông vàng: thế giới bao nhiêu người?', 'Dân số thế giới', [['Dân số thế giới năm 2020 khoảng bao nhiêu?', ['7,8 tỉ người', '6,2 tỉ người', '9,7 tỉ người', '5 tỉ người'], 'Bảng 19 SGK.'], ['Ngày Dân số thế giới là ngày nào?', ['11 – 7', '8 – 3', '1 – 6', '20 – 11'], 'Từ năm 1987, khi dân số đạt 5 tỉ người.'], ['Hiện nay nước nào đông dân nhất thế giới?', ['Ấn Độ', 'Hoa Kỳ', 'In-đô-nê-xi-a', 'Bra-xin'], 'Vượt Trung Quốc từ năm 2023.'], ['Tỉ suất sinh thô có đơn vị là gì?', ['‰', '%', 'người/km²', 'tuổi'], 'Số trẻ sinh ra trên 1 000 dân.'], ['Biểu đồ thể hiện cơ cấu dân số theo tuổi, giới tính gọi là?', ['Tháp dân số', 'Biểu đồ miền', 'Biểu đồ tròn', 'Đồng hồ dân số'], 'Còn gọi là tháp tuổi.'], ['Việt Nam đạt 100 triệu dân vào năm nào?', ['2023', '2015', '2010', '2030'], 'Tháng 4 – 2023.']]),

@@ -1,5 +1,5 @@
 // Bài 36 – SGK Địa lí 10 (KNTT): tr. 101 – 102
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 const { G } = K;
 export default K.deck(36, 'Địa lí ngành du lịch', [
   K.pic('Đuổi hình bắt chữ: đi khắp thế gian', 'Du lịch', [['t-paris', 'Pa-ri', 'Có tháp Ép-phen, thủ đô nước đón nhiều khách quốc tế nhất.', ['Paris', 'Tháp Ép-phen']], ['v-halong', 'Vịnh Hạ Long', 'Di sản thiên nhiên thế giới ở Quảng Ninh.', ['Hạ Long']], ['as-ang', 'Ăng-co Vát', 'Quần thể đền đá khổng lồ của Cam-pu-chia.', ['Angkor Wat', 'Ăng-co']], ['t-ski', 'Trượt tuyết', 'Môn thể thao hút khách vào mùa đông ở vùng núi An-pơ.', ['Du lịch trượt tuyết']]]),

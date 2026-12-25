@@ -1,12 +1,14 @@
 // GV · Theo dõi đội tuyển HSG: học sinh đã mở bài nào, làm câu nào (tự luận, trắc nghiệm), tự đánh giá ra sao,
 // đã làm bài luyện biểu đồ nào. Dữ liệu lấy từ nhật kí lớp đang chọn (attempts kind hsg / hsgv / hl11).
-import * as D from '../core/data.js?v=20261225g';
-import { $, $$, esc, modal, dfull, dtime, rel, initials } from '../core/util.js?v=20261225g';
-import { ic } from '../core/icons.js?v=20261225g';
+import * as D from '../core/data.js?v=20261225h';
+import { $, $$, esc, modal, dfull, dtime, rel, initials } from '../core/util.js?v=20261225h';
+import { ic } from '../core/icons.js?v=20261225h';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const cache = {};
-const loadHsg = g => (cache[g] ||= fetch(`hsg/${g}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null));
+const get1 = n => fetch(`hsg/${n}.json?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
+// gộp cả giáo án chuyên đề (lớp 10, 11) để theo dõi chung một bảng
+const loadHsg = g => (cache[g] ||= Promise.all([get1(g), [10, 11].includes(+g) ? get1('cd' + g) : null]).then(([a, b]) => (a && b ? { ...a, chapters: [...a.chapters, ...b.chapters.map(t => 'Chuyên đề · ' + t)], units: [...a.units, ...b.units.map(u => ({ ...u, cd: true, ch: u.ch + a.chapters.length }))] } : a)));
 const getJ = u => fetch(`${u}?v=${V}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
 // bài biểu đồ: Phòng số liệu (Địa lí 11) + Biểu đồ K9 + K12 ôn tập
 const loadHl = () => (cache.hl ||= Promise.all([getJ('hl11/data.json'), getJ('onthi/bieudo/lab.json')]).then(([a, b]) => ({ ex: [...(a?.ex || []), ...(b?.ex || [])] })));
@@ -76,10 +78,10 @@ export default {
         </tbody></table></div>
         <div class="muted" style="font-size:12px;margin-top:8px">${data.units.map((u, i) => `${i + 1}. ${esc(u.title)}`).join(' · ')}</div></div>
       <div class="card" style="margin-top:16px"><div class="card-h"><div><h2>Câu được làm nhiều nhất</h2><p>Bấm để mở câu và xem toàn bộ bài làm của học sinh</p></div></div>
-        ${Object.keys(qCount).length ? `<div class="list">${Object.entries(qCount).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => { const x = Q[id]; return `<button class="li" data-go="${x.u.id}" style="width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left"><span class="pill ${x.q.tn || x.q.items ? 'p-open' : 'p-review'} plain">${x.q.items ? 'Đ/S' : x.q.tn ? 'TN' : TYPE[x.q.type] || 'Tự luận'}</span><span class="t"><b>Bài ${x.ui + 1} · Câu ${x.k + 1}</b> <span class="muted">${esc(strip(x.q.q).slice(0, 110))}…</span></span><span class="num"><b>${n}</b> HS</span></button>`; }).join('')}</div>` : '<p class="muted">Chưa có câu nào được làm.</p>'}</div>` : ''}`;
+        ${Object.keys(qCount).length ? `<div class="list">${Object.entries(qCount).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => { const x = Q[id]; return `<button class="li" data-go="${x.u.id}" style="width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left"><span class="pill ${x.q.tn || x.q.items ? 'p-open' : 'p-review'} plain">${x.q.items ? 'Đ/S' : x.q.tn ? 'TN' : TYPE[x.q.type] || 'Tự luận'}</span><span class="t"><b>${x.u.cd ? "Chuyên đề " + +x.u.id.split("-c")[1] : "Bài " + (x.ui + 1)} · Câu ${x.k + 1}</b> <span class="muted">${esc(strip(x.q.q).slice(0, 110))}…</span></span><span class="num"><b>${n}</b> HS</span></button>`; }).join('')}</div>` : '<p class="muted">Chưa có câu nào được làm.</p>'}</div>` : ''}`;
       $$('#gsel [data-g]', el).forEach(b => (b.onclick = () => ctx.go('gv-theo-doi-hsg', { g: +b.dataset.g })));
       $('#onlyAct', el).onchange = e => { onlyAct = e.target.checked; paint(); };
-      $$('[data-go]', el).forEach(b => (b.onclick = e => { e.stopPropagation(); ctx.go('on-thi-hsg', { g, u: b.dataset.go }); }));
+      $$('[data-go]', el).forEach(b => (b.onclick = e => { e.stopPropagation(); ctx.go('on-thi-hsg', { g, u: b.dataset.go, ...(/-c\d/.test(b.dataset.go) ? { m: 'cd' } : {}) }); }));
       $$('tr[data-sid]', el).forEach(tr => (tr.onclick = () => detail(per.find(p => p.id === tr.dataset.sid))));
     };
     function detail(p) {

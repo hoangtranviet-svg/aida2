@@ -1,5 +1,5 @@
 // Bài 26 – SGK Địa lí 10 (KNTT): tr. 76 – 78
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 export default K.deck(26, 'Tổ chức lãnh thổ nông nghiệp, một số vấn đề phát triển nông nghiệp hiện đại trên thế giới và định hướng phát triển nông nghiệp trong tương lai', [
   K.bee('Vua tiếng Việt: nông nghiệp kiểu mới', 'Tổ chức lãnh thổ nông nghiệp', [['trang trại', 'Cơ sở sản xuất nông sản hàng hoá, quy mô tương đối lớn, có thuê lao động.'], ['nhà kính', 'Công trình trong suốt giúp trồng rau, hoa quanh năm.'], ['hữu cơ', 'Kiểu nông nghiệp không dùng phân, thuốc hoá học tổng hợp.'], ['liên kết', 'Nông dân, doanh nghiệp, nhà khoa học cùng hợp tác.'], ['công nghệ', 'Máy bay không người lái, cảm biến, dữ liệu số trên đồng ruộng.']], 'v-nhakinh'),
   K.cover('Chương 10 · Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản', 'Tổ chức lãnh thổ nông nghiệp, một số vấn đề nông nghiệp hiện đại và định hướng tương lai', '26-4'),

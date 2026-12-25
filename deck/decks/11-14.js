@@ -1,6 +1,6 @@
 // Bài 14 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225g';
-import G from '../geo/sea.js?v=20261225g';
+import * as K from '../kit.js?v=20261225h';
+import G from '../geo/sea.js?v=20261225h';
 const VN = [[112, 16.6, 'QĐ. Hoàng Sa|(Việt Nam)', 'v', 13], [114, 9.8, 'QĐ. Trường Sa|(Việt Nam)', 'v', 13], [114.6, 13.2, 'BIỂN ĐÔNG', 'w', 19]];
 export default K.deck(14, 'Thực hành: Tìm hiểu hoạt động kinh tế đối ngoại của khu vực Đông Nam Á', [
   K.crossword('Giải ô chữ: hoạt động đem ngoại tệ về', 'DU LỊCH', [

@@ -1,5 +1,5 @@
 // Bài 18 – SGK Địa lí 10 (KNTT): tr. 53 – 54
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 export default K.deck(18, 'Quy luật địa đới và quy luật phi địa đới', [
   K.gold('Rung chuông vàng: đi tìm quy luật', 'Quy luật địa đới, phi địa đới', [['Từ Xích đạo về cực, nhiệt độ thay đổi thế nào?', ['Giảm dần', 'Tăng dần', 'Không đổi', 'Tăng rồi giảm mạnh'], 'Do góc nhập xạ giảm dần.'], ['Lên cao 100 m, nhiệt độ giảm trung bình bao nhiêu?', ['0,6 °C', '6 °C', '1,6 °C', '0,06 °C'], 'Trong tầng đối lưu.'], ['Có bao nhiêu đới khí hậu từ Xích đạo đến cực?', ['7', '3', '5', '12'], 'Hình 10.1 SGK.'], ['Sa Pa mát hơn Hà Nội chủ yếu vì sao?', ['Ở cao hơn', 'Gần biển hơn', 'Gần Xích đạo hơn', 'Ít người hơn'], 'Quy luật đai cao.'], ['Đi từ bờ biển vào giữa lục địa, độ ẩm thường?', ['Giảm', 'Tăng', 'Không đổi', 'Tăng gấp đôi'], 'Quy luật địa ô.'], ['Nguồn năng lượng gây ra quy luật địa đới là gì?', ['Bức xạ mặt trời', 'Nhiệt trong lòng đất', 'Thuỷ triều', 'Gió'], 'Thay đổi theo vĩ độ.']]),
   K.cover('Chương 7 · Một số quy luật của vỏ địa lí', 'Quy luật địa đới và quy luật phi địa đới', '18-2'),

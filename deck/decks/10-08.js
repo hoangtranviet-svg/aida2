@@ -1,5 +1,5 @@
 // Bài 8 – SGK Địa lí 10 (KNTT): tr. 27
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 const { G, V } = K;
 export default K.deck(8, 'Thực hành: Sự phân bố các vành đai động đất, núi lửa', [
   K.gold('Rung chuông vàng: đi tìm vành đai lửa', 'Động đất, núi lửa', [['Vành đai lửa lớn nhất thế giới bao quanh đại dương nào?', ['Thái Bình Dương', 'Đại Tây Dương', 'Ấn Độ Dương', 'Bắc Băng Dương'], 'Tập trung phần lớn núi lửa đang hoạt động.'], ['Thang đo độ lớn (magnitude) dùng cho hiện tượng nào?', ['Động đất', 'Bão', 'Lũ', 'Thuỷ triều'], 'Mỗi bậc tăng, năng lượng gấp khoảng 32 lần.'], ['Nước nào có nhiều núi lửa đang hoạt động ở Đông Nam Á?', ['In-đô-nê-xi-a', 'Lào', 'Thái Lan', 'Cam-pu-chia'], 'Nằm ở nơi nhiều mảng gặp nhau.'], ['Sóng thần thường do đâu gây ra?', ['Động đất dưới đáy biển', 'Gió mùa', 'Thuỷ triều', 'Bão tuyết'], 'Đáy biển dịch chuyển đẩy khối nước lên.'], ['Núi Phú Sĩ thuộc nước nào?', ['Nhật Bản', 'Phi-líp-pin', 'I-ta-li-a', 'Mê-hi-cô'], 'Phun trào gần nhất năm 1707.'], ['Khi có động đất, nên làm gì trong nhà?', ['Chui xuống gầm bàn, che đầu', 'Chạy vào thang máy', 'Đứng cạnh cửa kính', 'Bật bếp ga'], 'Cúi – Che – Giữ.']]),

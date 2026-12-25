@@ -1,5 +1,5 @@
 // Bài 28 – SGK Địa lí 10 (KNTT): tr. 79 – 80
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 export default K.deck(28, 'Vai trò, đặc điểm, cơ cấu ngành công nghiệp, các nhân tố ảnh hưởng tới sự phát triển và phân bố công nghiệp', [
   K.pic('Đuổi hình bắt chữ: thế giới nhà máy', 'Ngành công nghiệp', [['t-robot', 'Rô-bốt', 'Cánh tay máy làm việc không nghỉ trong nhà máy.', ['Robot', 'Người máy']], ['t-blast', 'Luyện kim', 'Biến quặng sắt thành gang, thép.', ['Luyện thép', 'Lò cao', 'Nhà máy thép']], ['t-rig', 'Khai thác dầu khí', 'Giàn khoan trên biển.', ['Giàn khoan', 'Khai thác dầu']], ['t-textil', 'Dệt may', 'Ngành làm ra quần áo.', ['May mặc', 'Dệt']]]),
   K.cover('Chương 11 · Địa lí ngành công nghiệp', 'Vai trò, đặc điểm, cơ cấu ngành công nghiệp, các nhân tố ảnh hưởng', '28-1'),

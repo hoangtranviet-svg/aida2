@@ -1,5 +1,5 @@
 // Bài 29 – SGK Địa lí 10 (KNTT): tr. 81 – 85
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 const { G } = K; const D = (L, c, s) => L.map(([a, b]) => [a, b, '', { s, c, r: 8 }]);
 export default K.deck(29, 'Địa lí một số ngành công nghiệp', [
   K.gold('Rung chuông vàng: năng lượng và nhà máy', 'Một số ngành công nghiệp', [['Nước khai thác than nhiều nhất thế giới là?', ['Trung Quốc', 'Hoa Kỳ', 'Ấn Độ', 'Ô-xtrây-li-a'], 'Khoảng một nửa sản lượng thế giới.'], ['“Vàng đen” là tên gọi của?', ['Dầu mỏ', 'Than đá', 'Cà phê', 'Quặng sắt'], 'Nguồn thu ngoại tệ của nhiều nước.'], ['Sản phẩm công nghiệp nào khó lưu giữ, sản xuất ra phải dùng ngay?', ['Điện', 'Thép', 'Vải', 'Giấy'], 'Cần hệ thống truyền tải.'], ['Thung lũng nổi tiếng về công nghệ của Hoa Kỳ là?', ['Si-li-con', 'Đa-nuýp', 'Hê-lan', 'Lô-ra'], 'Ở bang Ca-li-phoóc-ni-a.'], ['Nước xuất khẩu quần áo lớn ở Nam Á?', ['Băng-la-đét', 'Nê-pan', 'Bu-tan', 'Man-đi-vơ'], 'Lao động đông, giá nhân công thấp.'], ['Ngành nào dùng nguyên liệu chủ yếu từ trồng trọt, chăn nuôi, thuỷ sản?', ['Thực phẩm', 'Luyện kim', 'Điện tử', 'Hoá chất'], 'Có mặt ở mọi quốc gia.']]),

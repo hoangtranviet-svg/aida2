@@ -192,7 +192,7 @@ export const CORE = {
       ['anchor', 'Biển', ['Bờ biển dài khoảng 29 000 km, phần lớn không đóng băng, nhiều vịnh xây cảng.', 'Khoảng 25% số loài cá biển thế giới; dòng nóng Kuroshio gặp dòng lạnh Oyashio tạo ngư trường: cá ngừ, thu, trích, hồi.']]]],
     [3, 'III', 'Dân cư và xã hội Nhật Bản', [
       ['users', 'Quy mô, cơ cấu', ['126,2 triệu người, thứ 11 thế giới (2020); gia tăng dưới 0% từ năm 2008, −0,3% năm 2020.', 'Khá đồng nhất; nữ nhiều hơn nam; dân số già, tuổi thọ cao nhất thế giới.']],
-      ['map-pin', 'Phân bố, đô thị', ['338 người/km² (2020); 60% dân số ở 3% diện tích, nhất là ven Thái Bình Dương của Honshu.', 'Dân thành thị 91,8%; Tokyo là vùng đô thị lớn nhất thế giới; Osaka, Nagoya.']],
+      ['map-pin', 'Phân bố, đô thị', ['334 người/km² (2020); 60% dân số ở 3% diện tích, nhất là ven Thái Bình Dương của Honshu.', 'Dân thành thị 91,8%; Tokyo là vùng đô thị lớn nhất thế giới; Osaka, Nagoya.']],
       ['graduation-cap', 'Xã hội', ['Văn hoá đặc sắc, tín ngưỡng Shinto; chăm chỉ, kỉ luật, trách nhiệm; dẫn đầu về bằng sáng chế.', 'HDI 0,923 (2020); coi trọng giáo dục, đạo đức; 100% dân tham gia bảo hiểm y tế, chi y tế khoảng 10% GDP.']],
       ['scale', 'Tác động', ['Thị trường nội địa mạnh, nhân lực chất lượng cao, văn hoá thu hút du lịch.', 'Thiếu lao động, sức ép phúc lợi, giảm sức cạnh tranh; đô thị thiếu nhà ở, việc làm.']]]]],
   30: [[2, 'II.1 – II.3', 'Địa hình, đất, khí hậu, sông hồ Nam Phi', [
@@ -230,7 +230,7 @@ export const CORE = {
       ['sun', 'Nam', ['Phát triển mạnh từ cuối thế kỉ XX; nông sản nhiệt đới, cận nhiệt; dầu khí, hàng không – vũ trụ, điện tử, phần mềm.', 'Atlanta, Houston, Miami.']],
       ['cpu', 'Tây, Alaska, Hawaii', ['Tây nam: nông nghiệp hàng đầu; tây bắc: hải sản; Silicon: công nghệ thông tin. Los Angeles, San Francisco, Seattle.', 'Alaska: dầu khí, đánh cá, gỗ, tuần lộc. Hawaii: du lịch, cây công nghiệp nhiệt đới.']]]]],
   21: [[1, 'I', 'Tình hình phát triển kinh tế Liên bang Nga', [
-      ['banknote', 'Quy mô', ['Khoảng 1,5 nghìn tỉ USD (2020), 1,7% GDP toàn cầu.']],
+      ['banknote', 'Quy mô', ['Khoảng 1,5 nghìn tỉ USD (2020), 1,8% GDP toàn cầu.']],
       ['chart-line', 'Tốc độ', ['Tăng trưởng GDP không ổn định qua các năm.', 'Chịu tác động của giá năng lượng, cấm vận, khủng hoảng, dịch bệnh.']],
       ['chart-pie', 'Cơ cấu', ['Tăng tỉ trọng dịch vụ và các ngành công nghệ cao.', 'Dịch vụ 56,1%; công nghiệp, xây dựng khoảng 30%; nông, lâm, thuỷ sản 4,0% (2020).']]]],
     [2, 'II.1', 'Nông nghiệp, lâm nghiệp, thuỷ sản nước Nga', [
@@ -249,10 +249,10 @@ export const CORE = {
       ['camera', 'Du lịch', ['24,6 triệu khách quốc tế, doanh thu 11 tỉ USD (2019).', 'Hồ Baikal, nhà thờ Thánh Basil, cung điện Kremlin.']],
       ['banknote', 'Tài chính, ngân hàng', ['Trái phiếu, chứng khoán, tín dụng.', 'Moscow, St. Petersburg là trung tâm lớn nhất của cả ngành dịch vụ.']]]],
     [3, 'III', 'Bốn trong số 12 vùng kinh tế quan trọng', [
-      ['landmark', 'Vùng Trung ương', ['482,3 nghìn km², trung tâm phần châu Âu; lâu đời, phát triển nhất.', 'Dệt may, hoá chất, chế tạo máy. Moscow, Smolensk, Tula.']],
-      ['sprout', 'Trung tâm đất đen', ['167 nghìn km²; đất đen phì nhiêu, đủ nước.', 'Nông nghiệp, công nghiệp phục vụ nông nghiệp. Voronezh, Belgorod.']],
-      ['mountain', 'Vùng Ural', ['832,3 nghìn km²; than, sắt, kim cương, vàng, đồng.', 'Khai khoáng, luyện kim, cơ khí, hoá chất, gỗ. Yekaterinburg, Magnitogorsk.']],
-      ['ship', 'Vùng Viễn Đông', ['6 900 nghìn km²; giàu than, rừng.', 'Khai khoáng, gỗ, đóng tàu, cơ khí, thuỷ sản. Vladivostok, Khabarovsk.']]]]],
+      ['landmark', 'Vùng Trung ương', ['Khoảng 2,8% diện tích cả nước, trung tâm phần châu Âu; lâu đời, phát triển nhất.', 'Dệt may, hoá chất, chế tạo máy. Moscow, Smolensk, Tula.']],
+      ['sprout', 'Trung tâm đất đen', ['Khoảng 0,98% diện tích cả nước; đất đen phì nhiêu, đủ nước.', 'Nông nghiệp, công nghiệp phục vụ nông nghiệp. Voronezh, Belgorod.']],
+      ['mountain', 'Vùng Ural', ['Khoảng 4,9% diện tích cả nước; than, sắt, kim cương, vàng, đồng.', 'Khai khoáng, luyện kim, cơ khí, hoá chất, gỗ. Yekaterinburg, Magnitogorsk.']],
+      ['ship', 'Vùng Viễn Đông', ['Khoảng 40,6% diện tích cả nước; giàu than, rừng.', 'Khai khoáng, gỗ, đóng tàu, cơ khí, thuỷ sản. Vladivostok, Khabarovsk.']]]]],
   24: [[1, 'I', 'Tình hình phát triển kinh tế Nhật Bản', [
       ['trending-up', '1955 – 1972', ['Tái thiết thành công; GDP tăng bình quân khoảng 10%/năm, trở thành nước phát triển.', 'Từ năm 1968 đứng thứ hai thế giới, sau Hoa Kỳ.']],
       ['trending-down', '1973 – 1992', ['Khủng hoảng năng lượng những năm 70, “thời kì bong bóng kinh tế” (1991).', 'Kinh tế trì trệ kéo dài.']],
@@ -264,7 +264,7 @@ export const CORE = {
       ['factory', 'Công nghiệp chung', ['Khoảng 29% GDP, 27% lao động (2020); ngành xuất khẩu lớn nhất.', 'Trung tâm ven biển: Tokyo, Nagoya, Osaka, Fukuoka, Sapporo, Kochi.', 'Đầu tư mạnh: hạt nhân, tái tạo, vũ trụ, sinh học, dược phẩm.']],
       ['bot', 'Ngành nổi bật', ['Chế tạo: khoảng 40% giá trị hàng công nghiệp xuất khẩu; 20% tàu biển, 10% ô tô thế giới.', 'Điện tử – tin học: khoảng 10% chất bán dẫn, 45% rô-bốt thế giới.']]]],
     [2, 'II.3', 'Dịch vụ Nhật Bản', [
-      ['shopping-cart', 'Thương mại', ['Dịch vụ: 69,5% GDP, 72,9% lao động (2020). Nội thương 13 – 14% GDP.', 'Ngoại thương trên 1 500 tỉ USD; xuất phương tiện, máy móc, điện tử; nhập năng lượng, nguyên liệu, nông sản.']],
+      ['shopping-cart', 'Thương mại', ['Dịch vụ: khoảng 70% GDP, 72% lao động (2020). Nội thương 13 – 14% GDP.', 'Ngoại thương trên 1 500 tỉ USD; xuất phương tiện, máy móc, điện tử; nhập năng lượng, nguyên liệu, nông sản.']],
       ['train-front', 'Giao thông vận tải', ['Shinkansen; hơn 1,2 triệu km đường bộ, chở hơn 90% hàng nội địa.', '176 sân bay: Haneda, Narita, Kansai. Cảng: Tokyo, Osaka, Kobe.']],
       ['banknote', 'Tài chính, ngân hàng', ['Một trong những trung tâm tài chính quan trọng của thế giới.', 'Tokyo: trụ sở nhiều ngân hàng, công ty bảo hiểm lớn.']],
       ['camera', 'Du lịch', ['Khoảng 7% GDP (2019); 31,8 triệu khách quốc tế, 46,1 tỉ USD.', 'Niseko, Furano, Matsushima, Hakuba, Kanazawa, núi Phú Sĩ.']]]],
@@ -316,7 +316,7 @@ export const CORE = {
       ['banknote', 'Thu hút đầu tư', ['Khoảng 3 tỉ USD vốn FDI (2020), thứ ba châu Phi.', 'Từ Hoa Kỳ, Anh, Pháp, Đức, Nhật Bản.']],
       ['chart-pie', 'Cơ cấu', ['Tăng tỉ trọng dịch vụ, giảm nông nghiệp và công nghiệp.', 'Dịch vụ 64,6%, công nghiệp – xây dựng 23,4% GDP (2020).']]]],
     [2, 'II', 'Các ngành kinh tế Nam Phi', [
-      ['pickaxe', 'Công nghiệp', ['Phát triển nhất châu Phi; 23,4% GDP, khoảng 25% lao động (2020).', 'Khai khoáng quan trọng nhất: 451,4 nghìn lao động (2020); đứng đầu về bạch kim, vàng, crôm.', 'Ô tô, luyện kim, dệt may, hoá chất, thực phẩm, chế biến gỗ.']],
+      ['pickaxe', 'Công nghiệp', ['Phát triển nhất châu Phi; 23,4% GDP, khoảng 25% lao động (2020).', 'Khai khoáng quan trọng nhất: 451,4 nghìn lao động (2020); thuộc nhóm hàng đầu thế giới về bạch kim, vàng, crôm.', 'Ô tô, luyện kim, dệt may, hoá chất, thực phẩm, chế biến gỗ.']],
       ['wheat', 'Nông nghiệp', ['Hình thức chủ yếu là trang trại; ngô là cây quan trọng hàng đầu; cam, quýt xuất khẩu thứ hai thế giới (2020).', 'Chăn nuôi quảng canh chiếm 4/5 đất nông nghiệp; cừu nổi tiếng, thuộc 10 nước xuất khẩu len hàng đầu.']],
       ['ship', 'Giao thông vận tải', ['Đường bộ là chính; đường sắt dài thứ 10 thế giới.', 'Cảng: Cape Town, Port Elizabeth, Durban. Sân bay: Pretoria, Johannesburg, Cape Town.']],
       ['shopping-cart', 'Thương mại, du lịch', ['Xuất khẩu 93,2; nhập khẩu 78,3 tỉ USD (2020); thường xuất siêu, trừ năm 2005, 2015.', 'Du lịch hấp dẫn nhờ thiên nhiên hoang dã, văn hoá đa dạng.']]]]],

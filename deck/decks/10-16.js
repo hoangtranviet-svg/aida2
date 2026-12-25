@@ -1,5 +1,5 @@
 // Bài 16 – SGK Địa lí 10 (KNTT): tr. 49 – 50
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 const { G } = K;
 // sơ đồ vành đai sườn tây dãy Cáp-ca (Hình 16.3)
 const CAP = () => { const vw = 960, vh = 600, B = 540, y = v => B - v / 3400 * 470, S = [[0, 500, 'Rừng lá cứng', 'Đất đỏ nâu', '#c9b458', '#b0623a'], [500, 1200, 'Rừng hỗn hợp', 'Đất nâu', '#7aa84a', '#8a5a34'], [1200, 1600, 'Rừng lá kim', 'Đất pốt dôn', '#2f7a4a', '#a98d68'], [1600, 2000, 'Đồng cỏ núi', 'Đất đồng cỏ', '#a5c65a', '#6e4f2c'], [2000, 2800, 'Địa y và cây bụi', 'Đất sơ đẳng xen lẫn đá', '#b9b7a2', '#8c8577'], [2800, 3400, 'Băng tuyết', '', '#f4f9ff', '#dfeaf4']]; const xl = v => 330 + v / 3400 * 330;

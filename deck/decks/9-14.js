@@ -1,5 +1,5 @@
 // Bài 14 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 176 – 184
-import * as K from '../kit9.js?v=20261225g';
+import * as K from '../kit9.js?v=20261225h';
 const { V } = K, B = K.VB.btb, F = c => K.fillR('btb', c), Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(14, 'Vùng Bắc Trung Bộ', [
   K.clue('Năm manh mối: đây là vùng nào?', 'Bắc Trung Bộ', ['Tôi dài và hẹp, phía tây dựa vào dãy Trường Sơn, phía đông nhìn ra biển.', 'Mùa hạ tôi đón gió Tây khô nóng, mùa thu đông thường có bão, lũ.', 'Nhà tôi có động Phong Nha, Thành nhà Hồ, Cố đô Huế.', 'Quê hương của dân ca Ví, Giặm.', 'Tôi gồm Thanh Hoá, Nghệ An, Hà Tĩnh, Quảng Trị và Huế.'], 'v-phongnha', ['Vùng Bắc Trung Bộ']),

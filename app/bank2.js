@@ -70,9 +70,9 @@ export const EXTRA = [
     ['Thạch quyển gồm vỏ Trái Đất và phần trên của lớp manti.', 'Thạch quyển và vỏ Trái Đất là hai tên gọi của cùng một lớp.', 'Ở nơi hai mảng xô vào nhau thường hình thành núi trẻ, động đất và núi lửa.', 'Ở nơi hai mảng đại dương tách xa nhau thường hình thành các vực biển sâu.'],
     [true, false, true, false], ['E09', 'E09', 'E10', 'E10'], 'Nơi các mảng đại dương tách xa nhau hình thành sống núi ngầm giữa đại dương; vực biển sâu hình thành ở nơi mảng bị hút chìm.', 3),
   TL('DL10.B06', 'DL10.03.02', 'V', 'Một mảng kiến tạo dịch chuyển với tốc độ trung bình 5 cm/năm. Sau 1 triệu năm, mảng đó dịch chuyển được bao nhiêu ki-lô-mét?', '50', 0, 'km', '5 cm × 1 000 000 = 5 000 000 cm = 50 km.'),
-  TU('DL10.B06', 'DL10.03.02', 'V', 'Dựa vào thuyết kiến tạo mảng, giải thích sự hình thành dãy núi Hi-ma-lay-a.',
-    [['Mảng Ấn Độ – Ô-xtrây-li-a di chuyển, xô vào mảng Á – Âu.', 0.5, ['an do', 'a au', 'xo vao', 'va cham', 'tiep xuc']], ['Hai mảng lục địa va chạm, đá bị nén ép, uốn nếp và đẩy lên cao tạo thành núi trẻ đồ sộ.', 0.5, ['nen ep', 'uon nep', 'day len', 'nui tre']]],
-    'Mảng Ấn Độ – Ô-xtrây-li-a xô vào mảng Á – Âu; vùng tiếp xúc bị nén ép, uốn nếp, nâng lên thành dãy núi trẻ Hi-ma-lay-a.'),
+  TU('DL10.B06', 'DL10.03.02', 'V', 'Dựa vào thuyết kiến tạo mảng, giải thích sự hình thành dãy núi Hi-ma-lay-a (Himalaya).',
+    [['Mảng Ấn Độ – Ô-xtrây-li-a (Australia) di chuyển, xô vào mảng Á – Âu.', 0.5, ['an do', 'a au', 'xo vao', 'va cham', 'tiep xuc']], ['Hai mảng lục địa va chạm, đá bị nén ép, uốn nếp và đẩy lên cao tạo thành núi trẻ đồ sộ.', 0.5, ['nen ep', 'uon nep', 'day len', 'nui tre']]],
+    'Mảng Ấn Độ – Ô-xtrây-li-a (Australia) xô vào mảng Á – Âu; vùng tiếp xúc bị nén ép, uốn nếp, nâng lên thành dãy núi trẻ Hi-ma-lay-a (Himalaya).'),
 
   // ===== Bài 7 – Nội lực, ngoại lực
   DS('DL10.B07', 'DL10.03.03', 'H', 'Đọc thông tin về các lực tác động đến địa hình bề mặt Trái Đất.',
@@ -84,11 +84,11 @@ export const EXTRA = [
 
   // ===== Bài 8 – Vành đai động đất, núi lửa
   DS('DL10.B08', 'DL10.03.05', 'H', 'Quan sát bản đồ phân bố các vành đai động đất, núi lửa trên thế giới.',
-    ['Động đất, núi lửa tập trung chủ yếu ở ranh giới các mảng kiến tạo.', 'Vành đai lửa Thái Bình Dương chạy dọc theo ven bờ Thái Bình Dương.', 'Phần trung tâm ổn định của lục địa Ô-xtrây-li-a có nhiều núi lửa đang hoạt động.', 'Nhật Bản thường xuyên có động đất vì nằm ở nơi tiếp xúc giữa các mảng kiến tạo.'],
-    [true, true, false, true], ['E28', 'E28', 'E28', 'E28'], "a) Đúng: ranh giới mảng là nơi vỏ Trái Đất bị nứt vỡ, chồng lấn. b) Đúng: vành đai này ôm quanh Thái Bình Dương, có khoảng 3/4 núi lửa hoạt động. c) Sai: trung tâm Ô-xtrây-li-a nằm trong lòng mảng, ổn định nên không có núi lửa đang hoạt động. d) Đúng: Nhật Bản ở nơi nhiều mảng gặp nhau.", 2),
+    ['Động đất, núi lửa tập trung chủ yếu ở ranh giới các mảng kiến tạo.', 'Vành đai lửa Thái Bình Dương chạy dọc theo ven bờ Thái Bình Dương.', 'Phần trung tâm ổn định của lục địa Ô-xtrây-li-a (Australia) có nhiều núi lửa đang hoạt động.', 'Nhật Bản thường xuyên có động đất vì nằm ở nơi tiếp xúc giữa các mảng kiến tạo.'],
+    [true, true, false, true], ['E28', 'E28', 'E28', 'E28'], "a) Đúng: ranh giới mảng là nơi vỏ Trái Đất bị nứt vỡ, chồng lấn. b) Đúng: vành đai này ôm quanh Thái Bình Dương, có khoảng 3/4 núi lửa hoạt động. c) Sai: trung tâm Ô-xtrây-li-a (Australia) nằm trong lòng mảng, ổn định nên không có núi lửa đang hoạt động. d) Đúng: Nhật Bản ở nơi nhiều mảng gặp nhau.", 2),
   TU('DL10.B08', 'DL10.03.05', 'V', 'Nhận xét và giải thích sự phân bố các vành đai động đất, núi lửa trên thế giới.',
-    [['Nhận xét: phân bố thành vành đai, tập trung ven Thái Bình Dương, khu vực Địa Trung Hải – Hi-ma-lay-a, dọc sống núi giữa đại dương.', 0.5, ['vanh dai', 'thai binh duong', 'dia trung hai', 'song nui']], ['Giải thích: đây là nơi tiếp xúc của các mảng kiến tạo, vỏ Trái Đất không ổn định, macma dễ trào lên.', 0.5, ['tiep xuc', 'mang kien tao', 'khong on dinh', 'mac-ma', 'mac ma']]],
-    'Phân bố thành vành đai ở nơi tiếp xúc các mảng kiến tạo (ven Thái Bình Dương, Địa Trung Hải – Hi-ma-lay-a, sống núi đại dương) vì vỏ Trái Đất ở đó không ổn định.'),
+    [['Nhận xét: phân bố thành vành đai, tập trung ven Thái Bình Dương, khu vực Địa Trung Hải – Hi-ma-lay-a (Himalaya), dọc sống núi giữa đại dương.', 0.5, ['vanh dai', 'thai binh duong', 'dia trung hai', 'song nui']], ['Giải thích: đây là nơi tiếp xúc của các mảng kiến tạo, vỏ Trái Đất không ổn định, macma dễ trào lên.', 0.5, ['tiep xuc', 'mang kien tao', 'khong on dinh', 'mac-ma', 'mac ma']]],
+    'Phân bố thành vành đai ở nơi tiếp xúc các mảng kiến tạo (ven Thái Bình Dương, Địa Trung Hải – Hi-ma-lay-a/Himalaya, sống núi đại dương) vì vỏ Trái Đất ở đó không ổn định.'),
 
   // ===== Bài 9 – Khí quyển
   DS('DL10.B09', 'DL10.04.03', 'H', 'Quan sát mô hình các đai khí áp và gió chính trên Trái Đất.',
@@ -236,8 +236,8 @@ export const EXTRA = [
     'Khí hậu quyết định cơ cấu cây trồng, thời vụ, khả năng tăng vụ, năng suất; thiên tai gây thiệt hại.', 4),
   // ===== Bài 24
   DS('DL10.B24', 'DL10.10.04', 'H', 'Quan sát bản đồ phân bố một số cây trồng, vật nuôi chính trên thế giới.',
-    ['Lúa gạo tập trung ở miền nhiệt đới, cận nhiệt gió mùa châu Á.', 'Lúa mì trồng chủ yếu ở vùng xích đạo nóng ẩm.', 'Bra-xin là nước sản xuất cà phê lớn nhất thế giới.', 'Cừu được nuôi nhiều ở vùng khí hậu khô, đồng cỏ cận nhiệt, ôn đới.'],
-    [true, false, true, true], ['E41', 'E41', 'E41', 'E41'], "a) Đúng: lúa gạo ưa nóng ẩm, ngập nước, châu Á gió mùa chiếm khoảng 90% sản lượng. b) Sai: lúa mì ưa ấm, khô, trồng ở ôn đới và cận nhiệt. c) Đúng: Bra-xin đứng đầu, Việt Nam thứ hai. d) Đúng: cừu ưa khí hậu khô, đồng cỏ rộng.", 1),
+    ['Lúa gạo tập trung ở miền nhiệt đới, cận nhiệt gió mùa châu Á.', 'Lúa mì trồng chủ yếu ở vùng xích đạo nóng ẩm.', 'Bra-xin (Brazil) là nước sản xuất cà phê lớn nhất thế giới.', 'Cừu được nuôi nhiều ở vùng khí hậu khô, đồng cỏ cận nhiệt, ôn đới.'],
+    [true, false, true, true], ['E41', 'E41', 'E41', 'E41'], "a) Đúng: lúa gạo ưa nóng ẩm, ngập nước, châu Á gió mùa chiếm khoảng 90% sản lượng. b) Sai: lúa mì ưa ấm, khô, trồng ở ôn đới và cận nhiệt. c) Đúng: Bra-xin (Brazil) đứng đầu, Việt Nam thứ hai. d) Đúng: cừu ưa khí hậu khô, đồng cỏ rộng.", 1),
   TU('DL10.B24', 'DL10.10.03', 'H', 'Trình bày vai trò và đặc điểm của ngành chăn nuôi.',
     [['Vai trò: cung cấp thực phẩm dinh dưỡng cao (thịt, trứng, sữa).', 0.25, ['thuc pham', 'thit', 'trung', 'sua']], ['Cung cấp nguyên liệu cho công nghiệp, hàng xuất khẩu, sức kéo, phân bón.', 0.25, ['nguyen lieu', 'xuat khau', 'suc keo', 'phan bon']], ['Đặc điểm: phụ thuộc chặt chẽ vào cơ sở nguồn thức ăn.', 0.25, ['thuc an', 'phu thuoc']], ['Chuyển từ chăn thả sang chăn nuôi công nghiệp, chuồng trại.', 0.25, ['chan tha', 'cong nghiep', 'chuong trai']]],
     'Vai trò: thực phẩm, nguyên liệu, xuất khẩu… Đặc điểm: phụ thuộc nguồn thức ăn; xu hướng chăn nuôi công nghiệp.', 4),

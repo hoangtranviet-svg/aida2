@@ -1,5 +1,5 @@
 // Bài 31 – SGK Địa lí 10 (KNTT): tr. 88 – 89
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 export default K.deck(31, 'Tác động của công nghiệp đối với môi trường, phát triển năng lượng tái tạo, định hướng phát triển công nghiệp trong tương lai', [
   K.pic('Đuổi hình bắt chữ: khói xám hay gió xanh?', 'Công nghiệp và môi trường', [['t-smog', 'Ô nhiễm không khí', 'Khói bụi che mờ thành phố.', ['Khói bụi', 'Sương khói']], ['t-windoff', 'Điện gió', 'Cánh quạt khổng lồ ngoài khơi.', ['Năng lượng gió', 'Tua-bin gió']], ['t-solar', 'Điện mặt trời', 'Tấm pin biến nắng thành điện.', ['Năng lượng mặt trời', 'Pin mặt trời']], ['t-recyc', 'Tái chế', 'Rác biến thành nguyên liệu mới.', ['Phân loại rác', 'Tái chế rác']]]),
   K.cover('Chương 11 · Địa lí ngành công nghiệp', 'Tác động của công nghiệp đối với môi trường, năng lượng tái tạo và định hướng tương lai', '31-1'),

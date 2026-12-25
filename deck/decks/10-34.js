@@ -1,5 +1,5 @@
 // Bài 34 – SGK Địa lí 10 (KNTT): tr. 93 – 97
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 const { G } = K; const CC = ['#e0c200', '#2f9e6e', '#d8639a', '#2f55c4', '#38b0c8'];
 export default K.deck(34, 'Địa lí ngành giao thông vận tải', [
   K.pic('Đuổi hình bắt chữ: đi bằng gì?', 'Giao thông vận tải', [['t-truck', 'Xe tải', 'Chở hàng đến tận cửa nhà, len lỏi mọi con đường.', ['Đường ô tô', 'Ô tô tải']], ['jp-shinkansen', 'Sin-can-sen', 'Tàu cao tốc nổi tiếng của Nhật Bản.', ['Shinkansen', 'Tàu cao tốc', 'Tàu siêu tốc']], ['us-la', 'Tàu công-te-nơ', 'Chở hàng nghìn thùng hàng vượt đại dương.', ['Tàu container', 'Đường biển', 'Tàu biển']], ['t-pipe', 'Đường ống', 'Vận chuyển dầu, khí liên tục, không cần bánh xe.', ['Ống dẫn dầu', 'Ống dẫn khí']]]),

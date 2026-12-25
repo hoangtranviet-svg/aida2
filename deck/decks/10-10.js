@@ -1,5 +1,5 @@
 // Bài 10 – SGK Địa lí 10 (KNTT): tr. 35 – 36
-import * as K from '../kit10.js?v=20261225g';
+import * as K from '../kit10.js?v=20261225h';
 export default K.deck(10, 'Thực hành: Đọc bản đồ các đới và các kiểu khí hậu trên Trái Đất, phân tích biểu đồ một số kiểu khí hậu', [
   K.pic('Đuổi hình bắt chữ: đây là khí hậu nào?', 'Các đới khí hậu', [['t-dune', 'Nhiệt đới lục địa', 'Nóng, khô quanh năm, nhiều hoang mạc cát.', ['Khí hậu nhiệt đới lục địa', 'Hoang mạc', 'Nhiệt đới khô']], ['t-antar', 'Cực', 'Băng tuyết quanh năm, nhiệt độ dưới 0 °C.', ['Khí hậu cực', 'Nam Cực', 'Hàn đới']], ['t-medit', 'Địa Trung Hải', 'Mùa hạ khô nóng, mùa đông ấm có mưa.', ['Cận nhiệt địa trung hải', 'Khí hậu địa trung hải']], ['v-luaag', 'Nhiệt đới gió mùa', 'Mùa hạ nóng, mưa nhiều; trồng lúa nước.', ['Khí hậu nhiệt đới gió mùa', 'Gió mùa']]]),
   K.cover('Chương 4 · Khí quyển · Thực hành', 'Thực hành: Đọc bản đồ các đới khí hậu, phân tích biểu đồ một số kiểu khí hậu', '10-2'),
