@@ -1,5 +1,5 @@
 // Bài 15 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 185
-import * as K from '../kit9.js?v=20261225h';
+import * as K from '../kit9.js?v=20261225i';
 const { V } = K, B = K.VB.btb, F = c => K.fillR('btb', c);
 export default K.deck(15, 'Thực hành: Tìm hiểu vấn đề phòng, chống thiên tai và ứng phó với biến đổi khí hậu ở vùng Bắc Trung Bộ', [
   K.bee('Ong tìm chữ: nhận diện thiên tai', 'Phòng, chống thiên tai', [['Bão', 'Thiên tai hình thành trên biển, gió xoáy rất mạnh, mưa lớn.'], ['Lũ quét', 'Lũ lên rất nhanh, cuốn theo đất đá ở miền núi.'], ['Hạn hán', 'Thiếu nước kéo dài, ruộng đồng nứt nẻ.'], ['Sạt lở', 'Đất đá ở sườn núi hoặc bờ sông, bờ biển trượt xuống.'], ['Gió Lào', 'Tên quen gọi của gió Tây khô nóng.']], 'v-baove'),

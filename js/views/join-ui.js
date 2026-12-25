@@ -1,14 +1,14 @@
 // Vào lớp bằng mã: xem trước tên lớp để HS xác nhận đúng lớp; GV mời HS bằng link và mã QR
-import * as D from '../core/data.js?v=20261225h';
-import { $, esc, toast, modal } from '../core/util.js?v=20261225h';
-import { ic } from '../core/icons.js?v=20261225h';
-import qrcode from '../lib/qrcode.mjs?v=20261225h';
+import * as D from '../core/data.js?v=20261225i';
+import { $, esc, toast, modal } from '../core/util.js?v=20261225i';
+import { ic } from '../core/icons.js?v=20261225i';
+import qrcode from '../lib/qrcode.mjs?v=20261225i';
 
 const SUBJ = { 9: 'Lịch sử và Địa lí 9 (phần Địa lí)', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
 export const codeFromUrl = () => { const m = new URLSearchParams(location.search).get('ma'); return m && /^[A-Za-z0-9]{6,8}$/.test(m) ? m.toUpperCase() : ''; };
 export const clearUrlCode = () => { if (!new URLSearchParams(location.search).has('ma')) return; const u = new URL(location.href); u.searchParams.delete('ma'); history.replaceState(null, '', u.pathname + u.search + u.hash); };
 export const inviteLink = code => `${location.origin}${location.pathname}?ma=${encodeURIComponent(code)}#dang-ki`;
-export const classLine = i => i?.name ? `<b>${esc(i.name)}</b> · ${esc(SUBJ[i.grade] || 'Khối ' + i.grade)}${i.teacherName ? ` · ${esc(i.teacherName)}` : ''}` : '';
+export const classLine = i => i?.name ? `<b>${esc(i.name)}</b> · ${esc(i.open ? 'Địa lí 9, 10, 11, 12' : SUBJ[i.grade] || 'Khối ' + i.grade)}${i.teacherName ? ` · ${esc(i.teacherName)}` : ''}` : '';
 
 // Ô nhập mã lớp: khi đủ 6 kí tự thì tra mã và hiện thẻ xác nhận lớp. Trả về hàm lấy kết quả tra gần nhất.
 export function codeBox(input, out, onChange) {
@@ -56,7 +56,7 @@ export async function inviteModal(c) {
   $('[data-show]', m.el).onclick = () => {
     const ov = document.createElement('div'); ov.className = 'join-show'; ov.setAttribute('role', 'dialog');
     ov.innerHTML = `<button class="btn join-x" type="button">${ic('x')} Đóng</button><div class="join-show-in"><div class="join-qr big">${qrSvg(link, 10)}</div>
-      <div><span class="eyebrow">Quét mã để vào lớp</span><h2>${esc(c.name)}</h2><p>${esc(SUBJ[c.grade] || '')}${c.teacherName ? ' · ' + esc(c.teacherName) : ''}</p><div class="mono join-code xl">${esc(c.code)}</div><p class="muted">Hoặc vào trang AIDA → Đăng kí → Học sinh → nhập mã lớp</p></div></div>`;
+      <div><span class="eyebrow">Quét mã để vào lớp</span><h2>${esc(c.name)}</h2><p>${esc(c.open ? 'Địa lí 9, 10, 11, 12' : SUBJ[c.grade] || '')}${c.teacherName ? ' · ' + esc(c.teacherName) : ''}</p><div class="mono join-code xl">${esc(c.code)}</div><p class="muted">Hoặc vào trang AIDA → Đăng kí → Học sinh → nhập mã lớp</p></div></div>`;
     document.body.appendChild(ov); const close = () => { ov.remove(); removeEventListener('keydown', esc_); }; const esc_ = e => { if (e.key === 'Escape') close(); };
     $('.join-x', ov).onclick = close; addEventListener('keydown', esc_); ov.requestFullscreen?.().catch(() => {});
   };

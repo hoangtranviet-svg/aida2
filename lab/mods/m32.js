@@ -1,6 +1,6 @@
 // 3D-32 · Bài 32 – Thực hành: Viết báo cáo tìm hiểu một vấn đề về công nghiệp
-import { reportScene } from '../report.js?v=20261225h';
-import { fmtN } from '../kit.js?v=20261225h';
+import { reportScene } from '../report.js?v=20261225i';
+import { fmtN } from '../kit.js?v=20261225i';
 
 // Ember – Global Electricity Review 2024: sản lượng điện thế giới năm 2023 theo nguồn (TWh)
 const GEN = [['Than', 10434], ['Khí', 6634], ['Thuỷ điện', 4210], ['Hạt nhân', 2686], ['Gió', 2304], ['Mặt trời', 1631], ['Sinh khối', 697]];

@@ -1,14 +1,14 @@
 // Trang đầu: giới thiệu và đăng nhập / đăng kí trên cùng một trang (#gioi-thieu, #dang-nhap, #dang-ki)
-import { $, esc } from '../core/util.js?v=20261225h';
-import { ic, duo, LOGO } from '../core/icons.js?v=20261225h';
-import { MODULES, OBJ } from '../core/qbank.js?v=20261225h';
+import { $, esc } from '../core/util.js?v=20261225i';
+import { ic, duo, LOGO } from '../core/icons.js?v=20261225i';
+import { MODULES, OBJ } from '../core/qbank.js?v=20261225i';
 const ALLQ = 1512; // số câu trong ngân hàng chung khối 10, 11, 12 (ngân hàng 12 chỉ nạp khi cần)
-import { mountGlobe } from '../core/globe.js?v=20261225h';
-import { reveal } from '../core/motion.js?v=20261225h';
-import { PRICES, vnd } from '../core/access.js?v=20261225h';
-import { mountHero } from '../core/hero3d.js?v=20261225h';
-import { authCard } from './auth.js?v=20261225h';
-import * as D from '../core/data.js?v=20261225h';
+import { mountGlobe } from '../core/globe.js?v=20261225i';
+import { reveal } from '../core/motion.js?v=20261225i';
+import { PRICES, vnd } from '../core/access.js?v=20261225i';
+import { mountHero } from '../core/hero3d.js?v=20261225i';
+import { authCard } from './auth.js?v=20261225i';
+import * as D from '../core/data.js?v=20261225i';
 
 export default {
   bare: true, title: 'Giới thiệu',

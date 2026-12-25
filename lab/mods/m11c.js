@@ -1,7 +1,7 @@
 // 3D-11c · Bài 11 – Băng tuyết: từ tuyết thành băng, sông băng và nước băng tan cấp cho sông
-import { THREE } from '../core.js?v=20261225h';
-import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225h';
-import { FAM11 } from './fam11.js?v=20261225h';
+import { THREE } from '../core.js?v=20261225i';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225i';
+import { FAM11 } from './fam11.js?v=20261225i';
 
 const ss = THREE.MathUtils.smoothstep, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
 const XW = 9, Z0 = -9.5, Z1 = 7.5;

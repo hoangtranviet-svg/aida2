@@ -1,5 +1,5 @@
 // Bài 1 – Địa lí 12 (KNTT, bản chỉnh lí): đủ kiến thức SGK tr. 5 – 9
-import * as K from '../kit12.js?v=20261225h';
+import * as K from '../kit12.js?v=20261225i';
 const { V, VB } = K;
 const cat = () => { const T = (x, y, t, o = '') => `<text x="${x}" y="${y}" ${o}>${t}</text>`, M = 'text-anchor="middle"'; let g = `<rect width="960" height="560" fill="#eaf6fd"/><path d="M0 180L70 190L130 262H210L380 300L550 335L700 375L800 460L960 520V560H0Z" fill="#b99a62"/><path d="M128 260H960V520L800 460L700 375L550 335L380 300L210 262Z" fill="#7cc4e6"/>`;
   for (const [x, y1, y2, c, da] of [[210, 150, 268, '#c81e17', ''], [380, 150, 302, '#c81e17', '9 7'], [550, 150, 336, '#1f66ba', '9 7'], [880, 66, 490, '#1f66ba', '9 7']]) g += `<path d="M${x} ${y1}V${y2}" stroke="${c}" stroke-width="3.5" stroke-dasharray="${da}"/>`;

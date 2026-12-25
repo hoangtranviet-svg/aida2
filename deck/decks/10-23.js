@@ -1,5 +1,5 @@
 // Bài 23 – SGK Địa lí 10 (KNTT): tr. 67 – 68
-import * as K from '../kit10.js?v=20261225h';
+import * as K from '../kit10.js?v=20261225i';
 export default K.deck(23, 'Vai trò, đặc điểm, các nhân tố ảnh hưởng tới sự phát triển và phân bố nông nghiệp, lâm nghiệp, thuỷ sản', [
   K.pic('Đuổi hình bắt chữ: từ đồng ruộng, rừng, biển', 'Nông nghiệp, lâm nghiệp, thuỷ sản', [['t-rice', 'Trồng trọt', 'Người nông dân cấy lúa trên đồng.', ['Trồng lúa', 'Cấy lúa']], ['t-pig', 'Chăn nuôi', 'Nuôi lợn, gà, bò để lấy thịt, trứng, sữa.', ['Nuôi lợn', 'Chăn nuôi lợn']], ['t-trawl', 'Đánh bắt cá', 'Tàu lưới ra khơi.', ['Khai thác thuỷ sản', 'Đánh cá', 'Tàu cá']], ['t-plant', 'Trồng rừng', 'Phủ xanh đất trống, đồi núi trọc.', ['Trồng cây', 'Trồng cây gây rừng']]]),
   K.cover('Chương 10 · Địa lí ngành nông nghiệp, lâm nghiệp, thuỷ sản', 'Vai trò, đặc điểm, các nhân tố ảnh hưởng tới nông nghiệp, lâm nghiệp, thuỷ sản', '23-1'),

@@ -1,9 +1,9 @@
 // AIDA 2.0 – bộ khung slide Địa lí 10 (SGK Địa lí 10 – KNTT). Dùng chung khung với lớp 11, 12; hình minh hoạ chụp từ mô hình 3D của AIDA (deck/img/lab10).
-import * as K from './kit12.js?v=20261225h';
-import * as K0 from './kit.js?v=20261225h';
-import { CM } from './commons10.js?v=20261225h';
-import W from './geo/world.js?v=20261225h';
-export * from './kit12.js?v=20261225h';
+import * as K from './kit12.js?v=20261225i';
+import * as K0 from './kit.js?v=20261225i';
+import { CM } from './commons10.js?v=20261225i';
+import W from './geo/world.js?v=20261225i';
+export * from './kit12.js?v=20261225i';
 K0.addPhotos(CM);
 const F = { f: [], y: '#ffe45c', b: '#ffcd00', bt: '#5a3b00', r: '#c81e17' };
 const T = (n, n2, l, c) => ({ ...F, st: [c[0], c[1], c[2]], n, n2, l, c });

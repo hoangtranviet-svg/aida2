@@ -1,6 +1,6 @@
 // Bài 10 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225h';
-import G from '../geo/duc.js?v=20261225h';
+import * as K from '../kit.js?v=20261225i';
+import G from '../geo/duc.js?v=20261225i';
 const Y = ['2000', '2005', '2010', '2015', '2021'], V = [539.8, 750.2, 912.8, 910.2, 1123.8], P = [29.3, 26, 27.3, 29.5, 28.6];
 export default K.deck(10, 'Thực hành: Viết báo cáo về sự phát triển công nghiệp của Cộng hoà Liên bang Đức', [
   K.crossword('Giải ô chữ: thương hiệu quốc gia', 'MADE IN', [

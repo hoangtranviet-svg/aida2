@@ -1,9 +1,9 @@
 // Bài giảng: GV tải lên (ảnh slide, PDF, liên kết, soạn nhanh); HS xem theo module đã mở
-import * as D from '../core/data.js?v=20261225h';
-import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261225h';
-import { ic } from '../core/icons.js?v=20261225h';
-import { modsOf, MOD } from '../core/qbank.js?v=20261225h';
-import { confirmInline } from './parts.js?v=20261225h';
+import * as D from '../core/data.js?v=20261225i';
+import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261225i';
+import { ic } from '../core/icons.js?v=20261225i';
+import { modsOf, MOD } from '../core/qbank.js?v=20261225i';
+import { confirmInline } from './parts.js?v=20261225i';
 
 const KIND = { images: 'Ảnh slide', pdf: 'Tệp PDF', link: 'Liên kết', text: 'Soạn nhanh' };
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
@@ -17,14 +17,14 @@ export default {
     el.innerHTML = `<div class="lead"><p>${gv ? 'Đưa bài giảng lên theo từng module. Học sinh chỉ thấy bài giảng của module đã mở. Xuất slide PowerPoint thành ảnh (Tệp → Xuất → PNG) hoặc PDF để hiển thị đẹp trên mọi thiết bị.' : 'Bài giảng của các module thầy cô đã mở.'}</p>
       ${gv ? `<div class="acts"><button class="btn pri" id="add">${ic('upload')} Thêm bài giảng</button></div>` : ''}</div>
       ${builtIn(c, gv)}
-      ${gv ? webDecks(c) : ''}
-      ${list.length || BI(c, gv).length ? `<h2 style="font-size:17px;margin:18px 0 10px">Bài giảng thầy cô tải lên</h2>` : ''}
+      ${webDecks(c, gv)}
+      ${list.length || (gv && BI(c, gv).length) ? `<h2 style="font-size:17px;margin:18px 0 10px">Bài giảng thầy cô tải lên</h2>` : ''}
       ${list.length ? `<div class="g3 grid">${list.map(s => `<div class="card" style="display:flex;flex-direction:column;gap:10px">
         <div class="mod" style="padding:0;border:0;box-shadow:none"><div class="thumb">${ic(s.kind === 'link' ? 'arrowR' : s.kind === 'pdf' ? 'file' : 'slides')}</div></div>
         <div><span class="mono muted" style="font-size:11.5px">${s.m ? esc(MOD[s.m]?.bai + ' · ' + s.m) : 'Chung'}</span><h3 style="font-size:16px;margin-top:3px">${esc(s.title)}</h3></div>
         <div class="row"><span class="tag">${KIND[s.kind]}</span>${s.pages ? `<span class="tag">${s.pages.length} trang</span>` : ''}${s.n ? `<span class="tag">${s.n} trang</span>` : ''}<span class="muted" style="font-size:12px">${dd(s.ts)}</span></div>
         <div class="row" style="margin-top:auto"><button class="btn pri sm" data-open="${s.id}">${ic('play')} Xem</button>${gv ? `<button class="btn sm ghost" data-del="${s.id}" aria-label="Xoá">${ic('trash')}</button>` : ''}</div></div>`).join('')}</div>`
-        : BI(c, gv).length ? `<p class="muted" style="font-size:13px">${gv ? 'Chưa có bài giảng tải lên thêm. Bấm “Thêm bài giảng” để đưa ảnh slide, PDF hoặc liên kết.' : 'Chưa có bài giảng tải lên thêm.'}</p>` : `<div class="empty">${ic('slides')}<b>Chưa có bài giảng</b><span>${gv ? 'Bấm “Thêm bài giảng” để tải ảnh slide, PDF hoặc dán liên kết.' : 'Thầy cô chưa đưa bài giảng cho các module đang mở.'}</span></div>`}`;
+        : !gv && webDecks(c, gv) ? '' : BI(c, gv).length ? `<p class="muted" style="font-size:13px">${gv ? 'Chưa có bài giảng tải lên thêm. Bấm “Thêm bài giảng” để đưa ảnh slide, PDF hoặc liên kết.' : 'Chưa có bài giảng tải lên thêm.'}</p>` : `<div class="empty">${ic('slides')}<b>Chưa có bài giảng</b><span>${gv ? 'Bấm “Thêm bài giảng” để tải ảnh slide, PDF hoặc dán liên kết.' : 'Thầy cô chưa đưa bài giảng cho các module đang mở.'}</span></div>`}`;
     el.querySelectorAll('[data-deck]').forEach(b => (b.onclick = () => modal({ title: b.dataset.t, wide: true, body: `<iframe src="deck.html?embed=1&d=${b.dataset.deck}#${b.dataset.deck}" style="width:100%;height:72vh;border:0;border-radius:12px;background:#0b1320" title="${esc(b.dataset.t)}" allow="fullscreen"></iframe>` })));
     el.querySelectorAll('[data-open]').forEach(b => (b.onclick = () => viewer(c.slides.find(s => s.id === b.dataset.open))));
     el.querySelectorAll('[data-del]').forEach(b => (b.onclick = () => confirmInline(b, 'Xoá?', () => { const s = c.slides.find(x => x.id === b.dataset.del); (s.files || []).forEach(D.delFile); D.act.delSlide(s.id); })));
@@ -37,12 +37,12 @@ const PPT_DECKS = ['11-09'];
 const BI = (c, gv) => modsOf(c.grade).filter(m => gv || (c.modules[m.code]?.state || 'locked') !== 'locked').flatMap(m => [
   ...(PPT_DECKS.includes(m.deck) ? [[m, m.deck, 'Toàn bài']] : []), ...(m.tdecks || []).map(([id, lb]) => [m, id, lb])]);
 // bộ slide của AIDA cho các lớp: trình chiếu trên web hoặc tải về máy dạng PowerPoint
-function webDecks(c) {
-  const L = modsOf(c.grade).filter(m => /^(9|10|11|12)-\d\d$/.test(m.deck || '')); if (!L.length) return '';
+function webDecks(c, gv) {
+  const L = modsOf(c.grade).filter(m => (gv || (c.modules[m.code]?.state || 'locked') !== 'locked') && /^(9|10|11|12)-\d\d$/.test(m.deck || '')); if (!L.length) return '';
   return `<h2 style="font-size:17px;margin:18px 0 4px">${ic('slides')} Slide theo SGK lớp ${c.grade} <span class="muted" style="font-size:13px;font-weight:500">(${L.length} bài)</span></h2>
-    <p class="muted" style="font-size:13px;margin:0 0 10px">Trình chiếu ngay trên web hoặc tải tệp PowerPoint về máy: chữ, bảng sửa được; bản đồ, biểu đồ là ảnh nét cao; mỗi trò chơi, câu hỏi có trang đáp án.</p>
+    <p class="muted" style="font-size:13px;margin:0 0 10px">${gv ? `Trình chiếu ngay trên web hoặc tải tệp PowerPoint về máy: chữ, bảng sửa được; bản đồ, biểu đồ là ảnh nét cao; mỗi trò chơi, câu hỏi có trang đáp án.` : 'Bấm Xem để mở slide bài học: bản đồ, biểu đồ, trò chơi và câu hỏi luyện tập.'}</p>
     <div class="card pad0"><div class="list">${L.map(m => `<div class="li" style="padding:11px 16px;flex-wrap:wrap"><div class="t" style="min-width:220px"><b>${esc(m.bai)}: ${esc(m.title)}</b></div>
-      <div class="row" style="gap:8px"><a class="btn sm ghost" href="deck.html?mode=present#${m.deck}" target="_blank" rel="noopener">${ic('play')} Trình chiếu</a><a class="btn sm" href="deck.html?ppt=1#${m.deck}" target="_blank" rel="noopener">${ic('download')} Tải PowerPoint</a></div></div>`).join('')}</div></div>`;
+      <div class="row" style="gap:8px">${gv ? `<a class="btn sm ghost" href="deck.html?mode=present#${m.deck}" target="_blank" rel="noopener">${ic('play')} Trình chiếu</a><a class="btn sm" href="deck.html?ppt=1#${m.deck}" target="_blank" rel="noopener">${ic('download')} Tải PowerPoint</a>` : `<button class="btn sm pri" data-deck="${m.deck}" data-t="${esc(m.bai + ': ' + m.title)}">${ic('play')} Xem</button>`}</div></div>`).join('')}</div></div>`;
 }
 function builtIn(c, gv) {
   const L = BI(c, gv); if (!L.length) return '';

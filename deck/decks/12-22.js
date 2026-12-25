@@ -1,5 +1,5 @@
 // Bài 22 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 96 – 101
-import * as K from '../kit12.js?v=20261225h';
+import * as K from '../kit12.js?v=20261225i';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 22';
 export default K.deck(22, 'Thương mại và du lịch', [
   K.gold('Đào vàng: đi chợ, đi chơi', 'Thương mại và du lịch', [

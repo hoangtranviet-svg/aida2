@@ -1,5 +1,5 @@
 // Bài 15 – Thực hành: Tìm hiểu vai trò, tình hình phát triển và chuyển dịch cơ cấu ngành nông nghiệp, lâm nghiệp và thuỷ sản (SGK tr. 69)
-import * as K from '../kit12.js?v=20261225h';
+import * as K from '../kit12.js?v=20261225i';
 export default K.deck(15, 'Thực hành: Tìm hiểu vai trò, tình hình phát triển và chuyển dịch cơ cấu ngành nông nghiệp, lâm nghiệp và thuỷ sản', [
   K.bee('Ong tìm chữ: ba ngành, một trụ đỡ', 'Nông nghiệp, lâm nghiệp và thuỷ sản', [['Lương thực', 'Sản phẩm chính của cây lúa, bảo đảm bữa ăn hằng ngày.'], ['Nguyên liệu', 'Thứ mà nông sản cung cấp cho công nghiệp chế biến.'], ['Bán kính', 'Đại lượng phải tính khi vẽ hai hình tròn quy mô khác nhau.'], ['Tỉ trọng', 'Phần trăm của một bộ phận trong tổng thể.']], 'v-luachin2'),
   K.cover('Tiết 28 · Bài 15 · Thực hành', 'Tìm hiểu vai trò, tình hình phát triển và chuyển dịch cơ cấu ngành nông nghiệp, lâm nghiệp và thuỷ sản'),

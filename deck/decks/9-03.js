@@ -1,5 +1,5 @@
 // Bài 3 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 123 – 126
-import * as K from '../kit9.js?v=20261225h';
+import * as K from '../kit9.js?v=20261225i';
 const Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(3, 'Lao động và việc làm', [
   K.bee('Ong tìm chữ: thế giới nghề nghiệp', 'Lao động và việc làm', [['Dồi dào', 'Từ chỉ số lượng rất lớn của nguồn lao động nước ta.'], ['Đào tạo', 'Muốn nâng cao tay nghề, người lao động cần được …'], ['Thất nghiệp', 'Tình trạng người có khả năng lao động, muốn làm việc nhưng chưa có việc.'], ['Dịch vụ', 'Khu vực kinh tế gồm thương mại, du lịch, vận tải, ngân hàng…'], ['Trí tuệ nhân tạo', 'Lĩnh vực mới, viết tắt tiếng Anh là AI.']], 'v-xaydung'),

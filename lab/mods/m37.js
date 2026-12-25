@@ -1,5 +1,5 @@
 // 3D-37 · Bài 37 – Địa lí ngành thương mại và ngành tài chính ngân hàng
-import { THREE, vec, mat, boxM, cylM, mesh, globe, latLonToVec3, stage, fmtN, container, rbox } from '../kit.js?v=20261225h';
+import { THREE, vec, mat, boxM, cylM, mesh, globe, latLonToVec3, stage, fmtN, container, rbox } from '../kit.js?v=20261225i';
 
 // Tổng cục Thống kê: xuất, nhập khẩu hàng hoá của Việt Nam (tỉ USD)
 const VN = { 2023: [355.5, 327.5], 2024: [405.53, 380.76] };

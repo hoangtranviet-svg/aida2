@@ -1,6 +1,6 @@
 // Bài 15 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225h';
-import G from '../geo/wasia.js?v=20261225h';
+import * as K from '../kit.js?v=20261225i';
+import G from '../geo/wasia.js?v=20261225i';
 const TNA = ['Turkey', 'Iran', 'Iraq', 'Saudi Arabia', 'Yemen', 'Oman', 'United Arab Emirates', 'Qatar', 'Bahrain', 'Kuwait', 'Syria', 'Lebanon', 'Israel', 'Palestine', 'Jordan', 'Cyprus', 'Georgia', 'Armenia', 'Azerbaijan', 'Afghanistan'];
 const F = c => Object.fromEntries(TNA.map(n => [n, c]));
 const N = [[34.5, 39.2, 'Thổ Nhĩ Kỳ', 'n', 19], [54.5, 32.8, 'Iran', 'n', 22], [43.4, 33.2, 'Iraq', 'n', 18], [44.6, 24.3, 'Saudi Arabia', 'n', 22], [65.8, 34, 'Afghanistan', 'n', 17], [47, 15.8, 'Yemen', 'n', 16], [56.4, 21, 'Oman', 'n', 15], [38.6, 35, 'Syria', 'n', 15], [36.7, 31, 'Jordan', 'n', 12], [48.3, 40.4, 'Azerbaijan', 'n', 12], [53.9, 23.6, 'UAE', 'n', 13]];

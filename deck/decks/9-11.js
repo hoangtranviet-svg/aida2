@@ -1,5 +1,5 @@
 // Bài 11 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 157
-import * as K from '../kit9.js?v=20261225h';
+import * as K from '../kit9.js?v=20261225i';
 export default K.deck(11, 'Thực hành: Tìm hiểu xu hướng phát triển ngành thương mại, du lịch', [
   K.bee('Ong tìm chữ: mua sắm và du lịch', 'Thương mại, du lịch', [['Xuất khẩu', 'Bán hàng hoá ra nước ngoài.'], ['Thương hiệu', 'Tên tuổi, uy tín của hàng hoá, giúp khách hàng nhận ra.'], ['Bền vững', 'Du lịch … là vừa phát triển vừa giữ gìn thiên nhiên, văn hoá.'], ['Thông minh', 'Du lịch dùng ứng dụng, bản đồ số, vé điện tử là du lịch …'], ['Trực tuyến', 'Mua bán qua mạng Internet còn gọi là mua bán …']], 'v-hoian'),
   K.cover('Chương 2 · Địa lí các ngành kinh tế · Thực hành', 'Tìm hiểu xu hướng phát triển ngành thương mại, du lịch'),

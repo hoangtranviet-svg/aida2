@@ -1,7 +1,7 @@
 // 3D-05 · Bài 5 – Hệ quả địa lí các chuyển động của Trái Đất
-import { THREE, makeGlobe, starfield, latLonToVec3, circleLat, geoCurve } from '../core.js?v=20261225h';
-import { earthTexture, cloudTexture, nightTexture } from '../earth.js?v=20261225h';
-import { sunBall, ribbon, v3 } from '../gfx.js?v=20261225h';
+import { THREE, makeGlobe, starfield, latLonToVec3, circleLat, geoCurve } from '../core.js?v=20261225i';
+import { earthTexture, cloudTexture, nightTexture } from '../earth.js?v=20261225i';
+import { sunBall, ribbon, v3 } from '../gfx.js?v=20261225i';
 
 const TILT = 23.45 * Math.PI / 180;
 const OR = 9; // bán kính quỹ đạo (không theo tỉ lệ)

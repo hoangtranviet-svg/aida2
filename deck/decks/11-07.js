@@ -1,7 +1,7 @@
 // Bài 7 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225h';
-import G from '../geo/latin.js?v=20261225h';
-import { ORG, paint } from '../geo/groups.js?v=20261225h';
+import * as K from '../kit.js?v=20261225i';
+import G from '../geo/latin.js?v=20261225i';
+import { ORG, paint } from '../geo/groups.js?v=20261225i';
 const sea = [[-105, -5, 'THÁI|BÌNH DƯƠNG', 'w', 24], [-40, 18, 'ĐẠI|TÂY DƯƠNG', 'w', 22]];
 export default K.deck(7, 'Kinh tế khu vực Mỹ La-tinh', [
   K.crossword('Giải ô chữ: thức uống nổi tiếng của khu vực', 'CÀ PHÊ', [

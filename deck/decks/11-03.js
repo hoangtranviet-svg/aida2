@@ -1,7 +1,7 @@
 // Bài 3 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225h';
-import W from '../geo/world.js?v=20261225h';
-import { INC, paint } from '../geo/groups.js?v=20261225h';
+import * as K from '../kit.js?v=20261225i';
+import W from '../geo/world.js?v=20261225i';
+import { INC, paint } from '../geo/groups.js?v=20261225i';
 const dev = paint([INC[2], '#5bb3a6'], [INC[3], '#f2b632'], [INC[4], '#dd6b2c']);
 export default K.deck(3, 'Thực hành: Tìm hiểu về cơ hội và thách thức của toàn cầu hoá, khu vực hoá kinh tế', [
   K.crossword('Ôn bài cũ qua ô chữ', 'CƠ HỘI', [

@@ -1,10 +1,10 @@
 // HS · Lộ trình module
-import * as D from '../core/data.js?v=20261225h';
-import { GRADES } from '../core/qbank.js?v=20261225h';
-import { esc, dueChip } from '../core/util.js?v=20261225h';
-import { ic } from '../core/icons.js?v=20261225h';
-import { progress } from '../core/insight.js?v=20261225h';
-import { statePill, modIcon } from './parts.js?v=20261225h';
+import * as D from '../core/data.js?v=20261225i';
+import { GRADES } from '../core/qbank.js?v=20261225i';
+import { esc, dueChip } from '../core/util.js?v=20261225i';
+import { ic } from '../core/icons.js?v=20261225i';
+import { progress } from '../core/insight.js?v=20261225i';
+import { statePill, modIcon } from './parts.js?v=20261225i';
 
 export default {
   title: 'Lộ trình module',
@@ -12,7 +12,7 @@ export default {
   render(el, ctx) {
     const c = D.cls(); const P = progress(c, D.me().uid); const chaps = [...new Set(P.mods.map(m => m.chap))];
     const g = [9, 11, 12].includes(+c.grade) ? +c.grade : 10;
-    el.innerHTML = `<div class="lead"><p>${P.mods.length} bài của chương trình Địa lí ${g} (${GRADES[g].sub.charAt(0).toLowerCase() + GRADES[g].sub.slice(1)}). Bài mở theo lịch học của thầy/cô. Bài có học liệu số (mô hình 3D hoặc bài giảng trên web) thì em mở ra để học và làm câu hỏi nhanh.</p>
+    el.innerHTML = `<div class="lead"><p>${P.mods.length} bài của chương trình Địa lí ${g} (${GRADES[g].sub.charAt(0).toLowerCase() + GRADES[g].sub.slice(1)}). ${c.open ? 'Lớp trải nghiệm: mọi bài đều mở sẵn, em đổi khối bằng nút trên đầu trang.' : 'Bài mở theo lịch học của thầy/cô.'} Bài có học liệu số (mô hình 3D hoặc bài giảng trên web) thì em mở ra để học và làm câu hỏi nhanh.</p>
       <div class="row"><span class="pill p-open">${P.mods.filter(m => m.st.state === 'open').length} đang mở</span><span class="pill p-good">${P.nDone} đã hoàn thành</span></div></div>
       ${chaps.map(ch => `<div class="chap-h"><h2>${esc(ch.split(' – ').slice(1).join(' – ') || ch)}</h2><span>${esc(ch.split(' – ')[0])}</span></div><div class="mods">${P.mods.filter(m => m.chap === ch).map(m => { const can = m.st.state !== 'locked';
         return `<${can ? 'button type="button"' : 'div'} class="mod ${can ? 'can' : 'locked'}" ${can ? `data-code="${m.code}"` : ''} style="text-align:left;${can ? 'cursor:pointer' : ''}">
