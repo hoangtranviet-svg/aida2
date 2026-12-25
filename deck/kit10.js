@@ -1,0 +1,36 @@
+// AIDA 2.0 – bộ khung slide Địa lí 10 (SGK Địa lí 10 – KNTT). Dùng chung khung với lớp 11, 12; hình minh hoạ chụp từ mô hình 3D của AIDA (deck/img/lab10).
+import * as K from './kit12.js?v=20261225c';
+import * as K0 from './kit.js?v=20261225c';
+import { CM } from './commons10.js?v=20261225c';
+import W from './geo/world.js?v=20261225c';
+export * from './kit12.js?v=20261225c';
+K0.addPhotos(CM);
+const F = { f: [], y: '#ffe45c', b: '#ffcd00', bt: '#5a3b00', r: '#c81e17' };
+const T = (n, n2, l, c) => ({ ...F, st: [c[0], c[1], c[2]], n, n2, l, c });
+// màu theo từng phần: bản đồ, Trái Đất, thạch quyển, khí quyển, thuỷ quyển, sinh quyển, vỏ địa lí, dân cư, kinh tế, nông nghiệp, công nghiệp, dịch vụ, bền vững
+const TH10 = [[3, T('#0b4f5c', '#14808f', '#e5f4f5', ['#0e7c8c', '#f2b600', '#e0633a'])], [5, T('#1c2f6b', '#3355b0', '#eaeefb', ['#2f55c4', '#f2b600', '#e0633a'])], [8, T('#7a2a12', '#b8492a', '#fbeee8', ['#c04a22', '#f2b600', '#37618f'])], [10, T('#0d4f8b', '#2380cc', '#e6f2fc', ['#1f7ac4', '#f2a900', '#d8472e'])], [13, T('#075a74', '#0f8fae', '#e4f5f9', ['#0c86a6', '#f2b600', '#d8472e'])], [16, T('#2e5a1c', '#4d8f2f', '#edf6e6', ['#4a8f2c', '#e0a100', '#a3542a'])], [18, T('#0c5a3a', '#17875a', '#e8f5ee', ['#0f7a4e', '#f2b600', '#d8372e'])], [20, T('#8e1b3a', '#c23a5e', '#fceef2', ['#c2305a', '#f2b600', '#2f6db0'])], [22, T('#4b2a7b', '#7347b3', '#f2ecfa', ['#6d43ad', '#f2b600', '#1f9d8b'])], [27, T('#2f5d16', '#5a9428', '#eff6e4', ['#5b9426', '#f2a900', '#b5532a'])], [32, T('#25406e', '#3f67a8', '#eaf0f9', ['#3a64a8', '#f2a900', '#d0482b'])], [38, T('#0b5870', '#148aa8', '#e5f4f8', ['#1088a8', '#f2a900', '#c2305a'])], [40, T('#0f5c3a', '#1c8f5b', '#e7f6ee', ['#16885a', '#f2b600', '#2f6db0'])]];
+const theme = n => TH10.find(([k]) => n <= k)[1];
+// hình từ mô hình 3D: '05-2' = Bài 5, bước 2
+export const im3 = (id, t = '') => `<figure class="pf l3d"><img src="deck/img/lab10/${id}.webp" alt="${t || 'Mô hình 3D'}"></figure>`;
+export const btn3 = (m, t = 'Mở mô hình 3D') => `<button type="button" class="b3d" data-lab="${m}">${K0.ico('atom')}<span>${t}</span></button>`;
+// slide mô hình 3D: hình bên trái, điều cần quan sát bên phải, nút mở mô hình
+export const m3 = (id, kick, title, pts, o = {}) => K0.split(kick, title, im3(id, title) + btn3(o.m || id.split('-')[0]), pts, { h: o.h || 'Quan sát mô hình', sr: o.sr || 'Mô hình 3D: AIDA dựng theo hình trong SGK', ...o });
+// hai hoặc ba hình mô hình cạnh nhau
+export const m3s = (ids, kick, title, foot, o = {}) => K0.charts(kick, title, ids.map(([id, t]) => im3(id, t) + `<b class="l3t">${t}</b>`), foot, { sr: 'Mô hình 3D: AIDA dựng theo hình trong SGK', ...o });
+export const cover = (tiet, title, m = '', o = {}) => { const s = K0.cover(tiet, title, m ? im3(m, title) : K0.art(['globe', 'map', 'compass']), o); s.body = s.body.replace('Địa lí 11 ·', 'Địa lí 10 ·'); return s; };
+// lược đồ thế giới
+export const G = o => K0.map(W, { wash: .12, ...o });
+export const mapG = (kick, title, m, read, o = {}) => { const s = K0.split(kick, title, m, read, { h: 'Đọc bản đồ', ...o }); s.body = `<div class="wmap fill"><div class="figc map">${m}</div><div class="wm-r n${read.length}">${read.map(r => `<div class="pan">${r}</div>`).join('')}</div></div>`; return s; };
+export const lvG = L => Object.assign({}, ...L.map(([c, s]) => Object.fromEntries(s.split(',').map(x => [x.trim(), c]))));
+// biểu đồ khí hậu: cột mưa (mm, trục phải), đường nhiệt độ (°C, trục trái)
+export const clim = ({ t, k, T, R, W: vw = 620, H: vh = 560, rm = 400 }) => { const L = 64, B = vh - 78, Tp = 74, w = (vw - L - 70) / 12, y = v => B - (v + 20) / 60 * (B - Tp), yr = v => B - v / rm * (B - Tp) * .92; const x = i => L + w * (i + .5); let d = ''; T.forEach((v, i) => { const p = j => [x(Math.max(0, Math.min(11, j))), y(T[Math.max(0, Math.min(11, j))])]; if (!i) { d = `M${p(0)}`; return; } const a = p(i - 2), b = p(i - 1), c = p(i), e = p(i + 1); d += `C${b[0] + (c[0] - a[0]) / 6} ${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6} ${c[1] - (e[1] - b[1]) / 6} ${c}`; }); const sum = R.reduce((a, b) => a + b, 0), f = n => String(n).replace(/\B(?=(\d{3})+$)/, ' ');
+  return `<svg class="ct" viewBox="0 0 ${vw} ${vh}" style="width:100%;height:100%"><g font-family="var(--font)"><text x="${vw / 2}" y="26" text-anchor="middle" font-size="23" font-weight="800" fill="#0d3b66">${t}</text><text x="${vw / 2}" y="52" text-anchor="middle" font-size="18" fill="#4a5672">${k} · ${f(sum)} mm/năm</text>${[-10, 0, 10, 20, 30].map(v => `<path d="M${L} ${y(v)}H${vw - 70}" stroke="${v ? '#dfe5ee' : '#98a3b8'}" stroke-width="1.5"/><text x="${L - 8}" y="${y(v) + 6}" text-anchor="end" font-size="17" fill="#c8351f">${String(v).replace('-', '−')}</text>`).join('')}${[0, 100, 200, 300, 400].filter(v => v <= rm).map(v => `<text x="${vw - 62}" y="${yr(v) + 6}" font-size="17" fill="#1f7ac4">${v}</text>`).join('')}<text x="${L - 8}" y="${Tp + 4}" text-anchor="end" font-size="16" fill="#c8351f">°C</text><text x="${vw - 62}" y="${Tp - 6}" font-size="16" fill="#1f7ac4">mm</text>${R.map((v, i) => `<rect x="${x(i) - w * .36}" y="${yr(v)}" width="${w * .72}" height="${B - yr(v)}" rx="3" fill="#3f97e0"/><text x="${x(i)}" y="${B + 24}" text-anchor="middle" font-size="17" fill="#33405c">${i + 1}</text>`).join('')}<path d="M${L} ${B}H${vw - 70}" stroke="#33405c" stroke-width="2"/><path d="${d}" fill="none" stroke="#d8372e" stroke-width="5" stroke-linecap="round"/>${T.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4.5" fill="#fff" stroke="#d8372e" stroke-width="3"/>`).join('')}<text x="${vw / 2}" y="${vh - 14}" text-anchor="middle" font-size="17" fill="#4a5672"><tspan fill="#d8372e" font-weight="700">━ Nhiệt độ (°C)</tspan>   <tspan fill="#1f7ac4" font-weight="700">■ Lượng mưa (mm)</tspan>   · Tháng</text></g></svg>`; };
+export const CL10 = { hn: { t: 'Hà Nội (Việt Nam)', k: 'Nhiệt đới gió mùa', T: [17, 17.3, 21, 24.5, 28, 29.3, 29.5, 28.8, 28.2, 26, 22.5, 17.8], R: [18, 31, 41, 86, 177, 228, 344, 301, 285, 123, 41, 19] }, up: { t: 'U-pha (Liên bang Nga)', k: 'Ôn đới lục địa', T: [-14, -13, -6, 5, 13, 17.5, 19.5, 16.5, 10, 2, -5, -13.5], R: [45, 37, 32, 29, 43, 60, 70, 52, 43, 54, 60, 59] }, va: { t: 'Va-len-ti-a (Ai-len)', k: 'Ôn đới hải dương', T: [8, 7.2, 7.6, 8.8, 10.6, 13.2, 15.8, 16.1, 14.6, 12.7, 10.7, 8.8], R: [157, 126, 116, 83, 70, 80, 90, 116, 107, 149, 147, 175] } };
+export const vn = (title, fig, pts, o = {}) => K0.split(o.k || (/^<figure/.test(fig) ? 'Góc nhìn thực tế' : 'Bài làm mẫu'), title, fig, pts, { h: /^<figure/.test(fig) ? 'Đọc và suy ngẫm' : 'Nhận xét', r: 'r64', ...o });
+export const pho = id => K0.X.fig(id);
+export function deck(n, title, slides, o = {}) {
+  const PL = (o.pool || '').split(' ').filter(Boolean); slides.forEach((s, i) => { if (s.co && [5, 8].includes((s.body.match(/class="card co/g) || []).length)) s.body = s.body.replace(/<\/div>$/, K.X.fig(s.px || PL[(i * 5 + 2) % PL.length], 'cellp') + '</div>'); });
+  const d = K0.deck(n, title, slides, [...(o.src || [])], { g: 10, theme: theme(n), set: { h: o.h, pool: PL }, game: o.game });
+  d.sources = d.sources.map(s => s.replace(/^Ảnh: .*/, 'Ảnh: Wikimedia Commons (tác giả, giấy phép ghi dưới từng ảnh); hình mô phỏng: mô hình 3D của AIDA'));
+  return d;
+}

@@ -1,13 +1,13 @@
 // 3D-13 · Bài 13 – Thực hành: Phân tích chế độ nước của sông Hồng
-import { THREE } from '../core.js?v=20261225b';
-import { v3, fbm, lerp, smooth, clamp, mixC, terrain, plant, scatter, sunlight, waterMat, cloud, precip } from '../gfx.js?v=20261225b';
-import { rbox, house, field, boat } from '../kit.js?v=20261225b';
+import { THREE } from '../core.js?v=20261225c';
+import { v3, fbm, lerp, smooth, clamp, mixC, terrain, plant, scatter, sunlight, waterMat, cloud, precip } from '../gfx.js?v=20261225c';
+import { rbox, house, field, boat } from '../kit.js?v=20261225c';
 
-// Lưu lượng nước trung bình tháng của sông Hồng tại trạm Sơn Tây (m³/s) và lượng mưa trung bình tháng ở Hà Nội (mm)
-// Số liệu tham khảo dùng phổ biến trong SGK Địa lí (NXB Giáo dục Việt Nam).
-const Q = [1318, 1100, 914, 1071, 1893, 4692, 7986, 9246, 6690, 4122, 2813, 1746];
-const R = [18.6, 26.2, 43.8, 90.1, 188.5, 239.9, 288.2, 318.0, 265.4, 130.7, 43.4, 23.4];
-const QTB = Q.reduce((a, b) => a + b, 0) / 12;          // ≈ 3 633 m³/s
+// Lưu lượng nước trung bình tháng của sông Hồng tại trạm Hà Nội (m³/s) và lượng mưa trung bình tháng ở Hà Nội (mm)
+// Lưu lượng: Bảng 13 SGK Địa lí 10 (KNTT), tr. 44. Lượng mưa: đọc gần đúng từ Hình 10.2 SGK, tr. 36.
+const Q = [1455, 1343, 1215, 1522, 2403, 4214, 7300, 7266, 5181, 3507, 2240, 1517];
+const R = [18, 31, 41, 86, 177, 228, 344, 301, 285, 123, 41, 19];
+const QTB = Q.reduce((a, b) => a + b, 0) / 12;          // ≈ 3 264 m³/s
 const fmt = v => Math.round(v).toLocaleString('vi-VN');
 const SQ = 0.6 / 1000, SR = 1 / 70;                      // tỉ lệ chiều cao cột
 
@@ -19,24 +19,24 @@ export default {
     { c: 'DL10.05.11', t: 'Phân tích bản đồ, hình vẽ, số liệu về thuỷ quyển' },
   ],
   sources: [
-    { t: 'Số liệu lưu lượng trạm Sơn Tây và lượng mưa Hà Nội – SGK Địa lí, NXB Giáo dục Việt Nam (số liệu tham khảo)', u: 'https://hanhtrangso.nxbgd.vn/' },
+    { t: 'Lưu lượng sông Hồng tại trạm Hà Nội – Bảng 13; lượng mưa Hà Nội – Hình 10.2, SGK Địa lí 10 (KNTT)', u: 'https://hanhtrangso.nxbgd.vn/' },
     { t: 'SGK Địa lí 10 – Kết nối tri thức, Bài 13', u: 'https://hanhtrangso.nxbgd.vn/' },
     { t: 'USGS – Streamflow and the Water Cycle', u: 'https://www.usgs.gov/special-topics/water-science-school/science/streamflow-and-water-cycle' },
   ],
   view: { pos: [2, 6.5, 15], target: [1.2, 2.2, 0] },
   steps: [
-    { title: 'Bảng số liệu', html: '<p>Mô hình dựng biểu đồ 3D từ <b>lưu lượng nước trung bình tháng của sông Hồng tại trạm Sơn Tây</b> (m³/s). Mỗi cột là một tháng.</p><table style="width:100%;font-size:12.5px;border-collapse:collapse">' +
+    { title: 'Bảng số liệu', html: '<p>Mô hình dựng biểu đồ 3D từ <b>lưu lượng nước trung bình tháng của sông Hồng tại trạm Hà Nội</b> (m³/s). Mỗi cột là một tháng.</p><table style="width:100%;font-size:12.5px;border-collapse:collapse">' +
         '<tr><td><b>Tháng</b></td>' + Q.map((_, i) => `<td style="text-align:center">${i + 1}</td>`).join('') + '</tr>' +
         '<tr><td><b>Q</b></td>' + Q.map(v => `<td style="text-align:center;font-size:11px">${v}</td>`).join('') + '</tr></table>' +
         '<div class="tip">Kéo thanh <b>Tháng</b> trong mục điều khiển để xem mực nước sông thay đổi ở mặt cắt bên phải.</div>',
       enter: a => { a.fly([2.4, 6, 18.6], [2.5, 2.3, 0]); a.state.showRain(false); } },
-    { title: 'Lưu lượng trung bình năm', html: '<p>Lưu lượng trung bình năm = tổng lưu lượng 12 tháng ÷ 12</p><p style="text-align:center"><b>43 591 ÷ 12 ≈ 3 633 m³/s</b></p><p>Dải màu cam là mức trung bình năm. Theo quy ước, <b>tháng có lưu lượng lớn hơn trung bình năm thuộc mùa lũ</b>, nhỏ hơn thuộc mùa cạn.</p>',
+    { title: 'Lưu lượng trung bình năm', html: '<p>Lưu lượng trung bình năm = tổng lưu lượng 12 tháng ÷ 12</p><p style="text-align:center"><b>39 163 ÷ 12 ≈ 3 264 m³/s</b></p><p>Dải màu cam là mức trung bình năm. Theo quy ước, <b>tháng có lưu lượng lớn hơn trung bình năm thuộc mùa lũ</b>, nhỏ hơn thuộc mùa cạn.</p>',
       enter: a => { a.fly([-1.6, 4.4, 13.6], [-1.2, 2.6, 0]); a.state.pulseMean(); } },
-    { title: 'Mùa lũ và mùa cạn', html: '<ul><li><b>Mùa lũ: tháng 6 – 10</b> (5 tháng), đỉnh lũ vào <b>tháng 8</b> (9 246 m³/s).</li><li><b>Mùa cạn: tháng 11 – 5</b> (7 tháng), cạn nhất vào <b>tháng 3</b> (914 m³/s).</li><li>Chênh lệch lưu lượng tháng lớn nhất và nhỏ nhất gấp khoảng <b>10 lần</b> → chế độ nước phân mùa rõ rệt.</li></ul>',
+    { title: 'Mùa lũ và mùa cạn', html: '<ul><li><b>Mùa lũ: tháng 6 – 10</b> (5 tháng), đỉnh lũ vào <b>tháng 7</b> (7 300 m³/s).</li><li><b>Mùa cạn: tháng 11 – 5</b> (7 tháng), cạn nhất vào <b>tháng 3</b> (1 215 m³/s).</li><li>Chênh lệch lưu lượng tháng lớn nhất và nhỏ nhất gấp khoảng <b>6 lần</b> → chế độ nước phân mùa rõ rệt.</li></ul>',
       enter: a => { a.fly([1.8, 5.4, 18], [2.5, 2.4, 0]); a.state.colorSeason(true); } },
-    { title: 'Vì sao có chế độ nước như vậy?', html: '<p>Bật <b>Lượng mưa</b> để so sánh. Sông Hồng được cấp nước chủ yếu bởi <b>nước mưa</b>; lưu vực chịu ảnh hưởng của gió mùa:</p><ul><li>Mùa hạ mưa nhiều (tháng 5 – 10) → mùa lũ trùng mùa mưa.</li><li>Mùa đông ít mưa → mùa cạn.</li><li>Lũ lớn nhất vào tháng 8 cùng lúc lượng mưa lớn nhất.</li></ul><p>Ngoài ra: <b>hồ thuỷ điện Hoà Bình, Sơn La</b> điều tiết lũ; <b>rừng đầu nguồn</b> bị chặt phá làm lũ lên nhanh, mùa cạn càng cạn.</p>',
+    { title: 'Vì sao có chế độ nước như vậy?', html: '<p>Bật <b>Lượng mưa</b> để so sánh. Sông Hồng được cấp nước chủ yếu bởi <b>nước mưa</b>; lưu vực chịu ảnh hưởng của gió mùa:</p><ul><li>Mùa hạ mưa nhiều (tháng 5 – 10) → mùa lũ trùng mùa mưa.</li><li>Mùa đông ít mưa → mùa cạn.</li><li>Lưu lượng lớn nhất vào tháng 7, cùng lúc lượng mưa lớn nhất.</li></ul><p>Ngoài ra: <b>hồ thuỷ điện Hoà Bình, Sơn La</b> điều tiết lũ; <b>rừng đầu nguồn</b> bị chặt phá làm lũ lên nhanh, mùa cạn càng cạn.</p>',
       enter: a => { a.fly([2.8, 5, 17.8], [2.5, 2.3, 0]); a.state.showRain(true); } },
-    { title: 'Vận dụng', html: '<p>Tổng lượng nước sông Hồng chảy qua trạm Sơn Tây trong một năm:</p><p style="text-align:center"><b>3 633 m³/s × 31 536 000 s ≈ 114,6 tỉ m³</b></p><p>Hãy tự tính lượng nước chảy qua trong <b>riêng tháng 8</b> (31 ngày) và so sánh với tháng 3.</p><div class="tip">Gợi ý: Q × số ngày × 86 400 giây.</div>',
+    { title: 'Vận dụng', html: '<p>Tổng lượng nước sông Hồng chảy qua trạm Hà Nội trong một năm:</p><p style="text-align:center"><b>3 264 m³/s × 31 536 000 s ≈ 102,9 tỉ m³</b></p><p>Hãy tự tính lượng nước chảy qua trong <b>riêng tháng 7</b> (31 ngày) và so sánh với tháng 3.</p><div class="tip">Gợi ý: Q × số ngày × 86 400 giây.</div>',
       enter: a => { a.fly([2.4, 6, 18.6], [2.5, 2.3, 0]); } },
   ],
   tasks: [
@@ -50,7 +50,7 @@ export default {
     const { scene, state } = api; sunlight(api, { pos: [5, 12, 9], power: 2.4, area: 16 });
     // khung biểu đồ
     const X0 = -7; scene.add(rbox(13, .18, 2.2, 0x3a536c, [X0 + 5.5, -.09, 0], { r: .07 })); const pn = new THREE.Mesh(new THREE.PlaneGeometry(12.8, 6.5), new THREE.MeshBasicMaterial({ color: 0x16304a, transparent: true, opacity: .8, depthWrite: false })); pn.position.set(X0 + 5.5, 3.2, -1); pn.userData.noShadow = true; scene.add(pn);
-    for (let v = 0; v <= 10000; v += 2000) { const y = v * SQ; const l = new THREE.Mesh(new THREE.BoxGeometry(12.6, .014, .014), new THREE.MeshBasicMaterial({ color: 0x4d6c88 })); l.position.set(X0 + 5.5, y, -.97); l.userData.noShadow = true; scene.add(l); api.label(fmt(v), { cls: 'sm plain', pos: v3(X0 - 1.35, y, -.9) }); }
+    for (let v = 0; v <= 8000; v += 2000) { const y = v * SQ; const l = new THREE.Mesh(new THREE.BoxGeometry(12.6, .014, .014), new THREE.MeshBasicMaterial({ color: 0x4d6c88 })); l.position.set(X0 + 5.5, y, -.97); l.userData.noShadow = true; scene.add(l); api.label(fmt(v), { cls: 'sm plain', pos: v3(X0 - 1.35, y, -.9) }); }
     api.label('m³/s', { cls: 'sm', pos: v3(X0 - 1.3, 6.6, -.9) });
     // cột lưu lượng
     const bars = Q.map((q, i) => {
@@ -64,8 +64,8 @@ export default {
     const rainLbl = api.label('Lượng mưa Hà Nội (mm) – cột xanh lá', { cls: 'sm', pos: v3(X0 + 2.4, 5.4, -.6) });
     // mức trung bình năm
     const meanM = new THREE.Mesh(new THREE.BoxGeometry(12.6, .05, 1.5), new THREE.MeshBasicMaterial({ color: 0xffa63d, transparent: true, opacity: .75, toneMapped: false })); meanM.position.set(X0 + 5.5, QTB * SQ, 0); meanM.userData.noShadow = true; scene.add(meanM);
-    const meanInfo = { title: 'Lưu lượng trung bình năm', html: '≈ <b>3 633 m³/s</b>. Các tháng có cột vượt lên trên dải cam thuộc <b>mùa lũ</b> (tháng 6 – 10).', id: 'mean', onPick: () => api.done('mean') };
-    api.hotspot(meanM, meanInfo); api.label('Trung bình năm ≈ 3 633 m³/s', { cls: 'warm', pos: v3(X0 + 1.6, QTB * SQ + .55, .7), from: v3(X0 + 1.6, QTB * SQ, .7), onClick: meanInfo });
+    const meanInfo = { title: 'Lưu lượng trung bình năm', html: '≈ <b>3 264 m³/s</b>. Các tháng có cột vượt lên trên dải cam thuộc <b>mùa lũ</b> (tháng 6 – 10).', id: 'mean', onPick: () => api.done('mean') };
+    api.hotspot(meanM, meanInfo); api.label('Trung bình năm ≈ 3 264 m³/s', { cls: 'warm', pos: v3(X0 + 1.6, QTB * SQ + .55, .7), from: v3(X0 + 1.6, QTB * SQ, .7), onClick: meanInfo });
 
     // ===== khối cắt lòng sông có đê hai bên =====
     const sec = new THREE.Group(); sec.position.set(9.4, 0, 0); sec.scale.setScalar(.92); scene.add(sec); const W = 7, D = 6, F = D / 2, cxz = z => .28 * Math.sin(z * .8);
@@ -86,14 +86,14 @@ export default {
       bars.forEach((b, i) => { b.material.emissive.setHex(i === mo - 1 ? 0xff9a2e : 0x000000); b.material.emissiveIntensity = i === mo - 1 ? .55 : 0; });
       lvlLbl.element.innerHTML = `Tháng ${mo}: <b>${fmt(q)} m³/s</b>`;
       api.readout(`<b>Tháng ${mo}</b><br>Lưu lượng: ${fmt(q)} m³/s<br>Lượng mưa Hà Nội: ${String(R[mo - 1]).replace('.', ',')} mm<br><b>${q > QTB ? 'Mùa lũ' : 'Mùa cạn'}</b>`);
-      const wet = R[mo - 1] / 318; rn.userData.rate?.(wet < .12 ? 0 : wet); rn.visible = wet >= .12; cls.forEach(c => { c.userData.setDark(wet * .75); c.userData.setOpacity?.(.35 + .65 * wet); });
-      if (mo === 8) api.done('peak'); if (mo === 3) api.done('low');
+      const wet = R[mo - 1] / 344; rn.userData.rate?.(wet < .12 ? 0 : wet); rn.visible = wet >= .12; cls.forEach(c => { c.userData.setDark(wet * .75); c.userData.setOpacity?.(.35 + .65 * wet); });
+      if (mo === 7) api.done('peak'); if (mo === 3) api.done('low');
     };
     let lastLv = -1; const cA = new THREE.Color(0x4a9bd8), cB = new THREE.Color(0xb0704a);
     api.onTick((dt, t) => {
-      const q = Q[state.month - 1]; const target = .5 + Math.sqrt(q / 9246) * 2.05; state.level += (target - state.level) * Math.min(1, dt * 3); const lv = state.level;
-      if (Math.abs(lv - lastLv) > .004) { lastLv = lv; setWater(lv); const k = smooth(.15, .8, q / 9246); wm.color.lerp(cA.clone().lerp(cB, k), .25); fm.color.copy(wm.color); }
-      const sp = .3 + q / 9246 * 1.6; bt.position.set(cxz(.2) + .1, lv - .05, .2); bt.rotation.y = Math.PI / 2; bt.rotation.z = Math.sin(t * 1.6) * .03;
+      const q = Q[state.month - 1]; const target = .5 + Math.sqrt(q / 7300) * 2.05; state.level += (target - state.level) * Math.min(1, dt * 3); const lv = state.level;
+      if (Math.abs(lv - lastLv) > .004) { lastLv = lv; setWater(lv); const k = smooth(.15, .8, q / 7300); wm.color.lerp(cA.clone().lerp(cB, k), .25); fm.color.copy(wm.color); }
+      const sp = .3 + q / 7300 * 1.6; bt.position.set(cxz(.2) + .1, lv - .05, .2); bt.rotation.y = Math.PI / 2; bt.rotation.z = Math.sin(t * 1.6) * .03;
       for (let i = 0; i < flowN; i++) { const d = fd[i]; d.z = (d.z + dt * sp * .22) % 1; const z = lerp(-F + .1, F - .1, d.z), [a, b] = span(lv, z); m4.makeTranslation((a + b) / 2 + d.x * (b - a) * .42, lv + .03, z); flow.setMatrixAt(i, m4); } flow.instanceMatrix.needsUpdate = true;
     });
     // trạng thái điều khiển từ các bước

@@ -11,7 +11,7 @@ export async function runDeck(id) {
   if (embedded) document.body.classList.add('embed');
   let present = q.get('mode') === 'present' && !embedded;
   let def;
-  try { def = (await import(`./decks/${id}.js?v=20261225b`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
+  try { def = (await import(`./decks/${id}.js?v=20261225c`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
   document.title = def.title + ' – AIDA 2.0';
   $('#bar h1').textContent = def.title;
   if (def.pptx && !embedded) { const a = document.createElement('a'); a.className = 'btn'; a.href = def.pptx; a.download = ''; a.textContent = 'Tải PPTX'; a.title = 'Tải tệp PowerPoint gốc'; $('#fullBtn').before(a); if (q.has('ppt')) setTimeout(() => a.click(), 900); } $('#bar .code').textContent = def.code;
@@ -42,7 +42,7 @@ export async function runDeck(id) {
   // tải bài giảng về máy dạng PowerPoint (tạo ngay trên trình duyệt)
   if (!def.pptx && !embedded && S.some(s => s.kind === 'eu')) {
     const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.id = 'pptBtn'; b.textContent = 'Tải PowerPoint'; b.title = 'Tải bài giảng về máy (.pptx), chữ và bảng sửa được'; $('#fullBtn').before(b);
-    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20261225b')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
+    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20261225c')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
     if (q.has('ppt')) setTimeout(() => b.click(), 900);
   }
 
@@ -75,7 +75,9 @@ export async function runDeck(id) {
     $('#dots').querySelectorAll('button').forEach(b => (b.onclick = () => show(+b.dataset.k)));
   }
   $('#next').onclick = next; $('#prev').onclick = prev;
-  addEventListener('keydown', e => {
+  // mở mô hình 3D ngay trong bài giảng
+  document.addEventListener('click', e => { const b = e.target.closest?.('[data-lab]'); if (!b) return; e.stopPropagation(); const o = document.createElement('div'); o.id = 'lab3'; o.innerHTML = `<iframe src="lab.html?m=${b.dataset.lab}&embed=1" title="Mô hình 3D" allow="fullscreen"></iframe><button type="button">✕ Về bài giảng</button>`; o.querySelector('button').onclick = () => o.remove(); document.body.append(o); }, true);
+  addEventListener('keydown', e => { const L3 = document.getElementById('lab3'); if (L3) { if (e.key === 'Escape') L3.remove(); return; }
     if (e.target.closest('input,textarea,select')) return;
     if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
     else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }

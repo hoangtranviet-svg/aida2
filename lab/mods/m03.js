@@ -1,7 +1,7 @@
 // 3D-03 · Bài 3 – Sử dụng bản đồ trong học tập và đời sống, một số ứng dụng của GPS và bản đồ số
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261225b';
-import { earthTexture } from '../earth.js?v=20261225b';
-import { satellite } from '../kit.js?v=20261225b';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261225c';
+import { earthTexture } from '../earth.js?v=20261225c';
+import { satellite } from '../kit.js?v=20261225c';
 
 const SR = 4.17; // bán kính quỹ đạo GPS ≈ (6 371 + 20 200) / 6 371 bán kính Trái Đất
 export default {

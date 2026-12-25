@@ -1,5 +1,5 @@
 // Bài 30 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 142 – 152
-import * as K from '../kit12.js?v=20261225b';
+import * as K from '../kit12.js?v=20261225c';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 30', B = K.VB.dnb, F = c => K.fillR('dnb', c);
 export default K.deck(30, 'Phát triển kinh tế – xã hội ở Đông Nam Bộ', [
   K.gold('Đào vàng: đầu tàu kinh tế', 'Đông Nam Bộ', [

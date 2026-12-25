@@ -1,11 +1,11 @@
 // GV · Module & lịch mở (thời gian thực)
-import * as D from '../core/data.js?v=20261225b';
-import { esc, dd, toast, modal, DAY } from '../core/util.js?v=20261225b';
-import { ic } from '../core/icons.js?v=20261225b';
-import { modsOf, matOf, EXT_LINK } from '../core/qbank.js?v=20261225b';
-import { progress } from '../core/insight.js?v=20261225b';
-import { statePill, modIcon } from './parts.js?v=20261225b';
-import { moduleDetail } from './module-detail.js?v=20261225b';
+import * as D from '../core/data.js?v=20261225c';
+import { esc, dd, toast, modal, DAY } from '../core/util.js?v=20261225c';
+import { ic } from '../core/icons.js?v=20261225c';
+import { modsOf, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20261225c';
+import { progress } from '../core/insight.js?v=20261225c';
+import { statePill, modIcon } from './parts.js?v=20261225c';
+import { moduleDetail } from './module-detail.js?v=20261225c';
 
 const toLocal = ts => { const d = new Date(ts - new Date().getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 16); };
 
@@ -28,7 +28,7 @@ export default {
             ${(m.tdecks || []).map(([id, lb]) => `<span class="row td-btn" style="gap:0"><button class="btn sm" data-view="deck.html?embed=1&d=${id}#${id}" data-vt="Bài giảng của thầy · ${esc(lb)}" data-tip="Xem bài giảng của thầy – ${esc(lb)}">${ic('slides')} Slide của thầy · ${esc(lb.split(' – ')[0])}</button><a class="btn sm ghost" href="deck.html?mode=present#${id}" target="_blank" rel="noopener" data-tip="Trình chiếu ${esc(lb)} toàn màn hình">${ic('arrowR')}</a></span>`).join('')}
             ${EXT_LINK[m.code] ? `<a class="btn sm" href="${EXT_LINK[m.code].url}" target="_blank" rel="noopener" data-tip="${esc(EXT_LINK[m.code].tip)}">${ic('globe')} ${EXT_LINK[m.code].name}</a>` : ''}
             ${m.code === 'DL10.B18' ? `<button class="btn sm" data-b18 data-tip="Thảo luận của học sinh, chấm rubric, điểm trò chơi Phá án 4 hồ sơ">${ic('comment')} Thảo luận & trò chơi</button>` : ''}
-            <button class="btn sm ghost" data-detail="${m.code}" data-tip="Dữ liệu học tập của học sinh">${ic('chart')}</button>${matOf(m) ? `<button class="btn sm ghost" data-view="${matOf(m).url}" data-tip="Xem trước ${matOf(m).name}">${ic('eye')}</button>${m.deck ? `<a class="btn sm ghost" href="deck.html?mode=present#${m.deck}" target="_blank" rel="noopener" data-tip="Trình chiếu toàn màn hình trên lớp">${ic('slides')}</a>${/^(9|10|11|12)-\d\d$/.test(m.deck) ? `<a class="btn sm ghost" href="deck.html?ppt=1#${m.deck}" target="_blank" rel="noopener" data-tip="Tải bài giảng về máy dạng PowerPoint">${ic('download')} PPT</a>` : ''}` : ''}` : `<span class="pill p-lock plain" data-tip="Bài này chưa có học liệu số">Chưa có học liệu</span>`}${m.tt17 ? `<span class="pill p-warn plain" data-tip="${esc(m.tt17)}">TT 17/2025</span>` : ''}</div></div>`; }).join('')}</div></div>`).join('')}`;
+            <button class="btn sm ghost" data-detail="${m.code}" data-tip="Dữ liệu học tập của học sinh">${ic('chart')}</button>${deckOf(m) ? `<button class="btn sm" data-view="${matOf(m).url}" data-vt="${m.bai} · Mô hình 3D" data-tip="Mở mô hình 3D">${ic('cube')} Mô hình 3D</button><button class="btn sm" data-view="${deckOf(m).url}" data-vt="${m.bai} · Slide bài giảng" data-tip="Mở slide bài giảng">${ic('slides')} Slide</button>` : ''}${matOf(m) ? `${deckOf(m) ? '' : `<button class="btn sm ghost" data-view="${matOf(m).url}" data-tip="Xem trước ${matOf(m).name}">${ic('eye')}</button>`}${m.deck ? `<a class="btn sm ghost" href="deck.html?mode=present#${m.deck}" target="_blank" rel="noopener" data-tip="Trình chiếu toàn màn hình trên lớp">${ic('slides')}</a>${/^(9|10|11|12)-\d\d$/.test(m.deck) ? `<a class="btn sm ghost" href="deck.html?ppt=1#${m.deck}" target="_blank" rel="noopener" data-tip="Tải bài giảng về máy dạng PowerPoint">${ic('download')} PPT</a>` : ''}` : ''}` : `<span class="pill p-lock plain" data-tip="Bài này chưa có học liệu số">Chưa có học liệu</span>`}${m.tt17 ? `<span class="pill p-warn plain" data-tip="${esc(m.tt17)}">TT 17/2025</span>` : ''}</div></div>`; }).join('')}</div></div>`).join('')}`;
     el.querySelectorAll('.seg[data-code]').forEach(sg => sg.querySelectorAll('button').forEach(b => (b.onclick = () => {
       const code = sg.dataset.code, v = b.dataset.v; const md = c.modules[code] || {};
       const patch = { state: v }; if (v === 'open' && !md.due) patch.due = new Date(new Date(now + 3 * DAY).setHours(21, 0, 0, 0)).getTime();

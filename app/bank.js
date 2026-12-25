@@ -77,7 +77,7 @@ export const BANK = [
   Q("DL10.B04", "DL10.02.01", "Lớp nào sau đây của Trái Đất có vật chất ở trạng thái lỏng?", ["Vỏ Trái Đất", "Man-ti dưới", "Nhân ngoài", "Nhân trong"], 2, ["E13", "E13", null, "E13"], "Nhân ngoài nằm ở độ sâu từ 2 900 km đến 5 100 km, vật chất ở trạng thái lỏng. Nhân trong ở trạng thái rắn do áp suất rất lớn; vỏ Trái Đất và man-ti dưới cũng ở trạng thái rắn.", 2),
   Q("DL10.B04", "DL10.02.01", "So với vỏ lục địa, vỏ đại dương có đặc điểm nào sau đây?", ["Không có tầng granit", "Không có tầng badan", "Có độ dày lớn hơn", "Không có tầng trầm tích"], 0, [null, "E14", "E14", "E14"], "Vỏ đại dương mỏng (khoảng 5 – 10 km), chỉ gồm tầng trầm tích và tầng badan. Vỏ lục địa dày hơn (trung bình khoảng 35 – 40 km, có nơi tới 70 km) và có thêm tầng granit.", 3),
   Q("DL10.B04", "DL10.02.01", "Độ dày của vỏ Trái Đất dao động trong khoảng", ["từ 5 km ở đại dương đến 70 km ở lục địa", "từ 70 km đến 100 km", "từ 100 km đến 700 km", "từ 700 km đến 2 900 km"], 0, [null, "E13", "E13", "E13"], "Vỏ Trái Đất mỏng ở đại dương (khoảng 5 km) và dày ở lục địa (có nơi tới 70 km). Mốc 100 km là độ dày trung bình của thạch quyển, còn 2 900 km là độ sâu của ranh giới giữa man-ti và nhân.", 2),
-  Q("DL10.B04", "DL10.02.01", "Theo giả thuyết được thừa nhận rộng rãi, Trái Đất được hình thành cách đây khoảng", ["4,6 tỉ năm", "46 triệu năm", "4,6 triệu năm", "460 tỉ năm"], 0, [null, "E13", "E13", "E13"], "Trái Đất hình thành cùng với hệ Mặt Trời từ một đám mây bụi và khí (tinh vân) cách đây khoảng 4,6 tỉ năm. Con số này được xác định chủ yếu nhờ đo tuổi phóng xạ của thiên thạch và các loại đá cổ.", 1),
+  Q("DL10.B04", "DL10.02.01", "Theo giả thuyết được thừa nhận rộng rãi, Trái Đất được hình thành cách đây khoảng", ["4,5 tỉ năm", "45 triệu năm", "4,5 triệu năm", "450 tỉ năm"], 0, [null, "E13", "E13", "E13"], "Trái Đất hình thành cùng với hệ Mặt Trời từ một đám mây bụi và khí (tinh vân) cách đây khoảng 4,5 tỉ năm. Con số này được xác định chủ yếu nhờ đo tuổi phóng xạ của thiên thạch và các loại đá cổ.", 1),
   Q("DL10.B04", "DL10.02.01", "Đá granit thuộc nhóm đá nào sau đây?", ["Đá mác-ma", "Đá trầm tích", "Đá biến chất", "Đá hữu cơ"], 0, [null, "E14", "E14", "E14"], "Granit được hình thành khi khối mác-ma nguội chậm ở dưới sâu nên thuộc nhóm đá mác-ma. Đá trầm tích hình thành do vật liệu lắng đọng, nén chặt (đá vôi, đá sét); đá biến chất hình thành do đá có trước bị biến đổi bởi nhiệt độ, áp suất cao (đá gơ-nai, đá hoa).", 4),
   // Bài 5
   Q("DL10.B05", "DL10.02.02", "Hiện tượng nào sau đây là hệ quả của chuyển động tự quay quanh trục của Trái Đất?", ["Sự luân phiên ngày đêm", "Các mùa trong năm", "Ngày đêm dài ngắn theo mùa", "Mặt Trời lên thiên đỉnh ở chí tuyến"], 0, [null, "E06", "E06", "E06"], "Trái Đất hình cầu và tự quay quanh trục nên mọi nơi trên bề mặt lần lượt được chiếu sáng rồi khuất trong bóng tối, sinh ra sự luân phiên ngày đêm. Ba hiện tượng còn lại là hệ quả của chuyển động quanh Mặt Trời.", 4),
@@ -155,10 +155,10 @@ export const BANK = [
   Q("DL10.B20", "DL10.08.09", "Khu vực nào sau đây trên thế giới có dân cư thưa thớt nhất?", ["Hoang mạc Sahara (Xa-ha-ra)", "Đồng bằng sông Hằng", "Khu vực Tây Âu", "Vùng Đông Bắc Hoa Kỳ"], 0, [null, "E26", "E26", "E26"], "Hoang mạc Sahara có khí hậu khô hạn, thiếu nước, ít đất canh tác nên dân cư rất thưa thớt. Ba khu vực còn lại có điều kiện tự nhiên thuận lợi hoặc kinh tế phát triển nên tập trung đông dân.", 1),
   Q("DL10.B20", "DL10.08.05", "Đô thị hoá diễn ra tự phát, không gắn với công nghiệp hoá thường dẫn đến hậu quả nào sau đây?", ["Thiếu việc làm, thiếu nhà ở, môi trường bị ô nhiễm", "Cơ sở hạ tầng đô thị được cải thiện nhanh", "Tỉ lệ dân thành thị giảm mạnh", "Nông thôn có thêm nhiều lao động trẻ"], 0, [null, "E26", "E26", "E26"], "Khi dân cư chuyển đến đô thị nhanh hơn khả năng tạo việc làm và xây dựng hạ tầng, các đô thị sẽ thiếu việc làm, thiếu nhà ở, môi trường ô nhiễm, phát sinh tệ nạn xã hội. Nông thôn trong khi đó bị mất đi một phần lao động trẻ.", 4),
   // Bài 13 – Thực hành: chế độ nước sông Hồng
-  Q("DL10.B13", "DL10.05.03", "Theo số liệu lưu lượng nước trung bình tháng tại trạm Sơn Tây, mùa lũ của sông Hồng kéo dài", ["từ tháng 6 đến tháng 10", "từ tháng 1 đến tháng 5", "từ tháng 9 đến tháng 12", "từ tháng 4 đến tháng 8"], 0, [null, "E17", "E17", "E17"], "Từ tháng 6 đến tháng 10, lưu lượng nước các tháng đều lớn hơn lưu lượng trung bình năm (khoảng 3 633 m³/s) nên đây là mùa lũ. Mùa lũ trùng với mùa mưa ở miền Bắc nước ta.", 3),
+  Q("DL10.B13", "DL10.05.03", "Theo số liệu lưu lượng nước trung bình tháng tại trạm Hà Nội (Bảng 13 SGK), mùa lũ của sông Hồng kéo dài", ["từ tháng 6 đến tháng 10", "từ tháng 1 đến tháng 5", "từ tháng 9 đến tháng 12", "từ tháng 4 đến tháng 8"], 0, [null, "E17", "E17", "E17"], "Từ tháng 6 đến tháng 10, lưu lượng nước các tháng đều lớn hơn lưu lượng trung bình năm (khoảng 3 264 m³/s) nên đây là mùa lũ. Mùa lũ trùng với mùa mưa ở miền Bắc nước ta.", 3),
   Q("DL10.B13", "DL10.05.11", "Theo quy ước, một tháng được xếp vào mùa lũ khi", ["lưu lượng nước trung bình tháng lớn hơn lưu lượng nước trung bình năm", "lưu lượng nước trung bình tháng lớn hơn 5 000 m³/s", "lượng mưa trung bình tháng lớn hơn 100 mm", "trong tháng xảy ra ít nhất một trận lũ"], 0, [null, "E27", "E17", "E17"], "Mùa lũ gồm các tháng liên tục có lưu lượng nước lớn hơn lưu lượng trung bình năm; các tháng còn lại thuộc mùa cạn. Không dùng một con số cố định cho mọi con sông vì quy mô các sông khác nhau.", 2),
   Q("DL10.B13", "DL10.05.02", "Nguyên nhân chủ yếu làm cho mùa lũ của sông Hồng diễn ra vào mùa hạ là do", ["lượng mưa tập trung vào mùa hạ", "băng tuyết tan nhiều vào mùa hạ", "nước ngầm dâng cao vào mùa hạ", "thuỷ triều lên cao vào mùa hạ"], 0, [null, "E17", "E17", "E18"], "Nguồn cung cấp nước chủ yếu cho sông Hồng là nước mưa. Mùa hạ có gió mùa mang nhiều hơi ẩm, dải hội tụ nhiệt đới và bão gây mưa lớn nên sông có lũ vào mùa này.", 4),
-  Q("DL10.B13", "DL10.05.11", "Sông Hồng có lưu lượng nước trung bình tháng 8 là 9 246 m³/s, tháng 3 là 914 m³/s. Lưu lượng nước tháng 8 gấp tháng 3 khoảng", ["10 lần", "5 lần", "20 lần", "2 lần"], 0, [null, "E27", "E27", "E27"], "Ta có 9 246 : 914 ≈ 10,1 lần. Sự chênh lệch lớn này phản ánh chế độ nước sông Hồng phụ thuộc vào chế độ mưa mùa, vì vậy cần xây dựng hồ chứa để cắt lũ và cấp nước trong mùa cạn.", 3),
+  Q("DL10.B13", "DL10.05.11", "Sông Hồng có lưu lượng nước trung bình tháng 7 là 7 300 m³/s, tháng 3 là 1 215 m³/s. Lưu lượng nước tháng 7 gấp tháng 3 khoảng", ["6 lần", "3 lần", "10 lần", "2 lần"], 0, [null, "E27", "E27", "E27"], "Ta có 7 300 : 1 215 ≈ 6 lần. Sự chênh lệch lớn này phản ánh chế độ nước sông Hồng phụ thuộc vào chế độ mưa mùa, vì vậy cần xây dựng hồ chứa để cắt lũ và cấp nước trong mùa cạn.", 3),
   Q("DL10.B13", "DL10.05.02", "Biện pháp nào sau đây có tác dụng hạn chế lũ lên nhanh và đột ngột ở các sông miền núi?", ["Trồng và bảo vệ rừng đầu nguồn", "Mở rộng đất canh tác trên sườn dốc", "Khai thác cát trong lòng sông", "San lấp ao, hồ ven sông"], 0, [null, "E17", "E17", "E17"], "Rừng giữ lại một phần nước mưa ở tán lá, thảm mục và lớp đất, làm nước thấm và chảy ra sông từ từ nên lũ lên chậm hơn. Ba phương án còn lại làm tăng dòng chảy mặt hoặc giảm khả năng chứa nước.", 4),
   // Bài 16 – Thực hành: phân bố đất và sinh vật
   Q("DL10.B16", "DL10.06.04", "Nhóm đất pốt dôn được hình thành chủ yếu dưới kiểu thảm thực vật nào sau đây?", ["Rừng lá kim", "Xa van", "Rừng nhiệt đới ẩm", "Thảo nguyên"], 0, [null, "E32", "E32", "E32"], "Dưới rừng lá kim ở vùng ôn đới lạnh, lớp thảm mục có tính chua, các chất dinh dưỡng bị rửa trôi mạnh nên hình thành đất pốt dôn chua, nghèo mùn. Thảo nguyên hình thành đất đen, rừng nhiệt đới ẩm hình thành đất feralit.", 2),
@@ -330,31 +330,32 @@ export const BANK = [
 ];
 BANK.forEach((q, i) => { const n = BANK.slice(0, i).filter(x => x.o === q.o).length + 1; q.id = `${q.o}-Q${String(n).padStart(2, '0')}`; });
 
-// module có học liệu 3D (khớp thư viện)
+// module có học liệu 3D (khớp thư viện); các bài đến DECK10 có thêm slide bài giảng deck/decks/10-XX.js
+const DECK10 = 13;
 export const MODULES = [
-  ['DL10.B01', '01', 'Bài 1', 'Môn Địa lí với định hướng nghề nghiệp', 'Mở đầu'],
-  ['DL10.B02', '02', 'Bài 2', 'Các phương pháp biểu hiện trên bản đồ', 'Chương 1 – Sử dụng bản đồ'],
-  ['DL10.B03', '03', 'Bài 3', 'GPS và bản đồ số', 'Chương 1 – Sử dụng bản đồ'],
-  ['DL10.B04', '04', 'Bài 4', 'Sự hình thành Trái Đất, vỏ Trái Đất', 'Chương 2 – Trái Đất'],
-  ['DL10.B05', '05', 'Bài 5', 'Hệ quả các chuyển động của Trái Đất', 'Chương 2 – Trái Đất'],
+  ['DL10.B01', '01', 'Bài 1', 'Môn Địa lí với định hướng nghề nghiệp cho học sinh', 'Mở đầu'],
+  ['DL10.B02', '02', 'Bài 2', 'Một số phương pháp biểu hiện các đối tượng địa lí trên bản đồ', 'Chương 1 – Sử dụng bản đồ'],
+  ['DL10.B03', '03', 'Bài 3', 'Sử dụng bản đồ trong học tập và đời sống, một số ứng dụng của GPS và bản đồ số trong đời sống', 'Chương 1 – Sử dụng bản đồ'],
+  ['DL10.B04', '04', 'Bài 4', 'Sự hình thành Trái Đất, vỏ Trái Đất và vật liệu cấu tạo vỏ Trái Đất', 'Chương 2 – Trái Đất'],
+  ['DL10.B05', '05', 'Bài 5', 'Hệ quả địa lí các chuyển động của Trái Đất', 'Chương 2 – Trái Đất'],
   ['DL10.B06', '06', 'Bài 6', 'Thạch quyển, thuyết kiến tạo mảng', 'Chương 3 – Thạch quyển'],
   ['DL10.B07', '07', 'Bài 7', 'Nội lực và ngoại lực', 'Chương 3 – Thạch quyển'],
-  ['DL10.B08', '08', 'Bài 8', 'Vành đai động đất, núi lửa', 'Chương 3 – Thạch quyển'],
+  ['DL10.B08', '08', 'Bài 8', 'Thực hành: Sự phân bố các vành đai động đất, núi lửa', 'Chương 3 – Thạch quyển'],
   ['DL10.B09', '09', 'Bài 9', 'Khí quyển, các yếu tố khí hậu', 'Chương 4 – Khí quyển'],
-  ['DL10.B10', '10', 'Bài 10', 'Các đới và kiểu khí hậu', 'Chương 4 – Khí quyển'],
+  ['DL10.B10', '10', 'Bài 10', 'Thực hành: Đọc bản đồ các đới và các kiểu khí hậu trên Trái Đất, phân tích biểu đồ một số kiểu khí hậu', 'Chương 4 – Khí quyển'],
   ['DL10.B11', '11', 'Bài 11', 'Thuỷ quyển, nước trên lục địa', 'Chương 5 – Thuỷ quyển'],
   ['DL10.B12', '12', 'Bài 12', 'Nước biển và đại dương', 'Chương 5 – Thuỷ quyển'],
-  ['DL10.B13', '13', 'Bài 13', 'Thực hành: Chế độ nước sông Hồng', 'Chương 5 – Thuỷ quyển'],
+  ['DL10.B13', '13', 'Bài 13', 'Thực hành: Phân tích chế độ nước của sông Hồng', 'Chương 5 – Thuỷ quyển'],
   ['DL10.B14', '14', 'Bài 14', 'Đất trên Trái Đất', 'Chương 6 – Sinh quyển'],
   ['DL10.B15', '15', 'Bài 15', 'Sinh quyển', 'Chương 6 – Sinh quyển'],
-  ['DL10.B16', '16', 'Bài 16', 'Thực hành: Phân bố đất và sinh vật', 'Chương 6 – Sinh quyển'],
-  ['DL10.B17', '17', 'Bài 17', 'Vỏ địa lí, quy luật thống nhất', 'Chương 7 – Quy luật của vỏ địa lí'],
-  ['DL10.B18', '18', 'Bài 18', 'Quy luật địa đới và phi địa đới', 'Chương 7 – Quy luật của vỏ địa lí'],
-  ['DL10.B19', '19', 'Bài 19', 'Dân số và cơ cấu dân số', 'Chương 8 – Địa lí dân cư'],
-  ['DL10.B20', '20', 'Bài 20', 'Phân bố dân cư và đô thị hoá', 'Chương 8 – Địa lí dân cư'],
+  ['DL10.B16', '16', 'Bài 16', 'Thực hành: Tìm hiểu sự phân bố đất và sinh vật trên Trái Đất', 'Chương 6 – Sinh quyển'],
+  ['DL10.B17', '17', 'Bài 17', 'Vỏ địa lí, quy luật thống nhất và hoàn chỉnh của vỏ địa lí', 'Chương 7 – Quy luật của vỏ địa lí'],
+  ['DL10.B18', '18', 'Bài 18', 'Quy luật địa đới và quy luật phi địa đới', 'Chương 7 – Quy luật của vỏ địa lí'],
+  ['DL10.B19', '19', 'Bài 19', 'Quy mô dân số, gia tăng dân số và cơ cấu dân số thế giới', 'Chương 8 – Địa lí dân cư'],
+  ['DL10.B20', '20', 'Bài 20', 'Phân bố dân cư và đô thị hoá trên thế giới', 'Chương 8 – Địa lí dân cư'],
   ['DL10.B21', '21', 'Bài 21', 'Các nguồn lực phát triển kinh tế', 'Chương 9 – Nguồn lực, tiêu chí phát triển kinh tế'],
-  ['DL10.B22', '22', 'Bài 22', 'Cơ cấu kinh tế, GDP và GNI', 'Chương 9 – Nguồn lực, tiêu chí phát triển kinh tế'],
-  ['DL10.B23', '23', 'Bài 23', 'Nông, lâm nghiệp, thuỷ sản: vai trò, đặc điểm, nhân tố', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
+  ['DL10.B22', '22', 'Bài 22', 'Cơ cấu kinh tế, tổng sản phẩm trong nước và tổng thu nhập quốc gia', 'Chương 9 – Nguồn lực, tiêu chí phát triển kinh tế'],
+  ['DL10.B23', '23', 'Bài 23', 'Vai trò, đặc điểm, các nhân tố ảnh hưởng tới sự phát triển và phân bố nông nghiệp, lâm nghiệp, thuỷ sản', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
   ['DL10.B24', '24', 'Bài 24', 'Địa lí ngành nông nghiệp', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
   ['DL10.B25', '25', 'Bài 25', 'Địa lí ngành lâm nghiệp và thuỷ sản', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
   ['DL10.B26', '26', 'Bài 26', 'Tổ chức lãnh thổ nông nghiệp, nông nghiệp hiện đại', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
@@ -372,4 +373,4 @@ export const MODULES = [
   ['DL10.B38', '38', 'Bài 38', 'Thực hành: Báo cáo về một ngành dịch vụ', 'Chương 12 – Địa lí ngành dịch vụ'],
   ['DL10.B39', '39', 'Bài 39', 'Môi trường và tài nguyên thiên nhiên', 'Chương 13 – Phát triển bền vững, tăng trưởng xanh'],
   ['DL10.B40', '40', 'Bài 40', 'Phát triển bền vững và tăng trưởng xanh', 'Chương 13 – Phát triển bền vững, tăng trưởng xanh'],
-].map(([code, lab, bai, title, chap]) => ({ code, lab, bai, title, chap }));
+].map(([code, lab, bai, title, chap]) => ({ code, lab, bai, title, chap, ...(+lab <= DECK10 ? { deck: '10-' + lab } : {}) }));

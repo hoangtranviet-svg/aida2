@@ -1,5 +1,5 @@
 // Bài 8 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 39 – 42
-import * as K from '../kit12.js?v=20261225b';
+import * as K from '../kit12.js?v=20261225c';
 const P = [['Kinh tế Nhà nước', 10.4, 7.7], ['Kinh tế ngoài Nhà nước', 86.1, 81.9], ['Khu vực có vốn đầu tư nước ngoài', 3.5, 10.4]];
 export default K.deck(8, 'Lao động và việc làm', [
   K.pic('Đuổi hình bắt chữ: họ làm nghề gì?', 'Lao động và việc làm', [['v-ngudan', 'Ngư dân', 'Người đánh bắt cá, tôm trên sông, biển.', ['Đánh cá']], ['v-xaydung', 'Thợ xây', 'Người dựng nên nhà cửa, cầu đường.', ['Công nhân xây dựng', 'Xây dựng', 'Thợ hồ']], ['v-langhuong', 'Làm hương', 'Nghề thủ công nổi tiếng ở Quảng Phú Cầu.', ['Làm tăm hương', 'Thợ thủ công', 'Làng nghề']], ['v-choca', 'Bán hàng', 'Công việc thuộc ngành dịch vụ ở chợ.', ['Bán cá', 'Buôn bán', 'Bán hải sản']]]),

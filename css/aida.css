@@ -1315,3 +1315,14 @@ textarea.inp{border-radius:16px}
   .h3-l.sat,.h3-l.sat.gold,.h3-l.sat.red{font-size:11px;gap:5px}.h3-l.sat span{padding:2px 8px}
   .h3-l.sat i,.h3-l.sat.gold i,.h3-l.sat.red i{width:14px;height:14px;border-width:3px}
 }
+/* lớp 10: chọn mô hình 3D hoặc slide bài giảng */
+.mod-pick{padding:22px;border-radius:24px;background:var(--glass);border:1px solid var(--hair);box-shadow:0 24px 60px -40px rgba(30,40,90,.5)}
+.mod-pick>p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.mod-pick>div{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mod-pick button{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid rgba(255,255,255,.9);border-radius:20px;overflow:hidden;background:var(--card-solid);cursor:pointer;font:inherit;color:inherit;box-shadow:0 18px 40px -28px rgba(20,30,80,.6);transition:transform .18s,box-shadow .18s}
+.mod-pick button:hover,.mod-pick button:focus-visible{transform:translateY(-3px);box-shadow:0 26px 50px -26px rgba(20,30,80,.65)}
+.mod-pick img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#0d1c33}
+.mod-pick span{padding:14px 16px 16px;display:block}
+.mod-pick b{display:flex;align-items:center;gap:8px;font-size:17px}
+.mod-pick i{display:block;font-style:normal;color:var(--muted);font-size:13.5px;margin-top:4px}
+@media (max-width:640px){.mod-pick{padding:14px}.mod-pick>div{grid-template-columns:1fr}.mod-pick img{aspect-ratio:16/8}}

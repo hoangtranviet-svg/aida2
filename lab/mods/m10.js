@@ -1,8 +1,8 @@
 // 3D-10 · Bài 10 – Thực hành: Đọc bản đồ các đới và kiểu khí hậu, phân tích biểu đồ khí hậu
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261225b';
-import { earthTexture, CLIMATE_ZONES } from '../earth.js?v=20261225b';
-import { sunlight } from '../gfx.js?v=20261225b';
-import { rbox } from '../kit.js?v=20261225b';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20261225c';
+import { earthTexture, CLIMATE_ZONES } from '../earth.js?v=20261225c';
+import { sunlight } from '../gfx.js?v=20261225c';
+import { rbox } from '../kit.js?v=20261225c';
 
 const ZONE_INFO = {
   'Đới khí hậu xích đạo': 'Nóng ẩm quanh năm, nhiệt độ trung bình trên 25 °C, biên độ nhiệt năm rất nhỏ; mưa nhiều quanh năm (thường trên 2 000 mm/năm).',
@@ -13,14 +13,14 @@ const ZONE_INFO = {
   'Đới khí hậu cận cực': 'Mùa đông rất dài và lạnh, mùa hạ ngắn và mát; mưa ít.',
   'Đới khí hậu cực': 'Lạnh giá quanh năm, nhiệt độ trung bình phần lớn dưới 0 °C, mưa rất ít.',
 };
-// Số liệu nhiệt độ (°C) và lượng mưa (mm) trung bình tháng – MINH HOẠ GẦN ĐÚNG; tổng lượng mưa và kiểu khí hậu theo Hình 10.2 SGK
+// Số liệu nhiệt độ (°C) và lượng mưa (mm) trung bình tháng – ĐỌC GẦN ĐÚNG TỪ HÌNH 10.2 SGK; tổng lượng mưa và kiểu khí hậu theo Hình 10.2 SGK
 const STATIONS = [
   { id: 'hn', name: 'Hà Nội (Việt Nam)', type: 'Nhiệt đới gió mùa', total: 1694,
-    t: [16.4, 17.2, 20.2, 23.9, 27.4, 28.9, 29.2, 28.6, 27.5, 24.9, 21.5, 18.2], r: [19, 26, 44, 90, 188, 240, 288, 318, 265, 131, 43, 42] },
+    t: [17, 17.3, 21, 24.5, 28, 29.3, 29.5, 28.8, 28.2, 26, 22.5, 17.8], r: [18, 31, 41, 86, 177, 228, 344, 301, 285, 123, 41, 19] },
   { id: 'up', name: 'U-pha (Liên bang Nga)', type: 'Ôn đới lục địa', total: 584,
-    t: [-13.5, -12.0, -5.5, 5.0, 13.0, 17.5, 19.5, 17.0, 11.0, 3.5, -4.5, -10.5], r: [32, 25, 26, 33, 48, 64, 62, 56, 54, 54, 59, 71] },
-  { id: 'va', name: 'Va-len-xi-a (Ai-len)', type: 'Ôn đới hải dương', total: 1416,
-    t: [7.5, 7.5, 8.4, 9.4, 11.4, 13.6, 15.2, 15.4, 14.1, 12.0, 9.6, 8.1], r: [164, 118, 118, 81, 87, 78, 87, 108, 121, 148, 144, 162] },
+    t: [-14, -13, -6, 5, 13, 17.5, 19.5, 16.5, 10, 2, -5, -13.5], r: [45, 37, 32, 29, 43, 60, 70, 52, 43, 54, 60, 59] },
+  { id: 'va', name: 'Va-len-ti-a (Ai-len)', type: 'Ôn đới hải dương', total: 1416,
+    t: [8, 7.2, 7.6, 8.8, 10.6, 13.2, 15.8, 16.1, 14.6, 12.7, 10.7, 8.8], r: [157, 126, 116, 83, 70, 80, 90, 116, 107, 149, 147, 175] },
 ];
 
 export default {
@@ -43,7 +43,7 @@ export default {
       enter: a => { a.state.show('globe'); a.state.faceLon(106); a.fly([0, 1.6, 5.2], [0, .5, 0]); } },
     { title: 'Đọc biểu đồ khí hậu', html: '<p>Biểu đồ khí hậu gồm: <b>cột</b> – lượng mưa từng tháng (mm), <b>đường</b> – nhiệt độ trung bình từng tháng (°C).</p><p>Cách phân tích: nhiệt độ cao nhất, thấp nhất, biên độ nhiệt năm; tổng lượng mưa, các tháng mưa nhiều/ít → kết luận kiểu khí hậu.</p><div class="tip">Chọn từng trạm, xoay biểu đồ 3D, bấm vào cột để đọc số liệu.</div>',
       enter: a => { a.state.show('chart'); a.fly([.6, 3.6, 11.4], [0, 2.3, 0]); } },
-    { title: 'So sánh ba kiểu khí hậu', html: '<ul><li><b>Nhiệt đới gió mùa</b> (Hà Nội): nóng quanh năm, mưa tập trung vào mùa hạ.</li><li><b>Ôn đới lục địa</b> (U-pha): mùa đông rất lạnh (dưới 0 °C), biên độ nhiệt lớn, mưa ít.</li><li><b>Ôn đới hải dương</b> (Va-len-xi-a): ấm áp quanh năm, biên độ nhiệt nhỏ, mưa nhiều vào thu – đông.</li></ul>',
+    { title: 'So sánh ba kiểu khí hậu', html: '<ul><li><b>Nhiệt đới gió mùa</b> (Hà Nội): nóng quanh năm, mưa tập trung vào mùa hạ.</li><li><b>Ôn đới lục địa</b> (U-pha): mùa đông rất lạnh (dưới 0 °C), biên độ nhiệt lớn, mưa ít.</li><li><b>Ôn đới hải dương</b> (Va-len-ti-a): ấm áp quanh năm, biên độ nhiệt nhỏ, mưa nhiều vào thu – đông.</li></ul>',
       enter: a => { a.state.show('chart'); a.set('st', 'all'); a.fly([0, 4, 20.5], [0, 2.2, 0]); } },
   ],
   tasks: [
@@ -113,7 +113,7 @@ export default {
     const cg = document.createElement('div'); base.append(cg); api.controlsBox = cg; api.heading('Tuỳ chọn');
     api.toggle('spin', 'Xoay quả địa cầu', true, () => {});
     const cc = document.createElement('div'); base.append(cc); api.controlsBox = cc; api.heading('Trạm khí tượng');
-    api.choice('st', '', [{ v: 'hn', t: 'Hà Nội' }, { v: 'up', t: 'U-pha' }, { v: 'va', t: 'Va-len-xi-a' }, { v: 'all', t: 'Cả ba' }], 'hn', layout);
+    api.choice('st', '', [{ v: 'hn', t: 'Hà Nội' }, { v: 'up', t: 'U-pha' }, { v: 'va', t: 'Va-len-ti-a' }, { v: 'all', t: 'Cả ba' }], 'hn', layout);
     api.controlsBox = base;
   },
 };

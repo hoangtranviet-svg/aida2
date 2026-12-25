@@ -1,5 +1,5 @@
 // Bài 8 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 142 – 150
-import * as K from '../kit9.js?v=20261225b';
+import * as K from '../kit9.js?v=20261225c';
 const { V } = K, Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(8, 'Công nghiệp', [
   K.gold('Đào vàng: thử tài công nghiệp', 'Công nghiệp', [['Than của nước ta khai thác chủ yếu ở', ['Quảng Ninh', 'Đắk Lắk', 'Cà Mau', 'Huế'], 'Vùng than lớn nhất cả nước.'], ['Nhà máy thuỷ điện lớn trên sông Đà là', ['Sơn La', 'Trị An', 'Ialy', 'Phú Mỹ'], 'Cùng với Hoà Bình, Lai Châu.'], ['Dầu khí nước ta tập trung ở', ['thềm lục địa phía nam', 'Đồng bằng sông Hồng', 'Tây Nguyên', 'dãy Trường Sơn'], 'Các mỏ Bạch Hổ, Rồng, Đại Hùng…'], ['Ngành nào có hàm lượng công nghệ cao?', ['Điện tử, máy vi tính', 'Khai thác đá', 'Dệt chiếu', 'Làm muối'], 'Dùng trí tuệ nhân tạo, tự động hoá.'], ['Nguồn năng lượng tái tạo là', ['gió', 'than đá', 'dầu mỏ', 'khí đốt'], 'Gió, mặt trời không cạn kiệt.'], ['Hai vùng tập trung công nghiệp nhất là Đồng bằng sông Hồng và', ['Đông Nam Bộ', 'Bắc Trung Bộ', 'Đồng bằng sông Cửu Long', 'Tây Nguyên'], 'Theo SGK, tr. 143.']]),

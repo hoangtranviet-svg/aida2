@@ -1,7 +1,7 @@
 // 3D-04 · Bài 4 – Sự hình thành Trái Đất, vỏ Trái Đất và vật liệu cấu tạo vỏ Trái Đất
-import { THREE, starfield, atmosphere } from '../core.js?v=20261225b';
-import { earthTexture, cloudTexture } from '../earth.js?v=20261225b';
-import { v3, rnd, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, puffTex, plant, scatter, sunlight, ribbon } from '../gfx.js?v=20261225b';
+import { THREE, starfield, atmosphere } from '../core.js?v=20261225c';
+import { earthTexture, cloudTexture } from '../earth.js?v=20261225c';
+import { v3, rnd, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, puffTex, plant, scatter, sunlight, ribbon } from '../gfx.js?v=20261225c';
 
 const R = 3; const km = d => R * (6371 - d) / 6371; // bán kính ứng với độ sâu d (km)
 const LAYERS = [
@@ -25,7 +25,7 @@ export default {
   note: 'Độ dày các lớp theo tỉ lệ thật, riêng vỏ Trái Đất được phóng to để nhìn thấy được.',
   view: { pos: [-6.2, 3.4, 8.6], target: [0, 0, 0] },
   steps: [
-    { title: 'Trái Đất hình thành như thế nào?', html: '<p>Theo giả thuyết phổ biến, khoảng <b>4,6 tỉ năm trước</b>, một đám mây bụi và khí khổng lồ (tinh vân Mặt Trời) quay và co lại. Phần lớn vật chất dồn về tâm tạo thành Mặt Trời; phần còn lại tạo thành vành đĩa, các hạt va chạm, kết dính dần thành các hành tinh, trong đó có Trái Đất.</p><div class="tip">Kéo thanh “Thời gian” để xem quá trình kết tụ.</div>',
+    { title: 'Trái Đất hình thành như thế nào?', html: '<p>Theo giả thuyết phổ biến, khoảng <b>4,5 tỉ năm trước</b>, một đám mây bụi và khí khổng lồ (tinh vân Mặt Trời) quay và co lại. Phần lớn vật chất dồn về tâm tạo thành Mặt Trời; phần còn lại tạo thành vành đĩa, các hạt va chạm, kết dính dần thành các hành tinh, trong đó có Trái Đất.</p><div class="tip">Kéo thanh “Thời gian” để xem quá trình kết tụ.</div>',
       enter: a => { a.state.show('form'); a.fly([0, 7.5, 13], [0, 0, 0]); } },
     { title: 'Cấu trúc bên trong Trái Đất', html: '<p>Theo chiều sâu, Trái Đất gồm 3 lớp chính: <b>vỏ Trái Đất</b>, <b>man-ti</b> (trên và dưới) và <b>nhân</b> (ngoài và trong). Càng vào sâu, nhiệt độ và áp suất càng tăng.</p><div class="tip">Mô hình đã bổ đi một phần tư. Bấm vào tên từng lớp để xem đặc điểm.</div>',
       enter: a => { a.state.show('inner'); a.fly([-6.2, 3.4, 8.6], [0, 0, 0]); } },
@@ -75,7 +75,7 @@ export default {
         puffs.forEach(({ m, rr, a, y }) => { const b = a + A * Math.pow(5 / rr, 1.5); m.position.set(Math.cos(b) * rr, y, Math.sin(b) * rr); m.material.opacity = .17 * (1 - k * .85); });
         RK.forEach((q, i) => { const on = smooth(.02, .15, k) * (1 - smooth(q.t, q.t + .1, k)); const a = A + q.a * (1 - k * .8); const rr = lerp(q.rr, 5, k * .8); o3.position.set(Math.cos(a) * rr, q.y * (1 - k), Math.sin(a) * rr); o3.rotation.set(A * 3 + i, A * 2, i); o3.scale.setScalar(Math.max(.001, q.s * on)); o3.updateMatrix(); rocks.setMatrixAt(i, o3.matrix); }); rocks.instanceMatrix.needsUpdate = true;
         proto.position.copy(pp); proto.scale.setScalar(.12 + .98 * smooth(.05, .95, k)); proto.rotation.y = A * 6; const cool = smooth(.9, 1, t); hot.material.emissiveIntensity = lerp(1.1, .5, k); hot.visible = cool < 1; blue.material.opacity = cool; blue.visible = cool > 0; hal.material.opacity = 1 - cool;
-        const ty = 4.6 - .1 * t; api.setLabelText(tl, t < .12 ? '≈ 4,6 tỉ năm trước: tinh vân Mặt Trời' : t < .9 ? `≈ ${ty.toFixed(2).replace('.', ',')} tỉ năm trước: các hạt va chạm, kết tụ` : t < .99 ? 'Trái Đất nguyên thuỷ nguội dần' : 'Trái Đất hình thành');
+        const ty = 4.5 - .1 * t; api.setLabelText(tl, t < .12 ? '≈ 4,5 tỉ năm trước: tinh vân Mặt Trời' : t < .9 ? `≈ ${ty.toFixed(2).replace('.', ',')} tỉ năm trước: các hạt va chạm, kết tụ` : t < .99 ? 'Trái Đất nguyên thuỷ nguội dần' : 'Trái Đất hình thành');
         if (t >= .99) api.done('form');
       };
       state.formUpdate = update; update();

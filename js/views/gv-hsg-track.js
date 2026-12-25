@@ -1,8 +1,8 @@
 // GV · Theo dõi đội tuyển HSG: học sinh đã mở bài nào, làm câu nào (tự luận, trắc nghiệm), tự đánh giá ra sao,
 // đã làm bài luyện biểu đồ nào. Dữ liệu lấy từ nhật kí lớp đang chọn (attempts kind hsg / hsgv / hl11).
-import * as D from '../core/data.js?v=20261225b';
-import { $, $$, esc, modal, dfull, dtime, rel, initials } from '../core/util.js?v=20261225b';
-import { ic } from '../core/icons.js?v=20261225b';
+import * as D from '../core/data.js?v=20261225c';
+import { $, $$, esc, modal, dfull, dtime, rel, initials } from '../core/util.js?v=20261225c';
+import { ic } from '../core/icons.js?v=20261225c';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const cache = {};

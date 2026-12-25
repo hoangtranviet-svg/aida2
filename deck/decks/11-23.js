@@ -1,6 +1,6 @@
 // Bài 23 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225b';
-import G from '../geo/japan.js?v=20261225b';
+import * as K from '../kit.js?v=20261225c';
+import G from '../geo/japan.js?v=20261225c';
 const J = { Japan: '#d62839' };
 const SEA = [[133.4, 40, 'BIỂN|NHẬT BẢN', 'w', 21], [144, 34, 'THÁI|BÌNH DƯƠNG', 'w', 22], [145.3, 45.3, 'Biển Okhotsk', 'w', 14]];
 const IS = [[143, 43.4, 'HOKKAIDO', 'n', 20], [139.2, 37.6, 'HONSHU', 'n', 20], [133.4, 33.65, 'SHIKOKU', 'n', 13], [130.9, 32.4, 'KYUSHU', 'n', 15]];
