@@ -331,7 +331,7 @@ export const BANK = [
 BANK.forEach((q, i) => { const n = BANK.slice(0, i).filter(x => x.o === q.o).length + 1; q.id = `${q.o}-Q${String(n).padStart(2, '0')}`; });
 
 // module có học liệu 3D (khớp thư viện); các bài đến DECK10 có thêm slide bài giảng deck/decks/10-XX.js
-const DECK10 = 13;
+const DECK10 = 40;
 export const MODULES = [
   ['DL10.B01', '01', 'Bài 1', 'Môn Địa lí với định hướng nghề nghiệp cho học sinh', 'Mở đầu'],
   ['DL10.B02', '02', 'Bài 2', 'Một số phương pháp biểu hiện các đối tượng địa lí trên bản đồ', 'Chương 1 – Sử dụng bản đồ'],
@@ -357,20 +357,20 @@ export const MODULES = [
   ['DL10.B22', '22', 'Bài 22', 'Cơ cấu kinh tế, tổng sản phẩm trong nước và tổng thu nhập quốc gia', 'Chương 9 – Nguồn lực, tiêu chí phát triển kinh tế'],
   ['DL10.B23', '23', 'Bài 23', 'Vai trò, đặc điểm, các nhân tố ảnh hưởng tới sự phát triển và phân bố nông nghiệp, lâm nghiệp, thuỷ sản', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
   ['DL10.B24', '24', 'Bài 24', 'Địa lí ngành nông nghiệp', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
-  ['DL10.B25', '25', 'Bài 25', 'Địa lí ngành lâm nghiệp và thuỷ sản', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
-  ['DL10.B26', '26', 'Bài 26', 'Tổ chức lãnh thổ nông nghiệp, nông nghiệp hiện đại', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
-  ['DL10.B27', '27', 'Bài 27', 'Thực hành: Sản lượng lương thực thế giới', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
-  ['DL10.B28', '28', 'Bài 28', 'Công nghiệp: vai trò, đặc điểm, cơ cấu, nhân tố', 'Chương 11 – Địa lí ngành công nghiệp'],
+  ['DL10.B25', '25', 'Bài 25', 'Địa lí ngành lâm nghiệp và ngành thuỷ sản', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
+  ['DL10.B26', '26', 'Bài 26', 'Tổ chức lãnh thổ nông nghiệp, một số vấn đề phát triển nông nghiệp hiện đại trên thế giới và định hướng phát triển nông nghiệp trong tương lai', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
+  ['DL10.B27', '27', 'Bài 27', 'Thực hành: Vẽ và nhận xét biểu đồ về sản lượng lương thực của thế giới', 'Chương 10 – Nông nghiệp, lâm nghiệp, thuỷ sản'],
+  ['DL10.B28', '28', 'Bài 28', 'Vai trò, đặc điểm, cơ cấu ngành công nghiệp, các nhân tố ảnh hưởng tới sự phát triển và phân bố công nghiệp', 'Chương 11 – Địa lí ngành công nghiệp'],
   ['DL10.B29', '29', 'Bài 29', 'Địa lí một số ngành công nghiệp', 'Chương 11 – Địa lí ngành công nghiệp'],
   ['DL10.B30', '30', 'Bài 30', 'Tổ chức lãnh thổ công nghiệp', 'Chương 11 – Địa lí ngành công nghiệp'],
-  ['DL10.B31', '31', 'Bài 31', 'Công nghiệp và môi trường, năng lượng tái tạo', 'Chương 11 – Địa lí ngành công nghiệp'],
-  ['DL10.B32', '32', 'Bài 32', 'Thực hành: Báo cáo về một vấn đề công nghiệp', 'Chương 11 – Địa lí ngành công nghiệp'],
-  ['DL10.B33', '33', 'Bài 33', 'Dịch vụ: cơ cấu, vai trò, đặc điểm, nhân tố', 'Chương 12 – Địa lí ngành dịch vụ'],
+  ['DL10.B31', '31', 'Bài 31', 'Tác động của công nghiệp đối với môi trường, phát triển năng lượng tái tạo, định hướng phát triển công nghiệp trong tương lai', 'Chương 11 – Địa lí ngành công nghiệp'],
+  ['DL10.B32', '32', 'Bài 32', 'Thực hành: Viết báo cáo tìm hiểu một vấn đề về công nghiệp', 'Chương 11 – Địa lí ngành công nghiệp'],
+  ['DL10.B33', '33', 'Bài 33', 'Cơ cấu, vai trò, đặc điểm, các nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ', 'Chương 12 – Địa lí ngành dịch vụ'],
   ['DL10.B34', '34', 'Bài 34', 'Địa lí ngành giao thông vận tải', 'Chương 12 – Địa lí ngành dịch vụ'],
   ['DL10.B35', '35', 'Bài 35', 'Địa lí ngành bưu chính viễn thông', 'Chương 12 – Địa lí ngành dịch vụ'],
   ['DL10.B36', '36', 'Bài 36', 'Địa lí ngành du lịch', 'Chương 12 – Địa lí ngành dịch vụ'],
-  ['DL10.B37', '37', 'Bài 37', 'Thương mại, tài chính ngân hàng', 'Chương 12 – Địa lí ngành dịch vụ'],
-  ['DL10.B38', '38', 'Bài 38', 'Thực hành: Báo cáo về một ngành dịch vụ', 'Chương 12 – Địa lí ngành dịch vụ'],
-  ['DL10.B39', '39', 'Bài 39', 'Môi trường và tài nguyên thiên nhiên', 'Chương 13 – Phát triển bền vững, tăng trưởng xanh'],
-  ['DL10.B40', '40', 'Bài 40', 'Phát triển bền vững và tăng trưởng xanh', 'Chương 13 – Phát triển bền vững, tăng trưởng xanh'],
+  ['DL10.B37', '37', 'Bài 37', 'Địa lí ngành thương mại và ngành tài chính ngân hàng', 'Chương 12 – Địa lí ngành dịch vụ'],
+  ['DL10.B38', '38', 'Bài 38', 'Thực hành: Viết báo cáo tìm hiểu về một ngành dịch vụ', 'Chương 12 – Địa lí ngành dịch vụ'],
+  ['DL10.B39', '39', 'Bài 39', 'Môi trường và tài nguyên thiên nhiên', 'Chương 13 – Phát triển bền vững và tăng trưởng xanh'],
+  ['DL10.B40', '40', 'Bài 40', 'Phát triển bền vững và tăng trưởng xanh', 'Chương 13 – Phát triển bền vững và tăng trưởng xanh'],
 ].map(([code, lab, bai, title, chap]) => ({ code, lab, bai, title, chap, ...(+lab <= DECK10 ? { deck: '10-' + lab } : {}) }));

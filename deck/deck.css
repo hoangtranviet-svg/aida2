@@ -467,3 +467,4 @@ body{background:none}
 .eu .cv-r:has(.l3d){width:570px;height:470px}.eu .cv-r .l3d{width:100%;height:100%;margin:0}.eu .cv-r .l3d img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
 #lab3{position:fixed;inset:0;z-index:9999;background:#0b1320}#lab3 iframe{width:100%;height:100%;border:0}#lab3 button{position:fixed;top:14px;right:14px;z-index:2;border:0;border-radius:999px;padding:12px 20px;font:700 15px system-ui,sans-serif;background:#fff;color:#123;box-shadow:0 10px 26px -8px rgba(0,0,0,.6);cursor:pointer}
 .eu .wmap{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px;min-height:0}.eu .wm-r{display:grid;gap:16px}.eu .wm-r.n2{grid-template-columns:repeat(2,1fr)}.eu .wm-r.n3{grid-template-columns:repeat(3,1fr)}.eu .wm-r.n4{grid-template-columns:repeat(4,1fr)}.eu .wm-r .pan{padding:14px 20px;font-size:21px;line-height:1.38;display:block}
+.eu .figc>.l3d~.l3t{top:auto;bottom:14px}

@@ -1,13 +1,13 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20261225c';
-import { themeOf } from './theme.js?v=20261225c';
-import { PH, CR, SET } from './photos.js?v=20261225c';
-import { CORE } from './core11.js?v=20261225c';
-import { ANS } from './answers11.js?v=20261225c';
-import { makeGame } from './games.js?v=20261225c';
-import { CM } from './commons.js?v=20261225c';
+import { ICON } from './icons.js?v=20261225d';
+import { themeOf } from './theme.js?v=20261225d';
+import { PH, CR, SET } from './photos.js?v=20261225d';
+import { CORE } from './core11.js?v=20261225d';
+import { ANS } from './answers11.js?v=20261225d';
+import { makeGame } from './games.js?v=20261225d';
+import { CM } from './commons.js?v=20261225d';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };
@@ -109,8 +109,10 @@ export function hbar({ t, rows, u = '', w = 860, h, d, hi = 0, max, lw = 230, c 
 export function donut({ t, parts, c = pal, w = 380, h = 400, r = 128, mid = '', lg = true, r0 = .5 }) { const cx = w / 2, cy = 58 + r + 6; let a = -Math.PI / 2, g = ttl(t, w); const tot = parts.reduce((s, p) => s + p[1], 0); parts.forEach(([n, v], i) => { const b = a + v / tot * 6.28318, l = b - a > Math.PI ? 1 : 0, P = (k, q) => `${(cx + Math.cos(k) * q).toFixed(1)} ${(cy + Math.sin(k) * q).toFixed(1)}`; g += v >= tot * .9999 ? `<circle cx="${cx}" cy="${cy}" r="${r * (1 + r0) / 2}" fill="none" stroke="${c[i]}" stroke-width="${r * (1 - r0)}"/>` : `<path d="M${P(a, r)}A${r} ${r} 0 ${l} 1 ${P(b, r)}L${P(b, r * r0)}A${r * r0} ${r * r0} 0 ${l} 0 ${P(a, r * r0)}Z" fill="${c[i]}" stroke="#fff" stroke-width="2.5"/>`; const m = (a + b) / 2; if (b - a > .47) g += T(cx + Math.cos(m) * r * (1 + r0) / 2, cy + Math.sin(m) * r * (1 + r0) / 2 + 6, vi(v) + '%', `text-anchor="middle" class="ct-p" fill="${['#ffcc00'].includes(c[i]) ? '#14213d' : '#fff'}"`); else if (v / tot > .012) g += T(cx + Math.cos(m) * (r + 24), cy + Math.sin(m) * (r + 16) + 5, vi(v) + '%', 'text-anchor="middle" class="ct-v"'); a = b; }); if (mid) g += wrap(cx, cy + 5 - (mid.length > 9 ? 9 : 0), mid, 10, 'text-anchor="middle" class="ct-m"', 21); if (lg) parts.forEach(([n], i) => { const y = cy + r + 34 + i * 24; g += `<rect x="${w / 2 - 120}" y="${y - 12}" width="14" height="14" rx="3" fill="${c[i]}"/>` + T(w / 2 - 98, y, n, 'class="ct-l"'); }); return `<svg class="ct" viewBox="0 0 ${w} ${lg ? Math.max(h, cy + r + 34 + parts.length * 24) : cy + r + 20}">${g}</svg>`; }
 // cột chồng 100% hoặc miền: x, s:[{n,v,c}]
 export function stack({ t, x, s, w = 860, h = 500, u = '%', area = false, d }) { const L = 58, R = 24, B = 80, Tp = 50, pw = w - L - R, ph = h - Tp - B; let g = ttl(t, w); for (let i = 0; i <= 5; i++) g += `<path d="M${L} ${Tp + ph * (1 - i / 5)}h${pw}" class="ct-g"/>` + T(L - 8, Tp + ph * (1 - i / 5) + 5, i * 20, 'text-anchor="end" class="ct-a"'); g += T(L - 36, 40, u, 'class="ct-u"'); const cw = pw / x.length, tot = x.map((_, i) => s.reduce((q, k) => q + k.v[i], 0)); const C = s.map((q, k) => q.c || pal[k]); const cum = (k, i) => s.slice(0, k).reduce((q, z) => q + z.v[i], 0) / tot[i];
-  if (area) { const X = i => L + pw * i / (x.length - 1); s.forEach((q, k) => { g += `<path d="M${x.map((_, i) => `${X(i)} ${Tp + ph * (1 - cum(k, i))}`).join('L')}L${[...x.keys()].reverse().map(i => `${X(i)} ${Tp + ph * (1 - cum(k + 1, i))}`).join('L')}Z" fill="${C[k]}"/>`; }); }
-  x.forEach((n, i) => { const cx = area ? L + pw * i / (x.length - 1) : L + cw * (i + .5), bw = Math.min(110, cw * .62); s.forEach((q, k) => { const y1 = Tp + ph * (1 - cum(k + 1, i)), hh = ph * q.v[i] / tot[i]; if (!area) g += `<rect x="${cx - bw / 2}" y="${y1}" width="${bw}" height="${hh}" fill="${C[k]}" stroke="#fff" stroke-width="1.5"/>`; const lx = area ? (i === 0 ? cx + 26 : i === x.length - 1 ? cx - 26 : cx) : cx; if (hh > 15) g += T(lx, y1 + hh / 2 + 6, vi(q.v[i], d), `text-anchor="middle" class="ct-p" fill="${C[k] === '#ffcc00' ? '#14213d' : '#fff'}"`); }); g += wrap(area ? Math.min(Math.max(cx, L + 20), w - R - 16) : cx, h - B + 22, n, Math.max(8, Math.floor(cw / 8.6)), 'text-anchor="middle" class="ct-x"', 16); });
+  // biểu đồ miền: trục năm chia đúng theo khoảng cách thời gian
+  const yr = x.map(v => +(String(v).match(/\d{4}/) || [])[0]), yk = yr.every(v => v) && yr[yr.length - 1] > yr[0], X = i => L + pw * (yk ? (yr[i] - yr[0]) / (yr[yr.length - 1] - yr[0]) : i / (x.length - 1));
+  if (area) { s.forEach((q, k) => { g += `<path d="M${x.map((_, i) => `${X(i)} ${Tp + ph * (1 - cum(k, i))}`).join('L')}L${[...x.keys()].reverse().map(i => `${X(i)} ${Tp + ph * (1 - cum(k + 1, i))}`).join('L')}Z" fill="${C[k]}"/>`; }); }
+  x.forEach((n, i) => { const cx = area ? X(i) : L + cw * (i + .5), nr = area && i && i === x.length - 2 && X(i + 1) - cx < 80, bw = Math.min(110, cw * .62); s.forEach((q, k) => { const y1 = Tp + ph * (1 - cum(k + 1, i)), hh = ph * q.v[i] / tot[i]; if (!area) g += `<rect x="${cx - bw / 2}" y="${y1}" width="${bw}" height="${hh}" fill="${C[k]}" stroke="#fff" stroke-width="1.5"/>`; const lx = area ? (i === 0 ? cx + 26 : i === x.length - 1 ? cx - 26 : nr ? cx - 44 : cx) : cx; if (hh > 15) g += T(lx, y1 + hh / 2 + 6, vi(q.v[i], d), `text-anchor="middle" class="ct-p" fill="${C[k] === '#ffcc00' ? '#14213d' : '#fff'}"`); }); g += wrap(area ? Math.min(Math.max(nr ? cx - 22 : cx, L + 20), w - R - 16) : cx, h - B + 22, n, Math.max(8, Math.floor(cw / 8.6)), 'text-anchor="middle" class="ct-x"', 16); });
   return `<svg class="ct" viewBox="0 0 ${w} ${h}">${g}${lgd(s.map(q => q.n), C, w, h - 12)}</svg>`; }
 // tháp/so sánh hai phía, nền chữ minh hoạ
 export const art = (i, t = '') => `<div class="ill">${A(i).map((n, k) => `<span class="il${k}">${ico(n)}</span>`).join('')}${t ? `<b>${t}</b>` : ''}</div>`;

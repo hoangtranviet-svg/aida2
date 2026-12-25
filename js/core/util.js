@@ -1,5 +1,5 @@
 // Tiện ích dùng chung cho giao diện
-import { ic } from './icons.js?v=20261225c';
+import { ic } from './icons.js?v=20261225d';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];

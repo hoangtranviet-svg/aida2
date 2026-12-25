@@ -1,5 +1,5 @@
 // Bài 31 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 153 – 161
-import * as K from '../kit12.js?v=20261225c';
+import * as K from '../kit12.js?v=20261225d';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 31', B = K.VB.cl, F = c => K.fillR('cl', c);
 export default K.deck(31, 'Sử dụng hợp lí tự nhiên để phát triển kinh tế ở Đồng bằng sông Cửu Long', [
   K.bee('Ong tìm chữ: miền sông nước', 'Đồng bằng sông Cửu Long', [['Đất phèn', 'Loại đất phổ biến ở Đồng Tháp Mười, Tứ giác Long Xuyên.'], ['Chợ nổi', 'Nơi mua bán trên sông như Cái Răng.'], ['Cá tra', 'Loài cá da trơn xuất khẩu nổi tiếng.'], ['Mê Công', 'Con sông quốc tế chảy vào vùng qua hai nhánh Tiền, Hậu.'], ['Mùa lũ', 'Người miền Tây gọi là mùa nước nổi.']], 'v-cairang2'),
