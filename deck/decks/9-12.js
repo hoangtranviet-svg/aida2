@@ -1,5 +1,5 @@
 // Bài 12 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 158 – 165
-import * as K from '../kit9.js?v=20261225f';
+import * as K from '../kit9.js?v=20261225g';
 const { V } = K, B = K.VB.bac, F = K.fillR('bac', '#a9d6a0'), Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(12, 'Vùng Trung du và miền núi phía Bắc', [
   K.pic('Đuổi hình bắt chữ: miền biên cương', 'Vùng Trung du và miền núi phía Bắc', [['v-fansipan', 'Phan-xi-păng', 'Đỉnh núi cao nhất nước ta, nóc nhà Đông Dương.', ['Phan xi păng', 'Fansipan', 'Phanxipang']], ['v-bangioc', 'Thác Bản Giốc', 'Thác nước hùng vĩ ở Cao Bằng.', ['Bản Giốc']], ['v-mucang', 'Ruộng bậc thang', 'Cách trồng lúa trên sườn núi dốc của đồng bào vùng cao.', ['Ruộng bậc thang Mù Cang Chải', 'Ruộng lúa bậc thang']], ['v-lungcu', 'Lũng Cú', 'Cột cờ ở điểm cực Bắc Tổ quốc.', ['Cột cờ Lũng Cú']]]),

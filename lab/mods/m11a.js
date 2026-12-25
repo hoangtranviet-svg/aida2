@@ -1,7 +1,7 @@
 // 3D-11a · Bài 11 – Các nhân tố ảnh hưởng đến chế độ nước sông (nguồn cấp nước)
-import { THREE } from '../core.js?v=20261225f';
-import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225f';
-import { FAM11 } from './fam11.js?v=20261225f';
+import { THREE } from '../core.js?v=20261225g';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225g';
+import { FAM11 } from './fam11.js?v=20261225g';
 
 const W = 20, Dz = 12, X0 = -W / 2;
 const rz = x => 1.1 * Math.sin(x * .33 + .4);                 // tim dòng sông

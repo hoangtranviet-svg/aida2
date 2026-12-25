@@ -1,5 +1,5 @@
 // Bài 2 – SGK Địa lí 10 (KNTT): tr. 7 – 11
-import * as K from '../kit10.js?v=20261225f';
+import * as K from '../kit10.js?v=20261225g';
 const { V } = K;
 export default K.deck(2, 'Một số phương pháp biểu hiện các đối tượng địa lí trên bản đồ', [
   K.bee('Vua tiếng Việt: từ khoá bản đồ', 'Bản đồ và phương pháp biểu hiện', [['bản đồ', 'Hình vẽ thu nhỏ bề mặt Trái Đất lên mặt phẳng theo tỉ lệ và phép chiếu nhất định.'], ['chú giải', 'Bảng giải thích các kí hiệu dùng trên bản đồ.'], ['tỉ lệ', 'Cho biết khoảng cách trên bản đồ đã thu nhỏ bao nhiêu lần so với thực tế.'], ['kí hiệu', 'Hình vẽ, màu sắc, chữ viết tượng trưng cho đối tượng địa lí.'], ['mũi tên', 'Hình thường dùng để thể hiện hướng di chuyển của gió, bão, dòng biển.']], 't-gps'),

@@ -1,5 +1,5 @@
 // Bài 38 – SGK Địa lí 10 (KNTT): tr. 107
-import * as K from '../kit10.js?v=20261225f';
+import * as K from '../kit10.js?v=20261225g';
 export default K.deck(38, 'Thực hành: Viết báo cáo tìm hiểu về một ngành dịch vụ', [
   K.bee('Vua tiếng Việt: từ khoá dịch vụ', 'Dịch vụ', [['du lịch', 'Ngành còn được gọi là “công nghiệp không khói”.'], ['ngân hàng', 'Nơi gửi tiền tiết kiệm và cho vay vốn.'], ['bưu chính', 'Ngành chuyển thư, bưu phẩm, bưu kiện.'], ['vận tải', 'Chuyên chở người và hàng hoá.'], ['thương mại', 'Mua bán, trao đổi hàng hoá, dịch vụ.']], 't-guide'),
   K.cover('Chương 12 · Địa lí ngành dịch vụ · Thực hành', 'Thực hành: Viết báo cáo tìm hiểu về một ngành dịch vụ', '38-1'),

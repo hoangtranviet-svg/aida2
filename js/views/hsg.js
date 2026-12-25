@@ -1,8 +1,9 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261225f';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261225f';
-import { ic } from '../core/icons.js?v=20261225f';
+import * as D from '../core/data.js?v=20261225g';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261225g';
+import { ic } from '../core/icons.js?v=20261225g';
+import { MOD } from '../core/qbank.js?v=20261225g';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
@@ -82,7 +83,7 @@ export default {
     }
     function qCard(q, k) {
       const r = isDS(q) && !M[q.id]?.ch ? null : M[q.id]; const open = gv ? showAns : !!r; const tp = TYPE[q.type];
-      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${isDS(q) ? '<span class="pill p-open plain">Trắc nghiệm đúng/sai</span>' : q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${q.src ? `<span class="pill p-good plain">${esc(q.src)}</span>` : ''}${r && !gv ? `<span class="pill ${isTN(q) ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${isDS(q) ? `Đúng ${dsN(q, r.ch)}/4 ý` : q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${isDS(q) ? q.lead : q.q}</div>${chartOf(q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
+      const stem = `<div class="hsg-qh"><span class="hsg-n">Câu ${k + 1}</span>${q.code ? `<span class="hsg-code" data-tip="${esc((MOD[q.m]?.bai || '') + '. ' + (MOD[q.m]?.title || ''))}">${MOD[q.m]?.bai || ''} · ${q.code}</span>` : ''}${isDS(q) ? '<span class="pill p-open plain">Trắc nghiệm đúng/sai</span>' : q.tn ? '<span class="pill p-open plain">Trắc nghiệm</span>' : `<span class="pill p-review plain">${tp[0]}</span>`}${q.src ? `<span class="pill p-good plain">${esc(q.src)}</span>` : ''}${r && !gv ? `<span class="pill ${isTN(q) ? (r.ok ? 'p-good' : 'p-bad') : SELF[r.self]?.[1] || 'p-good'}">${isDS(q) ? `Đúng ${dsN(q, r.ch)}/4 ý` : q.tn ? (r.ok ? 'Đúng' : 'Sai') : SELF[r.self]?.[0] || 'Đã nộp'}</span>` : ''}</div><div class="hsg-stem">${isDS(q) ? q.lead : q.q}</div>${chartOf(q)}${gv && q.fix ? `<div class="hsg-fixed">${ic('check')} ${esc(q.fix)}</div>` : ''}`;
       let body = '';
       if (isDS(q)) {
         const pick = r?.ch || '';

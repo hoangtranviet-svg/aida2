@@ -1,5 +1,5 @@
 // Bài 18 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 204
-import * as K from '../kit9.js?v=20261225f';
+import * as K from '../kit9.js?v=20261225g';
 const { V } = K;
 export default K.deck(18, 'Thực hành: Phân tích ý nghĩa của việc tăng cường kết nối liên vùng đối với sự phát triển của vùng Đông Nam Bộ', [
   K.clue('Năm manh mối: tôi là gì?', 'Kết nối liên vùng', ['Tôi giúp cà phê Tây Nguyên, gạo miền Tây đến được cảng biển.', 'Cao tốc, đường sắt, cảng, sân bay là “mạch máu” của tôi.', 'Tôi không chỉ là đường sá mà còn là hợp tác về lao động, du lịch, công nghệ.', 'Nhờ tôi, các vùng hỗ trợ nhau cùng phát triển.', 'Tên tôi có chữ “liên vùng”.'], 'v-caotoc2', ['Liên kết vùng', 'Liên kết liên vùng', 'Liên vùng']),

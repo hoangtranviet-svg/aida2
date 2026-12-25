@@ -49,8 +49,8 @@ export const EXTRA = [
 
   // ===== Bài 4 – Trái Đất, vỏ Trái Đất
   DS('DL10.B04', 'DL10.02.01', 'H', 'Đọc thông tin về cấu tạo của vỏ Trái Đất.',
-    ['Độ dày của vỏ Trái Đất dao động khoảng từ 5 km ở đại dương đến 70 km ở lục địa.', 'Vỏ lục địa gồm ba tầng đá: trầm tích, granit và badan.', 'Vỏ đại dương có tầng granit dày hơn vỏ lục địa.', 'Đá trầm tích được hình thành do mắc-ma nguội lạnh và đông đặc.'],
-    [true, true, false, false], ['E14', 'E14', 'E14', 'E14'], 'Vỏ đại dương mỏng, hầu như không có tầng granit. Đá do mắc-ma đông đặc là đá mắc-ma; đá trầm tích hình thành do lắng đọng, nén chặt vật liệu.', 3),
+    ['Độ dày của vỏ Trái Đất dao động khoảng từ 5 km ở đại dương đến 70 km ở lục địa.', 'Vỏ lục địa gồm ba tầng đá: trầm tích, granit và badan.', 'Vỏ đại dương có tầng granit dày hơn vỏ lục địa.', 'Đá trầm tích được hình thành do macma nguội lạnh và đông đặc.'],
+    [true, true, false, false], ['E14', 'E14', 'E14', 'E14'], 'Vỏ đại dương mỏng, hầu như không có tầng granit. Đá do macma đông đặc là đá macma; đá trầm tích hình thành do lắng đọng, nén chặt vật liệu.', 3),
   TU('DL10.B04', 'DL10.02.01', 'B', 'Trình bày đặc điểm cấu tạo của vỏ Trái Đất.',
     [['Vỏ Trái Đất là lớp vỏ cứng, mỏng ngoài cùng; dày khoảng 5 km (đại dương) đến 70 km (lục địa).', 0.25, ['vo cung', 'mong', '5 km', '70 km']], ['Vỏ lục địa gồm ba tầng: trầm tích, granit, badan.', 0.5, ['tram tich', 'granit', 'badan']], ['Vỏ đại dương mỏng hơn, không có tầng granit.', 0.25, ['dai duong', 'khong co', 'granit']]],
     'Lớp vỏ cứng mỏng; vỏ lục địa 3 tầng (trầm tích, granit, badan); vỏ đại dương mỏng, thiếu tầng granit.'),
@@ -67,7 +67,7 @@ export const EXTRA = [
 
   // ===== Bài 6 – Thạch quyển, kiến tạo mảng
   DS('DL10.B06', 'DL10.03.02', 'H', 'Đọc thông tin về thạch quyển và thuyết kiến tạo mảng.',
-    ['Thạch quyển gồm vỏ Trái Đất và phần trên của lớp Manti.', 'Thạch quyển và vỏ Trái Đất là hai tên gọi của cùng một lớp.', 'Ở nơi hai mảng xô vào nhau thường hình thành núi trẻ, động đất và núi lửa.', 'Ở nơi hai mảng đại dương tách xa nhau thường hình thành các vực biển sâu.'],
+    ['Thạch quyển gồm vỏ Trái Đất và phần trên của lớp manti.', 'Thạch quyển và vỏ Trái Đất là hai tên gọi của cùng một lớp.', 'Ở nơi hai mảng xô vào nhau thường hình thành núi trẻ, động đất và núi lửa.', 'Ở nơi hai mảng đại dương tách xa nhau thường hình thành các vực biển sâu.'],
     [true, false, true, false], ['E09', 'E09', 'E10', 'E10'], 'Nơi các mảng đại dương tách xa nhau hình thành sống núi ngầm giữa đại dương; vực biển sâu hình thành ở nơi mảng bị hút chìm.', 3),
   TL('DL10.B06', 'DL10.03.02', 'V', 'Một mảng kiến tạo dịch chuyển với tốc độ trung bình 5 cm/năm. Sau 1 triệu năm, mảng đó dịch chuyển được bao nhiêu ki-lô-mét?', '50', 0, 'km', '5 cm × 1 000 000 = 5 000 000 cm = 50 km.'),
   TU('DL10.B06', 'DL10.03.02', 'V', 'Dựa vào thuyết kiến tạo mảng, giải thích sự hình thành dãy núi Hi-ma-lay-a.',
@@ -85,9 +85,9 @@ export const EXTRA = [
   // ===== Bài 8 – Vành đai động đất, núi lửa
   DS('DL10.B08', 'DL10.03.05', 'H', 'Quan sát bản đồ phân bố các vành đai động đất, núi lửa trên thế giới.',
     ['Động đất, núi lửa tập trung chủ yếu ở ranh giới các mảng kiến tạo.', 'Vành đai lửa Thái Bình Dương chạy dọc theo ven bờ Thái Bình Dương.', 'Phần trung tâm ổn định của lục địa Ô-xtrây-li-a có nhiều núi lửa đang hoạt động.', 'Nhật Bản thường xuyên có động đất vì nằm ở nơi tiếp xúc giữa các mảng kiến tạo.'],
-    [true, true, false, true], ['E28', 'E28', 'E28', 'E28'], "a) Đúng: ranh giới mảng là nơi vỏ Trái Đất bị nứt vỡ, chồng lấn. b) Đúng: vành đai này ôm quanh Thái Bình Dương, có khoảng 3/4 núi lửa hoạt động. c) Sai: trung tâm Australia (Ô-xtrây-li-a) nằm trong lòng mảng, ổn định nên không có núi lửa đang hoạt động. d) Đúng: Nhật Bản ở nơi nhiều mảng gặp nhau.", 2),
+    [true, true, false, true], ['E28', 'E28', 'E28', 'E28'], "a) Đúng: ranh giới mảng là nơi vỏ Trái Đất bị nứt vỡ, chồng lấn. b) Đúng: vành đai này ôm quanh Thái Bình Dương, có khoảng 3/4 núi lửa hoạt động. c) Sai: trung tâm Ô-xtrây-li-a nằm trong lòng mảng, ổn định nên không có núi lửa đang hoạt động. d) Đúng: Nhật Bản ở nơi nhiều mảng gặp nhau.", 2),
   TU('DL10.B08', 'DL10.03.05', 'V', 'Nhận xét và giải thích sự phân bố các vành đai động đất, núi lửa trên thế giới.',
-    [['Nhận xét: phân bố thành vành đai, tập trung ven Thái Bình Dương, khu vực Địa Trung Hải – Hi-ma-lay-a, dọc sống núi giữa đại dương.', 0.5, ['vanh dai', 'thai binh duong', 'dia trung hai', 'song nui']], ['Giải thích: đây là nơi tiếp xúc của các mảng kiến tạo, vỏ Trái Đất không ổn định, mắc-ma dễ trào lên.', 0.5, ['tiep xuc', 'mang kien tao', 'khong on dinh', 'mac-ma', 'mac ma']]],
+    [['Nhận xét: phân bố thành vành đai, tập trung ven Thái Bình Dương, khu vực Địa Trung Hải – Hi-ma-lay-a, dọc sống núi giữa đại dương.', 0.5, ['vanh dai', 'thai binh duong', 'dia trung hai', 'song nui']], ['Giải thích: đây là nơi tiếp xúc của các mảng kiến tạo, vỏ Trái Đất không ổn định, macma dễ trào lên.', 0.5, ['tiep xuc', 'mang kien tao', 'khong on dinh', 'mac-ma', 'mac ma']]],
     'Phân bố thành vành đai ở nơi tiếp xúc các mảng kiến tạo (ven Thái Bình Dương, Địa Trung Hải – Hi-ma-lay-a, sống núi đại dương) vì vỏ Trái Đất ở đó không ổn định.'),
 
   // ===== Bài 9 – Khí quyển
@@ -190,7 +190,7 @@ export const EXTRA = [
 
   // ===== Bài 16 – Thực hành: phân bố đất và sinh vật
   DS('DL10.B16', 'DL10.06.04', 'H', 'Quan sát bản đồ các kiểu thảm thực vật và nhóm đất chính trên thế giới.',
-    ['Đất pốt-dôn phát triển chủ yếu dưới rừng lá kim.', 'Đất đen phân bố chủ yếu ở các thảo nguyên ôn đới.', 'Hoang mạc nhiệt đới có lớp đất dày, giàu mùn.', 'Ranh giới các đới đất gần trùng ranh giới các kiểu thảm thực vật vì cùng chịu tác động của khí hậu.'],
+    ['Đất pốt dôn phát triển chủ yếu dưới rừng lá kim.', 'Đất đen phân bố chủ yếu ở các thảo nguyên ôn đới.', 'Hoang mạc nhiệt đới có lớp đất dày, giàu mùn.', 'Ranh giới các đới đất gần trùng ranh giới các kiểu thảm thực vật vì cùng chịu tác động của khí hậu.'],
     [true, true, false, true], ['E32', 'E32', 'E32', 'E22'], 'Hoang mạc khô hạn, thực vật nghèo nên đất mỏng, nghèo mùn (đất xám hoang mạc).', 1),
   TU('DL10.B16', 'DL10.06.04', 'H', 'Vì sao các nhóm đất và các kiểu thảm thực vật trên thế giới phân bố thành từng đới tương ứng với nhau?',
     [['Khí hậu (nhiệt, ẩm) thay đổi theo vĩ độ, quyết định cả kiểu thảm thực vật và quá trình hình thành đất.', 0.5, ['khi hau', 'nhiet', 'am', 'vi do']], ['Sinh vật cung cấp chất hữu cơ cho đất; đất là nơi sinh trưởng của thực vật – hai thành phần quan hệ chặt chẽ.', 0.5, ['sinh vat', 'huu co', 'thuc vat', 'chat che']]],
@@ -237,7 +237,7 @@ export const EXTRA = [
   // ===== Bài 24
   DS('DL10.B24', 'DL10.10.04', 'H', 'Quan sát bản đồ phân bố một số cây trồng, vật nuôi chính trên thế giới.',
     ['Lúa gạo tập trung ở miền nhiệt đới, cận nhiệt gió mùa châu Á.', 'Lúa mì trồng chủ yếu ở vùng xích đạo nóng ẩm.', 'Bra-xin là nước sản xuất cà phê lớn nhất thế giới.', 'Cừu được nuôi nhiều ở vùng khí hậu khô, đồng cỏ cận nhiệt, ôn đới.'],
-    [true, false, true, true], ['E41', 'E41', 'E41', 'E41'], "a) Đúng: lúa gạo ưa nóng ẩm, ngập nước, châu Á gió mùa chiếm khoảng 90% sản lượng. b) Sai: lúa mì ưa ấm, khô, trồng ở ôn đới và cận nhiệt. c) Đúng: Brazil (Bra-xin) đứng đầu, Việt Nam thứ hai. d) Đúng: cừu ưa khí hậu khô, đồng cỏ rộng.", 1),
+    [true, false, true, true], ['E41', 'E41', 'E41', 'E41'], "a) Đúng: lúa gạo ưa nóng ẩm, ngập nước, châu Á gió mùa chiếm khoảng 90% sản lượng. b) Sai: lúa mì ưa ấm, khô, trồng ở ôn đới và cận nhiệt. c) Đúng: Bra-xin đứng đầu, Việt Nam thứ hai. d) Đúng: cừu ưa khí hậu khô, đồng cỏ rộng.", 1),
   TU('DL10.B24', 'DL10.10.03', 'H', 'Trình bày vai trò và đặc điểm của ngành chăn nuôi.',
     [['Vai trò: cung cấp thực phẩm dinh dưỡng cao (thịt, trứng, sữa).', 0.25, ['thuc pham', 'thit', 'trung', 'sua']], ['Cung cấp nguyên liệu cho công nghiệp, hàng xuất khẩu, sức kéo, phân bón.', 0.25, ['nguyen lieu', 'xuat khau', 'suc keo', 'phan bon']], ['Đặc điểm: phụ thuộc chặt chẽ vào cơ sở nguồn thức ăn.', 0.25, ['thuc an', 'phu thuoc']], ['Chuyển từ chăn thả sang chăn nuôi công nghiệp, chuồng trại.', 0.25, ['chan tha', 'cong nghiep', 'chuong trai']]],
     'Vai trò: thực phẩm, nguyên liệu, xuất khẩu… Đặc điểm: phụ thuộc nguồn thức ăn; xu hướng chăn nuôi công nghiệp.', 4),
@@ -279,7 +279,7 @@ export const EXTRA = [
     'Khu công nghiệp: ranh giới rõ, không dân cư, hạ tầng chung. Trung tâm công nghiệp: gắn đô thị, quy mô lớn hơn, có xí nghiệp nòng cốt.', 4),
   // ===== Bài 31
   DS('DL10.B31', 'DL10.11.05', 'H', 'Đọc thông tin về tác động của công nghiệp tới môi trường.',
-    ['Khí SO₂, NOₓ từ nhà máy nhiệt điện có thể gây mưa axit.', 'Nước thải công nghiệp chưa xử lí làm ô nhiễm sông, hồ.', 'Năng lượng gió, mặt trời là năng lượng không tái tạo.', 'Phát triển năng lượng tái tạo góp phần giảm phát thải khí nhà kính.'],
+    ['Khí SO₂, NOₓ từ nhà máy nhiệt điện có thể gây mưa a-xít.', 'Nước thải công nghiệp chưa xử lí làm ô nhiễm sông, hồ.', 'Năng lượng gió, mặt trời là năng lượng không tái tạo.', 'Phát triển năng lượng tái tạo góp phần giảm phát thải khí nhà kính.'],
     [true, true, false, true], ['E48', 'E48', 'E48', 'E48'], "a) Đúng: hai khí này gặp hơi nước tạo axit. b) Đúng: nước thải chứa kim loại nặng, hoá chất. c) Sai: gió, mặt trời là năng lượng tái tạo. d) Đúng: thay thế nhiên liệu hoá thạch giúp giảm CO₂.", 1),
   TU('DL10.B31', 'DL10.11.05', 'V', 'Vì sao cần phát triển mạnh các nguồn năng lượng tái tạo? Kể tên ba nguồn năng lượng tái tạo ở Việt Nam.',
     [['Nhiên liệu hoá thạch có hạn, đang cạn dần.', 0.25, ['co han', 'can kiet', 'hoa thach']], ['Đốt nhiên liệu hoá thạch gây ô nhiễm, phát thải khí nhà kính, biến đổi khí hậu.', 0.25, ['o nhiem', 'khi nha kinh', 'bien doi khi hau', 'phat thai']], ['Năng lượng tái tạo sạch, vô tận, bảo đảm an ninh năng lượng.', 0.25, ['sach', 'vo tan', 'an ninh nang luong']], ['Kể đúng ba nguồn: mặt trời, gió, thuỷ điện, sinh khối…', 0.25, ['mat troi', 'gio', 'thuy dien', 'sinh khoi', 'thuy trieu']]],
@@ -290,8 +290,8 @@ export const EXTRA = [
     [true, false, true, true], ['E57', 'E57', 'E57', 'E57'], "a) Đúng: có đề tài rõ mới lập đề cương được. b) Sai: số liệu không rõ nguồn không đáng tin, phải dùng nguồn chính thức. c) Đúng: đó là cấu trúc chuẩn của báo cáo. d) Đúng: bản đồ, biểu đồ giúp lập luận rõ và thuyết phục.", 2),
   // ===== Bài 33
   DS('DL10.B33', 'DL10.12.01', 'H', 'Phân loại các hoạt động dịch vụ trong một thành phố.',
-    ['Ngân hàng, bảo hiểm thuộc dịch vụ kinh doanh.', 'Siêu thị, khách sạn thuộc dịch vụ tiêu dùng.', 'Hoạt động hành chính công thuộc dịch vụ kinh doanh.', 'Sản phẩm dịch vụ phần lớn là vô hình.'],
-    [true, true, false, true], ['E49', 'E49', 'E49', 'E49'], "a) Đúng: ngân hàng, bảo hiểm phục vụ sản xuất, kinh doanh. b) Đúng: siêu thị, khách sạn phục vụ nhu cầu cá nhân. c) Sai: hành chính công thuộc dịch vụ công. d) Đúng: phần lớn dịch vụ không nhìn thấy, không cất kho được.", 1),
+    ['Ngân hàng, bảo hiểm thuộc dịch vụ kinh doanh.', 'Bệnh viện, trường học thuộc dịch vụ tiêu dùng.', 'Hoạt động hành chính công thuộc dịch vụ kinh doanh.', 'Sản phẩm dịch vụ phần lớn là vô hình.'],
+    [true, true, false, true], ['E49', 'E49', 'E49', 'E49'], "a) Đúng: ngân hàng, bảo hiểm phục vụ sản xuất, kinh doanh. b) Đúng: y tế, giáo dục phục vụ trực tiếp nhu cầu của người dân. c) Sai: hành chính công thuộc dịch vụ công. d) Đúng: phần lớn dịch vụ không nhìn thấy, không cất kho được.", 1),
   TU('DL10.B33', 'DL10.12.05', 'V', 'Kể tên các hoạt động dịch vụ ở địa phương em và xếp chúng vào ba nhóm: dịch vụ kinh doanh, dịch vụ tiêu dùng, dịch vụ công.',
     [['Kể đúng ví dụ dịch vụ kinh doanh (ngân hàng, vận tải, bưu chính, viễn thông…).', 0.35, ['ngan hang', 'van tai', 'buu chinh', 'vien thong', 'bao hiem']], ['Kể đúng ví dụ dịch vụ tiêu dùng (chợ, siêu thị, nhà hàng, du lịch, y tế, giáo dục…).', 0.35, ['cho', 'sieu thi', 'nha hang', 'du lich', 'y te', 'giao duc']], ['Kể đúng ví dụ dịch vụ công (hành chính công, ủy ban, cấp giấy tờ…).', 0.3, ['hanh chinh', 'uy ban', 'giay to', 'cong']]],
     'Ví dụ: ngân hàng, bến xe (kinh doanh); chợ, siêu thị, trường học (tiêu dùng); bộ phận một cửa của phường (công).', 1),
@@ -304,7 +304,7 @@ export const EXTRA = [
   DS('DL10.B35', 'DL10.12.03', 'H', 'Đọc thông tin về ngành bưu chính viễn thông.',
     ['Cáp quang biển truyền phần lớn lưu lượng Internet quốc tế.', 'Vệ tinh địa tĩnh có độ trễ tín hiệu thấp hơn cáp quang.', 'Năm 2023 khoảng 67% dân số thế giới dùng Internet.', 'Thương mại điện tử thúc đẩy dịch vụ chuyển phát phát triển.'],
     [true, false, true, true], ['E51', 'E51', 'E51', 'E51'], "a) Đúng: hơn 95% dữ liệu quốc tế qua cáp biển. b) Sai: tín hiệu phải đi khoảng 72 000 km lên và xuống nên trễ hơn cáp quang. c) Đúng: khoảng 5,4 tỉ người dùng Internet. d) Đúng: mua sắm trực tuyến cần giao hàng tận nơi.", 3),
-  TL('DL10.B35', 'DL10.12.03', 'V', 'Năm 2023 thế giới có khoảng 8,0 tỉ người, trong đó 5,4 tỉ người dùng Internet. Tỉ lệ người dùng Internet là bao nhiêu %? (làm tròn đến hàng đơn vị)', '68', 1, '%', '5,4 ÷ 8,0 × 100 ≈ 67,5% ≈ 68% (ITU công bố 67%).', 4),
+  TL('DL10.B35', 'DL10.12.03', 'V', 'Năm 2023 thế giới có khoảng 8,0 tỉ người, trong đó 5,4 tỉ người dùng Internet. Tỉ lệ người dùng Internet là bao nhiêu %? (làm tròn đến một chữ số thập phân)', '67,5', 0.05, '%', '5,4 : 8,0 × 100 = 67,5%.', 4),
   // ===== Bài 36
   DS('DL10.B36', 'DL10.12.03', 'H', 'Đọc thông tin về du lịch thế giới và Việt Nam.',
     ['Năm 2024 châu Âu đón nhiều khách quốc tế nhất.', 'Du lịch không có tính mùa vụ.', 'Năm 2020 lượng khách quốc tế giảm mạnh do đại dịch COVID-19.', 'Năm 2024 khách quốc tế đến Việt Nam đạt khoảng 17,6 triệu lượt.'],

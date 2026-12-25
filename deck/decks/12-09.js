@@ -1,5 +1,5 @@
 // Bài 9 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 43 – 45
-import * as K from '../kit12.js?v=20261225f';
+import * as K from '../kit12.js?v=20261225g';
 const { V } = K;
 export default K.deck(9, 'Đô thị hoá', [
   K.gold('Đào vàng: khám phá phố phường', 'Đô thị hoá', [

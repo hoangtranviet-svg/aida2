@@ -1,5 +1,5 @@
 // Bài 20 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 213
-import * as K from '../kit9.js?v=20261225f';
+import * as K from '../kit9.js?v=20261225g';
 const { V } = K, B = K.VB.cl, F = c => K.fillR('cl', c);
 export default K.deck(20, 'Thực hành: Tìm hiểu về tác động của biến đổi khí hậu đối với vùng Đồng bằng sông Cửu Long', [
   K.bee('Ong tìm chữ: từ khoá khí hậu', 'Biến đổi khí hậu', [['Xâm nhập mặn', 'Nước biển lấn sâu vào sông, ruộng đồng.'], ['Nước biển dâng', 'Mực nước đại dương cao dần do băng tan, nước nở ra.'], ['Thích ứng', 'Điều chỉnh cách sống, sản xuất cho phù hợp với khí hậu mới.'], ['Giảm nhẹ', 'Cắt giảm phát thải khí nhà kính gọi là …'], ['Sạt lở', 'Bờ sông, bờ biển bị nước cuốn trôi.']], 'v-han'),

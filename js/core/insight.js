@@ -1,8 +1,8 @@
 // Phân tích: kết quả kiểm tra, độ khó/độ phân biệt, tiến trình học, việc cần làm, nhận xét theo TT 22
-import { allQ, qOf, modsOf, MOD, ERR, OBJ, gradeItem } from './qbank.js?v=20261225f';
-import { students } from './data.js?v=20261225f';
-import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261225f';
-import { avg, DAY } from './util.js?v=20261225f';
+import { allQ, qOf, modsOf, MOD, ERR, OBJ, gradeItem } from './qbank.js?v=20261225g';
+import { students } from './data.js?v=20261225g';
+import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261225g';
+import { avg, DAY } from './util.js?v=20261225g';
 
 // ---------- kết quả bài kiểm tra ----------
 export function finalSub(c, tid, sid) { return c.subs.filter(s => s.tid === tid && s.uid === sid && s.end).sort((a, b) => b.end - a.end)[0] || null; }
@@ -65,9 +65,10 @@ export function moduleProgress(c, sid, code) {
   const complete = ev.some(e => e.type === 'module_complete');
   const explore = complete ? 1 : Math.min(1, steps / 5);
   const qs = allQ(c).filter(q => q.m === code && q.t === 'mc'); const okSet = new Set(at.filter(a => a.correct).map(a => a.q));
-  const practice = qs.length ? okSet.size / qs.length : 0;
+  const need = Math.min(12, qs.length); // bài có nhiều câu: làm đúng 12 câu khác nhau là đạt phần luyện tập
+  const practice = need ? Math.min(1, okSet.size / need) : 0;
   const pct = qs.length ? .4 * explore + .6 * practice : explore; // bài chưa có câu luyện tập: tính theo phần khám phá học liệu
-  return { code, explore, practice, pct, steps, nq: qs.length, nok: okSet.size, started: ev.length + at.length > 0, done: pct >= .8, last: Math.max(0, ...ev.map(e => e.ts), ...at.map(a => a.ts)) };
+  return { code, explore, practice, pct, steps, nq: need, nok: Math.min(need, okSet.size), started: ev.length + at.length > 0, done: pct >= .8, last: Math.max(0, ...ev.map(e => e.ts), ...at.map(a => a.ts)) };
 }
 export function progress(c, sid) {
   const mods = modsOf(c.grade).map(m => ({ ...m, st: c.modules[m.code] || { state: 'locked' }, pr: moduleProgress(c, sid, m.code) }));

@@ -1,5 +1,5 @@
 // Bài 40 – SGK Địa lí 10 (KNTT): tr. 111 – 112
-import * as K from '../kit10.js?v=20261225f';
+import * as K from '../kit10.js?v=20261225g';
 const VENN = () => `<svg class="ct" viewBox="0 0 860 560" style="width:100%;height:100%"><g font-family="var(--font)" text-anchor="middle"><circle cx="430" cy="195" r="165" fill="#f2a24a" opacity=".62"/><circle cx="330" cy="355" r="165" fill="#5cb85c" opacity=".58"/><circle cx="530" cy="355" r="165" fill="#62b5e5" opacity=".58"/><g font-size="30" font-weight="800"><text x="430" y="120">Xã hội</text><text x="238" y="400">Môi trường</text><text x="625" y="400">Kinh tế</text></g><text font-size="26" font-weight="800" style="fill:#8a1c12"><tspan x="430" y="298">Phát triển</tspan><tspan x="430" y="330">bền vững</tspan></text><g font-size="20"><text x="430" y="152">công bằng, sức khoẻ, giáo dục</text><text x="228" y="430">sạch, đa dạng</text><text x="635" y="430">tăng trưởng, việc làm</text></g></g></svg>`;
 export default K.deck(40, 'Phát triển bền vững và tăng trưởng xanh', [
   K.clue('Truy tìm từ khoá', 'Phát triển bền vững', ['Tôi có ba vòng tròn lồng vào nhau.', 'Tôi nghĩ cho cả con cháu các em sau này.', 'Liên hợp quốc đặt ra 17 mục tiêu mang tên tôi.', 'Tôi cần kinh tế, xã hội và môi trường cùng tốt lên.', 'Tôi đối lập với “dùng hết hôm nay, mặc kệ ngày mai”.'], 't-windoff', ['Bền vững', 'PTBV', 'SDG']),

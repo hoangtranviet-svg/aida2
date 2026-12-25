@@ -1,13 +1,13 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20261225f';
-import { themeOf } from './theme.js?v=20261225f';
-import { PH, CR, SET } from './photos.js?v=20261225f';
-import { CORE } from './core11.js?v=20261225f';
-import { ANS } from './answers11.js?v=20261225f';
-import { makeGame } from './games.js?v=20261225f';
-import { CM } from './commons.js?v=20261225f';
+import { ICON } from './icons.js?v=20261225g';
+import { themeOf } from './theme.js?v=20261225g';
+import { PH, CR, SET } from './photos.js?v=20261225g';
+import { CORE } from './core11.js?v=20261225g';
+import { ANS } from './answers11.js?v=20261225g';
+import { makeGame } from './games.js?v=20261225g';
+import { CM } from './commons.js?v=20261225g';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };

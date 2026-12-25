@@ -1,5 +1,5 @@
 // Bài 10 – Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam (SGK tr. 46)
-import * as K from '../kit12.js?v=20261225f';
+import * as K from '../kit12.js?v=20261225g';
 export default K.deck(10, 'Thực hành: Viết báo cáo về một chủ đề dân cư ở Việt Nam', [
   K.clue('Năm manh mối: từ khoá của thời đại', 'Đô thị thông minh', ['Đèn giao thông ở đây tự điều chỉnh theo lượng xe.', 'Người dân làm thủ tục hành chính trên điện thoại.', 'Dữ liệu, cảm biến, trí tuệ nhân tạo là “bộ não”.', 'Hà Nội, Đà Nẵng, Thành phố Hồ Chí Minh đang xây dựng mô hình này.', 'Đây là một xu hướng phát triển đô thị, đi cùng “đô thị xanh”.'], 'v-danang', ['Thành phố thông minh', 'Smart city']),
   K.cover('Tiết 19 · Bài 10 · Thực hành', 'Viết báo cáo về một chủ đề dân cư ở Việt Nam'),

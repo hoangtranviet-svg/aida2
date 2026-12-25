@@ -1,46 +1,78 @@
 // GV · Ngân hàng câu hỏi
-import * as D from '../core/data.js?v=20261225f';
-import { $, esc, toast, modal, uid, saveFile } from '../core/util.js?v=20261225f';
-import { ic } from '../core/icons.js?v=20261225f';
-import { allQ, modsOf, MOD, TYPE_NAME, LEVEL_NAME, OBJ, ERR } from '../core/qbank.js?v=20261225f';
-import { qHTML, lvChip, objChip, confirmInline } from './parts.js?v=20261225f';
-import { buildXlsx, toBlob } from '../lib/office.js?v=20261225f';
+import * as D from '../core/data.js?v=20261225g';
+import { $, esc, toast, modal, uid, saveFile } from '../core/util.js?v=20261225g';
+import { ic } from '../core/icons.js?v=20261225g';
+import { allQ, modsOf, MOD, TYPE_NAME, LEVEL_NAME, OBJ, ERR } from '../core/qbank.js?v=20261225g';
+import { qHTML, lvChip, objChip, confirmInline } from './parts.js?v=20261225g';
+import { buildXlsx, toBlob } from '../lib/office.js?v=20261225g';
+const VQ = (v => v ? '?v=' + v : '')(new URL(import.meta.url).searchParams.get('v'));
 
-let F = { m: '', t: '', lv: '', q: '' }; let open = null;
+let F = { m: '', t: '', lv: '', q: '', src: 'bank' }; let open = null; let G0 = 0;
+const strip = h => { const d = new DOMParser().parseFromString(String(h || '').replace(/<\/(p|li|td|th|h\d)>/g, ' </$1>'), 'text/html'); d.querySelectorAll('svg').forEach(x => x.remove()); return d.body.textContent.replace(/\s+/g, ' ').trim(); };
+// câu hỏi học sinh giỏi của khối, đã gắn bài và mã mục tiêu (hsg/<khối>.json)
+const HS = {};
+const loadHS = g => (HS[g] ||= fetch(`hsg/${g}.json${VQ}`).then(r => r.json()).then(d => d.units.flatMap(u => u.qs.filter(q => q.code).map(q => ({ id: q.code, t: 'hsg', src: 'hsg', m: q.m, o: q.o, lv: q.lv, raw: q, unit: u.title, q: strip(q.lead || q.q) })))).catch(() => { delete HS[g]; return []; }));
+const hsBody = q => { const r = q.raw; return `<div class="hsg-ans" style="margin-top:10px">${r.items ? `<ol type="a" style="margin:0 0 8px;padding-left:20px">${r.items.map((t, i) => `<li>${t} <b>[${r.dkey[i] === 'Đ' ? 'Đúng' : 'Sai'}]</b></li>`).join('')}</ol>` : r.tn ? `<div style="margin-bottom:8px">${Object.entries(r.opts).map(([l, t]) => `<div${l === r.key ? ' style="font-weight:700"' : ''}>${l}. ${esc(t)}</div>`).join('')}</div><b>Đáp án: ${r.key}</b>` : '<div class="hsg-ans-h">Đáp án mẫu (hướng dẫn chấm)</div>'}<div class="hsg-rich">${r.ans || r.exp || ''}</div></div>`; };
 
 export default {
   title: 'Ngân hàng câu hỏi',
   onData: why => why.type === 'bank',
-  render(el, ctx) {
-    const c = D.cls(); const G = c?.grade || 10; const Q = allQ(c).filter(q => (MOD[q.m]?.grade || 10) === G);
-    const count = (t, lv) => Q.filter(q => (!t || q.t === t) && (!lv || q.lv === lv)).length;
-    el.innerHTML = `<div class="lead"><p>${Q.length} câu hỏi gắn mã mục tiêu và mức độ, đủ 4 dạng của Công văn 7991. Câu thầy cô tự thêm chỉ dùng trong lớp này. Có thể chỉnh lại mức độ từng câu.</p>
-      <div class="acts"><button class="btn" id="tpl">${ic('excel')} Tải mẫu Excel</button><button class="btn" id="imp">${ic('upload')} Nhập từ Excel</button><button class="btn pri" id="add">${ic('plus')} Thêm câu hỏi</button></div></div>
-    <div class="tbl-wrap" style="margin-bottom:16px"><table class="tbl"><thead><tr><th>Dạng câu</th>${['B', 'H', 'V'].map(l => `<th class="r">${LEVEL_NAME[l]}</th>`).join('')}<th class="r">Tổng</th></tr></thead>
-      <tbody>${Object.keys(TYPE_NAME).map(t => `<tr><td>${TYPE_NAME[t]}</td>${['B', 'H', 'V'].map(l => `<td class="r num">${count(t, l)}</td>`).join('')}<td class="r num"><b>${count(t)}</b></td></tr>`).join('')}</tbody></table></div>
-    <div class="toolbar"><div class="search">${ic('search')}<input class="inp" id="fq" placeholder="Tìm theo nội dung hoặc mã mục tiêu" value="${esc(F.q)}"></div>
-      <select class="inp" id="fm"><option value="">Mọi bài</option>${modsOf(D.cls()?.grade).map(m => `<option value="${m.code}" ${F.m === m.code ? 'selected' : ''}>${m.bai} – ${esc(m.title)}</option>`).join('')}</select>
-      <select class="inp" id="ft"><option value="">Mọi dạng</option>${Object.entries(TYPE_NAME).map(([k, v]) => `<option value="${k}" ${F.t === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-      <select class="inp" id="fl"><option value="">Mọi mức độ</option>${Object.entries(LEVEL_NAME).map(([k, v]) => `<option value="${k}" ${F.lv === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+  async render(el, ctx) {
+    const c = D.cls(); const G = c?.grade || 10; if (G !== G0) { G0 = G; F = { m: '', t: '', lv: '', q: '', src: 'bank' }; open = null; }
+    const mods = modsOf(G); const BK = allQ(c).filter(q => (MOD[q.m]?.grade || 10) === G); const HQ = [10, 11, 12].includes(G) ? await loadHS(G) : [];
+    const ALL = [...BK, ...HQ]; const COL = [['mc', 'Trắc nghiệm'], ['ds', 'Đúng/Sai'], ['tln', 'Trả lời ngắn'], ['tlu', 'Tự luận'], ...(HQ.length ? [['hsg', 'HSG']] : [])];
+    const N = {}; ALL.forEach(q => { const r = N[q.m] ||= { n: 0, o: new Set() }; r[q.t] = (r[q.t] || 0) + 1; r.n++; r.o.add(q.o); });
+    const sum = t => ALL.filter(q => q.t === t).length; const lv = l => ALL.filter(q => q.lv === l).length; const nObj = new Set(ALL.map(q => q.o)).size;
+    el.innerHTML = `<div class="lead"><p>${ALL.length.toLocaleString('vi-VN')} câu hỏi Địa lí ${G}, xếp theo từng bài trong SGK và đánh mã theo ${nObj} mục tiêu. Bấm vào một bài để xem câu hỏi. Câu thầy cô tự thêm chỉ dùng trong lớp này.</p>
+      <div class="acts"><button class="btn" id="exp">${ic('download')} Tải ngân hàng (Excel)</button><button class="btn" id="tpl">${ic('excel')} Tải mẫu nhập</button><button class="btn" id="imp">${ic('upload')} Nhập từ Excel</button><button class="btn pri" id="add">${ic('plus')} Thêm câu hỏi</button></div></div>
+    <details class="hsg-tip bk-code"><summary>${ic('info')} Cách đọc mã câu hỏi</summary><p><b class="mono">DL${G}.${G === 10 ? '04' : '05'}.02-Q03</b> gồm: <b>DL${G}</b> là Địa lí ${G}; <b>${G === 10 ? '04' : '05'}</b> là ${G === 10 ? 'chương 4 của SGK' : 'Bài 5 trong SGK'}; <b>02</b> là mục tiêu (yêu cầu cần đạt) thứ hai; <b>Q03</b> là câu trắc nghiệm số 3 của mục tiêu đó. Kí hiệu dạng câu: <b>Q</b> trắc nghiệm, <b>DS</b> đúng/sai, <b>TL</b> trả lời ngắn, <b>TU</b> tự luận, <b>HS</b> câu ôn học sinh giỏi.</p><p>Mức độ hiện có: Biết ${lv('B')} câu, Hiểu ${lv('H')} câu, Vận dụng ${lv('V')} câu.</p></details>
+    <div class="toolbar"><div class="search">${ic('search')}<input class="inp" id="fq" placeholder="Tìm theo nội dung hoặc mã" value="${esc(F.q)}"></div>
+      <select class="inp" id="fm" aria-label="Chọn bài"><option value="">Tất cả các bài</option>${mods.map(m => `<option value="${m.code}" ${F.m === m.code ? 'selected' : ''}>${m.bai} – ${esc(m.title)}</option>`).join('')}</select>
+      <select class="inp" id="ft" aria-label="Chọn dạng câu"><option value="">Mọi dạng</option>${COL.map(([k, v]) => `<option value="${k}" ${F.t === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+      <select class="inp" id="fl" aria-label="Chọn mức độ"><option value="">Mọi mức độ</option>${Object.entries(LEVEL_NAME).map(([k, v]) => `<option value="${k}" ${F.lv === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
     <div id="list" class="stack"></div>`;
+    const card = q => `<div class="card flat" style="padding:12px 14px">
+        <div class="row bk-row"><div style="flex:1;min-width:0;cursor:pointer" data-toggle="${esc(q.id)}">
+          <div class="row" style="gap:6px;margin-bottom:4px"><span class="mono bk-id">${esc(q.src === 'custom' ? q.o : q.id)}</span><span class="tag">${q.t === 'hsg' ? 'Ôn HSG' : TYPE_NAME[q.t]}</span>${q.src === 'custom' ? '<span class="pill p-open plain">Câu của lớp</span>' : ''}</div>
+          <div style="font-size:14px">${esc(q.q.length > 200 && open !== q.id ? q.q.slice(0, 200) + '…' : q.q)}</div></div>
+          <div class="row" style="gap:6px;flex-wrap:nowrap">${q.src === 'hsg' ? `<span class="tag">${LEVEL_NAME[q.lv]}</span>` : `<div class="seg" data-lv="${esc(q.id)}">${['B', 'H', 'V'].map(l => `<button type="button" class="${q.lv === l ? 'on' : ''}" data-v="${l}" data-tip="${LEVEL_NAME[l]}">${l}</button>`).join('')}</div>`}
+          ${q.src === 'custom' ? `<button class="btn sm ghost" data-del="${esc(q.id)}" aria-label="Xoá">${ic('trash')}</button>` : ''}</div></div>
+        ${open === q.id ? (q.t === 'hsg' ? (/<(table|img|svg)/.test(q.raw.q) ? `<div class="hsg-rich q-rich" style="margin-top:10px">${q.raw.q}</div>` : '') + hsBody(q) : `<div style="margin-top:12px">${qHTML(q, { no: '', mode: 'preview', ans: q.t === 'tlu' ? '' : q.k })}</div>`) : ''}</div>`;
+    const TO = Object.fromEntries(['mc', 'ds', 'tln', 'tlu', 'hsg'].map((t, i) => [t, i]));
+    const sortQ = L => L.slice().sort((a, b) => TO[a.t] - TO[b.t] || (a.id < b.id ? -1 : 1));
+    const byObj = L => { const g = {}; L.forEach(q => (g[q.o] ||= []).push(q)); return Object.keys(g).sort().map(o => `<section class="bk-obj"><div class="bk-obj-h"><b class="mono">${o}</b><span>${esc(OBJ[o] || '')}</span><i>${g[o].length} câu</i></div>${sortQ(g[o]).map(card).join('')}</section>`).join(''); };
     const draw = () => {
-      const s = F.q.toLowerCase();
-      const L = Q.filter(q => (!F.m || q.m === F.m) && (!F.t || q.t === F.t) && (!F.lv || q.lv === F.lv) && (!s || q.q.toLowerCase().includes(s) || q.o.toLowerCase().includes(s) || q.id.toLowerCase().includes(s)));
-      $('#list').innerHTML = `<p class="muted" style="font-size:13px">${L.length} câu</p>` + L.slice(0, 120).map(q => `<div class="card flat" style="padding:12px 14px">
-        <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div style="flex:1;min-width:0;cursor:pointer" data-toggle="${q.id}">
-          <div class="row" style="gap:6px;margin-bottom:4px"><span class="tag">${TYPE_NAME[q.t]}</span>${objChip(q.o)}<span class="mono muted" style="font-size:11px">${MOD[q.m]?.bai || ''}</span>${q.src === 'custom' ? '<span class="pill p-open plain">Câu của lớp</span>' : ''}</div>
-          <div style="font-size:14px">${esc(q.q.length > 180 ? q.q.slice(0, 180) + '…' : q.q)}</div></div>
-          <div class="row" style="gap:6px;flex-wrap:nowrap"><div class="seg" data-lv="${q.id}">${['B', 'H', 'V'].map(l => `<button type="button" class="${q.lv === l ? 'on' : ''}" data-v="${l}" data-tip="${LEVEL_NAME[l]}">${l}</button>`).join('')}</div>
-          ${q.src === 'custom' ? `<button class="btn sm ghost" data-del="${q.id}" aria-label="Xoá">${ic('trash')}</button>` : ''}</div></div>
-        ${open === q.id ? `<div style="margin-top:12px">${qHTML(q, { no: '', mode: 'preview', ans: q.t === 'mc' ? q.k : q.t === 'ds' ? q.k : q.t === 'tln' ? q.k : '' })}</div>` : ''}</div>`).join('') + (L.length > 120 ? `<p class="muted">Đang hiện 120 câu đầu – lọc thêm để thu hẹp.</p>` : '');
-      el.querySelectorAll('[data-toggle]').forEach(d => (d.onclick = () => { open = open === d.dataset.toggle ? null : d.dataset.toggle; draw(); }));
-      el.querySelectorAll('.seg[data-lv] button').forEach(b => (b.onclick = () => { D.act.setLevel(b.parentElement.dataset.lv, b.dataset.v); toast('Đã đổi mức độ', 'check'); }));
-      el.querySelectorAll('[data-del]').forEach(b => (b.onclick = () => confirmInline(b, 'Xoá?', () => D.act.delQuestion(b.dataset.del))));
+      const s = F.q.trim().toLowerCase(); const on = F.m || F.t || F.lv || s; const box = $('#list');
+      if (!on) {
+        let ch = '';
+        box.innerHTML = `<div class="tbl-wrap"><table class="tbl bk-tbl"><thead><tr><th>Bài</th>${COL.map(([, v]) => `<th class="r">${v}</th>`).join('')}<th class="r">Mục tiêu</th><th class="r">Tổng</th></tr></thead><tbody>${mods.map(m => { const r = N[m.code] || { n: 0, o: new Set() }; const h = m.chap !== ch ? `<tr class="bk-ch"><td colspan="${COL.length + 3}">${esc(m.chap)}</td></tr>` : ''; ch = m.chap;
+          return h + `<tr class="click" data-m="${m.code}" tabindex="0"><td><b>${m.bai}.</b> ${esc(m.title)}</td>${COL.map(([t]) => `<td class="r num">${r[t] || '<span class="muted">0</span>'}</td>`).join('')}<td class="r num">${r.o.size}</td><td class="r num"><b>${r.n}</b></td></tr>`; }).join('')}
+          <tr class="bk-sum"><td><b>Cả khối ${G}</b></td>${COL.map(([t]) => `<td class="r num"><b>${sum(t)}</b></td>`).join('')}<td class="r num"><b>${nObj}</b></td><td class="r num"><b>${ALL.length}</b></td></tr></tbody></table></div>`;
+        box.querySelectorAll('[data-m]').forEach(tr => { const go = () => { F.m = tr.dataset.m; $('#fm').value = F.m; draw(); scrollTo({ top: 0 }); }; tr.onclick = go; tr.onkeydown = e => { if (e.key === 'Enter') go(); }; });
+        return;
+      }
+      const L = ALL.filter(q => (!F.m || q.m === F.m) && (!F.t || q.t === F.t) && (!F.lv || q.lv === F.lv) && (!s || q.q.toLowerCase().includes(s) || q.o.toLowerCase().includes(s) || q.id.toLowerCase().includes(s)));
+      const i = mods.findIndex(m => m.code === F.m); const m = mods[i];
+      let left = 150; const groups = mods.filter(x => L.some(q => q.m === x.code));
+      box.innerHTML = `<div class="row between bk-top"><button class="btn sm" id="bkAll">${ic('arrowL')} Danh sách bài</button><span class="muted" style="font-size:13px">${L.length} câu</span>${m ? `<span class="row" style="gap:6px"><button class="btn sm" id="bkP" ${i ? '' : 'disabled'}>Bài trước</button><button class="btn sm" id="bkN" ${i < mods.length - 1 ? '' : 'disabled'}>Bài sau</button></span>` : ''}</div>`
+        + (L.length ? groups.map(x => { if (left <= 0) return ''; const g = L.filter(q => q.m === x.code).slice(0, left); left -= g.length; return `<div class="bk-les"><span class="eyebrow">${esc(x.chap)}</span><h2>${x.bai}. ${esc(x.title)}</h2></div>${byObj(g)}`; }).join('') : `<div class="empty">${ic('bank')}<b>Chưa có câu hỏi phù hợp</b><span>Thử bỏ bớt điều kiện lọc.</span></div>`)
+        + (L.length > 150 ? '<p class="muted">Đang hiện 150 câu đầu. Chọn bài hoặc lọc thêm để thu hẹp.</p>' : '');
+      $('#bkAll').onclick = () => { F = { m: '', t: '', lv: '', q: '', src: F.src }; open = null; ['#fm', '#ft', '#fl', '#fq'].forEach(x => ($(x).value = '')); draw(); };
+      if (m) [['#bkP', -1], ['#bkN', 1]].forEach(([x, d]) => ($(x).onclick = () => { F.m = mods[i + d].code; $('#fm').value = F.m; open = null; draw(); scrollTo({ top: 0 }); }));
+      box.querySelectorAll('[data-toggle]').forEach(d => (d.onclick = () => { open = open === d.dataset.toggle ? null : d.dataset.toggle; const y = scrollY; draw(); scrollTo({ top: y }); }));
+      box.querySelectorAll('.seg[data-lv] button').forEach(b => (b.onclick = () => { D.act.setLevel(b.parentElement.dataset.lv, b.dataset.v); toast('Đã đổi mức độ', 'check'); }));
+      box.querySelectorAll('[data-del]').forEach(b => (b.onclick = () => confirmInline(b, 'Xoá?', () => D.act.delQuestion(b.dataset.del))));
     };
     draw();
     $('#fq').oninput = e => { F.q = e.target.value; draw(); };
-    [['#fm', 'm'], ['#ft', 't'], ['#fl', 'lv']].forEach(([s, k]) => ($(s).onchange = e => { F[k] = e.target.value; draw(); }));
+    [['#fm', 'm'], ['#ft', 't'], ['#fl', 'lv']].forEach(([s, k]) => ($(s).onchange = e => { F[k] = e.target.value; open = null; draw(); }));
     $('#add').onclick = () => editor();
+    $('#exp').onclick = () => { const rows = L => mods.flatMap(m => { const g = L.filter(q => q.m === m.code); return [...new Set(g.map(q => q.o))].sort().flatMap(o => sortQ(g.filter(q => q.o === o))); }).map(q => { const m = MOD[q.m]; const r = q.raw; const a = q.a || q.st || (r?.tn ? ['A', 'B', 'C', 'D'].map(k => r.opts[k]) : r?.items ? r.items.map(strip) : []);
+        const key = q.t === 'mc' ? 'ABCD'[q.k] : q.t === 'ds' ? q.k.map(x => x ? 'Đ' : 'S').join('') : q.t === 'tln' ? `${q.k} ${q.unit || ''}`.trim() : q.t === 'tlu' ? q.rubric.map(x => `${x.d} (${String(x.p).replace('.', ',')} đ)`).join('\n') : r.tn ? r.key : r.items ? r.dkey : strip(r.ans);
+        return [q.id, m?.bai || '', m?.title || '', q.o, OBJ[q.o] || '', LEVEL_NAME[q.lv] || '', q.t === 'hsg' ? 'Ôn HSG' : TYPE_NAME[q.t], q.h ? strip(q.h) : q.q, a[0] || '', a[1] || '', a[2] || '', a[3] || '', key, q.t === 'hsg' ? strip(r.exp) : q.x || '']; });
+      const HD = ['Mã câu', 'Bài', 'Tên bài', 'Mã mục tiêu', 'Yêu cầu cần đạt', 'Mức độ', 'Dạng', 'Câu hỏi', 'A / a', 'B / b', 'C / c', 'D / d', 'Đáp án', 'Giải thích']; const W = [18, 8, 30, 13, 40, 11, 14, 60, 24, 24, 24, 24, 40, 50];
+      const sh = [{ name: 'Ngân hàng chung', header: true, freeze: 'B2', widths: W, rows: [HD, ...rows(BK)] }]; if (HQ.length) sh.push({ name: 'Ôn HSG', header: true, freeze: 'B2', widths: W, rows: [HD, ...rows(HQ)] });
+      saveFile(`Ngan_hang_cau_hoi_Dia_li_${G}.xlsx`, toBlob(buildXlsx(sh), 'xlsx')); };
     $('#tpl').onclick = () => saveFile('Mau_ngan_hang_cau_hoi_AIDA.xlsx', toBlob(buildXlsx([{ name: 'Câu hỏi', header: true, freeze: 'A2', widths: [8, 11, 13, 6, 60, 22, 22, 22, 22, 9, 40], rows: [HEAD,
       ['mc', 'DL10.B09', 'DL10.04.04', 'B', 'Gió Đông cực thổi từ', 'áp cao cực về áp thấp ôn đới', 'áp thấp ôn đới về áp cao cực', 'áp cao cận chí tuyến về xích đạo', 'xích đạo về áp cao cận chí tuyến', 'A', 'Gió luôn thổi từ áp cao về áp thấp.'],
       ['ds', 'DL10.B09', 'DL10.04.02', 'H', 'Cho thông tin về nhiệt độ không khí.', 'Nhiệt độ giảm dần từ xích đạo về cực.', 'Lên cao nhiệt độ tăng.', 'Lục địa có biên độ nhiệt lớn hơn đại dương.', 'Đại dương nóng lên nhanh hơn lục địa.', 'ĐSĐS', ''],

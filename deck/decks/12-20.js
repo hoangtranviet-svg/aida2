@@ -1,5 +1,5 @@
 // Bài 20 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 87 – 89
-import * as K from '../kit12.js?v=20261225f';
+import * as K from '../kit12.js?v=20261225g';
 export default K.deck(20, 'Vai trò, các nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ', [
   K.pic('Đuổi hình bắt chữ: dịch vụ quanh ta', 'Các ngành dịch vụ', [['v-buudien', 'Bưu điện', 'Nơi gửi thư, bưu phẩm, một công trình nổi tiếng ở Thành phố Hồ Chí Minh.', ['Bưu điện thành phố', 'Bưu chính']], ['v-nganhang', 'Ngân hàng', 'Nơi gửi tiền, chuyển khoản, vay vốn.', ['Vietcombank']], ['v-metro', 'Tàu điện', 'Phương tiện giao thông công cộng chạy trên cao ở Hà Nội.', ['Metro', 'Tàu điện trên cao', 'Đường sắt đô thị']], ['v-tamcoc', 'Du lịch', 'Ngành gắn với cảnh đẹp như Ninh Bình.', ['Đi thuyền', 'Tham quan']]]),
   K.cover('Tiết 35 · Bài 20', 'Vai trò, các nhân tố ảnh hưởng đến sự phát triển và phân bố các ngành dịch vụ'),

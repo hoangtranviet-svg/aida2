@@ -1,5 +1,5 @@
 // Bài 1 – SGK Địa lí 10 (KNTT): tr. 5 – 6
-import * as K from '../kit10.js?v=20261225f';
+import * as K from '../kit10.js?v=20261225g';
 export default K.deck(1, 'Môn Địa lí với định hướng nghề nghiệp cho học sinh', [
   K.pic('Đuổi hình bắt chữ: ai cần Địa lí?', 'Môn Địa lí và nghề nghiệp', [['t-guide', 'Hướng dẫn viên du lịch', 'Người kể chuyện về vùng đất, con người cho du khách.', ['Hướng dẫn viên', 'Du lịch']], ['t-wstat', 'Khí tượng', 'Nơi đo nhiệt độ, độ ẩm, lượng mưa để dự báo thời tiết.', ['Trạm khí tượng', 'Dự báo thời tiết', 'Khí tượng thuỷ văn']], ['t-gps', 'Định vị', 'Nhờ hệ thống vệ tinh này, điện thoại biết em đang ở đâu.', ['GPS', 'Vệ tinh định vị']], ['t-basalt', 'Địa chất', 'Nghề nghiên cứu đá, khoáng sản và lịch sử Trái Đất.', ['Nhà địa chất', 'Kĩ sư địa chất']]]),
   K.cover('Mở đầu · Môn Địa lí ở trường phổ thông', 'Môn Địa lí với định hướng nghề nghiệp cho học sinh', '01-1'),

@@ -1,5 +1,5 @@
 // Bài 7 – SGK Địa lí 10 (KNTT): tr. 24 – 26
-import * as K from '../kit10.js?v=20261225f';
+import * as K from '../kit10.js?v=20261225g';
 export default K.deck(7, 'Nội lực và ngoại lực', [
   K.pic('Đuổi hình bắt chữ: ai tạc nên địa hình?', 'Nội lực, ngoại lực', [['t-fold', 'Uốn nếp', 'Các lớp đá mềm bị nén ép, cong như tấm chăn dồn lại.', ['Nếp uốn', 'Hiện tượng uốn nếp']], ['t-dune', 'Cồn cát', 'Gió mang cát đến và chất thành đống.', ['Đụn cát', 'Đồi cát']], ['t-delta', 'Đồng bằng châu thổ', 'Phù sa sông bồi đắp ở cửa sông.', ['Châu thổ', 'Đồng bằng']], ['t-lava', 'Núi lửa', 'Vật chất nóng chảy từ lòng đất phun lên.', ['Phun trào', 'Dung nham']]]),
   K.cover('Chương 3 · Thạch quyển', 'Nội lực và ngoại lực', '07-2'),

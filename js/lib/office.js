@@ -88,7 +88,7 @@ function paraXml(runs, o = {}, force) {
   return `<w:p>${pr ? `<w:pPr>${pr}</w:pPr>` : ''}${toRuns(runs).map((r) => runXml(r, force)).join('')}</w:p>`;
 }
 const BORDER = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'];
-function tableXml(rows, { widths, header, border = true, align } = {}) {
+function tableXml(rows, { widths, header, border = true, align, keep } = {}) {
   const cols = Math.max(...rows.map((r) => r.length), 1);
   const ws = (widths && widths.length >= cols ? widths : Array(cols).fill(17 / cols)).map((w) => Math.round(w * CM));
   const b = BORDER.map((s) => `<w:${s} w:val="${border ? 'single' : 'nil'}" w:sz="4" w:space="0" w:color="000000"/>`).join('');
@@ -96,8 +96,8 @@ function tableXml(rows, { widths, header, border = true, align } = {}) {
     const hd = header && ri === 0;
     const cells = Array.from({ length: cols }, (_, ci) =>
       `<w:tc><w:tcPr><w:tcW w:w="${ws[ci]}" w:type="dxa"/>${hd ? '<w:shd w:val="clear" w:color="auto" w:fill="E7E6E6"/>' : ''}</w:tcPr>` +
-      paraXml(row[ci] ?? '', { spaceAfter: 0, align: hd ? 'center' : align?.[ci] }, hd ? { b: true } : undefined) + '</w:tc>').join('');
-    return `<w:tr>${hd ? '<w:trPr><w:tblHeader/></w:trPr>' : ''}${cells}</w:tr>`;
+      paraXml(row[ci] ?? '', { spaceAfter: 0, keepNext: keep, align: hd ? 'center' : align?.[ci] }, hd ? { b: true } : undefined) + '</w:tc>').join('');
+    return `<w:tr><w:trPr><w:cantSplit/>${hd ? '<w:tblHeader/>' : ''}</w:trPr>${cells}</w:tr>`;
   }).join('');
   return `<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a, c) => a + c, 0)}" w:type="dxa"/><w:tblBorders>${b}</w:tblBorders>` +
     '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="85" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr>' +

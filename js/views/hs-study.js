@@ -1,10 +1,10 @@
 // HS · Học module: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
-import * as D from '../core/data.js?v=20261225f';
-import { $, $$, esc, toast } from '../core/util.js?v=20261225f';
-import { ic } from '../core/icons.js?v=20261225f';
-import { allQ, MOD, ERR, OBJ, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20261225f';
-import { moduleProgress } from '../core/insight.js?v=20261225f';
-import { statePill, objChip, L } from './parts.js?v=20261225f';
+import * as D from '../core/data.js?v=20261225g';
+import { $, $$, esc, toast } from '../core/util.js?v=20261225g';
+import { ic } from '../core/icons.js?v=20261225g';
+import { allQ, MOD, ERR, OBJ, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20261225g';
+import { moduleProgress } from '../core/insight.js?v=20261225g';
+import { statePill, objChip, L, stemHTML } from './parts.js?v=20261225g';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -78,7 +78,7 @@ export default {
 };
 
 function quiz(box, qs, opt) {
-  const c = D.cls(); const u = D.me(); let order = shuffle(qs); let i = 0; const res = []; let t0 = Date.now();
+  const c = D.cls(); const u = D.me(); const pick = () => { if (opt.remedy || qs.length <= 12) return shuffle(qs); const okS = new Set(c.attempts.filter(a => a.s === u.uid && a.correct).map(a => a.q)); return [...shuffle(qs.filter(q => !okS.has(q.id))), ...shuffle(qs.filter(q => okS.has(q.id)))].slice(0, 10); }; let order = pick(); let i = 0; const res = []; let t0 = Date.now(); // bài nhiều câu: mỗi lượt 10 câu, ưu tiên câu chưa làm đúng
   if (!qs.length) { box.innerHTML = `<div class="empty">${ic('test')}<b>Chưa có câu luyện tập</b></div>`; return; }
   const draw = () => {
     if (i >= order.length) {
@@ -86,16 +86,16 @@ function quiz(box, qs, opt) {
       box.innerHTML = `<div class="stack" style="gap:12px"><span class="eyebrow">${esc(opt.title)}</span><h2 style="font-size:20px">Em đúng ${ok}/${order.length} câu ngay lần đầu</h2>
         <div><div class="row between" style="font-size:13px"><span>Tiến độ module</span><b class="num">${Math.round(pr.pct * 100)}%</b></div><div class="prog lg" style="margin-top:6px"><i style="width:${pr.pct * 100}%"></i></div></div>
         ${ok < order.length ? `<button class="btn pri" id="redo">${ic('repeat')} Làm lại các câu sai</button>` : `<div class="note">${ic('check')}<div>Tuyệt vời! ${opt.remedy ? 'Nhiệm vụ cải thiện sẽ được đánh dấu hoàn thành.' : 'Hãy chuyển sang module tiếp theo hoặc ôn lại sau 1–2 ngày.'}</div></div>`}
-        <button class="btn" id="again">${ic('shuffle')} Luyện lại từ đầu</button></div>`;
+        <button class="btn" id="again">${ic('shuffle')} ${qs.length > 12 ? 'Luyện lượt mới (10 câu)' : 'Luyện lại từ đầu'}</button></div>`;
       $('#redo', box)?.addEventListener('click', () => { order = order.filter((_, k) => !res[k]); res.length = 0; i = 0; draw(); });
-      $('#again', box).onclick = () => { order = shuffle(qs); res.length = 0; i = 0; draw(); };
+      $('#again', box).onclick = () => { order = pick(); res.length = 0; i = 0; draw(); };
       return;
     }
     const q = order[i]; const idx = shuffle([0, 1, 2, 3]); t0 = Date.now();
     const tries = c.attempts.filter(a => a.s === u.uid && a.q === q.id).length;
     box.innerHTML = `<div class="row between"><span class="eyebrow">${esc(opt.title)}</span><span class="mono muted" style="font-size:12px">${i + 1}/${order.length}</span></div>
       <div class="prog" style="margin:8px 0 12px"><i style="width:${i / order.length * 100}%"></i></div>
-      <div class="row" style="margin-bottom:8px">${objChip(q.o)}</div><div class="q-stem" style="font-weight:500">${esc(q.q)}</div>
+      <div class="row" style="margin-bottom:8px">${objChip(q.o)}</div>${stemHTML(q)}
       <div class="opts">${idx.map((k, j) => `<button type="button" class="opt" data-k="${k}"><span class="l">${L[j]}</span><span>${esc(q.a[k])}</span></button>`).join('')}</div><div id="fb"></div>`;
     box.querySelectorAll('.opt').forEach(b => (b.onclick = () => {
       const k = +b.dataset.k; const ok = k === q.k; const ms = Date.now() - t0;

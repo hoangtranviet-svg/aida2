@@ -1,5 +1,5 @@
 // Bài 21 – SGK Địa lí 10 (KNTT): tr. 63 – 64
-import * as K from '../kit10.js?v=20261225f';
+import * as K from '../kit10.js?v=20261225g';
 export default K.deck(21, 'Các nguồn lực phát triển kinh tế', [
   K.bee('Vua tiếng Việt: chìa khoá thịnh vượng', 'Nguồn lực phát triển kinh tế', [['nguồn lực', 'Sức mạnh tổng hợp giúp một lãnh thổ phát triển kinh tế.'], ['vị trí', 'Nằm ở đâu, gần đường biển hay sâu trong lục địa.'], ['tài nguyên', 'Đất, nước, khoáng sản, rừng, biển… do thiên nhiên ban tặng.'], ['lao động', 'Con người làm việc, sáng tạo; nguồn lực quan trọng nhất.'], ['vốn đầu tư', 'Tiền, máy móc bỏ ra để sản xuất, kinh doanh.']], 't-stock'),
   K.cover('Chương 9 · Các nguồn lực, một số tiêu chí đánh giá sự phát triển kinh tế', 'Các nguồn lực phát triển kinh tế', '21-1'),

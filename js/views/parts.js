@@ -1,11 +1,11 @@
 // Thành phần dùng chung giữa các màn hình
-import * as D from '../core/data.js?v=20261225f';
-import { esc, pct, n1, n2, dd, modal, initials } from '../core/util.js?v=20261225f';
-import { ic } from '../core/icons.js?v=20261225f';
-import { MOD, ERR, LEVEL_NAME, TYPE_NAME, OBJ, gradeItem } from '../core/qbank.js?v=20261225f';
-import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261225f';
-import { progress, gradebook, levelCls, remedies } from '../core/insight.js?v=20261225f';
-import { hbars, hours } from '../core/charts.js?v=20261225f';
+import * as D from '../core/data.js?v=20261225g';
+import { esc, pct, n1, n2, dd, modal, initials } from '../core/util.js?v=20261225g';
+import { ic } from '../core/icons.js?v=20261225g';
+import { MOD, ERR, LEVEL_NAME, TYPE_NAME, OBJ, gradeItem } from '../core/qbank.js?v=20261225g';
+import { studentSummary, STRATEGIES } from '../../app/analytics.js?v=20261225g';
+import { progress, gradebook, levelCls, remedies } from '../core/insight.js?v=20261225g';
+import { hbars, hours } from '../core/charts.js?v=20261225g';
 
 export const L = 'ABCD';
 export const lvChip = lv => `<span class="lv ${lv}" data-tip="${LEVEL_NAME[lv] || ''}">${lv}</span>`;
@@ -17,9 +17,11 @@ export const modIcon = code => { const m = MOD[code]; return ic(m?.lab ? (MOD_IC
 
 // ---------- hiển thị một câu hỏi ----------
 // mode: 'answer' (làm bài) | 'review' (xem đáp án sau khi làm) | 'preview' (GV xem)
+// phần dẫn: câu có bảng số liệu hoặc hình dùng bản HTML (q.h, soạn sẵn trong ngân hàng), còn lại là chữ thường
+export const stemHTML = q => q.h ? `<div class="q-stem q-rich">${q.h}</div>` : `<div class="q-stem">${esc(q.q)}</div>`;
 export function qHTML(q, { no = '', pts = null, ans, mode = 'answer', perm = null, showMeta = false } = {}) {
   if (!q) return `<div class="q"><span class="muted">Câu hỏi không còn trong ngân hàng.</span></div>`;
-  const head = `<div class="q-h"><b>Câu ${no}</b>${pts != null ? `<span class="tag">${n2(pts)} điểm</span>` : ''}${showMeta ? `<span class="tag">${TYPE_NAME[q.t]}</span>${lvChip(q.lv)}${objChip(q.o)}` : ''}</div>`;
+  const head = `<div class="q-h"><b>${no === "" ? "Nội dung câu hỏi" : `Câu ${no}`}</b>${pts != null ? `<span class="tag">${n2(pts)} điểm</span>` : ''}${showMeta ? `<span class="tag">${TYPE_NAME[q.t]}</span>${lvChip(q.lv)}${objChip(q.o)}` : ''}</div>`;
   const g = mode === 'review' ? gradeItem(q, ans, pts ?? 1) : null;
   let body = '';
   if (q.t === 'mc') {
@@ -40,7 +42,7 @@ export function qHTML(q, { no = '', pts = null, ans, mode = 'answer', perm = nul
   }
   const res = g && g.state !== 'essay' ? `<div class="row" style="margin-top:10px">${g.state === 'ok' ? '<span class="pill p-good">Đúng</span>' : g.state === 'part' ? `<span class="pill p-warn">Đúng ${g.nRight}/4 ý</span>` : g.state === 'blank' ? '<span class="pill p-lock">Bỏ trống</span>' : '<span class="pill p-bad">Chưa đúng</span>'}<span class="muted num">${n2(g.score)} / ${n2(g.max)} điểm</span>${g.err && ERR[g.err] ? `<span class="tag" data-tip="Lỗi sai thường gặp">${g.err} · ${esc(ERR[g.err][0])}</span>` : ''}</div>` : '';
   const exp = mode !== 'answer' && q.x && q.t !== 'tlu' ? `<div class="explain">${esc(q.x)}</div>` : '';
-  return `<div class="q" data-qid="${q.id}">${head}<div class="q-stem">${esc(q.q)}</div>${body}${res}${exp}</div>`;
+  return `<div class="q" data-qid="${q.id}">${head}${stemHTML(q)}${body}${res}${exp}</div>`;
 }
 // gắn sự kiện trả lời; onAns(qid, value)
 export function bindQ(root, q, onAns, getAns) {

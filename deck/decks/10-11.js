@@ -1,5 +1,5 @@
 // Bài 11 – SGK Địa lí 10 (KNTT): tr. 37 – 40
-import * as K from '../kit10.js?v=20261225f';
+import * as K from '../kit10.js?v=20261225g';
 export default K.deck(11, 'Thuỷ quyển, nước trên lục địa', [
   K.bee('Vua tiếng Việt: thế giới nước', 'Nước trên lục địa', [['thuỷ quyển', 'Toàn bộ lớp nước bao quanh Trái Đất.'], ['băng hà', 'Khối băng khổng lồ di chuyển chậm, còn gọi là sông băng.'], ['nước ngầm', 'Nước nằm dưới mặt đất, lấy lên bằng giếng.'], ['lưu lượng', 'Lượng nước chảy qua mặt cắt ngang sông trong một giây.'], ['mùa lũ', 'Thời kì nước sông dâng cao, chảy xiết trong năm.']], 't-yeni'),
   K.cover('Chương 5 · Thuỷ quyển', 'Thuỷ quyển, nước trên lục địa', '11-1'),

@@ -1,13 +1,14 @@
 // Trang đầu: giới thiệu và đăng nhập / đăng kí trên cùng một trang (#gioi-thieu, #dang-nhap, #dang-ki)
-import { $, esc } from '../core/util.js?v=20261225f';
-import { ic, duo, LOGO } from '../core/icons.js?v=20261225f';
-import { MODULES, allQ } from '../core/qbank.js?v=20261225f';
-import { mountGlobe } from '../core/globe.js?v=20261225f';
-import { reveal } from '../core/motion.js?v=20261225f';
-import { PRICES, vnd } from '../core/access.js?v=20261225f';
-import { mountHero } from '../core/hero3d.js?v=20261225f';
-import { authCard } from './auth.js?v=20261225f';
-import * as D from '../core/data.js?v=20261225f';
+import { $, esc } from '../core/util.js?v=20261225g';
+import { ic, duo, LOGO } from '../core/icons.js?v=20261225g';
+import { MODULES, OBJ } from '../core/qbank.js?v=20261225g';
+const ALLQ = 1512; // số câu trong ngân hàng chung khối 10, 11, 12 (ngân hàng 12 chỉ nạp khi cần)
+import { mountGlobe } from '../core/globe.js?v=20261225g';
+import { reveal } from '../core/motion.js?v=20261225g';
+import { PRICES, vnd } from '../core/access.js?v=20261225g';
+import { mountHero } from '../core/hero3d.js?v=20261225g';
+import { authCard } from './auth.js?v=20261225g';
+import * as D from '../core/data.js?v=20261225g';
 
 export default {
   bare: true, title: 'Giới thiệu',
@@ -35,7 +36,7 @@ export default {
 
     <section class="band lh-lead">
       <p class="big">AIDA 2.0 là lớp học số cho môn Địa lí: học sinh khám phá ${MODULES.length} mô hình 3D theo module thầy cô mở, luyện tập theo từng mã mục tiêu, và nhận gợi ý cách học từ chính thói quen, lỗi sai của mình.</p>
-      <div class="proof"><div><b class="num">${MODULES.length}</b><span>module 3D có chuyển động</span></div><div><b class="num">318</b><span>mục tiêu được mã hoá</span></div><div><b class="num">${allQ(null).length}</b><span>câu hỏi theo CV 7991</span></div></div>
+      <div class="proof"><div><b class="num">${MODULES.length}</b><span>module 3D có chuyển động</span></div><div><b class="num">${Object.keys(OBJ).length}</b><span>mục tiêu được mã hoá</span></div><div><b class="num">${ALLQ.toLocaleString('vi-VN')}</b><span>câu hỏi theo CV 7991</span></div></div>
     </section>
 
     <section class="band" id="tinh-nang">
