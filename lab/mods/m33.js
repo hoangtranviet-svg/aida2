@@ -1,6 +1,6 @@
 // 3D-33 · Bài 33 – Cơ cấu, vai trò, đặc điểm, các nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ
-import { plant, scatter } from '../gfx.js?v=20261225a';
-import { THREE, vec, mat, boxM, cylM, mesh, building, house, crowd, road, truck, tower, tree, stage, rng, collector, flag, civic, island, greenery, plaza, car } from '../kit.js?v=20261225a';
+import { plant, scatter } from '../gfx.js?v=20261225b';
+import { THREE, vec, mat, boxM, cylM, mesh, building, house, crowd, road, truck, tower, tree, stage, rng, collector, flag, civic, island, greenery, plaza, car } from '../kit.js?v=20261225b';
 
 const GRP = { kd: ['Dịch vụ kinh doanh', 0x3498db, 'cold'], td: ['Dịch vụ tiêu dùng', 0xe67e22, 'warm'], cong: ['Dịch vụ công', 0x2ecc71, ''] };
 // [id, tên, nhóm, x, z, loại mô hình, mô tả]

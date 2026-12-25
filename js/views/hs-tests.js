@@ -1,8 +1,8 @@
 // HS · Danh sách bài kiểm tra
-import * as D from '../core/data.js?v=20261225a';
-import { esc, n1, dtime, dd, rel } from '../core/util.js?v=20261225a';
-import { ic } from '../core/icons.js?v=20261225a';
-import { finalSub, testResults } from '../core/insight.js?v=20261225a';
+import * as D from '../core/data.js?v=20261225b';
+import { esc, n1, dtime, dd, rel } from '../core/util.js?v=20261225b';
+import { ic } from '../core/icons.js?v=20261225b';
+import { finalSub, testResults } from '../core/insight.js?v=20261225b';
 
 export default {
   title: 'Kiểm tra',

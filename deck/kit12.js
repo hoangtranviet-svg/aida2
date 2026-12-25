@@ -1,16 +1,16 @@
 // AIDA 2.0 – bộ khung slide lớp 12 (SGK Địa lí 12 – KNTT, bản tái bản có chỉnh lí, bổ sung: 34 tỉnh, thành phố, số liệu 2024).
 // Dùng chung khung với lớp 11 (kit.js); mỗi bài tự khai báo trò chơi, ảnh, đáp án ngay trong tệp của mình.
-import * as K from './kit.js?v=20261225a';
-import { CM } from './commons12.js?v=20261225a';
-import { bee as B, gold as Go, pic as P, clue as C } from './games.js?v=20261225a';
-import VNG from './geo/vn.js?v=20261225a';
-export * from './kit.js?v=20261225a';
+import * as K from './kit.js?v=20261225b';
+import { CM } from './commons12.js?v=20261225b';
+import { bee as B, gold as Go, pic as P, clue as C } from './games.js?v=20261225b';
+import VNG from './geo/vn.js?v=20261225b';
+export * from './kit.js?v=20261225b';
 K.addPhotos(CM);
 export const bee = (...a) => B(K.X, ...a), gold = (...a) => Go(K.X, ...a), pic = (...a) => P(K.X, ...a), clue = (...a) => C(K.X, ...a);
 
 // ---------- màu theo quốc kì Việt Nam (đỏ – vàng), mỗi phần của SGK thêm một sắc nền ----------
 const VN = { st: ['#da251d', '#ffcd00', '#da251d'], f: ['vn'], y: '#ffe45c', b: '#ffcd00', bt: '#7a0f0a', r: '#c81e17' };
-const TH = {
+export const TH = {
   1: { ...VN, n: '#0c5a3a', n2: '#17875a', l: '#e8f5ee', c: ['#0f7a4e', '#f2b600', '#d8372e'] },   // tự nhiên
   2: { ...VN, n: '#9c120c', n2: '#cf2a20', l: '#fdf0e9', c: ['#c4231a', '#f2b600', '#e07f5a'] },   // dân cư
   3: { ...VN, n: '#0d3f7d', n2: '#1f66ba', l: '#e8f0fa', c: ['#1457a8', '#f2b600', '#d8372e'] },   // các ngành kinh tế

@@ -1,8 +1,8 @@
 // Gia hạn tài khoản: thời hạn hiện tại, bảng giá, chuyển khoản qua mã QR, gửi ảnh xác nhận
-import * as D from '../core/data.js?v=20261225a';
-import { esc, toast, dtime } from '../core/util.js?v=20261225a';
-import { ic } from '../core/icons.js?v=20261225a';
-import { access, PRICES, PLAN_NAME, BANK, ZALO, vnd, refCode, leftText, lastDay, dday } from '../core/access.js?v=20261225a';
+import * as D from '../core/data.js?v=20261225b';
+import { esc, toast, dtime } from '../core/util.js?v=20261225b';
+import { ic } from '../core/icons.js?v=20261225b';
+import { access, PRICES, PLAN_NAME, BANK, ZALO, vnd, refCode, leftText, lastDay, dday } from '../core/access.js?v=20261225b';
 
 const ST = { pending: ['Chờ xác nhận', 'p-warn'], ok: ['Đã xác nhận', 'p-good'], rejected: ['Chưa hợp lệ', 'p-bad'] };
 let plan = 'nam';

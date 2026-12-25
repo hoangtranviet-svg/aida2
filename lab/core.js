@@ -1,7 +1,7 @@
 // AIDA 2.0 – Phòng thí nghiệm 3D: bộ khung dùng chung cho mọi module
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { sky, arrow3, puffTex } from './gfx.js?v=20261225a';
+import { sky, arrow3, puffTex } from './gfx.js?v=20261225b';
 export { THREE };
 
 // Nhãn HTML gắn vào vật thể 3D (tự viết, thay cho CSS2DRenderer)

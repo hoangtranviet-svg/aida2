@@ -1,5 +1,5 @@
 // Bài 25 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 110 – 117
-import * as K from '../kit12.js?v=20261225a';
+import * as K from '../kit12.js?v=20261225b';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 25', B = K.VB.hong, F = c => K.fillR('hong', c);
 export default K.deck(25, 'Phát triển kinh tế – xã hội ở Đồng bằng sông Hồng', [
   K.bee('Ong tìm chữ: đất nghìn năm văn hiến', 'Đồng bằng sông Hồng', [['Hà Nội', 'Thủ đô, trung tâm chính trị, kinh tế, văn hoá cả nước.'], ['Phù sa', 'Loại đất màu mỡ do sông Hồng, sông Thái Bình bồi đắp.'], ['Than đá', 'Khoáng sản tập trung ở Quảng Ninh.'], ['Hạ Long', 'Vịnh là Di sản thiên nhiên thế giới.'], ['Vụ đông', 'Vụ trồng rau ưa lạnh, thế mạnh nhờ mùa đông lạnh.']], 'v-hanoi'),

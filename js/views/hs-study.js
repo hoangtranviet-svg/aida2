@@ -1,10 +1,10 @@
 // HS · Học module: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
-import * as D from '../core/data.js?v=20261225a';
-import { $, $$, esc, toast } from '../core/util.js?v=20261225a';
-import { ic } from '../core/icons.js?v=20261225a';
-import { allQ, MOD, ERR, OBJ, matOf } from '../core/qbank.js?v=20261225a';
-import { moduleProgress } from '../core/insight.js?v=20261225a';
-import { statePill, objChip, L } from './parts.js?v=20261225a';
+import * as D from '../core/data.js?v=20261225b';
+import { $, $$, esc, toast } from '../core/util.js?v=20261225b';
+import { ic } from '../core/icons.js?v=20261225b';
+import { allQ, MOD, ERR, OBJ, matOf, EXT_LINK } from '../core/qbank.js?v=20261225b';
+import { moduleProgress } from '../core/insight.js?v=20261225b';
+import { statePill, objChip, L } from './parts.js?v=20261225b';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -31,7 +31,7 @@ export default {
     el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="back">${ic('arrowL')} ${p.o ? 'Việc cần làm' : 'Lộ trình'}</button>${statePill(st)}<span class="mono muted" style="font-size:12px">${code}</span>
       ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" id="fullLink" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
       <div class="study${pool.length ? '' : ' solo'}"><div style="min-width:0">${tabs(m, mat, code)}<div id="actPane" hidden></div><div id="matPane">${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" src="${mat.url}" allow="fullscreen"></iframe>
-        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>${m.soon ? 'Nội dung module đang được cập nhật' : 'Bài này chưa có học liệu số'}</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>${hsgBtn(m)}</div>
+        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>${m.soon ? 'Nội dung module đang được cập nhật' : 'Bài này chưa có học liệu số'}</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}${EXT_LINK[code]?.hs ? `<div class="row" style="gap:8px;margin:6px 2px 0"><a class="btn sm" href="${EXT_LINK[code].url}" target="_blank" rel="noopener">${ic('globe')} ${EXT_LINK[code].name}</a></div>` : ''}</div>${hsgBtn(m)}</div>
         ${pool.length || p.o ? '<div class="card qpanel" id="quiz"></div>' : ''}</div>`;
     $('#back').onclick = () => ctx.go(p.o ? 'hs-viec-can-lam' : 'hs-lo-trinh');
     $$('[data-go]', el).forEach(b => (b.onclick = () => ctx.go(b.dataset.go, JSON.parse(b.dataset.p))));

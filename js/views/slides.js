@@ -1,9 +1,9 @@
 // Bài giảng: GV tải lên (ảnh slide, PDF, liên kết, soạn nhanh); HS xem theo module đã mở
-import * as D from '../core/data.js?v=20261225a';
-import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261225a';
-import { ic } from '../core/icons.js?v=20261225a';
-import { modsOf, MOD } from '../core/qbank.js?v=20261225a';
-import { confirmInline } from './parts.js?v=20261225a';
+import * as D from '../core/data.js?v=20261225b';
+import { $, esc, dd, toast, modal, uid } from '../core/util.js?v=20261225b';
+import { ic } from '../core/icons.js?v=20261225b';
+import { modsOf, MOD } from '../core/qbank.js?v=20261225b';
+import { confirmInline } from './parts.js?v=20261225b';
 
 const KIND = { images: 'Ảnh slide', pdf: 'Tệp PDF', link: 'Liên kết', text: 'Soạn nhanh' };
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
@@ -36,9 +36,9 @@ export default {
 const PPT_DECKS = ['11-09'];
 const BI = (c, gv) => modsOf(c.grade).filter(m => gv || (c.modules[m.code]?.state || 'locked') !== 'locked').flatMap(m => [
   ...(PPT_DECKS.includes(m.deck) ? [[m, m.deck, 'Toàn bài']] : []), ...(m.tdecks || []).map(([id, lb]) => [m, id, lb])]);
-// bộ slide của AIDA cho lớp 11, 12: trình chiếu trên web hoặc tải về máy dạng PowerPoint
+// bộ slide của AIDA cho các lớp: trình chiếu trên web hoặc tải về máy dạng PowerPoint
 function webDecks(c) {
-  const L = modsOf(c.grade).filter(m => /^1[12]-\d\d$/.test(m.deck || '')); if (!L.length) return '';
+  const L = modsOf(c.grade).filter(m => /^(9|10|11|12)-\d\d$/.test(m.deck || '')); if (!L.length) return '';
   return `<h2 style="font-size:17px;margin:18px 0 4px">${ic('slides')} Slide theo SGK lớp ${c.grade} <span class="muted" style="font-size:13px;font-weight:500">(${L.length} bài)</span></h2>
     <p class="muted" style="font-size:13px;margin:0 0 10px">Trình chiếu ngay trên web hoặc tải tệp PowerPoint về máy: chữ, bảng sửa được; bản đồ, biểu đồ là ảnh nét cao; mỗi trò chơi, câu hỏi có trang đáp án.</p>
     <div class="card pad0"><div class="list">${L.map(m => `<div class="li" style="padding:11px 16px;flex-wrap:wrap"><div class="t" style="min-width:220px"><b>${esc(m.bai)}: ${esc(m.title)}</b></div>

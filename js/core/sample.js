@@ -1,8 +1,8 @@
 // Lớp mẫu 10KHXH5: 41 học sinh (họ tên theo danh sách thầy cung cấp, không lưu mã định danh, ngày sinh),
 // đủ dấu vết học tập 6 tuần, 3 bài thường xuyên, bài kiểm tra giữa học kì I và nhận xét mẫu.
 // Điểm ĐĐGtx lần 1 và ĐĐGgk lấy theo bảng điểm thầy gửi; các dữ liệu khác do hệ thống mô phỏng.
-import { BANK, MODULES, ERR } from '../../app/bank.js?v=20261225a';
-import { generate, allQ, gradeItem, makeVariants } from './qbank.js?v=20261225a';
+import { BANK, MODULES, ERR } from '../../app/bank.js?v=20261225b';
+import { generate, allQ, gradeItem, makeVariants } from './qbank.js?v=20261225b';
 
 export const SAMPLE_NAME = 'Lớp 10KHXH5';
 const DAY = 864e5, H = 36e5, MIN = 6e4;

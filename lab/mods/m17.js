@@ -1,7 +1,7 @@
 // 3D-17 · Bài 17 – Vỏ địa lí, quy luật thống nhất và hoàn chỉnh
-import { THREE } from '../core.js?v=20261225a';
-import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, precip, waterMat, river, arrow3, bracket, ribbon } from '../gfx.js?v=20261225a';
-import { house, cow } from '../kit.js?v=20261225a';
+import { THREE } from '../core.js?v=20261225b';
+import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, precip, waterMat, river, arrow3, bracket, ribbon } from '../gfx.js?v=20261225b';
+import { house, cow } from '../kit.js?v=20261225b';
 
 // Khối cắt sơ đồ (không đúng tỉ lệ): biển bên trái, đồi núi có rừng bên phải
 const W = 12, D = 6;

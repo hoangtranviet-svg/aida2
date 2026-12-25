@@ -1,7 +1,7 @@
 // 3D-04 · Bài 4 – Sự hình thành Trái Đất, vỏ Trái Đất và vật liệu cấu tạo vỏ Trái Đất
-import { THREE, starfield, atmosphere } from '../core.js?v=20261225a';
-import { earthTexture, cloudTexture } from '../earth.js?v=20261225a';
-import { v3, rnd, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, puffTex, plant, scatter, sunlight, ribbon } from '../gfx.js?v=20261225a';
+import { THREE, starfield, atmosphere } from '../core.js?v=20261225b';
+import { earthTexture, cloudTexture } from '../earth.js?v=20261225b';
+import { v3, rnd, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, puffTex, plant, scatter, sunlight, ribbon } from '../gfx.js?v=20261225b';
 
 const R = 3; const km = d => R * (6371 - d) / 6371; // bán kính ứng với độ sâu d (km)
 const LAYERS = [

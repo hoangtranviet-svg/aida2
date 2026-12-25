@@ -1,4 +1,5 @@
 import { OBJ11 } from './bank11.js';
+import { OBJ9 } from './obj9.js';
 // Khung chương trình Địa lí 11 và 12 – SGK Kết nối tri thức với cuộc sống (NXB Giáo dục Việt Nam)
 // Mỗi bài là một module. Học liệu: 'deck' = bài giảng slide trên web, 'lab' = mô hình 3D; chưa có thì để trống.
 // tt17: ghi chú điều chỉnh theo Thông tư 17/2025/TT-BGDĐT (sửa đổi CT GDPT 2018) – cần đối chiếu văn bản gốc.
@@ -10,14 +11,30 @@ export const GRADES = {
   12: { name: 'Lớp 12', sub: 'Địa lí Việt Nam' },
 };
 
-// Lớp 9 – phân môn Địa lí, SGK Lịch sử và Địa lí 9 (Kết nối tri thức). Hiện mới có tên bài, nội dung module cập nhật sau.
-const C9 = ['Địa lí dân cư Việt Nam', 'Địa lí các ngành kinh tế', 'Sự phân hoá lãnh thổ', 'Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển, đảo'];
+// Lớp 9 – phân môn Địa lí, SGK Lịch sử và Địa lí 9 (Kết nối tri thức, bản chỉnh lí: 34 tỉnh, thành phố, 6 vùng)
+const C9 = ['Chương 1 – Địa lí dân cư Việt Nam', 'Chương 2 – Địa lí các ngành kinh tế', 'Chương 3 – Địa lí các vùng kinh tế – xã hội', 'Biển, đảo – Kinh tế biển và bảo vệ môi trường biển, đảo'];
 const L9 = [
-  [1, 'Dân tộc và dân số', C9[0]], [2, 'Phân bố dân cư và các loại hình quần cư', C9[0]], [3, 'Lao động và việc làm', C9[0]], [4, 'Thực hành', C9[0]],
-  [5, 'Nông nghiệp', C9[1]], [6, 'Lâm nghiệp và thuỷ sản', C9[1]], [7, 'Thực hành', C9[1]], [8, 'Công nghiệp', C9[1]], [9, 'Thực hành', C9[1]], [10, 'Dịch vụ', C9[1]], [11, 'Thực hành', C9[1]],
-  [12, 'Vùng Trung du và miền núi phía Bắc', C9[2]], [13, 'Vùng Đồng bằng sông Hồng', C9[2]], [14, 'Vùng Bắc Trung Bộ', C9[2]], [15, 'Thực hành', C9[2]],
-  [16, 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên', C9[2]], [17, 'Vùng Đông Nam Bộ', C9[2]], [18, 'Thực hành', C9[2]], [19, 'Vùng Đồng bằng sông Cửu Long', C9[2]], [20, 'Thực hành', C9[2]],
-  [21, 'Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển, đảo', C9[3]],
+  [1, 'Dân tộc và dân số', C9[0], { deck: '9-01' }],
+  [2, 'Phân bố dân cư và các loại hình quần cư', C9[0], { deck: '9-02' }],
+  [3, 'Lao động và việc làm', C9[0], { deck: '9-03' }],
+  [4, 'Thực hành: Tìm hiểu vấn đề việc làm ở địa phương và phân hoá thu nhập theo vùng', C9[0], { deck: '9-04' }],
+  [5, 'Nông nghiệp', C9[1], { deck: '9-05' }],
+  [6, 'Lâm nghiệp và thuỷ sản', C9[1], { deck: '9-06' }],
+  [7, 'Thực hành: Viết báo cáo về một mô hình sản xuất nông nghiệp có hiệu quả', C9[1], { deck: '9-07' }],
+  [8, 'Công nghiệp', C9[1], { deck: '9-08' }],
+  [9, 'Thực hành: Xác định một số hình thức tổ chức lãnh thổ công nghiệp ở nước ta', C9[1], { deck: '9-09' }],
+  [10, 'Dịch vụ', C9[1], { deck: '9-10' }],
+  [11, 'Thực hành: Tìm hiểu xu hướng phát triển ngành thương mại, du lịch', C9[1], { deck: '9-11' }],
+  [12, 'Vùng Trung du và miền núi phía Bắc', C9[2], { deck: '9-12' }],
+  [13, 'Vùng Đồng bằng sông Hồng', C9[2], { deck: '9-13' }],
+  [14, 'Vùng Bắc Trung Bộ', C9[2], { deck: '9-14' }],
+  [15, 'Thực hành: Tìm hiểu vấn đề phòng, chống thiên tai và ứng phó với biến đổi khí hậu ở vùng Bắc Trung Bộ', C9[2], { deck: '9-15' }],
+  [16, 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên', C9[2], { deck: '9-16' }],
+  [17, 'Vùng Đông Nam Bộ', C9[2], { deck: '9-17' }],
+  [18, 'Thực hành: Phân tích ý nghĩa của việc tăng cường kết nối liên vùng đối với sự phát triển của vùng Đông Nam Bộ', C9[2], { deck: '9-18' }],
+  [19, 'Vùng Đồng bằng sông Cửu Long', C9[2], { deck: '9-19' }],
+  [20, 'Thực hành: Tìm hiểu về tác động của biến đổi khí hậu đối với vùng Đồng bằng sông Cửu Long', C9[2], { deck: '9-20' }],
+  [21, 'Phát triển tổng hợp kinh tế và bảo vệ tài nguyên, môi trường biển, đảo', C9[3], { deck: '9-21' }],
 ];
 
 const P11A = 'Phần một – Một số vấn đề về kinh tế – xã hội thế giới';
@@ -101,13 +118,14 @@ const X11 = {"1": {"deck": "11-01", "links": {"ex": ["e01", "e02"], "atlas": "in
 // bài giảng PowerPoint của GV (trình chiếu ảnh) gắn thêm vào module lớp 11: [id deck, nhãn]
 const TD11 = {"20": [["11-20-p1", "Phần 1"]], "21": [["11-21-p1", "Phần 1 – Công nghiệp, nông nghiệp"], ["11-21-p2", "Phần 2 – Dịch vụ, vùng kinh tế"]], "23": [["11-23-p1", "Phần 1 – Vị trí, tự nhiên"], ["11-23-p2", "Phần 2 – Dân cư, xã hội"]], "24": [["11-24-p1", "Phần 1 – Tình hình phát triển"], ["11-24-p2", "Phần 2 – Các ngành kinh tế"]], "26": [["11-26-p1", "Phần 1 – Vị trí, tự nhiên"], ["11-26-p2", "Phần 2 – Dân cư, xã hội"]], "27": [["11-27-p1", "Phần 1 – Khái quát, nông nghiệp, công nghiệp"], ["11-27-p2", "Phần 2 – Dịch vụ"]]};
 const build = (g, L) => L.map(([n, title, chap, x = {}]) => ({ code: `DL${g}.B${String(n).padStart(2, '0')}`, grade: g, bai: `Bài ${n}`, title, chap, lab: null, deck: null, ...x, ...(g === 11 ? X11[n] || {} : {}), ...(g === 11 && TD11[n] ? { tdecks: TD11[n] } : {}) }));
-export const MODULES_9 = build(9, L9).map(m => ({ ...m, soon: true }));
+export const MODULES_9 = build(9, L9);
 export const MODULES_11 = build(11, L11);
 export const MODULES_12 = build(12, L12);
 
 // Yêu cầu cần đạt (CT GDPT 2018) – đang mã hoá dần theo từng bài khi có học liệu
 export const OBJ_11_12 = {
   ...OBJ11,
+  ...OBJ9,
   'DL11.11.01': 'Phân tích được ảnh hưởng của vị trí địa lí, điều kiện tự nhiên và tài nguyên thiên nhiên đến phát triển kinh tế – xã hội của khu vực Đông Nam Á.',
   'DL11.11.02': 'Phân tích được tác động của các đặc điểm dân cư, xã hội tới phát triển kinh tế – xã hội của khu vực Đông Nam Á.',
   'DL11.11.03': 'Sử dụng được bản đồ để xác định vị trí, phạm vi lãnh thổ và các quốc gia của khu vực Đông Nam Á.',
