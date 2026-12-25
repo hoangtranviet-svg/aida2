@@ -1,5 +1,5 @@
 // Bài 5 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261224a';
+import * as K from '../kit.js?v=20261225a';
 export default K.deck(5, 'Thực hành: Viết báo cáo về đặc điểm và biểu hiện của nền kinh tế tri thức', [
   K.crossword('Giải ô chữ: chìa khoá của kinh tế hiện đại', 'TRI THỨC', [
     ['Trí tuệ nhân tạo', 'Công nghệ giúp máy tính học, suy luận, viết tắt là AI.'],

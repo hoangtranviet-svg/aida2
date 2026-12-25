@@ -1,5 +1,5 @@
 // Bài 7 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 34 – 38
-import * as K from '../kit12.js?v=20261224a';
+import * as K from '../kit12.js?v=20261225a';
 const { V } = K;
 export default K.deck(7, 'Dân số Việt Nam', [
   K.bee('Ong tìm chữ: bức tranh dân số', 'Dân số Việt Nam', [['Mật độ', 'Số người trung bình trên 1 km², gọi là … dân số.'], ['Già hoá', 'Quá trình tỉ lệ người cao tuổi tăng lên.'], ['Mức sinh', 'Số con trung bình của một phụ nữ phản ánh điều này.'], ['Dân tộc', 'Việt Nam có 54 … anh em.'], ['Dân số vàng', 'Giai đoạn cứ hai người trong tuổi lao động gánh một người phụ thuộc.']], 'v-treem'),

@@ -1,7 +1,7 @@
 // Màn hình đăng nhập: mô hình 3D theo hình nền AIDA 2.0
 // Quả địa cầu chấm (Natural Earth 1:50m), Việt Nam và hai quần đảo Hoàng Sa, Trường Sa, 5 tầng khí quyển (độ dày phóng đại),
 // hai quỹ đạo: 3 mức độ nhận thức (Biết – Hiểu – Vận dụng) và học liệu 3D – AI.
-import { LAND, VN, decode } from './landmask.js?v=20261224a';
+import { LAND, VN, decode } from './landmask.js?v=20261225a';
 
 const R = Math.PI / 180;
 const C0 = { lat: 13, lon: 106.5 }; // tâm hình ban đầu
@@ -171,7 +171,7 @@ export async function mountHero(box, { layout, hud } = {}) {
     let best = null;
     const cands = []; if (side === 'left') for (let t = -95; t <= 20 - total; t += 1) cands.push(t); else for (let t = 6; t <= 95 - total; t++) cands.push(t);
     if (!cands.length) cands.push(side === 'left' ? -95 : 6);
-    for (const t of cands) { const r = sim(t); r.score = r.hit * 100 + Math.abs(t + total / 2 - (side === 'left' ? -30 : 35)); if (!best || r.score < best.score) best = r; }
+    for (const t of cands) { const r = sim(t); r.score = r.hit * 100 + Math.abs(t + total / 2 - (side === 'left' ? -6 : 35)); if (!best || r.score < best.score) best = r; }
     if (best.hit && !tight) return placeLayers(true);
     layerLbl.forEach((d, i) => {
       const th = best.out[i], rr = shells[i].rpx + 5, x = G.cx + rr * Math.sin(th * R), y = G.cy - rr * Math.cos(th * R);
@@ -181,7 +181,7 @@ export async function mountHero(box, { layout, hud } = {}) {
     note.hidden = G.cy + shells[4].rpx + 30 > H;
   }
   const ro = new ResizeObserver(size); ro.observe(box); addEventListener('resize', size);
-  if (document.fonts?.ready) document.fonts.ready.then(() => box.isConnected && placeLayers());
+  if (document.fonts?.ready) document.fonts.ready.then(() => box.isConnected && size());
 
   // tương tác: kéo để xoay, rê chuột tạo thị sai nhẹ
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -213,8 +213,9 @@ export async function mountHero(box, { layout, hud } = {}) {
     for (const p of placeLbl) {
       wp.set(...xyz(p.lat, p.lon, 1.003)).applyMatrix4(spin.matrixWorld);
       const facing = wp.clone().normalize().dot(cam.position.clone().sub(wp).normalize());
-      const [x, y] = proj(wp); p.el.style.transform = `translate(${(x + p.dx).toFixed(1)}px,${y.toFixed(1)}px)`; p.el.style.opacity = Math.max(0, Math.min(1, (facing - .15) * 5)).toFixed(2);
+      const [x, y] = proj(wp); p.el.style.transform = `translate(${(x + p.dx).toFixed(1)}px,${y.toFixed(1)}px)`; p.el.style.opacity = Math.max(0, Math.min(1, (facing - .15) * 5)).toFixed(2); if (p.cls === 'sea' && G.r < 230) p.el.style.opacity = 0; // địa cầu nhỏ: nhường chỗ cho tên hai quần đảo
     }
+    const put = [];
     for (const s of satLbl) {
       const a = s.it.a + s.o.phase; wp.set(Math.cos(a) * s.o.r, Math.sin(a) * s.o.r, 0).applyMatrix4(s.o.g.matrixWorld);
       const [x, y] = proj(wp), dc = Math.hypot(x - G.cx, y - G.cy);
@@ -222,6 +223,8 @@ export async function mountHero(box, { layout, hud } = {}) {
       const under = (G.avoid || []).some(r => x > r.x - 20 && x < r.x + r.w && y > r.y - 12 && y < r.y + r.h + 12);
       s.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; s.el.style.opacity = hidden ? 0 : under ? .16 : wp.z < 0 ? .55 : 1;
       s.el.style.zIndex = wp.z < 0 ? 0 : 2;
+      // hai nhãn tới gần nhau thì nhãn đến sau dạt lên trên
+      const near = !hidden && put.some(q => Math.abs(q[0] - x) < 100 && Math.abs(q[1] - y) < 30); s.el.classList.toggle('up', near); if (!hidden) put.push([x, y]);
     }
     if (hud) hud(`${fmt(lat, 'B', 'N')} · ${fmt(((lon + 540) % 360) - 180, 'Đ', 'T')}`);
     raf = requestAnimationFrame(loop);

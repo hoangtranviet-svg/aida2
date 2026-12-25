@@ -1,36 +1,41 @@
-// Trang giới thiệu
-import { $ } from '../core/util.js?v=20261224a';
-import { ic, duo, LOGO } from '../core/icons.js?v=20261224a';
-import { MODULES, allQ } from '../core/qbank.js?v=20261224a';
-import { mountGlobe } from '../core/globe.js?v=20261224a';
-import { reveal } from '../core/motion.js?v=20261224a';
-import { PRICES, vnd } from '../core/access.js?v=20261224a';
-import * as D from '../core/data.js?v=20261224a';
+// Trang đầu: giới thiệu và đăng nhập / đăng kí trên cùng một trang (#gioi-thieu, #dang-nhap, #dang-ki)
+import { $, esc } from '../core/util.js?v=20261225a';
+import { ic, duo, LOGO } from '../core/icons.js?v=20261225a';
+import { MODULES, allQ } from '../core/qbank.js?v=20261225a';
+import { mountGlobe } from '../core/globe.js?v=20261225a';
+import { reveal } from '../core/motion.js?v=20261225a';
+import { PRICES, vnd } from '../core/access.js?v=20261225a';
+import { mountHero } from '../core/hero3d.js?v=20261225a';
+import { authCard } from './auth.js?v=20261225a';
+import * as D from '../core/data.js?v=20261225a';
 
 export default {
   bare: true, title: 'Giới thiệu',
-  render(el) {
-    const u = D.me();
+  render(el, ctx) {
+    const u = D.me(), mode = !u && location.hash === '#dang-ki' ? 'dang-ki' : 'dang-nhap';
     el.innerHTML = `<div class="land">
-    <div class="land-nav"><div class="bar"><a class="logo" href="#gioi-thieu">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a>
+    <div class="land-nav"><div class="bar"><a class="logo" href="#gioi-thieu" data-to="dau-trang">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a>
       <nav class="links"><a href="#gioi-thieu" data-to="tinh-nang">Tính năng</a><a href="#gioi-thieu" data-to="quy-trinh">Cách dùng</a><a href="#gioi-thieu" data-to="hoc-lieu">Học liệu 3D</a><a href="#gioi-thieu" data-to="bang-gia">Bảng giá</a></nav>
       ${u ? `<a class="btn pri" href="#">${ic('arrowR')} Vào lớp học</a>` : `<a class="btn ghost" href="#dang-nhap">Đăng nhập</a><a class="btn pri" href="#dang-ki">Đăng kí</a>`}</div></div>
 
-    <section class="hero">
-      <div>
-        <span class="eyebrow">Địa lí 10 · Chương trình GDPT 2018 · Kết nối tri thức</span>
+    <section class="lh ${mode === 'dang-ki' ? 'reg-first' : ''}" id="dau-trang">
+      <div class="si-stage" aria-hidden="true"></div>
+      <div class="lh-q"><span class="eyebrow">Địa lí 9 – 12 · Chương trình GDPT 2018 · Kết nối tri thức</span>
         <figure class="hero-q">
           <blockquote><h1><span class="w" style="--i:0">Giáo</span> <span class="w" style="--i:1">dục</span> <span class="w" style="--i:2">là</span> <span class="hl"><span class="w" style="--i:3">vũ</span> <span class="w" style="--i:4">khí</span> <span class="w" style="--i:5">mạnh</span> <span class="w" style="--i:6">nhất</span></span> <span class="w" style="--i:7">mà</span> <span class="w" style="--i:8">con</span> <span class="w" style="--i:9">người</span> <span class="w" style="--i:10">có</span> <span class="w" style="--i:11">thể</span> <span class="w" style="--i:12">sử</span> <span class="w" style="--i:13">dụng</span> <span class="w" style="--i:14">để</span> <span class="w" style="--i:15">thay</span> <span class="w" style="--i:16">đổi</span> <span class="w" style="--i:17">cả</span> <span class="w" style="--i:18">thế</span> <span class="w" style="--i:19">giới.</span></h1></blockquote>
           <figcaption><b>Nelson Mandela</b> (Nen-xơn Man-đê-la)<span>Tổng thống Nam Phi 1994 – 1999</span></figcaption>
-        </figure>
-        <p class="big">AIDA 2.0 là lớp học số cho môn Địa lí: học sinh khám phá ${MODULES.length} mô hình 3D theo module thầy cô mở, luyện tập theo từng mã mục tiêu, và nhận gợi ý cách học từ chính thói quen, lỗi sai của mình.</p>
-        <div class="ctas"><a class="btn sun lg" href="#${u ? '' : 'dang-nhap'}">${ic('play')} Dùng thử ngay</a><a class="btn lg" href="#dang-ki">${ic('users')} Tạo lớp cho giáo viên</a></div>
-        <div class="proof"><div><b class="num">${MODULES.length}</b><span>module 3D có chuyển động</span></div><div><b class="num">318</b><span>mục tiêu được mã hoá</span></div><div><b class="num">${allQ(null).length}</b><span>câu hỏi theo CV 7991</span></div></div>
+        </figure></div>
+      <div class="lh-info">
+        <p class="si-sub"><b>Lớp học số Địa lí</b>Học liệu 3D &amp; AI phân tích thói quen học tập. Không chỉ biết đúng hay sai, mà biết vì sao và học tiếp thế nào.</p>
+        <div class="ctas">${u ? '' : '<a class="btn lg" href="#dang-ki">Dùng thử miễn phí</a>'}<a class="btn lg ghost" href="#gioi-thieu" data-to="tinh-nang">Xem tính năng ${ic('chevD')}</a></div>
+        <footer class="si-foot"><b>Trần Việt Hoàng</b><span>Wellspring Hanoi International Bilingual School</span></footer>
       </div>
-      <div class="globe-box" id="globe">
-        <div class="globe-tag" style="left:16px;top:16px"><b>DL10.04.03</b>Các đai khí áp và gió</div>
-        <div class="globe-tag" style="right:16px;bottom:16px"><b>21°B · 105°Đ</b>Lớp 10A1 đang học Bài 9</div>
-      </div>
+      <section class="auth-card" id="the-dang-nhap" aria-label="Đăng nhập, đăng kí"></section>
+    </section>
+
+    <section class="band lh-lead">
+      <p class="big">AIDA 2.0 là lớp học số cho môn Địa lí: học sinh khám phá ${MODULES.length} mô hình 3D theo module thầy cô mở, luyện tập theo từng mã mục tiêu, và nhận gợi ý cách học từ chính thói quen, lỗi sai của mình.</p>
+      <div class="proof"><div><b class="num">${MODULES.length}</b><span>module 3D có chuyển động</span></div><div><b class="num">318</b><span>mục tiêu được mã hoá</span></div><div><b class="num">${allQ(null).length}</b><span>câu hỏi theo CV 7991</span></div></div>
     </section>
 
     <section class="band" id="tinh-nang">
@@ -70,14 +75,46 @@ export default {
     </section>
 
     <section class="band" id="hoc-lieu">
-      <span class="eyebrow">Học liệu 3D · Phần 1 – 3 sách Địa lí 10</span>
-      <h2 style="margin-top:8px">${MODULES.length} module, xếp theo chương</h2>
+      <div class="hl-head"><div><span class="eyebrow">Học liệu 3D · Phần 1 – 3 sách Địa lí 10</span>
+        <h2 style="margin-top:8px">${MODULES.length} module, xếp theo chương</h2>
+        <p class="sub">Xoay, phóng to, bật tắt từng lớp thông tin ngay trên trình duyệt. Thử kéo quả địa cầu này.</p></div>
+        <div class="globe-box" id="globe"><div class="globe-tag" style="left:0;top:16px"><b>DL10.04.03</b>Các đai khí áp và gió</div><div class="globe-tag" style="right:0;bottom:16px"><b>21°B · 105°Đ</b>Lớp 10A1 đang học Bài 9</div></div></div>
       <div class="mods" style="margin-top:20px">${MODULES.map(m => `<div class="mod"><span class="mod-n">${m.bai.toUpperCase()} · ${m.code}</span><div class="mod-t">${m.title}</div><span class="muted" style="font-size:12.5px">${m.chap}</span></div>`).join('')}</div>
     </section>
-    <footer class="foot">AIDA 2.0 · Trần Việt Hoàng</footer></div>`;
-    el.querySelectorAll('[data-to]').forEach(a => (a.onclick = e => { e.preventDefault(); document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: 'smooth' }); }));
-    const stopR = reveal(el, '.band > h2, .band > p.sub, .band > .eyebrow, .feat > .card, .flow > div, .mods > .mod, .price-grid > .price-card');
-    const stopG = mountGlobe($('#globe'), { markers: [{ lat: 21, lon: 105.8 }, { lat: 10.8, lon: 106.7 }], zoom: 3.75, speed: .09 });
-    return () => { stopR(); Promise.resolve(stopG).then(f => typeof f === 'function' && f()).catch(() => {}); };
+    <footer class="foot">AIDA 2.0 · Trần Việt Hoàng · Wellspring Hanoi International Bilingual School</footer></div>`;
+    // thẻ đăng nhập / đăng kí: đổi qua lại tại chỗ, không tải lại trang
+    const hero = $('#dau-trang'), card = $('#the-dang-nhap'), smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const setCard = m => { authCard(m, card, ctx); card.dataset.mode = m; };
+    if (u) card.innerHTML = `<div><h2>Chào ${esc(u.name)}</h2><p class="sub">Tài khoản đang đăng nhập trên thiết bị này.</p></div><a class="btn pri lg block" href="#">${ic('arrowR')} Vào lớp học</a>`;
+    else setCard(mode);
+    el.firstElementChild.addEventListener('click', e => {
+      const a = e.target.closest('a[href]'); if (!a) return;
+      if (a.dataset.to) { e.preventDefault(); a.dataset.to === 'dau-trang' ? scrollTo({ top: 0, behavior: smooth }) : document.getElementById(a.dataset.to)?.scrollIntoView({ behavior: smooth }); return; }
+      const m = a.getAttribute('href').slice(1); if (u || (m !== 'dang-nhap' && m !== 'dang-ki')) return;
+      e.preventDefault(); if (card.dataset.mode !== m) setCard(m);
+      if (location.hash !== '#' + m) history.pushState(null, '', '#' + m);
+      const narrow = getComputedStyle(hero).gridTemplateColumns.split(' ').length < 2;
+      if (narrow) card.scrollIntoView({ behavior: smooth, block: 'start' }); else scrollTo({ top: 0, behavior: smooth });
+      if (matchMedia('(hover: hover)').matches) card.querySelector('.inp')?.focus({ preventScroll: true });
+    });
+
+    // quả địa cầu nằm giữa câu trích và thẻ đăng nhập, không đè lên chữ
+    const stage = $('.si-stage', el), h1 = $('.hero-q h1', el), cap = $('.hero-q figcaption', el), info = $('.lh-info', el);
+    const layout = (W, H) => {
+      if (getComputedStyle(stage).position !== 'absolute') return { cx: W / 2, cy: H * .46, r: Math.min(W * .3, H * .33), side: 'right', legend: true };
+      const sr = stage.getBoundingClientRect(), rel = e => { const b = e.getBoundingClientRect(); return { x: b.left - sr.left, y: b.top - sr.top, w: b.width, h: b.height }; };
+      const c = rel(card), q = rel(h1), avoid = [q, rel(cap), ...[...info.querySelectorAll('.si-sub,.btn,.si-foot')].map(rel)];
+      const lx = Math.max(...avoid.slice(1).map(b => b.x + b.w)) + 14, rx = c.x - 6, HH = Math.min(H, Math.max(innerHeight - 78, 600));
+      const top = q.y + q.h + 18, room = HH - top - 24, r = Math.max(130, Math.min(room / 2.4, (rx - lx) / 2.4, 360));
+      return { cx: Math.max((lx + rx) / 2, rx - r * 1.35), cy: top + r * 1.2 + Math.max(0, room - r * 2.4) / 2, r, side: 'left', avoid, block: [...avoid, c] };
+    };
+    let dead = false; const stops = [];
+    const keep = p => Promise.resolve(p).then(f => { if (typeof f !== 'function') return; if (dead) f(); else stops.push(f); }).catch(() => {});
+    keep(mountHero(stage, { layout }));
+    // địa cầu ảnh vệ tinh ở mục Học liệu 3D: chỉ dựng khi khách lướt tới gần
+    const gb = $('#globe'), io = new IntersectionObserver(([en]) => { if (!en.isIntersecting) return; io.disconnect(); keep(mountGlobe(gb, { markers: [{ lat: 21, lon: 105.8 }, { lat: 10.8, lon: 106.7 }], zoom: 3.75, speed: .09 })); }, { rootMargin: '500px' });
+    io.observe(gb);
+    const stopR = reveal(el, '.band > h2, .band > p.sub, .band > .eyebrow, .lh-lead > *, .hl-head > *, .feat > .card, .flow > div, .mods > .mod, .price-grid > .price-card');
+    return () => { dead = true; stopR(); io.disconnect(); stops.forEach(f => f()); };
   },
 };

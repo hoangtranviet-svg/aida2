@@ -1,8 +1,8 @@
 // Quả địa cầu 3D cho trang giới thiệu và trang đăng nhập (Three.js, kết cấu bề mặt vẽ ngay trên trình duyệt)
 export async function mountGlobe(box, { tilt = 23.4, speed = 0.08, markers = [], zoom = 3.1, mode = 'natural' } = {}) {
   let THREE, earthTexture;
-  try { THREE = await import('three'); ({ earthTexture } = await import('../../lab/earth.js?v=20261224a')); } catch (e) { box.classList.add('no3d'); return () => {}; }
-  const canvas = document.createElement('canvas'); box.prepend(canvas);
+  try { THREE = await import('three'); ({ earthTexture } = await import('../../lab/earth.js?v=20261225a')); } catch (e) { box.classList.add('no3d'); return () => {}; }
+  const canvas = document.createElement('canvas'); box.prepend(canvas); canvas.style.touchAction = 'pan-y';
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(35, 1, .1, 100); cam.position.set(0, 0, zoom);

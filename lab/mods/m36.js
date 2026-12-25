@@ -1,5 +1,5 @@
 // 3D-36 · Bài 36 – Địa lí ngành du lịch
-import { THREE, vec, boxM, globe, bars, latLonToVec3, fmtN, rbox } from '../kit.js?v=20261224a';
+import { THREE, vec, boxM, globe, bars, latLonToVec3, fmtN, rbox } from '../kit.js?v=20261225a';
 
 // UN Tourism (2025): khách quốc tế năm 2024 theo khu vực (triệu lượt) và mức so với 2019
 const REG = [

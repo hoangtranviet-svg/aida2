@@ -1,6 +1,6 @@
 // 3D-38 · Bài 38 – Thực hành: Viết báo cáo tìm hiểu về một ngành dịch vụ
-import { reportScene } from '../report.js?v=20261224a';
-import { fmtN } from '../kit.js?v=20261224a';
+import { reportScene } from '../report.js?v=20261225a';
+import { fmtN } from '../kit.js?v=20261225a';
 
 // Tổng cục Thống kê: khách quốc tế đến Việt Nam (triệu lượt, làm tròn)
 const VN = [['2019', 18.0], ['2020', 3.8], ['2021', .16], ['2022', 3.7], ['2023', 12.6], ['2024', 17.6]];

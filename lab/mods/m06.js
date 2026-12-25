@@ -1,8 +1,8 @@
 // 3D-06 · Bài 6 – Thạch quyển, thuyết kiến tạo mảng
-import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261224a';
-import { earthTexture } from '../earth.js?v=20261224a';
-import { BOUNDARIES, PLATES } from '../geo.js?v=20261224a';
-import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, plant, scatter, sunlight, ribbon, arrow3, vapor, puffTex } from '../gfx.js?v=20261224a';
+import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261225a';
+import { earthTexture } from '../earth.js?v=20261225a';
+import { BOUNDARIES, PLATES } from '../geo.js?v=20261225a';
+import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, plant, scatter, sunlight, ribbon, arrow3, vapor, puffTex } from '../gfx.js?v=20261225a';
 
 const TYPE = { tach: { c: 0x3fc1ff, t: 'Tách giãn' }, tu: { c: 0xff5a4a, t: 'Hội tụ (xô vào nhau)' }, truot: { c: 0xffd23f, t: 'Trượt ngang (chuyển dạng)' } };
 

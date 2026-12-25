@@ -1,11 +1,11 @@
 // GV · Thói quen học & lỗi sai của lớp
-import * as D from '../core/data.js?v=20261224a';
-import { esc, pct, initials } from '../core/util.js?v=20261224a';
-import { ic } from '../core/icons.js?v=20261224a';
-import { ERR, MOD } from '../core/qbank.js?v=20261224a';
-import { classSummary, STRATEGIES } from '../../app/analytics.js?v=20261224a';
-import { hours, hbars } from '../core/charts.js?v=20261224a';
-import { studentDrawer } from './parts.js?v=20261224a';
+import * as D from '../core/data.js?v=20261225a';
+import { esc, pct, initials } from '../core/util.js?v=20261225a';
+import { ic } from '../core/icons.js?v=20261225a';
+import { ERR, MOD } from '../core/qbank.js?v=20261225a';
+import { classSummary, STRATEGIES } from '../../app/analytics.js?v=20261225a';
+import { hours, hbars } from '../core/charts.js?v=20261225a';
+import { studentDrawer } from './parts.js?v=20261225a';
 
 let errOpen = null;
 const FLAG = { cram: 'Học dồn sát hạn', night: 'Thường học khuya', guess: 'Trả lời quá nhanh, dễ đoán', retry: 'Làm lại khi chưa xem lại', misc: 'Lặp lại cùng lỗi', skip: 'Bỏ qua phần khám phá', noreview: 'Chưa ôn module cũ', irregular: 'Học chưa đều' };

@@ -1,43 +1,15 @@
 // Đăng nhập, đăng kí, bắt đầu (tạo lớp / vào lớp)
-import * as D from '../core/data.js?v=20261224a';
-import { $, esc, toast, initials } from '../core/util.js?v=20261224a';
-import { ic, LOGO } from '../core/icons.js?v=20261224a';
-import { DEMO } from '../core/seed.js?v=20261224a';
-import { mountHero } from '../core/hero3d.js?v=20261224a';
-import { access } from '../core/access.js?v=20261224a';
-import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261224a';
+import * as D from '../core/data.js?v=20261225a';
+import { $, esc, toast, initials } from '../core/util.js?v=20261225a';
+import { ic, LOGO } from '../core/icons.js?v=20261225a';
+import { DEMO } from '../core/seed.js?v=20261225a';
+import { access } from '../core/access.js?v=20261225a';
+import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261225a';
 
-// Màn hình chờ đăng nhập: hình nền AIDA 2.0 dựng thành mô hình 3D (js/core/hero3d.js)
-const HERO = `<div class="si-hud si-top"><span>Hình 1 · Mô hình 3D Trái Đất</span><span>tâm hình <b id="hudc">13°B · 106,5°Đ</b></span></div>
-  <div class="si-hud si-bot">21°01′B · 105°51′Đ · Hà Nội</div>
-  <section class="si-copy">
-    <span class="si-award" aria-hidden="true"></span>
-    <h1><a href="#gioi-thieu" aria-label="AIDA 2.0 – giới thiệu">AIDA <em>2.0</em></a></h1>
-    <p class="si-sub"><b>Lớp học số Địa lí</b>Học liệu 3D &amp; AI phân tích thói quen học tập</p>
-    <p class="si-quote">Không chỉ biết đúng hay sai –<br>mà biết vì sao và học tiếp thế nào.</p>
-  </section>
-  <footer class="si-foot"><b>Trần Việt Hoàng</b><span>Wellspring Hanoi International Bilingual School</span></footer>`;
-
-function shell(el, title, text, form) {
-  el.innerHTML = `<div class="auth signin fade-in"><div class="si-stage" aria-hidden="true"></div>${HERO}<section class="auth-card">${form}</section></div>`;
-  const stage = $('.si-stage', el), card = $('.auth-card', el), hudc = $('#hudc', el);
-  let last = '';
-  const layout = (W, H) => {
-    if (getComputedStyle(stage).position !== 'absolute') return { cx: W / 2, cy: H * .46, r: Math.min(W * .3, H * .3), side: 'right', legend: W < 720 };
-    const sr = stage.getBoundingClientRect(), rel = e => { const b = e.getBoundingClientRect(); return { x: b.left - sr.left, y: b.top - sr.top, w: b.width, h: b.height }; };
-    const c = rel(card), avoid = [...el.querySelectorAll('.si-copy>*,.si-foot')].map(rel), r = Math.max(170, Math.min(H * .34, c.x * .36, 420));
-    return { cx: c.x - r * (c.x < 700 ? .4 : .56), cy: H * (c.x < 700 ? .6 : .56), r, side: 'left', avoid, block: [...avoid, c] };
-  };
-  let stop = () => {}, dead = false;
-  mountHero(stage, { layout, hud: t => { if (t !== last) { last = t; hudc.textContent = t; } } }).then(s => { if (dead) s(); else stop = s; });
-  return () => { dead = true; stop(); };
-}
-
+// Thẻ đăng nhập / đăng kí: nằm ngay đầu trang giới thiệu (js/views/landing.js)
 const login = {
-  bare: true, title: 'Đăng nhập',
-  render(el, ctx) {
-    const stop = shell(el, 'Học Địa lí bằng <em>mô hình 3D</em>, tiến bộ bằng dữ liệu của chính mình.', 'Thầy cô mở module theo lịch học, học sinh khám phá và luyện tập; hệ thống phân tích thói quen, lỗi sai để gợi ý cách học phù hợp.',
-      `<div><h2>Đăng nhập</h2><p class="sub">Chào mừng trở lại lớp học số.</p></div>
+  mount(el, ctx) {
+    el.innerHTML = `<div><h2>Đăng nhập</h2><p class="sub">Chào mừng trở lại lớp học số.</p></div>
       ${D.MODE === 'demo' ? `<div class="quick"><button type="button" data-demo="gv"><b>Giáo viên mẫu</b><span>${DEMO.gv.email}</span></button><button type="button" data-demo="hs"><b>Học sinh mẫu</b><span>${DEMO.hs.email}</span></button></div>
       <div class="or">hoặc dùng tài khoản của bạn</div>` : ''}
       <form class="stack" id="f" novalidate>
@@ -47,7 +19,7 @@ const login = {
         <div class="err-msg" id="err" role="alert"></div>
         <button class="btn pri lg block" type="submit">Đăng nhập ${ic('arrowR')}</button>
       </form>
-      <p class="muted" style="text-align:center">Chưa có tài khoản? <a href="#dang-ki">Đăng kí</a></p>`);
+      <p class="muted" style="text-align:center">Chưa có tài khoản? <a href="#dang-ki">Đăng kí dùng thử</a></p>`;
     const go = async (email, password) => {
       $('#err').textContent = '';
       try { await D.login({ email, password, keep: $('#keep').checked }); ctx.go(''); }
@@ -55,15 +27,12 @@ const login = {
     };
     $('#f').onsubmit = e => { e.preventDefault(); go($('#email').value, $('#pw').value); };
     el.querySelectorAll('[data-demo]').forEach(b => (b.onclick = () => { const k = DEMO[b.dataset.demo]; $('#email').value = k.email; $('#pw').value = k.pw; go(k.email, k.pw); }));
-    return stop;
   },
 };
 
 const register = {
-  bare: true, title: 'Đăng kí',
-  render(el, ctx) {
-    const stop = shell(el, 'Một lớp học, <em>một mã lớp</em>, cả năm học.', 'Giáo viên tạo lớp và nhận mã 6 kí tự. Học sinh đăng kí bằng email rồi nhập mã lớp để vào đúng lớp của mình.',
-      `<div><h2>Tạo tài khoản</h2><p class="sub">Dùng thử miễn phí 48 giờ ngay sau khi đăng kí.</p></div>
+  mount(el, ctx) {
+    el.innerHTML = `<div><h2>Tạo tài khoản</h2><p class="sub">Dùng thử miễn phí 48 giờ sau khi đăng kí.</p></div>
       <form class="stack" id="f" novalidate>
         <div class="role-pick"><label><input type="radio" name="role" value="hs" checked> <span><b>Học sinh</b><br><small class="muted">Vào lớp bằng mã</small></span></label><label><input type="radio" name="role" value="gv"> <span><b>Giáo viên</b><br><small class="muted">Tạo và quản lí lớp</small></span></label></div>
         <label class="field"><span>Họ và tên</span><input class="inp" id="name" autocomplete="name" placeholder="Nguyễn Văn An" required></label>
@@ -73,7 +42,7 @@ const register = {
         <div class="err-msg" id="err" role="alert"></div>
         <button class="btn pri lg block" type="submit" id="sub">Tạo tài khoản ${ic('arrowR')}</button>
       </form>
-      <p class="muted" style="text-align:center">Đã có tài khoản? <a href="#dang-nhap">Đăng nhập</a></p>`);
+      <p class="muted" style="text-align:center">Đã có tài khoản? <a href="#dang-nhap">Đăng nhập</a></p>`;
     const isHs = () => el.querySelector('[name=role]:checked').value === 'hs';
     const label = st => { $('#sub').innerHTML = isHs() && st?.info?.name ? `Tạo tài khoản và vào ${esc(st.info.name)} ${ic('arrowR')}` : `Tạo tài khoản ${ic('arrowR')}`; };
     const getCode = codeBox($('#code'), $('#codeInfo'), label);
@@ -86,7 +55,6 @@ const register = {
         await D.register({ name: $('#name').value, email: $('#email').value, password: $('#pw').value, role, code: $('#code').value }); clearUrlCode(); toast(role === 'gv' ? 'Đã tạo tài khoản – thầy/cô có 48 giờ dùng thử' : 'Chào mừng em vào lớp! Em có 48 giờ dùng thử', 'check'); ctx.go(''); }
       catch (er) { $('#err').textContent = er.message; }
     };
-    return stop;
   },
 };
 
@@ -142,4 +110,5 @@ const waiting = {
     $('#out').onclick = () => { D.logout(); location.hash = 'dang-nhap'; };
   },
 };
-export default { pick: r => r === 'dang-ki' ? register : r === 'bat-dau' ? start : r === 'cho-duyet' ? waiting : login };
+export const authCard = (mode, card, ctx) => (mode === 'dang-ki' ? register : login).mount(card, ctx);
+export default { pick: r => r === 'cho-duyet' ? waiting : start };
