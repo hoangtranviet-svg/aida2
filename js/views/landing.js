@@ -1,13 +1,13 @@
 // Trang đầu: giới thiệu và đăng nhập / đăng kí trên cùng một trang (#gioi-thieu, #dang-nhap, #dang-ki)
-import { $, esc } from '../core/util.js?v=20261225d';
-import { ic, duo, LOGO } from '../core/icons.js?v=20261225d';
-import { MODULES, allQ } from '../core/qbank.js?v=20261225d';
-import { mountGlobe } from '../core/globe.js?v=20261225d';
-import { reveal } from '../core/motion.js?v=20261225d';
-import { PRICES, vnd } from '../core/access.js?v=20261225d';
-import { mountHero } from '../core/hero3d.js?v=20261225d';
-import { authCard } from './auth.js?v=20261225d';
-import * as D from '../core/data.js?v=20261225d';
+import { $, esc } from '../core/util.js?v=20261225e';
+import { ic, duo, LOGO } from '../core/icons.js?v=20261225e';
+import { MODULES, allQ } from '../core/qbank.js?v=20261225e';
+import { mountGlobe } from '../core/globe.js?v=20261225e';
+import { reveal } from '../core/motion.js?v=20261225e';
+import { PRICES, vnd } from '../core/access.js?v=20261225e';
+import { mountHero } from '../core/hero3d.js?v=20261225e';
+import { authCard } from './auth.js?v=20261225e';
+import * as D from '../core/data.js?v=20261225e';
 
 export default {
   bare: true, title: 'Giới thiệu',

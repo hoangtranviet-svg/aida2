@@ -1,5 +1,5 @@
 // Bài 4 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 127 – 128
-import * as K from '../kit9.js?v=20261225d';
+import * as K from '../kit9.js?v=20261225e';
 const { V } = K, R = ['TD&MN phía Bắc', 'ĐB sông Hồng', 'Bắc Trung Bộ', 'NTB và Tây Nguyên', 'Đông Nam Bộ', 'ĐB sông Cửu Long'];
 export default K.deck(4, 'Thực hành: Tìm hiểu vấn đề việc làm ở địa phương và phân hoá thu nhập theo vùng', [
   K.gold('Đào vàng: ôn nhanh lao động, việc làm', 'Thực hành việc làm, thu nhập', [['Năm 2024, tỉ lệ lao động đã qua đào tạo của nước ta là', ['28,4%', '13,8%', '52,2%', '40,2%'], 'Tăng 13,8% so với năm 2010.'], ['Khu vực kinh tế sử dụng nhiều lao động nhất năm 2024 là', ['Dịch vụ', 'Nông nghiệp', 'Xây dựng', 'Khai khoáng'], 'Dịch vụ chiếm 40,2%.'], ['Tỉ lệ thất nghiệp trong độ tuổi lao động năm 2024 là', ['2,24%', '8%', '12%', '28,4%'], 'Nhìn chung ở mức thấp.'], ['Nhóm nào có tỉ lệ thất nghiệp cao gấp 3,5 lần mức chung?', ['Thanh niên 15 – 24 tuổi', 'Người trên 50 tuổi', 'Nông dân', 'Công nhân'], 'Gần 8% năm 2024.'], ['Thu nhập bình quân đầu người một tháng cao nhất năm 2024 thuộc vùng', ['Đông Nam Bộ', 'Đồng bằng sông Hồng', 'Bắc Trung Bộ', 'Đồng bằng sông Cửu Long'], '6 868 nghìn đồng.'], ['Tài liệu thống kê chính thức của tỉnh gọi là', ['Niên giám thống kê', 'Sổ tay du lịch', 'Báo tường', 'Nhật kí'], 'Do cơ quan thống kê phát hành hằng năm.']]),

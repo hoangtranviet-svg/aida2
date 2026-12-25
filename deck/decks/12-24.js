@@ -1,5 +1,5 @@
 // Bài 24 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 103 – 109
-import * as K from '../kit12.js?v=20261225d';
+import * as K from '../kit12.js?v=20261225e';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 24', B = K.VB.bac, F = K.fillR('bac', '#a9d6a0');
 export default K.deck(24, 'Khai thác thế mạnh ở Trung du và miền núi phía Bắc', [
   K.clue('Năm manh mối: vùng đất nào?', 'Trung du và miền núi phía Bắc', ['Đây là vùng duy nhất của nước ta không giáp biển.', 'Có đỉnh núi cao nhất Việt Nam.', 'Nơi đây trồng hơn 80% diện tích chè cả nước.', 'Có hai nhà máy thuỷ điện công suất 2 400 MW trên sông Đà.', 'Gồm 9 tỉnh, giáp Trung Quốc và Lào.'], 'v-mucang', ['Miền núi phía Bắc', 'Trung du miền núi phía Bắc', 'Tây Bắc, Đông Bắc']),

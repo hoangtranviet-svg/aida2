@@ -1,15 +1,15 @@
 // 3D-33 · Bài 33 – Cơ cấu, vai trò, đặc điểm, các nhân tố ảnh hưởng đến sự phát triển và phân bố dịch vụ
-import { plant, scatter } from '../gfx.js?v=20261225d';
-import { THREE, vec, mat, boxM, cylM, mesh, building, house, crowd, road, truck, tower, tree, stage, rng, collector, flag, civic, island, greenery, plaza, car } from '../kit.js?v=20261225d';
+import { plant, scatter } from '../gfx.js?v=20261225e';
+import { THREE, vec, mat, boxM, cylM, mesh, building, house, crowd, road, truck, tower, tree, stage, rng, collector, flag, civic, island, greenery, plaza, car } from '../kit.js?v=20261225e';
 
 const GRP = { kd: ['Dịch vụ kinh doanh', 0x3498db, 'cold'], td: ['Dịch vụ tiêu dùng', 0xe67e22, 'warm'], cong: ['Dịch vụ công', 0x2ecc71, ''] };
 // [id, tên, nhóm, x, z, loại mô hình, mô tả]
 const SV = [
   ['bank', 'Ngân hàng', 'kd', -6, -3, 'tall', 'Cung cấp vốn, thanh toán, bảo hiểm cho các doanh nghiệp – thuộc dịch vụ kinh doanh (tài chính).'],
   ['logi', 'Trung tâm logistics, vận tải', 'kd', -7, 2.6, 'ware', 'Vận chuyển, kho bãi hàng hoá phục vụ sản xuất, thương mại.'],
-  ['tel', 'Viễn thông, Internet', 'kd', -2.8, -4.6, 'tower', 'Truyền tải thông tin, dữ liệu cho doanh nghiệp và người dân.'],
+  ['tel', 'Bưu chính, viễn thông', 'td', -2.8, -4.6, 'tower', 'Chuyển phát thư, hàng hoá; truyền tải thông tin, dữ liệu – SGK xếp vào dịch vụ tiêu dùng.'],
   ['re', 'Văn phòng bất động sản, tư vấn', 'kd', -3.6, -1.6, 'mid', 'Dịch vụ nghề nghiệp: tư vấn pháp lí, kế toán, bất động sản, quảng cáo…'],
-  ['mall', 'Siêu thị, trung tâm thương mại', 'td', 2.6, -3.6, 'mall', 'Bán buôn, bán lẻ hàng hoá cho người tiêu dùng.'],
+  ['mall', 'Siêu thị, trung tâm thương mại', 'kd', 2.6, -3.6, 'mall', 'Bán buôn, bán lẻ hàng hoá – SGK xếp vào dịch vụ kinh doanh.'],
   ['food', 'Nhà hàng, quán ăn', 'td', 5.6, -.4, 'shop', 'Dịch vụ ăn uống phục vụ nhu cầu cá nhân.'],
   ['hotel', 'Khách sạn, du lịch', 'td', 6.2, -4.4, 'tall', 'Lưu trú, lữ hành – dịch vụ tiêu dùng cá nhân.'],
   ['hosp', 'Bệnh viện, phòng khám', 'td', 2.4, 3.2, 'hosp', 'Chăm sóc sức khoẻ – dịch vụ cá nhân (y tế).'],
@@ -31,7 +31,7 @@ export default {
   note: 'Thành phố là mô hình giả định. Cách xếp nhóm theo cơ cấu dịch vụ trong SGK: dịch vụ kinh doanh, dịch vụ tiêu dùng, dịch vụ công.',
   view: { pos: [0, 12, 15], target: [0, 0, 0] },
   steps: [
-    { title: 'Cơ cấu ngành dịch vụ', html: '<ul><li><b>Dịch vụ kinh doanh</b>: giao thông vận tải, bưu chính viễn thông, tài chính, ngân hàng, bảo hiểm, bất động sản, dịch vụ nghề nghiệp.</li><li><b>Dịch vụ tiêu dùng</b>: bán buôn, bán lẻ, du lịch, dịch vụ cá nhân (y tế, giáo dục, thể dục thể thao…).</li><li><b>Dịch vụ công</b>: hành chính công, các hoạt động đoàn thể, bảo đảm an ninh, an toàn xã hội.</li></ul><div class="tip">Bấm vào từng công trình để biết nó thuộc nhóm nào.</div>',
+    { title: 'Cơ cấu ngành dịch vụ', html: '<ul><li><b>Dịch vụ kinh doanh</b>: tài chính, ngân hàng, bảo hiểm, vận tải hàng hoá, bán buôn, bán lẻ, bất động sản, tư vấn…</li><li><b>Dịch vụ tiêu dùng</b>: y tế, giáo dục, thể dục thể thao, du lịch, bưu chính viễn thông…</li><li><b>Dịch vụ công</b>: hành chính công, các hoạt động đoàn thể, bảo đảm an ninh, an toàn xã hội.</li></ul><div class="tip">Bấm vào từng công trình để biết nó thuộc nhóm nào.</div>',
       enter: a => { a.set('color', false); a.fly([0, 12, 15], [0, 0, 0]); } },
     { title: 'Vai trò', html: '<ul><li>Thúc đẩy các ngành sản xuất vật chất phát triển; gắn kết sản xuất với tiêu dùng.</li><li>Sử dụng tốt nguồn lao động, tạo nhiều việc làm.</li><li>Khai thác tốt tài nguyên thiên nhiên, di sản văn hoá, lịch sử, thành tựu khoa học – công nghệ.</li><li>Nâng cao chất lượng cuộc sống.</li></ul>',
       enter: a => { a.set('color', true); a.fly([4, 10, 13], [0, 0, 0]); } },

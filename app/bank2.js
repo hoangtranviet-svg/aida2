@@ -67,7 +67,7 @@ export const EXTRA = [
 
   // ===== Bài 6 – Thạch quyển, kiến tạo mảng
   DS('DL10.B06', 'DL10.03.02', 'H', 'Đọc thông tin về thạch quyển và thuyết kiến tạo mảng.',
-    ['Thạch quyển gồm vỏ Trái Đất và phần trên của lớp Man-ti.', 'Thạch quyển và vỏ Trái Đất là hai tên gọi của cùng một lớp.', 'Ở nơi hai mảng xô vào nhau thường hình thành núi trẻ, động đất và núi lửa.', 'Ở nơi hai mảng đại dương tách xa nhau thường hình thành các vực biển sâu.'],
+    ['Thạch quyển gồm vỏ Trái Đất và phần trên của lớp Manti.', 'Thạch quyển và vỏ Trái Đất là hai tên gọi của cùng một lớp.', 'Ở nơi hai mảng xô vào nhau thường hình thành núi trẻ, động đất và núi lửa.', 'Ở nơi hai mảng đại dương tách xa nhau thường hình thành các vực biển sâu.'],
     [true, false, true, false], ['E09', 'E09', 'E10', 'E10'], 'Nơi các mảng đại dương tách xa nhau hình thành sống núi ngầm giữa đại dương; vực biển sâu hình thành ở nơi mảng bị hút chìm.', 3),
   TL('DL10.B06', 'DL10.03.02', 'V', 'Một mảng kiến tạo dịch chuyển với tốc độ trung bình 5 cm/năm. Sau 1 triệu năm, mảng đó dịch chuyển được bao nhiêu ki-lô-mét?', '50', 0, 'km', '5 cm × 1 000 000 = 5 000 000 cm = 50 km.'),
   TU('DL10.B06', 'DL10.03.02', 'V', 'Dựa vào thuyết kiến tạo mảng, giải thích sự hình thành dãy núi Hi-ma-lay-a.',

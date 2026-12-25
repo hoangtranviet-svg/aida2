@@ -1,5 +1,5 @@
 // Bài 9 – SGK Địa lí 10 (KNTT): tr. 28 – 34
-import * as K from '../kit10.js?v=20261225d';
+import * as K from '../kit10.js?v=20261225e';
 const { G, V } = K; const VD = ['0°', '20°', '30°', '40°', '50°', '60°', '70°'];
 export default K.deck(9, 'Khí quyển, các yếu tố khí hậu', [
   K.pic('Đuổi hình bắt chữ: bầu trời muôn vẻ', 'Khí quyển', [['t-aurora', 'Cực quang', 'Dải sáng nhiều màu trên bầu trời gần cực, ở tầng nhiệt.', ['Bắc cực quang']], ['t-cumu', 'Mây', 'Hơi nước ngưng tụ, chỉ có nhiều ở tầng đối lưu.', ['Mây vũ tích', 'Mây dông']], ['t-light', 'Sét', 'Tia lửa điện trong cơn dông.', ['Sấm sét', 'Tia chớp']], ['t-cycl', 'Bão', 'Xoáy khí khổng lồ, có mắt ở giữa.', ['Xoáy thuận', 'Áp thấp nhiệt đới']]]),

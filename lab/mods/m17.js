@@ -1,7 +1,7 @@
 // 3D-17 · Bài 17 – Vỏ địa lí, quy luật thống nhất và hoàn chỉnh
-import { THREE } from '../core.js?v=20261225d';
-import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, precip, waterMat, river, arrow3, bracket, ribbon } from '../gfx.js?v=20261225d';
-import { house, cow } from '../kit.js?v=20261225d';
+import { THREE } from '../core.js?v=20261225e';
+import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, precip, waterMat, river, arrow3, bracket, ribbon } from '../gfx.js?v=20261225e';
+import { house, cow } from '../kit.js?v=20261225e';
 
 // Khối cắt sơ đồ (không đúng tỉ lệ): biển bên trái, đồi núi có rừng bên phải
 const W = 12, D = 6;
@@ -89,7 +89,7 @@ export default {
     api.label('Vỏ địa lí ≈ 30 – 35 km', { cls: 'warm', pos: v3(W / 2 + 1.7, 3.5, F), parent: brG, onClick: { title: 'Vỏ địa lí', html: 'Từ lớp ô-dôn tới đáy vực thẳm đại dương (≈ 11 km) và đáy lớp vỏ phong hoá ở lục địa; gồm cả khí, nước, đất, sinh vật, đá.', id: 'vdl' } });
     api.label('Vỏ Trái Đất 5 – 70 km', { cls: '', pos: v3(W / 2 + 2.1, -1.2, F), parent: brG, onClick: { title: 'Vỏ Trái Đất', html: 'Lớp vỏ cứng, chỉ gồm các tầng đá; dày khoảng 5 km ở đại dương đến 70 km ở lục địa, kéo xuống tới mặt Mô-hô.', id: 'cmp', onPick: () => api.done('cmp') } });
     api.label('Đáy lớp vỏ phong hoá', { cls: 'sm plain', pos: v3(4.6, -.25, F + .3), from: v3(4.2, h(4.2, F) - .77, F + .02) });
-    api.label('Lớp Man-ti', { cls: 'sm plain', pos: v3(-3, -4.05, F + .3) });
+    api.label('Lớp Manti', { cls: 'sm plain', pos: v3(-3, -4.05, F + .3) });
     api.label('Không theo tỉ lệ', { cls: 'sm plain', pos: v3(-5, -4.85, F + .3) });
     // chuỗi thay đổi khi chặt rừng
     const chain = [

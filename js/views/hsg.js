@@ -1,8 +1,8 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261225d';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261225d';
-import { ic } from '../core/icons.js?v=20261225d';
+import * as D from '../core/data.js?v=20261225e';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261225e';
+import { ic } from '../core/icons.js?v=20261225e';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };

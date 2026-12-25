@@ -1,7 +1,8 @@
 // AIDA 2.0 – Phòng thí nghiệm 3D: bộ khung dùng chung cho mọi module
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { sky, arrow3, puffTex } from './gfx.js?v=20261225d';
+import { DEEP } from './deep.js?v=20261225e';
+import { sky, arrow3, puffTex } from './gfx.js?v=20261225e';
 export { THREE };
 
 // Nhãn HTML gắn vào vật thể 3D (tự viết, thay cho CSS2DRenderer)
@@ -249,7 +250,10 @@ export async function runLab(def) {
   const prev = el('button', { type: 'button' }, '← Trước'); const next = el('button', { type: 'button', class: 'primary' }, 'Tiếp →');
   nav.append(prev, next);
   const cbox = el('div', { class: 'controls' }); api.controlsBox = cbox;
-  paneExplore.append(dots, stepBox, nav, cbox);
+  const deepBox = el('div', { class: 'deep' }); nav.classList.add('stick');
+  paneExplore.append(dots, stepBox, cbox, deepBox, nav);
+  const deepAll = DEEP[String(def.id).replace('3D-', '')] || [];
+  const DK = { c: 'Cơ chế', s: 'Số liệu', v: 'Ví dụ', n: 'Việt Nam', l: 'Lưu ý', m: 'Mở rộng' };
   const seen = new Set(); let cur = -1, stepT = Date.now();
   steps.forEach((s, i) => { const b = el('button', { type: 'button', title: s.title }, String(i + 1)); b.onclick = () => go(i); dots.append(b); });
   function go(i) {
@@ -257,8 +261,10 @@ export async function runLab(def) {
     if (cur >= 0) track('step_leave', { step: cur + 1, ms: Date.now() - stepT });
     cur = i; stepT = Date.now(); seen.add(i);
     [...dots.children].forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('seen', seen.has(k)); });
-    stepBox.innerHTML = `<h2>${i + 1}. ${steps[i].title}</h2>${steps[i].html || ''}`;
-    prev.disabled = i === 0; next.textContent = i === steps.length - 1 ? 'Làm nhiệm vụ →' : 'Tiếp →';
+    stepBox.innerHTML = `<h2>${i + 1}. ${steps[i].title}</h2>${steps[i].html || ''}${deepAll[i] ? '<button type="button" class="deep-go">Đọc chi tiết khoa học ↓</button>' : ''}`;
+    deepBox.innerHTML = deepAll[i] ? `<h3>Chi tiết khoa học</h3>${deepAll[i].map(([k, t]) => `<div class="dp dp-${k}"><b class="dk">${DK[k]}</b><p>${t}</p></div>`).join('')}` : '';
+    const dg = stepBox.querySelector('.deep-go'); if (dg) dg.onclick = () => { deepBox.scrollIntoView({ behavior: 'smooth', block: 'start' }); track('deep', { step: i + 1 }); };
+    body.scrollTop = 0; prev.disabled = i === 0; next.textContent = i === steps.length - 1 ? 'Làm nhiệm vụ →' : 'Tiếp →';
     api.hideInfo();
     auto = true; touched = false; try { steps[i].enter?.(api); } catch (e) { console.error(e); } auto = false; polish();
     track('step', { step: i + 1, title: steps[i].title });

@@ -1,13 +1,13 @@
 // 3D-04 · Bài 4 – Sự hình thành Trái Đất, vỏ Trái Đất và vật liệu cấu tạo vỏ Trái Đất
-import { THREE, starfield, atmosphere } from '../core.js?v=20261225d';
-import { earthTexture, cloudTexture } from '../earth.js?v=20261225d';
-import { v3, rnd, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, puffTex, plant, scatter, sunlight, ribbon } from '../gfx.js?v=20261225d';
+import { THREE, starfield, atmosphere } from '../core.js?v=20261225e';
+import { earthTexture, cloudTexture } from '../earth.js?v=20261225e';
+import { v3, rnd, fbm, ridge, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, puffTex, plant, scatter, sunlight, ribbon } from '../gfx.js?v=20261225e';
 
 const R = 3; const km = d => R * (6371 - d) / 6371; // bán kính ứng với độ sâu d (km)
 const LAYERS = [
   { id: 'vo', name: 'Vỏ Trái Đất', r0: km(70), r1: R, col: 0x9b7653, depth: '0 – 70 km', html: 'Lớp ngoài cùng, rắn, mỏng: dày khoảng <b>5 km ở đại dương</b> và tới <b>70 km ở lục địa</b>. Chiếm khoảng 1% thể tích, 0,5% khối lượng Trái Đất. <i>(Trên mô hình đã phóng to độ dày để dễ quan sát.)</i>' },
-  { id: 'mantitren', name: 'Man-ti trên', r0: km(700), r1: km(70), col: 0xd9772b, depth: '≈ 70 – 700 km', html: 'Vật chất ở trạng thái quánh dẻo. Phần trên cùng của man-ti cùng với vỏ Trái Đất tạo thành <b>thạch quyển</b>, trôi trên lớp quánh dẻo bên dưới.' },
-  { id: 'mantiduoi', name: 'Man-ti dưới', r0: km(2900), r1: km(700), col: 0xc4521f, depth: '≈ 700 – 2 900 km', html: 'Vật chất ở trạng thái rắn. Man-ti chiếm khoảng 80% thể tích và 68,5% khối lượng Trái Đất.' },
+  { id: 'mantitren', name: 'Manti trên', r0: km(700), r1: km(70), col: 0xd9772b, depth: '≈ 70 – 700 km', html: 'Vật chất ở trạng thái quánh dẻo. Phần trên cùng của manti cùng với vỏ Trái Đất tạo thành <b>thạch quyển</b>, trôi trên lớp quánh dẻo bên dưới.' },
+  { id: 'mantiduoi', name: 'Manti dưới', r0: km(2900), r1: km(700), col: 0xc4521f, depth: '≈ 700 – 2 900 km', html: 'Vật chất ở trạng thái rắn. Manti chiếm khoảng 80% thể tích và 68,5% khối lượng Trái Đất.' },
   { id: 'nhanngoai', name: 'Nhân ngoài', r0: km(5100), r1: km(2900), col: 0xff9a2e, depth: '2 900 – 5 100 km', html: 'Vật chất ở <b>trạng thái lỏng</b>, nhiệt độ rất cao (khoảng 5 000 °C). Thành phần chủ yếu là sắt, ni-ken. Sự chuyển động của nhân ngoài tạo ra từ trường Trái Đất.' },
   { id: 'nhantrong', name: 'Nhân trong', r0: 0, r1: km(5100), col: 0xffe27a, depth: '5 100 – 6 371 km', html: 'Vật chất ở <b>trạng thái rắn</b> do áp suất cực lớn, thành phần chủ yếu là sắt và ni-ken; nhiệt độ có thể tới khoảng 5 000 – 6 000 °C.' },
 ];
@@ -27,11 +27,11 @@ export default {
   steps: [
     { title: 'Trái Đất hình thành như thế nào?', html: '<p>Theo giả thuyết phổ biến, khoảng <b>4,5 tỉ năm trước</b>, một đám mây bụi và khí khổng lồ (tinh vân Mặt Trời) quay và co lại. Phần lớn vật chất dồn về tâm tạo thành Mặt Trời; phần còn lại tạo thành vành đĩa, các hạt va chạm, kết dính dần thành các hành tinh, trong đó có Trái Đất.</p><div class="tip">Kéo thanh “Thời gian” để xem quá trình kết tụ.</div>',
       enter: a => { a.state.show('form'); a.fly([0, 7.5, 13], [0, 0, 0]); } },
-    { title: 'Cấu trúc bên trong Trái Đất', html: '<p>Theo chiều sâu, Trái Đất gồm 3 lớp chính: <b>vỏ Trái Đất</b>, <b>man-ti</b> (trên và dưới) và <b>nhân</b> (ngoài và trong). Càng vào sâu, nhiệt độ và áp suất càng tăng.</p><div class="tip">Mô hình đã bổ đi một phần tư. Bấm vào tên từng lớp để xem đặc điểm.</div>',
+    { title: 'Cấu trúc bên trong Trái Đất', html: '<p>Theo chiều sâu, Trái Đất gồm 3 lớp chính: <b>vỏ Trái Đất</b>, <b>manti</b> (trên và dưới) và <b>nhân</b> (ngoài và trong). Càng vào sâu, nhiệt độ và áp suất càng tăng.</p><div class="tip">Mô hình đã bổ đi một phần tư. Bấm vào tên từng lớp để xem đặc điểm.</div>',
       enter: a => { a.state.show('inner'); a.fly([-6.2, 3.4, 8.6], [0, 0, 0]); } },
-    { title: 'Vỏ lục địa và vỏ đại dương', html: '<p>Vỏ Trái Đất có hai kiểu:</p><ul><li><b>Vỏ lục địa</b>: dày (trung bình 35 – 40 km, ở miền núi tới 70 km), gồm tầng trầm tích, tầng granit và tầng badan.</li><li><b>Vỏ đại dương</b>: mỏng (5 – 10 km), không có tầng granit.</li></ul><p>Ranh giới giữa vỏ và man-ti gọi là mặt <b>Mô-hô</b>.</p>',
+    { title: 'Vỏ lục địa và vỏ đại dương', html: '<p>Vỏ Trái Đất có hai kiểu:</p><ul><li><b>Vỏ lục địa</b>: dày (trung bình 35 – 40 km, ở miền núi tới 70 km), gồm tầng trầm tích, tầng granit và tầng badan.</li><li><b>Vỏ đại dương</b>: mỏng (5 – 10 km), không có tầng granit.</li></ul><p>Ranh giới giữa vỏ và manti gọi là mặt <b>Mô-hô</b>.</p>',
       enter: a => { a.state.show('crust'); a.fly([-1.2, 3.3, 11], [0, -.75, 0]); } },
-    { title: 'Vật liệu cấu tạo vỏ Trái Đất', html: '<p>Vỏ Trái Đất được cấu tạo bởi <b>khoáng vật</b> và <b>đá</b>.</p><ul><li><b>Đá mác-ma</b> (granit, badan): do mác-ma nguội đặc lại.</li><li><b>Đá trầm tích</b> (đá vôi, sét…): do vật liệu lắng tụ, nén chặt.</li><li><b>Đá biến chất</b> (đá hoa, gơ-nai…): đá cũ bị biến đổi do nhiệt độ, áp suất cao.</li></ul>',
+    { title: 'Vật liệu cấu tạo vỏ Trái Đất', html: '<p>Vỏ Trái Đất được cấu tạo bởi <b>khoáng vật</b> và <b>đá</b>.</p><ul><li><b>Đá macma</b> (granit, badan): do macma nguội đặc lại.</li><li><b>Đá trầm tích</b> (đá vôi, sét…): do vật liệu lắng tụ, nén chặt.</li><li><b>Đá biến chất</b> (đá hoa, gơnai…): đá cũ bị biến đổi do nhiệt độ, áp suất cao.</li></ul>',
       enter: a => { a.state.show('crust'); a.fly([5.4, 2.8, 8.6], [.9, -.9, 0]); } },
   ],
   tasks: [
@@ -101,7 +101,7 @@ export default {
         const rm = i === 4 ? L.r1 : (L.r0 + L.r1) / 2, a = [66, 50, 33, 14, -8][i] * Math.PI / 180; const from = i === 4 ? v3(-L.r1 * .7, 0, L.r1 * .7) : v3(0, Math.sin(a) * rm, Math.cos(a) * rm);
         api.label(`${L.name}<br><small>${L.depth}</small>`, { pos: v3(-.4, [3.05, 2.05, 1.05, .05, -.95][i], 3.75), from, parent: g, onClick: info, prio: 2 });
       });
-      // dòng đối lưu trong man-ti
+      // dòng đối lưu trong manti
       [[1, -.55], [-1, .55]].forEach(([d, a0]) => { const pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * 6.28 * d; const rr = lerp(LAYERS[2].r0, LAYERS[1].r1, .5) + Math.cos(t) * .5, an = a0 - .35 + Math.sin(t) * .3; pts.push(v3(-Math.cos(an) * rr, Math.sin(an) * rr, .012)); } ribbon(api, new THREE.CatmullRomCurve3(pts, true), { color: 0xffe0a8, width: .1, up: v3(0, 0, 1), speed: .5, opacity: .8, taper: false, parent: g }); });
       api.onTick(dt => { if (state.cur === 'inner' && api.get('spin')) g.rotation.y += dt * .15; });
     }
@@ -119,12 +119,12 @@ export default {
       g.add(land); const [sS, sG, sB, sM] = land.userData.strips; sM.material.emissive.set(0x7a2a08); sM.material.emissiveIntensity = .35;
       const sea = waterBlock(api, 5.6, D - .02, 1.15, { color: 0x2f86c6, deep: 0x14588f, sides: 'sw', opacity: .82 }); sea.position.set(-2.21, 0, 0); g.add(sea);
       const f = v => v >= .15 && !0; const tr = scatter(120, { x0: .75, x1: 3.2, z0: -D / 2 + .15, z1: D / 2 - .15, h, ok: (x, z) => { const y = h(x, z); return y > .1 && y < .6; }, gap: .17, s: [.26, .42], seed: 3 }); g.add(plant('conifer', tr.filter((_, i) => i % 3)), plant('broad', tr.filter((_, i) => i % 3 === 0)));
-      const I = { manti: ['Man-ti', 'Lớp nằm dưới vỏ Trái Đất, ranh giới là mặt Mô-hô.'], 'badan-dd': ['Tầng badan', 'Đá badan sẫm màu, nặng; có ở cả vỏ đại dương và vỏ lục địa.'], 'tt-dd': ['Trầm tích', 'Tầng trầm tích mỏng phủ trên đáy đại dương.'], 'badan-ld': ['Tầng badan', 'Tầng dưới cùng của vỏ lục địa.'], granit: ['Tầng granit', 'Gồm đá granit và các loại đá nhẹ khác. <b>Chỉ có ở vỏ lục địa</b>, vỏ đại dương không có tầng này.'], 'tt-ld': ['Tầng trầm tích', 'Do vật liệu vụn, sét lắng tụ và nén chặt; không liên tục, dày mỏng khác nhau.'] };
+      const I = { manti: ['Manti', 'Lớp nằm dưới vỏ Trái Đất, ranh giới là mặt Mô-hô.'], 'badan-dd': ['Tầng badan', 'Đá badan sẫm màu, nặng; có ở cả vỏ đại dương và vỏ lục địa.'], 'tt-dd': ['Trầm tích', 'Tầng trầm tích mỏng phủ trên đáy đại dương.'], 'badan-ld': ['Tầng badan', 'Tầng dưới cùng của vỏ lục địa.'], granit: ['Tầng granit', 'Gồm đá granit và các loại đá nhẹ khác. <b>Chỉ có ở vỏ lục địa</b>, vỏ đại dương không có tầng này.'], 'tt-ld': ['Tầng trầm tích', 'Do vật liệu vụn, sét lắng tụ và nén chặt; không liên tục, dày mỏng khác nhau.'] };
       const inf = id => ({ title: I[id][0], html: I[id][1], id, onPick: () => { if (id === 'granit') api.done('granit'); } });
       api.hotspot(sS, p => inf(p.x < -.3 ? 'tt-dd' : 'tt-ld')); api.hotspot(sG, () => inf('granit')); api.hotspot(sB, p => inf(p.x < -.3 ? 'badan-dd' : 'badan-ld')); api.hotspot(sM, () => inf('manti'));
       const L = (id, x, y) => api.label(I[id][0], { cls: 'sm', pos: v3(x, y, D / 2 + .05), parent: g, onClick: () => inf(id) });
       L('tt-dd', -3.6, -1.1); L('badan-dd', -2.4, -1.5); L('manti', -2.4, -2.7); L('tt-ld', 1.5, .03); L('granit', 2.3, -.75); L('badan-ld', 2.3, -2.05);
-      // mặt Mô-hô: đường đứt nét trắng theo đúng ranh giới vỏ – man-ti
+      // mặt Mô-hô: đường đứt nét trắng theo đúng ranh giới vỏ – manti
       const mp = []; for (let i = 0; i <= 80; i++) { const x = -5 + i / 8; mp.push(v3(x, moho(x), D / 2 + .012)); } for (let i = 0; i < 80; i += 2) g.add(api.tube([mp[i], mp[i].clone().lerp(mp[i + 1], .5), mp[i + 1]], .016, 0xffffff, { seg: 4 }));
       api.label('Mặt Mô-hô', { cls: 'sm warm', pos: v3(-.1, -1.98, D / 2 + .1), parent: g });
       api.label('Đại dương', { cls: 'cold', pos: v3(-3, -.35, D / 2 + .05), parent: g });

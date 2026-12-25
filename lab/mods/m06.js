@@ -1,8 +1,8 @@
 // 3D-06 · Bài 6 – Thạch quyển, thuyết kiến tạo mảng
-import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261225d';
-import { earthTexture } from '../earth.js?v=20261225d';
-import { BOUNDARIES, PLATES } from '../geo.js?v=20261225d';
-import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, plant, scatter, sunlight, ribbon, arrow3, vapor, puffTex } from '../gfx.js?v=20261225d';
+import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261225e';
+import { earthTexture } from '../earth.js?v=20261225e';
+import { BOUNDARIES, PLATES } from '../geo.js?v=20261225e';
+import { v3, fbm, ridge, noise, smooth, clamp, lerp, mixC, terrain, waterBlock, surf, plant, scatter, sunlight, ribbon, arrow3, vapor, puffTex } from '../gfx.js?v=20261225e';
 
 const TYPE = { tach: { c: 0x3fc1ff, t: 'Tách giãn' }, tu: { c: 0xff5a4a, t: 'Hội tụ (xô vào nhau)' }, truot: { c: 0xffd23f, t: 'Trượt ngang (chuyển dạng)' } };
 
@@ -20,11 +20,11 @@ export default {
   note: 'Ranh giới mảng trên quả địa cầu đã được giản lược để dễ quan sát. Các mặt cắt không theo tỉ lệ.',
   view: { pos: [0, 2, 6.5], target: [0, 0, 0] },
   steps: [
-    { title: 'Thạch quyển là gì?', html: '<p><b>Thạch quyển</b> là lớp vỏ cứng ngoài cùng của Trái Đất, dày khoảng <b>100 km</b>, gồm <b>vỏ Trái Đất và phần trên cùng của lớp man-ti</b>. Thạch quyển nằm trên lớp man-ti quánh dẻo.</p><div class="tip">Phân biệt: vỏ Trái Đất chỉ dày 5 – 70 km, còn thạch quyển dày hơn vì có thêm phần trên của man-ti.</div>',
+    { title: 'Thạch quyển là gì?', html: '<p><b>Thạch quyển</b> là lớp vỏ cứng ngoài cùng của Trái Đất, dày khoảng <b>100 km</b>, gồm <b>vỏ Trái Đất và phần trên cùng của lớp manti</b>. Thạch quyển nằm trên lớp manti quánh dẻo.</p><div class="tip">Phân biệt: vỏ Trái Đất chỉ dày 5 – 70 km, còn thạch quyển dày hơn vì có thêm phần trên của manti.</div>',
       enter: a => { a.state.show('section', 'tach'); a.state.showLitho(true); a.fly([-1.5, 3.6, 16], [0, -1.5, 0]); } },
-    { title: 'Các mảng kiến tạo', html: '<p>Theo <b>thuyết kiến tạo mảng</b>, thạch quyển bị gãy vỡ thành các <b>mảng kiến tạo</b> (7 mảng lớn và nhiều mảng nhỏ). Các mảng nhẹ, nổi trên lớp man-ti quánh dẻo và <b>dịch chuyển</b> chậm (vài cm/năm) nhờ các <b>dòng đối lưu</b> vật chất trong man-ti.</p><div class="tip">Bấm vào tên các mảng và các đường ranh giới.</div>',
+    { title: 'Các mảng kiến tạo', html: '<p>Theo <b>thuyết kiến tạo mảng</b>, thạch quyển bị gãy vỡ thành các <b>mảng kiến tạo</b> (7 mảng lớn và nhiều mảng nhỏ). Các mảng nhẹ, nổi trên lớp manti quánh dẻo và <b>dịch chuyển</b> chậm (vài cm/năm) nhờ các <b>dòng đối lưu</b> vật chất trong manti.</p><div class="tip">Bấm vào tên các mảng và các đường ranh giới.</div>',
       enter: a => { a.state.show('globe'); a.fly([0, 2, 6.5], [0, 0, 0]); } },
-    { title: 'Hai mảng tách xa nhau', html: '<p>Ở nơi hai mảng <b>tách giãn</b>, mác-ma từ man-ti trào lên tạo thành <b>sống núi giữa đại dương</b> và lớp vỏ mới; kèm theo động đất, núi lửa. Ví dụ: sống núi giữa Đại Tây Dương, thung lũng tách giãn Đông Phi.</p>',
+    { title: 'Hai mảng tách xa nhau', html: '<p>Ở nơi hai mảng <b>tách giãn</b>, macma từ manti trào lên tạo thành <b>sống núi giữa đại dương</b> và lớp vỏ mới; kèm theo động đất, núi lửa. Ví dụ: sống núi giữa Đại Tây Dương, thung lũng tách giãn Đông Phi.</p>',
       enter: a => { a.state.show('section', 'tach'); a.state.showLitho(false); a.fly([1.8, 4.2, 14], [0, -1.4, 0]); } },
     { title: 'Mảng đại dương xô vào mảng lục địa', html: '<p>Mảng đại dương nặng hơn bị <b>hút chìm</b> xuống dưới mảng lục địa, tạo <b>vực biển sâu</b>; mảng lục địa bị nén ép, uốn lên thành <b>dãy núi trẻ</b> có nhiều <b>núi lửa</b>, động đất. Ví dụ: dãy An-đét ở Nam Mỹ.</p>',
       enter: a => { a.state.show('section', 'hutchim'); a.fly([-1.2, 4, 14.4], [.3, -1.4, 0]); } },
@@ -87,11 +87,11 @@ export default {
     api.label('Sống núi giữa đại dương', { pos: v3(0, .95, 0), from: v3(0, -.35, 0), parent: T });
     api.label('⟵ Mảng tách xa', { cls: 'cold', pos: v3(-5.4, -.55, F + .1), parent: T });
     api.label('Mảng tách xa ⟶', { cls: 'cold', pos: v3(5.4, -.55, F + .1), parent: T });
-    api.label('Mác-ma trào lên', { cls: 'sm warm', pos: v3(0, -2.35, F + .1), parent: T });
-    api.label('Man-ti quánh dẻo', { cls: 'sm warm', pos: v3(-4, -3.75, F + .1), parent: T });
-    const lithoInfo = { title: 'Thạch quyển (≈ 100 km)', id: 'litho', html: 'Gồm <b>vỏ Trái Đất</b> (phần màu xám phía trên) và <b>phần trên cùng của man-ti</b> (phần nâu bên dưới). Thạch quyển cứng, bị chia thành các mảng.', onPick: () => api.done('litho') };
+    api.label('Macma trào lên', { cls: 'sm warm', pos: v3(0, -2.35, F + .1), parent: T });
+    api.label('Manti quánh dẻo', { cls: 'sm warm', pos: v3(-4, -3.75, F + .1), parent: T });
+    const lithoInfo = { title: 'Thạch quyển (≈ 100 km)', id: 'litho', html: 'Gồm <b>vỏ Trái Đất</b> (phần màu xám phía trên) và <b>phần trên cùng của manti</b> (phần nâu bên dưới). Thạch quyển cứng, bị chia thành các mảng.', onPick: () => api.done('litho') };
     const br = new THREE.Group(); { const m = new THREE.MeshBasicMaterial({ color: 0xffd166, toneMapped: false }); const b = (w, h, x, y) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, .03), m); q.position.set(x, y, F + .05); br.add(q); }; b(.05, 1.5, -6.75, -1.72); b(.22, .05, -6.65, -.97); b(.22, .05, -6.65, -2.47); T.add(br); }
-    const lithoLbl = [api.label('Thạch quyển', { cls: 'big', pos: v3(-6.1, -1.75, F + .1), parent: T, onClick: lithoInfo, prio: 3 }), api.label('Vỏ Trái Đất', { cls: 'sm', pos: v3(-2.3, -1.2, F + .1), parent: T }), api.label('Phần trên cùng của man-ti', { cls: 'sm', pos: v3(-3.4, -1.75, F + .1), parent: T }), br];
+    const lithoLbl = [api.label('Thạch quyển', { cls: 'big', pos: v3(-6.1, -1.75, F + .1), parent: T, onClick: lithoInfo, prio: 3 }), api.label('Vỏ Trái Đất', { cls: 'sm', pos: v3(-2.3, -1.2, F + .1), parent: T }), api.label('Phần trên cùng của manti', { cls: 'sm', pos: v3(-3.4, -1.75, F + .1), parent: T }), br];
     api.hotspot(tt.userData.strips[0], lithoInfo); api.hotspot(tt.userData.strips[1], lithoInfo);
     state.showLitho = v => lithoLbl.forEach(l => (l.visible = v));
 
@@ -104,12 +104,12 @@ export default {
     const ht = terrain({ w: W, d: D, nx: NX, nz: NZ, h: hH, amp: .32, scale: 1.7, color: (x, z, y, s) => { if (y < 0) { const q = Math.floor((x - P() * 2.6 + 40) / .5) % 2; return x < TR ? (q ? [.40, .47, .56] : [.52, .59, .67]) : mixC([.45, .42, .37], [.85, .78, .6], smooth(-.8, 0, y)); } const v = Math.hypot(x - VX, z - VZ); if (v < 1) return v < .17 ? [.95, .3, .08] : mixC([.34, .27, .25], [.42, .4, .33], smooth(.3, 1, v)); if (y > 1.35 + .2 * noise(x * 4, z * 4)) return [.95, .97, 1]; return y < .1 ? [.86, .79, .61] : mixC(mixC([.38, .55, .28], [.28, .45, .24], fbm(x * 2, z * 2)), [.5, .45, .4], Math.max(smooth(.5, 1, y), smooth(1, 1.8, s))); },
       layers: [{ ...ROCK.cont, y: hCr }, { ...ROCK.litho, y: hLi }, { ...ROCK.asth, y: () => B }] }); H.add(ht); hot(ht.userData.strips[2]);
     const seaH = waterBlock(api, 7.7, D - .03, 1.9, { color: 0x3d9ad6, deep: 0x1c6aa6, opacity: .5, sideOpacity: .34, sides: 'sw' }); seaH.position.set(-3.15, 0, 0); H.add(seaH);
-    // phiến đại dương: cong xuống tại vực biển rồi chìm nghiêng vào man-ti
+    // phiến đại dương: cong xuống tại vực biển rồi chìm nghiêng vào manti
     const slabC = new THREE.CatmullRomCurve3([v3(-7, -1.12, 0), v3(-4, -1.12, 0), v3(-2.4, -1.18, 0), v3(TR, -1.85, 0), v3(.4, -2.55, 0), v3(1.7, -3.45, 0), v3(3.1, -4.68, 0)]); const SN = 140;
     const band = (o0, o1, mat, z) => { const p = [], I = [], U = []; for (let i = 0; i <= SN; i++) { const t = i / SN, q = slabC.getPointAt(t), a = slabC.getTangentAt(t); const nx = -a.y, ny = a.x; p.push(q.x - nx * o0, Math.max(B, q.y - ny * o0), z, q.x - nx * o1, Math.max(B, q.y - ny * o1), z); U.push(t, 0, t, 1); if (i < SN) { const k = i * 2; I.push(k, k + 1, k + 2, k + 2, k + 1, k + 3); } } const g = new THREE.BufferGeometry(); g.setIndex(I); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.userData.noCast = true; H.add(m); return m; };
     const stripe = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 4; const x = c.getContext('2d'); x.fillStyle = '#5b6b7d'; x.fillRect(0, 0, 64, 4); x.fillStyle = '#7f90a2'; x.fillRect(64, 0, 64, 4); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.repeat.x = 13; t.colorSpace = THREE.SRGBColorSpace; return t; })();
     band(0, .34, new THREE.MeshStandardMaterial({ map: stripe, side: THREE.DoubleSide, roughness: .9 }), F + .016); band(.34, 1.06, surf(0x8a6248, { kind: 'soil', scale: 1.4, amp: .3, side: THREE.DoubleSide }), F + .014);
-    // mác-ma sinh ra phía trên phiến chìm, dâng lên núi lửa
+    // macma sinh ra phía trên phiến chìm, dâng lên núi lửa
     const blobs = Array.from({ length: 9 }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.13, 20, 14), lava); m.userData.t = i / 9; H.add(m); return m; });
     const pipe = api.tube([v3(2.35, -2.75, F + .02), v3(2.6, -1.8, F + .02), v3(2.72, -.6, F + .02), v3(VX, .35, F + .02)], .05, 0xff7a24); H.add(pipe);
     const plume = vapor(api, { w: .15, d: .15, h: 2, n: 34, size: .55, color: 0x5b5552, opacity: .75, speed: .4, spread: 5, drift: [.5, 0], parent: H });
@@ -119,7 +119,7 @@ export default {
     api.label('⟵ Mảng lục địa', { cls: 'warm', pos: v3(5.6, -.75, F + .1), parent: H });
     api.label('Vực biển sâu', { cls: 'sm', pos: v3(-1.4, .75, F), from: v3(TR, -1.75, F), parent: H });
     api.label('Mảng đại dương bị hút chìm', { cls: 'sm cold', pos: v3(-1.2, -3.4, F + .1), from: v3(1.1, -3.05, F + .03), parent: H });
-    api.label('Mác-ma dâng lên', { cls: 'sm warm', pos: v3(4.3, -2.5, F + .1), from: v3(2.6, -2, F + .03), parent: H });
+    api.label('Macma dâng lên', { cls: 'sm warm', pos: v3(4.3, -2.5, F + .1), from: v3(2.6, -2, F + .03), parent: H });
     const andesL = api.label('Dãy núi trẻ, núi lửa (VD: An-đét)', { pos: v3(3.4, 3.1, 0), parent: H });
 
     // --- va chạm lục địa: vỏ bị dồn ép, uốn nếp, dày lên ---

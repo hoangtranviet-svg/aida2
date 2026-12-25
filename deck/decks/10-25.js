@@ -1,5 +1,5 @@
 // Bài 25 – SGK Địa lí 10 (KNTT): tr. 73 – 75
-import * as K from '../kit10.js?v=20261225d';
+import * as K from '../kit10.js?v=20261225e';
 const { G } = K;
 export default K.deck(25, 'Địa lí ngành lâm nghiệp và ngành thuỷ sản', [
   K.pic('Đuổi hình bắt chữ: rừng vàng, biển bạc', 'Lâm nghiệp và thuỷ sản', [['t-log', 'Khai thác gỗ', 'Cây được đốn hạ, chất lên xe về nhà máy.', ['Đốn gỗ', 'Gỗ tròn', 'Chặt cây']], ['t-plant', 'Trồng rừng', 'Phủ xanh đồi trọc, tái tạo tài nguyên.', ['Trồng cây']], ['t-trawl', 'Khai thác thuỷ sản', 'Tàu lưới đánh bắt trên biển.', ['Đánh bắt cá', 'Tàu cá', 'Đánh cá']], ['v-tomnd', 'Nuôi trồng thuỷ sản', 'Nuôi tôm, cá trong ao, đầm, lồng bè.', ['Nuôi tôm', 'Nuôi thuỷ sản']]]),

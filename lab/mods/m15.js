@@ -1,8 +1,8 @@
 // 3D-15 · Bài 15 – Sinh quyển
-import { THREE } from '../core.js?v=20261225d';
-import { beltMountain, flora } from '../veg.js?v=20261225d';
-import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, waterMat, waterBlock, arrow3, bracket, ribbon } from '../gfx.js?v=20261225d';
-import { cow, person } from '../kit.js?v=20261225d';
+import { THREE } from '../core.js?v=20261225e';
+import { beltMountain, flora } from '../veg.js?v=20261225e';
+import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, waterMat, waterBlock, arrow3, bracket, ribbon } from '../gfx.js?v=20261225e';
+import { cow, person } from '../kit.js?v=20261225e';
 
 // Hình 15 SGK: các vành đai thực vật theo vĩ độ (từ vùng nhiệt đới lên cực) và theo độ cao (ở vùng nhiệt đới)
 const ZONES = [
@@ -12,7 +12,7 @@ const ZONES = [
   { n: 'Thảo nguyên ôn đới', k: 'grass', d: .9, c: [.62, .66, .32], h: 'Khí hậu ôn đới lục địa nửa khô hạn; chủ yếu là cỏ. Đất đen màu mỡ, thuận lợi trồng lúa mì.' },
   { n: 'Rừng lá rộng ôn đới', k: 'broad', d: .7, c: [.36, .56, .26], h: 'Khí hậu ôn đới hải dương ẩm; cây rụng lá vào mùa đông (sồi, dẻ). Đất nâu, xám.' },
   { n: 'Rừng hỗn hợp', k: 'mix', d: .7, c: [.3, .5, .3], h: 'Chuyển tiếp giữa rừng lá rộng và rừng lá kim: xen kẽ cây lá rộng và cây lá kim.' },
-  { n: 'Rừng lá kim', k: 'conifer', d: .8, c: [.2, .38, .27], h: 'Khí hậu ôn đới lạnh, mùa đông dài; rừng thông, tùng, vân sam (rừng tai-ga). Đất pốt-dôn.' },
+  { n: 'Rừng lá kim', k: 'conifer', d: .8, c: [.2, .38, .27], h: 'Khí hậu ôn đới lạnh, mùa đông dài; rừng thông, tùng, vân sam (rừng tai-ga). Đất pốt dôn.' },
   { n: 'Đài nguyên', k: 'shrub', d: .6, c: [.55, .58, .45], h: 'Khí hậu cận cực lạnh; rêu, địa y, cây bụi thấp. Mùa hè ngắn, đất bị đóng băng nhiều tháng.' },
   { n: 'Hoang mạc cực', k: 'ice', d: .25, c: [.92, .95, .97], h: 'Băng tuyết phủ gần như quanh năm; thực vật hầu như không phát triển được.' },
 ];

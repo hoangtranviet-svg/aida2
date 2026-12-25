@@ -1,6 +1,6 @@
 // Bài 19 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225d';
-import U from '../geo/usa.js?v=20261225d';
+import * as K from '../kit.js?v=20261225e';
+import U from '../geo/usa.js?v=20261225e';
 const F = (a, c) => Object.fromEntries(a.map(n => [n, c]));
 const DB = ['Maine', 'New Hampshire', 'Vermont', 'Massachusetts', 'Rhode Island', 'Connecticut', 'New York', 'New Jersey', 'Pennsylvania'];
 const TT = ['Ohio', 'Indiana', 'Illinois', 'Michigan', 'Wisconsin', 'Minnesota', 'Iowa', 'Missouri', 'North Dakota', 'South Dakota', 'Nebraska', 'Kansas'];

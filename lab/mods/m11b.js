@@ -1,8 +1,8 @@
 // 3D-11b · Bài 11 – Nguồn gốc hình thành hồ: hồ móng ngựa, hồ kiến tạo, hồ núi lửa
-import { THREE } from '../core.js?v=20261225d';
-import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225d';
-import { building, house as houseM, field as fieldM } from '../kit.js?v=20261225d';
-import { FAM11 } from './fam11.js?v=20261225d';
+import { THREE } from '../core.js?v=20261225e';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225e';
+import { building, house as houseM, field as fieldM } from '../kit.js?v=20261225e';
+import { FAM11 } from './fam11.js?v=20261225e';
 
 const V2 = (x, y) => new THREE.Vector2(x, y);
 const lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp, ss = THREE.MathUtils.smoothstep;
@@ -27,7 +27,7 @@ const TYPES = {
   kt: { name: 'Hồ kiến tạo', force: 'Nội lực – vận động kiến tạo (tách giãn, đứt gãy)', how: 'Lực kéo tách làm vỏ Trái Đất đứt gãy; một khối đá sụt xuống giữa các đường đứt gãy tạo thành vùng trũng sâu, kéo dài (địa hào). Nước sông, nước mưa đổ vào → hồ rất sâu.', ex: 'Hồ Bai-can (Nga) – hồ sâu nhất thế giới, khoảng 1 640 m; hồ Tan-ga-ni-ca, hồ Ma-la-uy ở thung lũng tách giãn Đông Phi.' },
   bh: { name: 'Hồ băng hà', force: 'Ngoại lực – hoạt động của băng hà (sông băng)', how: 'Sông băng trượt xuống thung lũng, bào mòn khoét thành lòng chảo và đẩy đất đá thành dải băng tích chắn ngang. Khi khí hậu ấm lên, băng tan, nước đọng lại trong lòng chảo → hồ.', ex: 'Ngũ Hồ (Hồ Lớn) ở Bắc Mỹ; hàng chục nghìn hồ ở Phần Lan, Ca-na-đa.' },
   nt: { name: 'Hồ nhân tạo', force: 'Con người – xây đập ngăn sông', how: 'Con người xây đập chắn ngang dòng sông; nước bị giữ lại, dâng lên ngập thung lũng phía trên đập thành hồ chứa.', ex: 'Hồ Hoà Bình (sông Đà), hồ Thác Bà (sông Chảy), hồ Trị An (sông Đồng Nai), hồ Dầu Tiếng (sông Sài Gòn).' },
-  nl: { name: 'Hồ núi lửa', force: 'Nội lực – hoạt động núi lửa', how: 'Núi lửa phun trào làm buồng mác-ma rỗng đi; đỉnh núi sụp xuống tạo miệng hố rộng (miệng núi lửa, hõm chảo). Khi núi lửa ngừng hoạt động, nước mưa, nước ngầm đọng lại trong miệng hố → hồ tròn, sâu.', ex: 'Biển Hồ (hồ T’Nưng, Gia Lai), hồ Tơ Nưng; hồ Crây-tơ (Crater Lake, Hoa Kỳ).' },
+  nl: { name: 'Hồ núi lửa', force: 'Nội lực – hoạt động núi lửa', how: 'Núi lửa phun trào làm buồng macma rỗng đi; đỉnh núi sụp xuống tạo miệng hố rộng (miệng núi lửa, hõm chảo). Khi núi lửa ngừng hoạt động, nước mưa, nước ngầm đọng lại trong miệng hố → hồ tròn, sâu.', ex: 'Biển Hồ (hồ T’Nưng, Gia Lai), hồ Tơ Nưng; hồ Crây-tơ (Crater Lake, Hoa Kỳ).' },
 };
 
 export default {
@@ -51,7 +51,7 @@ export default {
       enter: a => a.state.show('bh', 0, true) },
     { title: 'Hồ kiến tạo', html: '<p><b>Lực tạo thành:</b> nội lực – vận động kiến tạo.</p><ol style="padding-left:18px"><li>Lực <b>kéo tách</b> làm lớp đá bị <b>đứt gãy</b>.</li><li>Khối đá ở giữa các đường đứt gãy <b>sụt xuống</b>, tạo vùng trũng hẹp, dài và sâu (<b>địa hào</b>).</li><li>Nước sông, nước mưa, nước ngầm đổ vào vùng trũng → <b>hồ kiến tạo</b>: thường dài, hẹp và rất sâu.</li></ol><p>VD: hồ <b>Bai-can</b> (Nga) sâu khoảng 1 640 m – sâu nhất thế giới.</p>',
       enter: a => a.state.show('kt', 0, true) },
-    { title: 'Hồ núi lửa', html: '<p><b>Lực tạo thành:</b> nội lực – hoạt động núi lửa.</p><ol style="padding-left:18px"><li>Mác-ma từ <b>buồng mác-ma</b> theo ống phun lên, núi lửa <b>phun trào</b>.</li><li>Buồng mác-ma rỗng đi, đỉnh núi mất chỗ dựa và <b>sụp xuống</b> → miệng hố rộng, sâu (hõm chảo).</li><li>Núi lửa ngừng hoạt động, nước mưa và nước ngầm <b>đọng lại</b> trong miệng hố → <b>hồ núi lửa</b> hình tròn, sâu.</li></ol><p>VD: <b>Biển Hồ (hồ T’Nưng)</b> ở Pleiku, Gia Lai là miệng núi lửa cổ.</p>',
+    { title: 'Hồ núi lửa', html: '<p><b>Lực tạo thành:</b> nội lực – hoạt động núi lửa.</p><ol style="padding-left:18px"><li>Macma từ <b>buồng macma</b> theo ống phun lên, núi lửa <b>phun trào</b>.</li><li>Buồng macma rỗng đi, đỉnh núi mất chỗ dựa và <b>sụp xuống</b> → miệng hố rộng, sâu (hõm chảo).</li><li>Núi lửa ngừng hoạt động, nước mưa và nước ngầm <b>đọng lại</b> trong miệng hố → <b>hồ núi lửa</b> hình tròn, sâu.</li></ol><p>VD: <b>Biển Hồ (hồ T’Nưng)</b> ở Pleiku, Gia Lai là miệng núi lửa cổ.</p>',
       enter: a => a.state.show('nl', 0, true) },
     { title: 'Hồ nhân tạo', html: '<p><b>Do con người tạo ra:</b> xây <b>đập</b> chắn ngang dòng sông.</p><ol style="padding-left:18px"><li>Chọn chỗ thung lũng hẹp, xây đập ngăn sông.</li><li>Nước bị giữ lại phía trên đập, <b>dâng lên</b> ngập thung lũng thành <b>hồ chứa</b>.</li><li>Nước qua tua-bin để <b>phát điện</b>, xả xuống hạ du để tưới, cấp nước.</li></ol><p><b>Lợi ích:</b> thuỷ điện, thuỷ lợi, cắt lũ, cấp nước, nuôi thuỷ sản, du lịch. <b>Mặt trái:</b> ngập đất, di dân, giữ phù sa, thay đổi dòng chảy hạ du.</p><p>VD: hồ <b>Hoà Bình</b> (sông Đà), <b>Thác Bà</b> (sông Chảy), <b>Trị An</b> (sông Đồng Nai), <b>Dầu Tiếng</b> (sông Sài Gòn).</p>',
       enter: a => a.state.show('nt', 0, true) },
@@ -211,7 +211,7 @@ export default {
       const rain = new THREE.InstancedMesh(new THREE.CylinderGeometry(.008, .008, .26, 4), new THREE.MeshBasicMaterial({ color: 0x4f93d8, transparent: true, opacity: .7 }), 160); g.add(rain);
       const rd = Array.from({ length: 160 }, () => ({ x: (Math.random() - .5) * 5, z: -Math.random() * 2.5, k: Math.random() }));
       const m4 = new THREE.Matrix4(); let cur = { p: 0, c: 0, prof: prof(0) };
-      L('nl', 'Buồng mác-ma', new THREE.Vector3(1.9, -2.3, .3), { cls: 'warm', onClick: { title: 'Buồng mác-ma', html: 'Nơi tích tụ mác-ma nóng chảy ở dưới sâu. Khi phun trào, mác-ma theo <b>ống phun</b> trào lên mặt đất; buồng mác-ma rỗng dần.' } });
+      L('nl', 'Buồng macma', new THREE.Vector3(1.9, -2.3, .3), { cls: 'warm', onClick: { title: 'Buồng macma', html: 'Nơi tích tụ macma nóng chảy ở dưới sâu. Khi phun trào, macma theo <b>ống phun</b> trào lên mặt đất; buồng macma rỗng dần.' } });
       const lErupt = L('nl', 'Phun trào', new THREE.Vector3(0, 6.6, -.5), { cls: 'warm' });
       const lCol = L('nl', 'Đỉnh sụp → miệng hố rộng', new THREE.Vector3(-3.2, 3.6, .3), { cls: 'sm' });
       const lLake = L('nl', 'Hồ núi lửa', new THREE.Vector3(0, 3.4, -1.2), { cls: 'big cold' });
@@ -361,7 +361,7 @@ export default {
       const T = TYPES[state.type];
       const stage = state.type === 'mn' ? (state.p < .62 ? 'Sông uốn khúc: xói lở bờ lõm, bồi tụ bờ lồi' : state.p < .72 ? 'Mùa lũ: nước phá eo đất' : 'Khúc uốn cũ bị bịt hai đầu → hồ')
         : state.type === 'kt' ? (state.p < .08 ? 'Lớp đá chịu lực kéo tách' : state.p < .62 ? 'Đứt gãy, khối giữa sụt xuống' : 'Nước đổ vào vùng trũng → hồ')
-          : state.type === 'nl' ? (state.p < .2 ? 'Mác-ma dâng lên theo ống phun' : state.p < .46 ? 'Núi lửa phun trào' : state.p < .68 ? 'Buồng mác-ma rỗng, đỉnh núi sụp' : 'Nước mưa đọng trong miệng hố → hồ')
+          : state.type === 'nl' ? (state.p < .2 ? 'Macma dâng lên theo ống phun' : state.p < .46 ? 'Núi lửa phun trào' : state.p < .68 ? 'Buồng macma rỗng, đỉnh núi sụp' : 'Nước mưa đọng trong miệng hố → hồ')
             : state.type === 'bh' ? (state.p < .45 ? 'Sông băng chảy, bào mòn khoét lòng chảo, đẩy đất đá thành băng tích' : state.p < .76 ? 'Khí hậu ấm lên, sông băng tan và lùi dần' : 'Nước đọng trong lòng chảo, bị băng tích chắn → hồ')
               : (state.p < .22 ? 'Sông chảy tự nhiên trong thung lũng' : state.p < .52 ? 'Con người xây đập chắn ngang sông' : 'Nước dâng sau đập, ngập thung lũng → hồ chứa');
       api.readout(`<b>${T.name}</b> · ${Math.round(state.p * 100)}%<div style="margin-top:4px">Lực tạo thành: <b>${T.force}</b></div><div style="margin-top:4px;color:#bfe6ff">▸ ${stage}</div><div style="margin-top:6px;font-size:12px;opacity:.85">VD: ${T.ex}</div>`);

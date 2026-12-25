@@ -1,9 +1,9 @@
 // 3D-12 · Bài 12 – Nước biển và đại dương: sóng, thuỷ triều, dòng biển
-import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261225d';
-import { earthTexture, moonTexture } from '../earth.js?v=20261225d';
-import { CURRENTS } from '../geo.js?v=20261225d';
-import { v3, lerp, smooth, clamp, fbm, sky, sunlight, sunBall, ribbon, waterMat, surf, terrain, cloud, plant, scatter } from '../gfx.js?v=20261225d';
-import { boat } from '../kit.js?v=20261225d';
+import { THREE, makeGlobe, geoCurve, latLonToVec3, starfield } from '../core.js?v=20261225e';
+import { earthTexture, moonTexture } from '../earth.js?v=20261225e';
+import { CURRENTS } from '../geo.js?v=20261225e';
+import { v3, lerp, smooth, clamp, fbm, sky, sunlight, sunBall, ribbon, waterMat, surf, terrain, cloud, plant, scatter } from '../gfx.js?v=20261225e';
+import { boat } from '../kit.js?v=20261225e';
 
 export default {
   id: '3D-12', code: 'DL10.B12', title: 'Sóng biển, thuỷ triều và dòng biển',

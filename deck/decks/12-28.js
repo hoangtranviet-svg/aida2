@@ -1,5 +1,5 @@
 // Bài 28 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 129 – 140
-import * as K from '../kit12.js?v=20261225d';
+import * as K from '../kit12.js?v=20261225e';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 28', B = K.VB.ntb, F = c => K.fillR('ntb', c);
 export default K.deck(28, 'Phát triển kinh tế – xã hội ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)', [
   K.pic('Đuổi hình bắt chữ: từ cao nguyên xuống biển', 'Duyên hải Nam Trung Bộ và Tây Nguyên', [['v-caphe', 'Cà phê', 'Cây công nghiệp số một của Tây Nguyên.', ['Quả cà phê']], ['v-nharong', 'Nhà rông', 'Ngôi nhà chung của buôn làng Tây Nguyên.', ['Rông']], ['v-muine', 'Mũi Né', 'Đồi cát bên biển ở Lâm Đồng.', ['Đồi cát', 'Đồi cát Mũi Né']], ['v-myson', 'Mỹ Sơn', 'Thánh địa của người Chăm, di sản thế giới.', ['Thánh địa Mỹ Sơn', 'Tháp Chăm']]]),

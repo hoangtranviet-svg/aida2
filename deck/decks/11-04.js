@@ -1,7 +1,7 @@
 // Bài 4 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225d';
-import W from '../geo/world.js?v=20261225d';
-import { ORG, paint } from '../geo/groups.js?v=20261225d';
+import * as K from '../kit.js?v=20261225e';
+import W from '../geo/world.js?v=20261225e';
+import { ORG, paint } from '../geo/groups.js?v=20261225e';
 const FULL = { vb: [-168, 190, -56, 76], fit: 'slice' };
 export default K.deck(4, 'Một số tổ chức quốc tế và khu vực, an ninh toàn cầu', [
   K.crossword('Giải ô chữ để tìm khát vọng chung của nhân loại', 'HOÀ BÌNH', [

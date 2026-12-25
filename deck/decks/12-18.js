@@ -1,5 +1,5 @@
 // Bài 18 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 83 – 85
-import * as K from '../kit12.js?v=20261225d';
+import * as K from '../kit12.js?v=20261225e';
 const { V } = K;
 export default K.deck(18, 'Một số hình thức tổ chức lãnh thổ công nghiệp', [
   K.clue('Năm manh mối: nơi này là đâu?', 'Khu công nghệ cao', ['Ở đây có phòng thí nghiệm, vườn ươm doanh nghiệp và nhà máy.', 'Sản phẩm có thể là điện thoại 5G, ra-đa, vắc-xin, chip.', 'Đến năm 2025, nước ta có 5 nơi như thế đang hoạt động.', 'Hoà Lạc là nơi đầu tiên, thành lập năm 1998.', 'Tên bắt đầu bằng “Khu công nghệ…”.'], 'v-hoalac', ['Khu cong nghe cao', 'Khu công nghệ cao Hoà Lạc']),

@@ -1,13 +1,13 @@
 // 3D-16 · Bài 16 – Thực hành: Phân tích phân bố đất và sinh vật trên thế giới
-import { THREE, latLonToVec3, makeGlobe, starfield } from '../core.js?v=20261225d';
-import { earthTexture } from '../earth.js?v=20261225d';
-import { ribbon } from '../gfx.js?v=20261225d';
+import { THREE, latLonToVec3, makeGlobe, starfield } from '../core.js?v=20261225e';
+import { earthTexture } from '../earth.js?v=20261225e';
+import { ribbon } from '../gfx.js?v=20261225e';
 
 // Các kiểu thảm thực vật chính và nhóm đất tương ứng (sơ đồ khái quát theo SGK)
 const Z = [
   { k: 'ice', veg: 'Hoang mạc lạnh, băng tuyết', soil: 'Hầu như không có đất', cv: [238, 244, 249], cs: [238, 244, 249] },
   { k: 'tun', veg: 'Đài nguyên', soil: 'Đất đài nguyên', cv: [170, 178, 150], cs: [156, 146, 134] },
-  { k: 'tai', veg: 'Rừng lá kim (tai-ga)', soil: 'Đất pốt-dôn', cv: [48, 108, 84], cs: [196, 188, 170] },
+  { k: 'tai', veg: 'Rừng lá kim (tai-ga)', soil: 'Đất pốt dôn', cv: [48, 108, 84], cs: [196, 188, 170] },
   { k: 'bro', veg: 'Rừng lá rộng và rừng hỗn hợp ôn đới', soil: 'Đất nâu và xám rừng lá rộng ôn đới', cv: [104, 166, 82], cs: [150, 112, 76] },
   { k: 'ste', veg: 'Thảo nguyên, cây bụi chịu hạn và đồng cỏ núi cao', soil: 'Đất đen, hạt dẻ thảo nguyên', cv: [206, 212, 118], cs: [66, 56, 50] },
   { k: 'med', veg: 'Rừng và cây bụi lá cứng cận nhiệt', soil: 'Đất nâu đỏ rừng và cây bụi lá cứng', cv: [150, 150, 66], cs: [170, 92, 60] },
@@ -33,7 +33,7 @@ export default {
   steps: [
     { title: 'Hai bản đồ, một quy luật', html: '<p>Quả địa cầu thể hiện <b>các kiểu thảm thực vật</b> chính. Chuyển sang lớp <b>Nhóm đất</b> để thấy mỗi kiểu thảm thực vật đi cùng một nhóm đất đặc trưng.</p><div class="tip">Bấm vào tên các đới trên quả địa cầu để xem cặp thảm thực vật – đất.</div>',
       enter: a => { a.state.layer('veg'); a.state.face(15, 20); } },
-    { title: 'Từ xích đạo về cực', html: '<p>Theo kinh tuyến 20°Đ (châu Phi – châu Âu), đi từ xích đạo lên phía bắc lần lượt gặp:</p><ol><li>Rừng nhiệt đới, xích đạo – đất đỏ vàng (feralit)</li><li>Xa van – đất đỏ, nâu đỏ xa van</li><li>Hoang mạc – đất xám hoang mạc</li><li>Rừng và cây bụi lá cứng cận nhiệt – đất nâu đỏ</li><li>Rừng lá rộng ôn đới – đất nâu và xám</li><li>Rừng lá kim – đất pốt-dôn</li><li>Đài nguyên – đất đài nguyên</li></ol><p>Đây là biểu hiện của <b>quy luật địa đới</b>: nhiệt và ẩm thay đổi theo vĩ độ.</p>',
+    { title: 'Từ xích đạo về cực', html: '<p>Theo kinh tuyến 20°Đ (châu Phi – châu Âu), đi từ xích đạo lên phía bắc lần lượt gặp:</p><ol><li>Rừng nhiệt đới, xích đạo – đất đỏ vàng (feralit)</li><li>Xa van – đất đỏ, nâu đỏ xa van</li><li>Hoang mạc – đất xám hoang mạc</li><li>Rừng và cây bụi lá cứng cận nhiệt – đất nâu đỏ</li><li>Rừng lá rộng ôn đới – đất nâu và xám</li><li>Rừng lá kim – đất pốt dôn</li><li>Đài nguyên – đất đài nguyên</li></ol><p>Đây là biểu hiện của <b>quy luật địa đới</b>: nhiệt và ẩm thay đổi theo vĩ độ.</p>',
       enter: a => { a.state.layer('veg'); a.state.transect(true); a.state.face(25, 20, 3.0); } },
     { title: 'Vì sao đất và sinh vật đi cùng nhau?', html: '<ul><li><b>Khí hậu</b> (nhiệt, ẩm) quyết định cả kiểu thảm thực vật lẫn quá trình hình thành đất.</li><li><b>Sinh vật</b> cung cấp chất hữu cơ, quyết định độ phì của đất; ngược lại đất nuôi dưỡng thực vật.</li><li>Vì vậy ranh giới các đới đất gần trùng ranh giới các kiểu thảm thực vật.</li></ul>',
       enter: a => { a.state.layer('soil'); a.state.transect(true); } },

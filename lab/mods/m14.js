@@ -1,7 +1,7 @@
 // 3D-14 · Bài 14 – Đất trên Trái Đất
-import { THREE } from '../core.js?v=20261225d';
-import { v3, rnd, fbm, noise, lerp, smooth, mixC, terrain, surf, plant, plantGeo, plantMat, scatter, sky, sunlight, sunBall, cloud, bracket } from '../gfx.js?v=20261225d';
-import { person, mountain, cylM, rbox } from '../kit.js?v=20261225d';
+import { THREE } from '../core.js?v=20261225e';
+import { v3, rnd, fbm, noise, lerp, smooth, mixC, terrain, surf, plant, plantGeo, plantMat, scatter, sky, sunlight, sunBall, cloud, bracket } from '../gfx.js?v=20261225e';
+import { person, mountain, cylM, rbox } from '../kit.js?v=20261225e';
 
 // Hình 14.1 SGK: Tầng chứa mùn – Tầng tích tụ – Tầng đá mẹ – Tầng đá gốc
 const HOR = [
@@ -36,7 +36,7 @@ export default {
       enter: a => { a.state.age(1); a.state.icons(false); a.fly([1.5, .5, 8.8], [.7, -1.75, 0]); } },
     { title: 'Đất hình thành theo thời gian', html: '<p>Đá gốc bị phong hoá (do nhiệt, nước, sinh vật) → vụn ra thành <b>đá mẹ</b> → sinh vật đến sống, để lại xác hữu cơ → vi sinh vật phân giải thành <b>mùn</b> → nước mưa rửa trôi vật chất xuống tạo <b>tầng tích tụ</b>.</p><div class="tip">Kéo thanh “Thời gian hình thành đất” từ 0 lên.</div>',
       enter: a => { a.state.age(0); a.state.icons(false); a.fly([3.4, 2.6, 9.4], [.7, -1.5, 0]); } },
-    { title: 'Các nhân tố hình thành đất', html: '<p>Sáu nhân tố: <b>đá mẹ, khí hậu, sinh vật, địa hình, thời gian, con người</b>. Trong đó sinh vật đóng vai trò chủ đạo.</p><div class="tip">Bấm vào các biểu tượng xung quanh khối đất.</div>',
+    { title: 'Các nhân tố hình thành đất', html: '<p>Năm nhân tố tự nhiên tác động đồng thời: <b>đá mẹ, khí hậu, địa hình, sinh vật, thời gian</b>; sinh vật đóng vai trò chủ đạo. <b>Con người</b> làm biến đổi đất theo hướng tốt lên hoặc xấu đi.</p><div class="tip">Bấm vào các biểu tượng xung quanh khối đất.</div>',
       enter: a => { a.state.age(1); a.state.icons(true); a.fly([0, 4.6, 12.4], [0, -.7, 0]); } },
   ],
   tasks: [

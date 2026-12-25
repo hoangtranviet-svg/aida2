@@ -1,5 +1,5 @@
 // Bài 23 – Thực hành: Tìm hiểu sự phát triển một số ngành dịch vụ (SGK tr. 102)
-import * as K from '../kit12.js?v=20261225d';
+import * as K from '../kit12.js?v=20261225e';
 const SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 22', SG = 'SGK Địa lí 12 (KNTT), tr. 102';
 export default K.deck(23, 'Thực hành: Tìm hiểu sự phát triển một số ngành dịch vụ', [
   K.bee('Ong tìm chữ: đi chợ, đi chơi', 'Thực hành về dịch vụ', [['Chợ phiên', 'Chợ vùng cao họp theo ngày nhất định, như Bắc Hà.'], ['Siêu thị', 'Nơi bán lẻ hiện đại, khách tự chọn hàng.'], ['Đặc sản', 'Món quà riêng của mỗi vùng miền.'], ['Làng nghề', 'Nơi nhiều gia đình cùng làm một nghề thủ công.'], ['Quảng bá', 'Giới thiệu để nhiều người biết và muốn đến.']], 'v-hoian'),

@@ -1,5 +1,5 @@
 // Bài 22 – SGK Địa lí 10 (KNTT): tr. 65 – 66
-import * as K from '../kit10.js?v=20261225d';
+import * as K from '../kit10.js?v=20261225e';
 export default K.deck(22, 'Cơ cấu kinh tế, tổng sản phẩm trong nước và tổng thu nhập quốc gia', [
   K.gold('Rung chuông vàng: đo sức khoẻ nền kinh tế', 'Cơ cấu kinh tế, GDP, GNI', [['GDP là viết tắt của chỉ số nào?', ['Tổng sản phẩm trong nước', 'Tổng thu nhập quốc gia', 'Chỉ số giá tiêu dùng', 'Cán cân thương mại'], 'Gross Domestic Product.'], ['Trồng lúa thuộc khu vực kinh tế nào?', ['Nông, lâm nghiệp, thuỷ sản', 'Công nghiệp', 'Dịch vụ', 'Xây dựng'], 'Khu vực I.'], ['Ngân hàng, du lịch thuộc khu vực nào?', ['Dịch vụ', 'Công nghiệp', 'Nông nghiệp', 'Khai khoáng'], 'Khu vực III.'], ['Nước nào có GDP lớn nhất thế giới?', ['Hoa Kỳ', 'Trung Quốc', 'Nhật Bản', 'Đức'], 'Tính theo giá thực tế.'], ['GDP bình quân đầu người tính bằng cách nào?', ['GDP chia số dân', 'GDP nhân số dân', 'GDP trừ số dân', 'GDP cộng GNI'], 'Phản ánh mức sống.'], ['Nước công nghiệp phát triển có khu vực nào chiếm tỉ trọng lớn nhất?', ['Dịch vụ', 'Nông nghiệp', 'Lâm nghiệp', 'Thuỷ sản'], 'Thường trên 70% GDP.']]),
   K.cover('Chương 9 · Các nguồn lực, tiêu chí đánh giá sự phát triển kinh tế', 'Cơ cấu kinh tế, tổng sản phẩm trong nước và tổng thu nhập quốc gia', '22-1'),

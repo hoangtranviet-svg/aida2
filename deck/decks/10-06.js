@@ -1,5 +1,5 @@
 // Bài 6 – SGK Địa lí 10 (KNTT): tr. 21 – 23
-import * as K from '../kit10.js?v=20261225d';
+import * as K from '../kit10.js?v=20261225e';
 const { G } = K;
 export default K.deck(6, 'Thạch quyển, thuyết kiến tạo mảng', [
   K.clue('Truy tìm địa danh', 'Hi-ma-lay-a', ['Tôi là dãy núi cao nhất thế giới.', 'Tên tôi nghĩa là “nơi ở của tuyết”.', 'Trên đỉnh tôi người ta tìm thấy hoá thạch sinh vật biển.', 'Tôi vẫn đang cao thêm mỗi năm vài mi-li-mét.', 'Tôi sinh ra khi mảng Ấn Độ – Ô-xtrây-li-a xô vào mảng Âu – Á.'], 't-everest', ['Himalaya', 'Hi ma lay a', 'Dãy Hi-ma-lay-a']),

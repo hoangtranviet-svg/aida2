@@ -1,5 +1,5 @@
 // 3D-30 · Bài 30 – Tổ chức lãnh thổ công nghiệp
-import { THREE, vec, mat, boxM, cylM, mesh, house, building, factory, forest, crowd, road, truck, water, stage, mine, solar, civic, island, greenery, plaza, rbox } from '../kit.js?v=20261225d';
+import { THREE, vec, mat, boxM, cylM, mesh, house, building, factory, forest, crowd, road, truck, water, stage, mine, solar, civic, island, greenery, plaza, rbox } from '../kit.js?v=20261225e';
 
 const FORMS = {
   point: ['Điểm công nghiệp', 'Hình thức <b>đơn giản nhất</b>, đồng nhất với một điểm dân cư; gồm một (hoặc vài) xí nghiệp nằm gần nguồn nguyên liệu; giữa các xí nghiệp <b>hầu như không có mối liên hệ</b> sản xuất.<br><i>Vai trò</i>: góp phần công nghiệp hoá nông thôn, tiêu thụ nông sản, tạo việc làm và thu nhập cho địa phương.', [-14, 0, 0]],

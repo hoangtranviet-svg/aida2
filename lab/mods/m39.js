@@ -1,18 +1,18 @@
 // 3D-39 · Bài 39 – Môi trường và tài nguyên thiên nhiên
-import { sunBall, plant, plantGeo } from '../gfx.js?v=20261225d';
-import { THREE, vec, mat, boxM, cylM, mesh, tree, forest, house, building, water, stage, rng, fmtN, emitter, island, greenery, rbox, turbine } from '../kit.js?v=20261225d';
+import { sunBall, plant, plantGeo } from '../gfx.js?v=20261225e';
+import { THREE, vec, mat, boxM, cylM, mesh, tree, forest, house, building, water, stage, rng, fmtN, emitter, island, greenery, rbox, turbine } from '../kit.js?v=20261225e';
 
 // tài nguyên để phân loại theo khả năng bị hao kiệt
-const BINS = { non: ['Không khôi phục được', 0xc0392b], re: ['Có thể khôi phục', 0x27ae60], inf: ['Không bị hao kiệt', 0xf1c40f] };
+const BINS = { non: ['Hữu hạn, không thể tái tạo', 0xc0392b], re: ['Hữu hạn, có thể tái tạo', 0x27ae60], inf: ['Vô hạn', 0xf1c40f] };
 const ITEMS = [
   ['coal', 'Than đá', 'non', 'Khoáng sản hình thành qua hàng triệu năm; khai thác hết sẽ không phục hồi được trong thời gian lịch sử loài người.'],
   ['oil', 'Dầu mỏ', 'non', 'Nhiên liệu hoá thạch, trữ lượng có hạn.'],
-  ['iron', 'Quặng sắt', 'non', 'Khoáng sản kim loại – tài nguyên không khôi phục được (có thể tái chế kim loại để tiết kiệm).'],
+  ['iron', 'Quặng sắt', 'non', 'Khoáng sản kim loại – tài nguyên không thể tái tạo (có thể tái chế kim loại để tiết kiệm).'],
   ['forest', 'Rừng', 're', 'Có thể tái sinh, trồng mới nếu khai thác hợp lí, không vượt quá khả năng phục hồi.'],
   ['soil', 'Đất trồng', 're', 'Có thể phục hồi độ phì nếu canh tác hợp lí, bón phân, chống xói mòn; nếu thoái hoá nặng thì rất khó phục hồi.'],
   ['fish', 'Cá biển', 're', 'Sinh sản, tăng đàn tự nhiên; khai thác quá mức làm cạn kiệt nguồn lợi.'],
-  ['sun', 'Năng lượng Mặt Trời', 'inf', 'Nguồn năng lượng gần như vô tận, không bị hao kiệt khi sử dụng.'],
-  ['wind', 'Năng lượng gió', 'inf', 'Không bị hao kiệt; sử dụng không làm giảm nguồn tài nguyên.'],
+  ['sun', 'Năng lượng Mặt Trời', 'inf', 'Tài nguyên vô hạn: tự tái tạo liên tục, dùng không cạn.'],
+  ['wind', 'Năng lượng gió', 'inf', 'Tài nguyên vô hạn: sử dụng không làm giảm nguồn gió.'],
 ];
 
 const shadeHex = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
@@ -34,15 +34,15 @@ export default {
       enter: a => { a.fly([0, 8, 15], [0, 1, 0]); } },
     { title: 'Vai trò của môi trường', html: '<ul><li>Là <b>không gian sống</b> của con người.</li><li>Là nơi <b>cung cấp tài nguyên</b> cho sản xuất, đời sống.</li><li>Là nơi <b>chứa đựng, phân huỷ chất thải</b> do con người tạo ra.</li><li>Lưu trữ, cung cấp thông tin; bảo vệ con người trước các tác động bên ngoài (tầng ô-dôn…).</li></ul><p>Môi trường có vai trò rất quan trọng nhưng <b>không có vai trò quyết định</b> sự phát triển của xã hội loài người.</p>',
       enter: a => { a.fly([-5, 7, 12], [-3, 1, 0]); } },
-    { title: 'Tài nguyên thiên nhiên', html: '<p>Là các thành phần của tự nhiên mà con người có thể sử dụng làm phương tiện sản xuất và đối tượng tiêu dùng.</p><ul><li>Theo <b>thuộc tính tự nhiên</b>: đất, nước, khí hậu, sinh vật, khoáng sản…</li><li>Theo <b>công dụng kinh tế</b>: tài nguyên nông nghiệp, công nghiệp, du lịch…</li><li>Theo <b>khả năng bị hao kiệt</b>: không bị hao kiệt; có thể bị hao kiệt (không khôi phục được hoặc khôi phục được).</li></ul><div class="tip">Chọn một nhóm ở mục điều khiển, rồi bấm vào tài nguyên thuộc nhóm đó.</div>',
+    { title: 'Tài nguyên thiên nhiên', html: '<p>Là toàn bộ <b>giá trị vật chất có trong tự nhiên</b> mà con người có thể khai thác, chế biến, sử dụng để phục vụ cuộc sống. Phân bố không đều, rất đa dạng.</p><p>Phân loại theo <b>khả năng tái sinh</b> so với tốc độ tiêu thụ:</p><ul><li><b>Vô hạn</b>: tự tái tạo liên tục (mặt trời, gió, thuỷ triều, sóng biển, địa nhiệt).</li><li><b>Hữu hạn, có thể tái tạo</b>: tự duy trì, bổ sung nếu quản lí tốt (nước, đất, sinh vật).</li><li><b>Hữu hạn, không thể tái tạo</b>: tiêu thụ nhanh hơn phục hồi (than đá, sắt…).</li></ul><div class="tip">Chọn một nhóm ở mục điều khiển, rồi bấm vào tài nguyên thuộc nhóm đó.</div>',
       enter: a => { a.fly([0, 9, 11], [0, 0, 2]); } },
-    { title: 'Khai thác và sử dụng hợp lí', html: '<p>Tài nguyên không khôi phục được sẽ <b>cạn kiệt</b> theo thời gian khai thác; tài nguyên khôi phục được chỉ bền vững khi khai thác <b>không vượt quá khả năng phục hồi</b>.</p><div class="tip">Kéo thanh <b>Số năm khai thác</b> và chọn mức khai thác rừng.</div>',
+    { title: 'Khai thác và sử dụng hợp lí', html: '<p>Tài nguyên không thể tái tạo sẽ <b>cạn kiệt</b> theo thời gian khai thác; tài nguyên có thể tái tạo chỉ bền vững khi khai thác <b>không vượt quá khả năng phục hồi</b>.</p><div class="tip">Kéo thanh <b>Số năm khai thác</b> và chọn mức khai thác rừng.</div>',
       enter: a => { a.fly([13, 5, 9], [11.5, 1.5, -.5]); } },
   ],
   tasks: [
-    { id: 'non', text: 'Xếp đúng <b>2 tài nguyên không khôi phục được</b>.' },
-    { id: 're', text: 'Xếp đúng <b>2 tài nguyên có thể khôi phục</b>.' },
-    { id: 'inf', text: 'Xếp đúng <b>1 tài nguyên không bị hao kiệt</b>.' },
+    { id: 'non', text: 'Xếp đúng <b>2 tài nguyên không thể tái tạo</b>.' },
+    { id: 're', text: 'Xếp đúng <b>2 tài nguyên có thể tái tạo</b>.' },
+    { id: 'inf', text: 'Xếp đúng <b>1 tài nguyên vô hạn</b>.' },
     { id: 'sus', text: 'Tìm mức khai thác rừng để trữ lượng rừng <b>không giảm</b> sau 50 năm.' },
   ],
 
@@ -83,7 +83,7 @@ export default {
     // mô phỏng trữ lượng
     const T = new THREE.Group(); T.position.set(11.5, 0, -.5); scene.add(T);
     const tank = (x, col, name) => { const g = new THREE.Group(); g.position.x = x; T.add(g); g.add(cylM(.9, .95, .12, 0xe9e4d8, [0, .03, 0], { seg: 56 }), cylM(.76, .76, 3, 0xcfe6f5, [0, 1.55, 0], { opacity: .24, seg: 56, rough: .08 }), cylM(.79, .79, .05, 0xffffff, [0, 3.06, 0], { seg: 56 })); const f = cylM(.7, .7, 1, col, [0, .5, 0], { unique: true, seg: 56 }); g.add(f); api.label(name, { cls: 'sm', pos: vec(0, x < 0 ? 3.5 : 3.95, 0), parent: g }); return f; };
-    const fC = tank(-1.3, 0x333333, 'Than (không khôi phục)'), fF = tank(1.3, 0x2f7d3a, 'Rừng (khôi phục được)');
+    const fC = tank(-1.3, 0x333333, 'Than (không thể tái tạo)'), fF = tank(1.3, 0x2f7d3a, 'Rừng (có thể tái tạo)');
     const sim = () => {
       const y = state.y; const coal = Math.max(0, 100 - y * 2.2); let f = 100; const cut = state.rate === 'over' ? 6 : 3; for (let i = 0; i < y; i++) { f = f - cut + 3 * (f / 100); f = Math.max(0, Math.min(100, f)); }
       fC.scale.y = Math.max(.01, coal / 100 * 2.9); fC.position.y = .09 + fC.scale.y / 2; fF.scale.y = Math.max(.01, f / 100 * 2.9); fF.position.y = .09 + fF.scale.y / 2;
@@ -91,7 +91,7 @@ export default {
       if (state.ready && state.rate === 'ok' && y >= 50 && f >= 99) api.done('sus');
     };
     api.heading('Phân loại tài nguyên');
-    api.choice('bin', 'Nhóm đang chọn', [{ v: 'non', t: 'Không khôi phục' }, { v: 're', t: 'Khôi phục được' }, { v: 'inf', t: 'Không hao kiệt' }], '', v => { state.bin = v; });
+    api.choice('bin', 'Nhóm đang chọn', [{ v: 'non', t: 'Không thể tái tạo' }, { v: 're', t: 'Có thể tái tạo' }, { v: 'inf', t: 'Vô hạn' }], '', v => { state.bin = v; });
     api.heading('Trữ lượng theo thời gian');
     state.y = 0; state.rate = 'over';
     api.choice('rate', 'Khai thác rừng', [{ v: 'over', t: 'Quá mức' }, { v: 'ok', t: 'Hợp lí (≤ khả năng phục hồi)' }], 'over', v => { state.rate = v; sim(); });

@@ -1,5 +1,5 @@
 // Bài 9 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 151
-import * as K from '../kit9.js?v=20261225d';
+import * as K from '../kit9.js?v=20261225e';
 const { V } = K;
 export default K.deck(9, 'Thực hành: Xác định một số hình thức tổ chức lãnh thổ công nghiệp ở nước ta', [
   K.clue('Năm manh mối: tôi là hình thức nào?', 'Khu công nghiệp', ['Tôi có ranh giới địa lí xác định, không có dân cư sinh sống bên trong.', 'Nhiều nhà máy cùng dùng chung đường, điện, nước, xử lí nước thải.', 'Tôi thường nằm gần cao tốc, cảng biển, sân bay.', 'Yên Bình, Mỹ Thuận, Long Hậu là tên của anh em tôi.', 'Viết tắt của tôi là KCN.'], 'v-kcn', ['KCN']),
