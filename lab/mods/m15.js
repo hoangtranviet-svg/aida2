@@ -1,8 +1,8 @@
 // 3D-15 · Bài 15 – Sinh quyển
-import { THREE } from '../core.js?v=20261225j';
-import { beltMountain, flora } from '../veg.js?v=20261225j';
-import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, waterMat, waterBlock, arrow3, bracket, ribbon } from '../gfx.js?v=20261225j';
-import { cow, person } from '../kit.js?v=20261225j';
+import { THREE } from '../core.js?v=20261225k';
+import { beltMountain, flora } from '../veg.js?v=20261225k';
+import { v3, rnd, fbm, noise, lerp, smooth, clamp, mixC, terrain, surf, plant, scatter, sky, sunlight, sunBall, cloud, waterMat, waterBlock, arrow3, bracket, ribbon } from '../gfx.js?v=20261225k';
+import { cow, person } from '../kit.js?v=20261225k';
 
 // Hình 15 SGK: các vành đai thực vật theo vĩ độ (từ vùng nhiệt đới lên cực) và theo độ cao (ở vùng nhiệt đới)
 const ZONES = [

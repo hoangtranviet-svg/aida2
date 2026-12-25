@@ -1,10 +1,10 @@
 // 3D-27 · Bài 27 – Thực hành: Vẽ và nhận xét biểu đồ về sản lượng lương thực của thế giới
-import { THREE, vec, mat, boxM, donut, stack, stage, fmtN, rbox } from '../kit.js?v=20261225j';
+import { THREE, vec, mat, boxM, donut, stack, stage, fmtN, rbox } from '../kit.js?v=20261225k';
 
 // SGK Địa lí 10 – KNTT, Bài 27: sản lượng lương thực thế giới (triệu tấn)
 const CROPS = ['Lúa gạo', 'Lúa mì', 'Ngô', 'Cây lương thực khác'];
 const COL = [0x7ee081, 0xf4c95d, 0xffa62b, 0xa0aec0];
-const Y = { 2000: [598.7, 584.7, 590.7, 284.6], 2019: [753.5, 762.0, 1146.4, 414.0] };
+const Y = { 2000: [598.7, 585.0, 592.0, 283.0], 2019: [755.5, 765.8, 1148.5, 406.1] };
 const tot = y => Y[y].reduce((a, b) => a + b, 0);
 const pct = (y, i) => Y[y][i] / tot(y) * 100;
 
@@ -26,7 +26,7 @@ export default {
       enter: a => { a.state.view('bars'); a.fly([0, 5, 13], [0, 1.5, 0]); } },
     { title: 'Chọn dạng biểu đồ', html: '<p>Yêu cầu thể hiện cả <b>quy mô</b> và <b>cơ cấu</b>, ở <b>2 thời điểm</b> → dùng <b>biểu đồ tròn</b>, bán kính hai hình tròn khác nhau theo quy mô:</p><p style="text-align:center"><b>R₂₀₁₉ = R₂₀₀₀ × √(3 075,9 ÷ 2 058,7) ≈ 1,22 × R₂₀₀₀</b></p><div class="tip">Thử chọn từng dạng biểu đồ ở mục điều khiển để so sánh.</div>',
       enter: a => { a.state.view('pie'); a.fly([0, 9, 9], [0, 0, 0]); } },
-    { title: 'Nhận xét', html: '<ul><li><b>Quy mô</b>: sản lượng lương thực tăng từ 2 058,7 lên 3 075,9 triệu tấn (gấp khoảng <b>1,5 lần</b>).</li><li><b>Cơ cấu</b> có sự thay đổi: tỉ trọng <b>ngô tăng</b> mạnh (28,7% → 37,3%) và vươn lên đứng đầu; tỉ trọng <b>lúa gạo giảm</b> (29,1% → 24,5%), <b>lúa mì giảm</b> (28,4% → 24,8%), cây lương thực khác giảm nhẹ.</li><li>Nguyên nhân: ngô dễ trồng, năng suất cao, nhu cầu lớn làm thức ăn chăn nuôi, nhiên liệu sinh học.</li></ul>',
+    { title: 'Nhận xét', html: '<ul><li><b>Quy mô</b>: sản lượng lương thực tăng từ 2 058,7 lên 3 075,9 triệu tấn (gấp khoảng <b>1,5 lần</b>).</li><li><b>Cơ cấu</b> có sự thay đổi: tỉ trọng <b>ngô tăng</b> mạnh (28,8% → 37,3%) và vươn lên đứng đầu; tỉ trọng <b>lúa gạo giảm</b> (29,1% → 24,6%), <b>lúa mì giảm</b> (28,4% → 24,9%), cây lương thực khác giảm nhẹ.</li><li>Nguyên nhân: ngô dễ trồng, năng suất cao, nhu cầu lớn làm thức ăn chăn nuôi, nhiên liệu sinh học.</li></ul>',
       enter: a => { a.state.view('pie'); a.fly([2, 6, 8], [0, 0, 0]); } },
   ],
   tasks: [
@@ -68,7 +68,7 @@ export default {
     api.controlsBox.append(box);
     box.querySelector('#chk').onclick = () => {
       const v = parseFloat(box.querySelector('#ans').value.replace(',', '.')); const ok = Math.abs(v - 37.3) <= .1; const fb = box.querySelector('#fb');
-      fb.innerHTML = isNaN(v) ? 'Em hãy nhập một số.' : ok ? '✓ Chính xác: 1 146,4 ÷ 3 075,9 × 100 ≈ <b>37,3%</b>.' : `Chưa đúng. Gợi ý: lấy sản lượng ngô năm 2019 chia cho tổng số năm 2019 rồi nhân 100.`;
+      fb.innerHTML = isNaN(v) ? 'Em hãy nhập một số.' : ok ? '✓ Chính xác: 1 148,5 ÷ 3 075,9 × 100 ≈ <b>37,3%</b>.' : `Chưa đúng. Gợi ý: lấy sản lượng ngô năm 2019 chia cho tổng số năm 2019 rồi nhân 100.`;
       fb.style.color = ok ? '#1e8e5a' : '#c0392b'; api.track('control', { id: 'calc', value: v, ok }); if (ok) api.done('calc');
     };
     api.heading('Dạng biểu đồ');

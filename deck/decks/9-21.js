@@ -1,5 +1,5 @@
 // Bài 21 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 214 – 220
-import * as K from '../kit9.js?v=20261225j';
+import * as K from '../kit9.js?v=20261225k';
 const { V } = K;
 const T = (x, y, s, f = 17, c = '#0d2b52', o = '') => `<text x="${x}" y="${y}" font-size="${f}" fill="${c}" text-anchor="middle" font-weight="600" ${o}>${s}</text>`;
 const AR = (a, b, y, s, dy = -8) => `<path d="M${a} ${y}H${b}" stroke="#0d2b52" stroke-width="2"/><path d="M${a + 9} ${y - 5}L${a} ${y}L${a + 9} ${y + 5}M${b - 9} ${y - 5}L${b} ${y}L${b - 9} ${y + 5}" fill="none" stroke="#0d2b52" stroke-width="2"/>${T((a + b) / 2, y + dy, s)}`;

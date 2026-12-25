@@ -1,5 +1,5 @@
 // Bài 39 – SGK Địa lí 10 (KNTT): tr. 108 – 110
-import * as K from '../kit10.js?v=20261225j';
+import * as K from '../kit10.js?v=20261225k';
 export default K.deck(39, 'Môi trường và tài nguyên thiên nhiên', [
   K.pic('Đuổi hình bắt chữ: kho báu của Trái Đất', 'Tài nguyên thiên nhiên', [['t-coalm', 'Than đá', 'Hình thành hàng trăm triệu năm, đốt là hết.', ['Mỏ than', 'Khoáng sản']], ['t-solar', 'Năng lượng mặt trời', 'Nguồn vô hạn, chiếu xuống mỗi ngày.', ['Ánh sáng mặt trời', 'Mặt trời']], ['v-tramchim', 'Sinh vật', 'Chim, cây, cá có thể sinh sôi nếu được bảo vệ.', ['Tài nguyên sinh vật', 'Chim']], ['v-trian', 'Nước ngọt', 'Dùng để uống, tưới, làm điện.', ['Tài nguyên nước', 'Nước']]]),
   K.cover('Chương 13 · Phát triển bền vững và tăng trưởng xanh', 'Môi trường và tài nguyên thiên nhiên', '39-1'),

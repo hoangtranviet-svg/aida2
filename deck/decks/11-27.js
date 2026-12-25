@@ -1,6 +1,6 @@
 // Bài 27 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225j';
-import G from '../geo/china.js?v=20261225j';
+import * as K from '../kit.js?v=20261225k';
+import G from '../geo/china.js?v=20261225k';
 const VN = [[112, 17.6, 'QĐ. Hoàng Sa (Việt Nam)', 'v', 12]];
 const Y = ['1978', '2000', '2010', '2019', '2020'];
 export default K.deck(27, 'Kinh tế Trung Quốc', [

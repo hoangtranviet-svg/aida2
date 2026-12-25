@@ -209,7 +209,7 @@ export const DEEP = {
 ],
 '27': [
   [['c', 'Trước khi vẽ, kiểm tra ba điều: đơn vị (triệu tấn), số năm (2), yêu cầu (quy mô <b>và</b> cơ cấu).'], ['l', 'Đọc kĩ tổng số: tổng các thành phần phải bằng tổng đã cho; nếu lệch nhỏ là do làm tròn.'], ['v', 'Cây lương thực khác gồm lúa mạch, kê, cao lương, yến mạch…']],
-  [['s', 'Năm 2000: lúa gạo 29,1%, lúa mì 28,4%, ngô 28,7%, cây khác 13,8%. Năm 2019: 24,5%; 24,8%; 37,3%; 13,4%.'], ['c', 'Đổi % sang góc ở tâm: 1% = <b>3,6°</b>. Ngô năm 2019: 37,3 × 3,6 ≈ 134°.'], ['l', 'Cộng các tỉ trọng phải bằng <b>100%</b>. Nếu ra 99,9 hay 100,1 thì điều chỉnh số có phần làm tròn lớn nhất.']],
+  [['s', 'Năm 2000: lúa gạo 29,1%, lúa mì 28,4%, ngô 28,8%, cây khác 13,7%. Năm 2019: 24,6%; 24,9%; 37,3%; 13,2%.'], ['c', 'Đổi % sang góc ở tâm: 1% = <b>3,6°</b>. Ngô năm 2019: 37,3 × 3,6 ≈ 134°.'], ['l', 'Cộng các tỉ trọng phải bằng <b>100%</b>. Nếu ra 99,9 hay 100,1 thì điều chỉnh số có phần làm tròn lớn nhất.']],
   [['c', 'Diện tích hình tròn tỉ lệ với quy mô nên bán kính tỉ lệ với <b>căn bậc hai</b>: gấp 1,49 lần sản lượng thì bán kính chỉ gấp 1,22 lần.'], ['v', 'Vẽ R₂₀₀₀ = 3 cm thì R₂₀₁₉ ≈ 3,7 cm.'], ['l', 'Biểu đồ <b>cột chồng</b> cũng thể hiện quy mô và cơ cấu nhưng khó so sánh tỉ trọng; biểu đồ <b>miền</b> cần từ 4 mốc năm trở lên.']],
   [['c', 'Mẫu câu nhận xét: <b>xu hướng chung → số liệu chứng minh → đối tượng nổi bật → giải thích</b>.'], ['s', 'Sản lượng ngô tăng từ khoảng 592 lên khoảng 1 148 triệu tấn, gấp 1,9 lần; lúa gạo, lúa mì chỉ tăng khoảng 1,3 lần.'], ['l', 'Tỉ trọng lúa gạo <b>giảm</b> nhưng sản lượng lúa gạo vẫn <b>tăng</b>. Hai ý này rất hay bị nhầm.']],
 ],

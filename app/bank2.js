@@ -254,9 +254,9 @@ export const EXTRA = [
     [['Nông nghiệp công nghệ cao, thông minh (tự động hoá, cảm biến, máy bay không người lái…).', 0.25, ['cong nghe cao', 'thong minh', 'tu dong']], ['Nông nghiệp xanh, hữu cơ, tuần hoàn.', 0.25, ['xanh', 'huu co', 'tuan hoan']], ['Nông nghiệp thích ứng với biến đổi khí hậu, liên kết theo chuỗi giá trị.', 0.25, ['bien doi khi hau', 'thich ung', 'chuoi gia tri', 'lien ket']], ['Ví dụ phù hợp ở Việt Nam (rau nhà kính Đà Lạt, lúa – tôm Đồng bằng sông Cửu Long, cánh đồng lớn…).', 0.25, ['da lat', 'nha kinh', 'lua tom', 'canh dong lon', 'vietgap']]],
     'Công nghệ cao; xanh, hữu cơ; thích ứng biến đổi khí hậu, liên kết chuỗi; ví dụ: rau hoa công nghệ cao ở Đà Lạt.', 5),
   // ===== Bài 27
-  DS('DL10.B27', 'DL10.10.08', 'V', 'Sản lượng lương thực thế giới năm 2000 là 2 058,7 triệu tấn, năm 2019 là 3 075,9 triệu tấn; tỉ trọng ngô tăng từ 28,7% lên 37,3%.',
+  DS('DL10.B27', 'DL10.10.08', 'V', 'Sản lượng lương thực thế giới năm 2000 là 2 058,7 triệu tấn, năm 2019 là 3 075,9 triệu tấn; tỉ trọng ngô tăng từ 28,8% lên 37,3%.',
     ['Tổng sản lượng lương thực năm 2019 gấp khoảng 1,5 lần năm 2000.', 'Biểu đồ tròn có bán kính bằng nhau thể hiện tốt nhất quy mô và cơ cấu hai năm.', 'Năm 2019 ngô có tỉ trọng lớn nhất trong cơ cấu sản lượng lương thực.', 'Tỉ trọng lúa gạo tăng trong giai đoạn 2000 – 2019.'],
-    [true, false, true, false], ['E27', 'E44', 'E27', 'E27'], 'Cần bán kính khác nhau để thể hiện quy mô; tỉ trọng lúa gạo giảm (29,1% → 24,5%).', 3),
+    [true, false, true, false], ['E27', 'E44', 'E27', 'E27'], 'Cần bán kính khác nhau để thể hiện quy mô; tỉ trọng lúa gạo giảm (29,1% → 24,6%).', 3),
   TL('DL10.B27', 'DL10.10.08', 'V', 'Năm 2000, sản lượng lúa gạo thế giới là 598,7 triệu tấn, tổng sản lượng lương thực là 2 058,7 triệu tấn. Tỉ trọng lúa gạo là bao nhiêu %? (làm tròn đến một chữ số thập phân)', '29,1', 0.05, '%', '598,7 ÷ 2 058,7 × 100 ≈ 29,1%.', 2),
   // ===== Bài 28
   DS('DL10.B28', 'DL10.11.02', 'V', 'Một tỉnh có mỏ đá vôi lớn ở vùng núi, đồng bằng trồng lúa, thành phố đông dân và cảng nước sâu.',
@@ -308,7 +308,7 @@ export const EXTRA = [
   // ===== Bài 36
   DS('DL10.B36', 'DL10.12.03', 'H', 'Đọc thông tin về du lịch thế giới và Việt Nam.',
     ['Năm 2024 châu Âu đón nhiều khách quốc tế nhất.', 'Du lịch không có tính mùa vụ.', 'Năm 2020 lượng khách quốc tế giảm mạnh do đại dịch COVID-19.', 'Năm 2024 khách quốc tế đến Việt Nam đạt khoảng 17,6 triệu lượt.'],
-    [true, false, true, true], ['E52', 'E52', 'E52', 'E52'], "a) Đúng: châu Âu đón khoảng 747 triệu lượt khách. b) Sai: du lịch có tính mùa vụ rõ rệt. c) Đúng: các nước đóng cửa biên giới. d) Đúng: đạt khoảng 17,6 triệu lượt, gần bằng mức kỉ lục 18 triệu năm 2019.", 3),
+    [true, false, true, true], ['E52', 'E52', 'E52', 'E52'], "a) Đúng: châu Âu đón khoảng 747 triệu lượt khách. b) Sai: du lịch có tính mùa vụ rõ rệt. c) Đúng: các nước đóng cửa biên giới. d) Đúng: đạt khoảng 17,6 triệu lượt, gần bằng mức 18 triệu năm 2019.", 3),
   TU('DL10.B36', 'DL10.12.03', 'H', 'Phân tích các nhân tố ảnh hưởng đến sự phát triển và phân bố du lịch.',
     [['Tài nguyên du lịch tự nhiên và văn hoá quyết định sức hút, loại hình du lịch.', 0.5, ['tai nguyen', 'tu nhien', 'van hoa']], ['Kinh tế – xã hội: mức sống, thời gian rỗi, cơ sở hạ tầng, chính sách, an ninh, quảng bá.', 0.5, ['muc song', 'thoi gian roi', 'ha tang', 'chinh sach', 'an ninh', 'quang ba']]],
     'Tài nguyên du lịch; mức sống, thời gian rỗi; cơ sở hạ tầng, lưu trú; chính sách thị thực; an ninh.', 2),

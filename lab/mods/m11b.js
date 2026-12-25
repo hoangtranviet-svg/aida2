@@ -1,8 +1,8 @@
 // 3D-11b · Bài 11 – Nguồn gốc hình thành hồ: hồ móng ngựa, hồ kiến tạo, hồ núi lửa
-import { THREE } from '../core.js?v=20261225j';
-import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225j';
-import { building, house as houseM, field as fieldM } from '../kit.js?v=20261225j';
-import { FAM11 } from './fam11.js?v=20261225j';
+import { THREE } from '../core.js?v=20261225k';
+import { v3, fbm, ridge, noise, surf, waterMat, plantGeo, plantMat, plant, scatter, cloud, ribbon, mixC, arrow3 } from '../gfx.js?v=20261225k';
+import { building, house as houseM, field as fieldM } from '../kit.js?v=20261225k';
+import { FAM11 } from './fam11.js?v=20261225k';
 
 const V2 = (x, y) => new THREE.Vector2(x, y);
 const lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp, ss = THREE.MathUtils.smoothstep;

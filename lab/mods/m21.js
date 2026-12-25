@@ -1,5 +1,5 @@
 // 3D-21 · Bài 21 – Các nguồn lực phát triển kinh tế
-import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, building, factory, ship, field, water, crowd, mine, flag, crane, container, road, place, stage, civic, greenery, plaza, rbox } from '../kit.js?v=20261225j';
+import { THREE, vec, mat, boxM, cylM, mesh, island, forest, house, building, factory, ship, field, water, crowd, mine, flag, crane, container, road, place, stage, civic, greenery, plaza, rbox } from '../kit.js?v=20261225k';
 
 // [id, tên, nhóm nguồn gốc, phạm vi, mô tả]
 const RES = {

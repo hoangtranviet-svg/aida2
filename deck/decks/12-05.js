@@ -1,5 +1,5 @@
 // Bài 5 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 28 – 32
-import * as K from '../kit12.js?v=20261225j';
+import * as K from '../kit12.js?v=20261225k';
 export default K.deck(5, 'Vấn đề sử dụng hợp lí tài nguyên thiên nhiên và bảo vệ môi trường', [
   K.gold('Đào vàng: kho báu của thiên nhiên', 'Tài nguyên thiên nhiên và môi trường', [
     ['Năm 1943, rừng tự nhiên chiếm bao nhiêu phần trăm diện tích rừng nước ta?', ['100%', '70%', '50%', '42%'], 'Khi đó khoảng 70% là rừng giàu.'],

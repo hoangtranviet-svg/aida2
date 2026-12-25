@@ -1,5 +1,5 @@
 // Bài 14 – SGK Địa lí 10 (KNTT): tr. 45 – 46
-import * as K from '../kit10.js?v=20261225j';
+import * as K from '../kit10.js?v=20261225k';
 export default K.deck(14, 'Đất trên Trái Đất', [
   K.gold('Rung chuông vàng: đất dưới chân em', 'Đất', [['Đặc trưng cơ bản của đất là gì?', ['Độ phì', 'Màu sắc', 'Độ dày', 'Mùi'], 'Khả năng cung cấp nước, dinh dưỡng cho cây.'], ['Loài vật nào được gọi là “người thợ cày” của đất?', ['Giun đất', 'Kiến', 'Chuột', 'Rắn'], 'Đào hang, trộn đất, tạo mùn.'], ['Đất badan ở Tây Nguyên hình thành từ đá gì?', ['Đá badan', 'Đá vôi', 'Đá cát', 'Đá hoa'], 'Sản phẩm phong hoá của dung nham.'], ['Lớp đất nào thường sẫm màu nhất?', ['Tầng chứa mùn', 'Tầng tích tụ', 'Tầng đá mẹ', 'Tầng đá gốc'], 'Chứa nhiều chất hữu cơ.'], ['Đồng bằng sông Hồng chủ yếu là đất gì?', ['Phù sa', 'Feralit', 'Pốt dôn', 'Đài nguyên'], 'Sông bồi đắp.'], ['Ngày Đất thế giới là ngày nào?', ['5 – 12', '22 – 3', '22 – 4', '5 – 6'], 'Do Liên hợp quốc chọn.']]),
   K.cover('Chương 6 · Sinh quyển', 'Đất trên Trái Đất', '14-2'),

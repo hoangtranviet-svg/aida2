@@ -1,5 +1,5 @@
 // Bài 34 – Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam (SGK tr. 171)
-import * as K from '../kit12.js?v=20261225j';
+import * as K from '../kit12.js?v=20261225k';
 const { V } = K;
 export default K.deck(34, 'Thực hành: Viết báo cáo tuyên truyền về bảo vệ chủ quyền biển, đảo của Việt Nam', [
   K.bee('Ong tìm chữ: Tổ quốc nhìn từ biển', 'Chủ quyền biển, đảo', [['Hoàng Sa', 'Quần đảo thuộc thành phố Đà Nẵng.'], ['Trường Sa', 'Quần đảo thuộc tỉnh Khánh Hoà.'], ['Lãnh hải', 'Vùng biển rộng 12 hải lí tính từ đường cơ sở.'], ['Luật Biển', 'Luật được Quốc hội thông qua ngày 21/6/2012.'], ['Ngư dân', 'Người “cột mốc sống” trên biển.']], 'v-tslon'),

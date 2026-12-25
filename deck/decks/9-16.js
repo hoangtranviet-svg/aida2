@@ -1,5 +1,5 @@
 // Bài 16 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 186 – 194
-import * as K from '../kit9.js?v=20261225j';
+import * as K from '../kit9.js?v=20261225k';
 const { V } = K, B = K.VB.ntb, F = c => K.fillR('ntb', c), Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(16, 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên', [
   K.pic('Đuổi hình bắt chữ: từ cao nguyên ra biển', 'Vùng Duyên hải Nam Trung Bộ và Tây Nguyên', [['v-congchieng', 'Cồng chiêng', 'Di sản văn hoá phi vật thể của các dân tộc Tây Nguyên.', ['Cồng chiêng Tây Nguyên']], ['v-myson', 'Mỹ Sơn', 'Khu đền tháp Chăm, di sản văn hoá thế giới.', ['Thánh địa Mỹ Sơn', 'Tháp Mỹ Sơn', 'Tháp Chăm']], ['v-caphe', 'Cà phê', 'Cây chiếm 92,7% diện tích cả nước ở vùng này.', ['Cây cà phê', 'Quả cà phê']], ['v-muine', 'Mũi Né', 'Nơi có đồi cát bay nổi tiếng ở Lâm Đồng.', ['Đồi cát Mũi Né', 'Đồi cát']]]),

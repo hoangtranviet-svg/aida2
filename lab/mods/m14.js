@@ -1,7 +1,7 @@
 // 3D-14 · Bài 14 – Đất trên Trái Đất
-import { THREE } from '../core.js?v=20261225j';
-import { v3, rnd, fbm, noise, lerp, smooth, mixC, terrain, surf, plant, plantGeo, plantMat, scatter, sky, sunlight, sunBall, cloud, bracket } from '../gfx.js?v=20261225j';
-import { person, mountain, cylM, rbox } from '../kit.js?v=20261225j';
+import { THREE } from '../core.js?v=20261225k';
+import { v3, rnd, fbm, noise, lerp, smooth, mixC, terrain, surf, plant, plantGeo, plantMat, scatter, sky, sunlight, sunBall, cloud, bracket } from '../gfx.js?v=20261225k';
+import { person, mountain, cylM, rbox } from '../kit.js?v=20261225k';
 
 // Hình 14.1 SGK: Tầng chứa mùn – Tầng tích tụ – Tầng đá mẹ – Tầng đá gốc
 const HOR = [

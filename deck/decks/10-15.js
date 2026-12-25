@@ -1,5 +1,5 @@
 // Bài 15 – SGK Địa lí 10 (KNTT): tr. 47 – 48
-import * as K from '../kit10.js?v=20261225j';
+import * as K from '../kit10.js?v=20261225k';
 export default K.deck(15, 'Sinh quyển', [
   K.pic('Đuổi hình bắt chữ: khu vườn Trái Đất', 'Sinh quyển', [['t-coral', 'San hô', 'Động vật sống thành tập đoàn, xây nên “thành phố” dưới biển.', ['Rạn san hô']], ['t-mush', 'Nấm', 'Không phải cây, chuyên phân giải xác sinh vật trong rừng.', ['Cây nấm']], ['t-savan', 'Xa van', 'Đồng cỏ nhiệt đới có voi, sư tử, hươu cao cổ.', ['Xavan', 'Đồng cỏ', 'Thảo nguyên nhiệt đới']], ['t-taiga', 'Rừng lá kim', 'Rừng thông, vân sam rộng mênh mông ở Xi-bia.', ['Tai ga', 'Rừng tai-ga']]]),
   K.cover('Chương 6 · Sinh quyển', 'Sinh quyển', '15-1'),
