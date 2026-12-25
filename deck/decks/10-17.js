@@ -1,5 +1,5 @@
 // Bài 17 – SGK Địa lí 10 (KNTT): tr. 51 – 52
-import * as K from '../kit10.js?v=20261225i';
+import * as K from '../kit10.js?v=20261225j';
 export default K.deck(17, 'Vỏ địa lí, quy luật thống nhất và hoàn chỉnh của vỏ địa lí', [
   K.clue('Truy tìm địa danh', 'A-ta-ca-ma', ['Tôi là nơi khô hạn nhất thế giới.', 'Tôi nằm ở phía tây dãy An-đét.', 'Dòng biển lạnh Pê-ru làm tôi khô cằn.', 'Khoảng 8 – 12 năm một lần, tôi bỗng nở đầy hoa.', 'Tôi thuộc nước Chi-lê.'], 't-dune', ['Atacama', 'Hoang mạc A-ta-ca-ma', 'A ta ca ma']),
   K.cover('Chương 7 · Một số quy luật của vỏ địa lí', 'Vỏ địa lí, quy luật thống nhất và hoàn chỉnh của vỏ địa lí', '17-1'),

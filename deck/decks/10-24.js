@@ -1,5 +1,5 @@
 // Bài 24 – SGK Địa lí 10 (KNTT): tr. 69 – 72
-import * as K from '../kit10.js?v=20261225i';
+import * as K from '../kit10.js?v=20261225j';
 const { G } = K; const D = (L, c, s, n) => L.map(([a, b]) => [a, b, '', { s, c, r: 8 }]);
 export default K.deck(24, 'Địa lí ngành nông nghiệp', [
   K.pic('Đuổi hình bắt chữ: bữa ăn thế giới', 'Cây trồng, vật nuôi', [['t-wheat', 'Lúa mì', 'Làm bánh mì, mì sợi; cây lương thực của xứ ôn đới.', ['Cánh đồng lúa mì']], ['t-maize', 'Ngô', 'Quê ở châu Mỹ, vừa là lương thực vừa là thức ăn chăn nuôi.', ['Bắp', 'Cây ngô']], ['t-cotton', 'Bông', 'Cây lấy sợi để dệt vải.', ['Cây bông', 'Bông vải']], ['t-cocoa', 'Ca cao', 'Nguyên liệu làm sô-cô-la.', ['Cacao', 'Cây ca cao']]]),

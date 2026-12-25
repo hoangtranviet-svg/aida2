@@ -1,5 +1,5 @@
 // Bài 27 – Địa lí 12 (KNTT, bản chỉnh lí): SGK tr. 119 – 128
-import * as K from '../kit12.js?v=20261225i';
+import * as K from '../kit12.js?v=20261225j';
 const { V } = K, SR = 'Số liệu theo SGK Địa lí 12 (KNTT), Bài 27', B = K.VB.btb, F = c => K.fillR('btb', c);
 export default K.deck(27, 'Phát triển kinh tế – xã hội ở Bắc Trung Bộ', [
   K.gold('Đào vàng: dải đất miền Trung', 'Bắc Trung Bộ', [

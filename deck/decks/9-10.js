@@ -1,5 +1,5 @@
 // Bài 10 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 152 – 156
-import * as K from '../kit9.js?v=20261225i';
+import * as K from '../kit9.js?v=20261225j';
 const { V } = K;
 export default K.deck(10, 'Dịch vụ', [
   K.pic('Đuổi hình bắt chữ: dịch vụ quanh ta', 'Dịch vụ', [['v-buudien', 'Bưu điện', 'Nơi gửi thư, bưu phẩm, một công trình nổi tiếng ở Thành phố Hồ Chí Minh.', ['Bưu điện thành phố', 'Bưu chính']], ['v-metro', 'Tàu điện', 'Phương tiện giao thông công cộng chạy trên đường ray trong thành phố.', ['Metro', 'Đường sắt đô thị', 'Tàu điện trên cao']], ['v-canghp', 'Cảng biển', 'Nơi tàu lớn cập bến bốc dỡ công-ten-nơ.', ['Cảng', 'Cảng Hải Phòng', 'Cảng container']], ['v-vienthong', 'Viễn thông', 'Ngành giúp em gọi điện, lướt mạng.', ['Trạm phát sóng', 'Trạm viễn thông', 'Ăng ten']]]),

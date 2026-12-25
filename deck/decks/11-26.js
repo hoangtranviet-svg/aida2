@@ -1,6 +1,6 @@
 // Bài 26 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225i';
-import G from '../geo/china.js?v=20261225i';
+import * as K from '../kit.js?v=20261225j';
+import G from '../geo/china.js?v=20261225j';
 const C = { China: '#d62839' };
 const VN = [[112, 17.6, 'QĐ. Hoàng Sa (Việt Nam)', 'v', 12]];
 const NB = [[104, 46.6, 'Mông Cổ', '', 18], [78.5, 23, 'Ấn Độ', '', 18], [78, 47.8, 'Kazakhstan', '', 15], [104.6, 21.4, 'Việt Nam', 'v', 13], [121, 53.6, 'LB Nga', '', 16], [96, 21.5, 'Myanmar', '', 13]];

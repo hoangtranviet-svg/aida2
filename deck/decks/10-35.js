@@ -1,5 +1,5 @@
 // Bài 35 – SGK Địa lí 10 (KNTT): tr. 98 – 100
-import * as K from '../kit10.js?v=20261225i';
+import * as K from '../kit10.js?v=20261225j';
 const { G } = K;
 export default K.deck(35, 'Địa lí ngành bưu chính viễn thông', [
   K.clue('Truy tìm phát minh', 'Internet', ['Tôi ra đời để các máy tính nói chuyện với nhau.', 'Năm 1989 tôi bắt đầu tạo cuộc cách mạng thông tin.', 'Việt Nam kết nối với tôi năm 1997.', 'Phần lớn dữ liệu của tôi đi qua cáp dưới đáy biển.', 'Em dùng tôi để học, xem phim, nhắn tin mỗi ngày.'], 't-phone', ['Mạng Internet', 'In-tơ-nét', 'Mạng']),

@@ -1,5 +1,5 @@
 // Bài 2 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 120 – 122
-import * as K from '../kit9.js?v=20261225i';
+import * as K from '../kit9.js?v=20261225j';
 const { V } = K;
 const MD = V({ op: .9, fill: K.lv([['#d9573c', 'Hà Nội,Hải Phòng,Hưng Yên,TP. Hồ Chí Minh'], ['#ee8a55', 'Bắc Ninh,Ninh Bình,Đồng Tháp,Vĩnh Long,Cần Thơ'], ['#fbb868', 'Phú Thọ,Thái Nguyên,Quảng Ninh,Thanh Hoá,Nghệ An,Hà Tĩnh,Huế,Đà Nẵng,Khánh Hoà,Đồng Nai,Tây Ninh,An Giang,Cà Mau'], ['#fdea7e', 'Tuyên Quang,Lào Cai,Quảng Trị,Quảng Ngãi,Gia Lai,Đắk Lắk,Lâm Đồng'], ['#fffbe0', 'Lai Châu,Điện Biên,Sơn La,Cao Bằng,Lạng Sơn']]) });
 export default K.deck(2, 'Phân bố dân cư và các loại hình quần cư', [

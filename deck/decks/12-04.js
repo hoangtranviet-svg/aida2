@@ -1,5 +1,5 @@
 // Bài 4 – Thực hành: Viết báo cáo về sự phân hoá tự nhiên Việt Nam (SGK tr. 27)
-import * as K from '../kit12.js?v=20261225i';
+import * as K from '../kit12.js?v=20261225j';
 export default K.deck(4, 'Thực hành: Viết báo cáo về sự phân hoá tự nhiên Việt Nam', [
   K.clue('Năm manh mối: thành phần tự nhiên nào?', 'Khí hậu', ['Nó thay đổi từ bắc vào nam và từ thấp lên cao.', 'Nó quyết định cây gì trồng được ở đâu.', 'Nó được mô tả bằng nhiệt độ, lượng mưa, gió.', 'Ở nước ta, dãy Bạch Mã là ranh giới hai miền của nó.', 'Nó là kiểu thời tiết trung bình trong nhiều năm.'], 'v-haivan', ['Khi hau']),
   K.cover('Tiết 10 · Bài 4 · Thực hành', 'Viết báo cáo về sự phân hoá tự nhiên Việt Nam'),

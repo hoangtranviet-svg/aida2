@@ -3,10 +3,10 @@
 // HS: chọn bài/chuyên đề → vào thi ngay, tạo đề tự động, làm lại đề tự luyện, làm đề GV giao. Đồng hồ, tự lưu, đếm số lần rời trang.
 // Sau khi nộp: chấm tự động phần trắc nghiệm; tự luận HS tự chấm theo hướng dẫn chấm, GV chấm lại. Phân tích điểm yếu, tiến bộ, xếp hạng.
 // Lưu trữ: bài làm = attempt kind 'pt' (nhật kí của HS); tự chấm = attempt kind 'pts'; GV chấm lại = notes/{sid}.pt[id]; đề giao = tests kind 'pt'.
-import * as D from '../core/data.js?v=20261225i';
-import { $, $$, esc, toast, modal, uid, n1, dtime, dfull, store, toNum } from '../core/util.js?v=20261225i';
-import { ic } from '../core/icons.js?v=20261225i';
-import { line } from '../core/charts.js?v=20261225i';
+import * as D from '../core/data.js?v=20261225j';
+import { $, $$, esc, toast, modal, uid, n1, dtime, dfull, store, toNum } from '../core/util.js?v=20261225j';
+import { ic } from '../core/icons.js?v=20261225j';
+import { line } from '../core/charts.js?v=20261225j';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const VQ = V ? '?v=' + V : '';

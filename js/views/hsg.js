@@ -1,9 +1,9 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261225i';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261225i';
-import { ic } from '../core/icons.js?v=20261225i';
-import { MOD } from '../core/qbank.js?v=20261225i';
+import * as D from '../core/data.js?v=20261225j';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261225j';
+import { ic } from '../core/icons.js?v=20261225j';
+import { MOD } from '../core/qbank.js?v=20261225j';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
@@ -296,7 +296,7 @@ const mats = x => [...(x.labs || []).map(l => ['lab.html?embed=1#' + l, LABN[l] 
 const DECKN = { '11-09': 'Bài 9 – Liên minh châu Âu', '11-11': 'Bài 11 – Đông Nam Á' };
 
 // Biểu đồ minh hoạ: vẽ ĐÚNG DẠNG biểu đồ của đáp án (dữ liệu gắn sẵn trong q.figs) – không tự đoán dạng
-const PAL = ['#1f6f7d', '#e0782a', '#f2b632', '#5fb0a0', '#8e6bbf', '#c0392b'];
+const PAL = ['#1f6f7d', '#e0782a', '#f2b632', '#5fb0a0', '#8e6bbf', '#c0392b', '#3f7fd0', '#8a8f98'];
 const FIGN = { cot: 'biểu đồ cột ghép', cotchong: 'biểu đồ cột chồng', duong: 'biểu đồ đường', kethop: 'biểu đồ kết hợp cột – đường', mien: 'biểu đồ miền', tron: 'biểu đồ tròn' };
 const decOf = arr => Math.max(1, ...arr.map(v => (String(v).split('.')[1] || '').length));
 const fmt = (v, d = 0) => { const [i, f] = Math.abs(v).toFixed(d).split('.'); return (v < 0 ? '−' : '') + i.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (f ? ',' + f : ''); };

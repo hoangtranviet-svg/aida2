@@ -1,6 +1,6 @@
 // Bài 29 – Thực hành, soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225i';
-import G from '../geo/aus.js?v=20261225i';
+import * as K from '../kit.js?v=20261225j';
+import G from '../geo/aus.js?v=20261225j';
 const A = { Australia: '#e0a800' };
 const SEA = [[111.6, -28, 'ẤN ĐỘ|DƯƠNG', 'w', 19], [157, -30, 'THÁI|BÌNH DƯƠNG', 'w', 17]];
 export default K.deck(29, 'Thực hành: Tìm hiểu về kinh tế Australia', [

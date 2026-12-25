@@ -1,6 +1,6 @@
 // 3D-25 · Bài 25 – Địa lí ngành lâm nghiệp và ngành thuỷ sản
-import { terrain, scatter, fbm, smooth, mixC, plantGeo, plantMat } from '../gfx.js?v=20261225i';
-import { THREE, vec, mat, boxM, cylM, mesh, tree, water, boat, bars, stage, rng, fmtN, emitter, truck, island, rbox, plant, greenery } from '../kit.js?v=20261225i';
+import { terrain, scatter, fbm, smooth, mixC, plantGeo, plantMat } from '../gfx.js?v=20261225j';
+import { THREE, vec, mat, boxM, cylM, mesh, tree, water, boat, bars, stage, rng, fmtN, emitter, truck, island, rbox, plant, greenery } from '../kit.js?v=20261225j';
 
 // FAO SOFIA 2022 (năm 2020) và SOFIA 2024 (năm 2022) – sản lượng động vật thuỷ sản, triệu tấn
 const FISH = [{ t: '2020', v: [90.3, 87.5] }, { t: '2022', v: [91.0, 94.4] }];

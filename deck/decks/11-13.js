@@ -1,6 +1,6 @@
 // Bài 13 – soạn theo khung bài EU
-import * as K from '../kit.js?v=20261225i';
-import G from '../geo/sea.js?v=20261225i';
+import * as K from '../kit.js?v=20261225j';
+import G from '../geo/sea.js?v=20261225j';
 const F = (a, c) => Object.fromEntries(a.map(n => [n, c]));
 const F5 = ['Indonesia', 'Malaysia', 'Philippines', 'Singapore', 'Thailand'];
 const VN = [[112, 16.6, 'QĐ. Hoàng Sa|(Việt Nam)', 'v', 13], [114, 9.8, 'QĐ. Trường Sa|(Việt Nam)', 'v', 13], [114.6, 13.2, 'BIỂN ĐÔNG', 'w', 19]];

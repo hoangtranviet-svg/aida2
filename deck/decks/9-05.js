@@ -1,5 +1,5 @@
 // Bài 5 – phần Địa lí, SGK Lịch sử và Địa lí 9 (KNTT, bản chỉnh lí): tr. 129 – 135
-import * as K from '../kit9.js?v=20261225i';
+import * as K from '../kit9.js?v=20261225j';
 const { V } = K, Y = ['2010', '2015', '2020', '2024'];
 export default K.deck(5, 'Nông nghiệp', [
   K.pic('Đuổi hình bắt chữ: nông sản Việt Nam', 'Nông nghiệp', [['v-caphe', 'Cà phê', 'Cây công nghiệp lâu năm nổi tiếng nhất Tây Nguyên.', ['Cây cà phê', 'Quả cà phê']], ['v-vai', 'Vải thiều', 'Đặc sản Lục Ngạn, Bắc Ninh.', ['Vải', 'Vải Lục Ngạn', 'Quả vải']], ['v-luaag', 'Lúa', 'Cây lương thực chính, trồng nhiều nhất ở Đồng bằng sông Cửu Long.', ['Cây lúa', 'Lúa gạo', 'Cánh đồng lúa']], ['v-thanhlong', 'Thanh long', 'Loại quả vỏ hồng, tai xanh, trồng nhiều ở Lâm Đồng.', ['Quả thanh long', 'Vườn thanh long']]]),

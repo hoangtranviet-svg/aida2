@@ -1,5 +1,5 @@
 // Bài 30 – SGK Địa lí 10 (KNTT): tr. 86 – 87
-import * as K from '../kit10.js?v=20261225i';
+import * as K from '../kit10.js?v=20261225j';
 export default K.deck(30, 'Tổ chức lãnh thổ công nghiệp', [
   K.clue('Truy tìm hình thức công nghiệp', 'Khu công nghiệp', ['Tôi có hàng rào, ranh giới rõ ràng.', 'Trong tôi không có dân cư sinh sống.', 'Nhiều xí nghiệp dùng chung đường, điện, nước, xử lí nước thải.', 'Các doanh nghiệp trong tôi được hưởng ưu đãi riêng.', 'Ở Việt Nam, tôi có tên như Vsip, Yên Phong, Thăng Long.'], 'v-kcn', ['KCN']),
   K.cover('Chương 11 · Địa lí ngành công nghiệp', 'Tổ chức lãnh thổ công nghiệp', '30-1'),

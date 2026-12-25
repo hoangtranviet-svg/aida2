@@ -1,5 +1,5 @@
 // Bài 29 – Thực hành: ý nghĩa của phát triển KT–XH đối với quốc phòng, an ninh ở Nam Trung Bộ (SGK tr. 141)
-import * as K from '../kit12.js?v=20261225i';
+import * as K from '../kit12.js?v=20261225j';
 const { V } = K;
 export default K.deck(29, 'Thực hành: Phân tích ý nghĩa của phát triển kinh tế – xã hội đối với quốc phòng, an ninh ở Duyên hải Nam Trung Bộ và Tây Nguyên (Nam Trung Bộ)', [
   K.clue('Năm manh mối: người bạn của biển', 'Ngư dân bám biển', ['Họ thức dậy từ khi trời còn tối.', 'Con tàu của họ luôn treo quốc kì.', 'Họ có mặt ở ngư trường Hoàng Sa, Trường Sa.', 'Vừa làm kinh tế, vừa là “cột mốc sống” trên biển.', 'Nghề của họ là đánh bắt hải sản.'], 'v-ngudan2', ['Ngư dân', 'Người đánh cá']),
