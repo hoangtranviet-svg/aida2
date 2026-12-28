@@ -1,10 +1,10 @@
 // Bài 18 · Mục Thảo luận: HS bình luận – phản hồi theo chủ đề của giáo án; GV ghim, ẩn, xoá, trả lời
-import * as D from '../core/data.js?v=20261228c';
-import { $, $$, esc, rel, toast } from '../core/util.js?v=20261228c';
-import { ic } from '../core/icons.js?v=20261228c';
-import { B18, TOPICS, LAWS, termsIn, words } from '../core/b18.js?v=20261228c';
-import { confirmInline } from './parts.js?v=20261228c';
-import { nameOf } from './b18-game.js?v=20261228c';
+import * as D from '../core/data.js?v=20261228d';
+import { $, $$, esc, rel, toast } from '../core/util.js?v=20261228d';
+import { ic } from '../core/icons.js?v=20261228d';
+import { B18, TOPICS, LAWS, termsIn, words } from '../core/b18.js?v=20261228d';
+import { confirmInline } from './parts.js?v=20261228d';
+import { nameOf } from './b18-game.js?v=20261228d';
 
 export const topicOpen = (c, tid) => (c.modules?.[B18]?.talk?.[tid] || 'open') === 'open';
 export const talkOf = (c, tid) => (c.talk || []).filter(t => t.topic === tid);

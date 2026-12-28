@@ -1,9 +1,9 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261228c';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261228c';
-import { ic } from '../core/icons.js?v=20261228c';
-import { MOD } from '../core/qbank.js?v=20261228c';
+import * as D from '../core/data.js?v=20261228d';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261228d';
+import { ic } from '../core/icons.js?v=20261228d';
+import { MOD } from '../core/qbank.js?v=20261228d';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
@@ -345,12 +345,18 @@ function figSvg(f) {
       g += `<path d="M${yr.map((_, j) => X(j) + ' ' + y(top[j])).join('L')}L${[...yr.keys()].reverse().map(j => X(j) + ' ' + y(base[j])).join('L')}Z" fill="${PAL[i]}" fill-opacity=".85" stroke="#fff" stroke-width="1"><title>${esc(x.n)}</title></path>`;
       yr.forEach((_, j) => { const hh = y(base[j]) - y(top[j]); if (hh <= 13) lab += T_(X(j) + (j === 0 ? 16 : j === yr.length - 1 ? -16 : 0), y(top[j]) - 3, fmt(x.v[j], decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10" font-weight="700" fill="#26323a" stroke="#fff" stroke-width="2.5" paint-order="stroke"'); else lab += T_(X(j) + (j === 0 ? 16 : j === yr.length - 1 ? -16 : 0), y((base[j] + top[j]) / 2) + 4, fmt(x.v[j], decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff"'); });
       base = top; }); g += lab;
+  } else if (f.type === 'kethop' && f.stack) { // cột chồng + đường: đường nằm phía trên cột
+    const tot = yr.map((_, j) => f.bars.reduce((a, b) => a + b.v[j], 0)), mb = nice(Math.max(...tot) * 1.5), ml = nice(Math.max(...f.line.v) * 1.08), yb = v => T + ph - v / mb * ph, yl = v => T + ph - v / ml * ph, bw = Math.min(64, Math.min(...yr.slice(1).map((_, j) => X(j + 1) - X(j))) * .62), LC = '#8e2f7a';
+    g = yAx(mb, f.bars[0].unit) + yAx(ml, f.line.unit, 'R') + g;
+    yr.forEach((_, j) => { let acc = 0; f.bars.forEach((b, q) => { const v = b.v[j], d = decOf(b.v), y1 = yb(acc + v), hh = yb(acc) - y1; g += `<rect x="${X(j) - bw / 2}" y="${y1}" width="${bw}" height="${hh}" fill="${PAL[q]}"><title>${esc(b.n)}: ${fmt(v, d)}</title></rect>` + (hh < 13 ? T_(X(j) + bw / 2 + 3, y1 + hh / 2 + 4, fmt(v, d), `font-size="10" font-weight="700" fill="${PAL[q]}" ${HALO}`) : T_(X(j), y1 + hh / 2 + 4, fmt(v, d), 'text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff"')); acc += v; }); });
+    g += `<path d="${f.line.v.map((v, j) => (j ? 'L' : 'M') + X(j) + ' ' + yl(v)).join('')}" fill="none" stroke="${LC}" stroke-width="2.4"/>`;
+    f.line.v.forEach((v, j) => { const d = decOf(f.line.v); g += `<circle cx="${X(j)}" cy="${yl(v)}" r="4" fill="${LC}" stroke="#fff"><title>${esc(f.line.n)}: ${fmt(v, d)}</title></circle>` + T_(X(j), yl(v) - 10, fmt(v, d), `text-anchor="middle" font-size="10.5" font-weight="700" fill="${LC}" ${HALO}`); });
   } else if (f.type === 'kethop') {
     const bars = f.bars || [f.bar], nb = bars.length, mb = nice(Math.max(...bars.flatMap(b => b.v)) * 1.1), ml = nice(Math.max(...f.line.v) * 1.15), yb = v => T + ph - v / mb * ph, yl = v => T + ph - v / ml * ph, bw = Math.min(30, Math.min(...yr.slice(1).map((_, j) => X(j + 1) - X(j))) * .8 / nb), LC = nb > 1 ? '#8e2f7a' : PAL[1];
     g = yAx(mb, bars[0].unit) + yAx(ml, f.line.unit, 'R') + g;
     bars.forEach((b, q) => b.v.forEach((v, j) => { const d = decOf(b.v), cx = X(j) + (q - (nb - 1) / 2) * bw, thin = yb(0) - yb(v) < 46; g += `<rect x="${cx - bw / 2}" y="${yb(v)}" width="${bw}" height="${yb(0) - yb(v)}" fill="${PAL[q]}"><title>${esc(b.n)}: ${fmt(v, d)}</title></rect>` + (thin ? T_(cx, yb(v) - 4, fmt(v, d), `text-anchor="middle" font-size="10" fill="${PAL[q]}" font-weight="700" ${HALO}`) : `<text x="${cx}" y="${yb(0) - 6}" transform="rotate(-90 ${cx} ${yb(0) - 6})" text-anchor="start" dominant-baseline="middle" font-size="10" fill="#fff" font-weight="700">${fmt(v, d)}</text>`); }));
     g += `<path d="${f.line.v.map((v, j) => (j ? 'L' : 'M') + X(j) + ' ' + yl(v)).join('')}" fill="none" stroke="${LC}" stroke-width="2.4"/>`;
-    f.line.v.forEach((v, j) => { const d = decOf(f.line.v); g += `<circle cx="${X(j)}" cy="${yl(v)}" r="4" fill="${LC}" stroke="#fff"><title>${esc(f.line.n)}: ${fmt(v, d)}</title></circle>` + T_(nb > 1 ? X(j) : X(j) + bw / 2 + 3, yl(v) - (nb > 1 ? 11 : 7), fmt(v, d), `text-anchor="${nb > 1 ? 'middle' : 'start'}" font-size="10.5" font-weight="700" fill="${LC}" ${HALO}`); });
+    f.line.v.forEach((v, j) => { const d = decOf(f.line.v); g += `<circle cx="${X(j)}" cy="${yl(v)}" r="4" fill="${LC}" stroke="#fff"><title>${esc(f.line.n)}: ${fmt(v, d)}</title></circle>` + T_(nb > 1 || yr.length > 6 ? X(j) : X(j) + bw / 2 + 3, yl(v) - (nb > 1 || yr.length > 6 ? 11 : 7), fmt(v, d), `text-anchor="${nb > 1 || yr.length > 6 ? 'middle' : 'start'}" font-size="10.5" font-weight="700" fill="${LC}" ${HALO}`); });
   }
   return `<svg viewBox="0 0 ${W} ${H}" class="hsg-fig">${g}${axes}</svg>`;
 }
