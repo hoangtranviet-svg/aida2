@@ -1,9 +1,9 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261225l';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261225l';
-import { ic } from '../core/icons.js?v=20261225l';
-import { MOD } from '../core/qbank.js?v=20261225l';
+import * as D from '../core/data.js?v=20261228a';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261228a';
+import { ic } from '../core/icons.js?v=20261228a';
+import { MOD } from '../core/qbank.js?v=20261228a';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
@@ -107,11 +107,11 @@ export default {
           ${open ? `<div class="hsg-ans tn"><b>Đáp án: ${q.key || '–'}</b>${r && !gv ? ` · em chọn ${r.ch} – ${r.ok ? 'chính xác!' : 'chưa đúng, xem lại kiến thức trọng tâm của bài.'}` : ''}${q.exp ? `<div class="hsg-rich" style="margin-top:8px">${q.exp}</div>` : ''}</div>` : ''}`;
       } else {
         const guideBox = `<details class="hsg-tip"><summary>${ic('spark')} Dàn ý trả lời dạng “${tp[0]}”</summary><ol>${tp[1].map(x => `<li>${x}</li>`).join('')}</ol></details>`;
-        if (gv) body = guideBox + (open ? `<div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} Đáp án mẫu (hướng dẫn chấm)</div>${q.ans || '<p class="muted">Tài liệu không có hướng dẫn cho câu này.</p>'}</div>` : '') + gvAnswers(q);
+        if (gv) body = guideBox + (open ? `<div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} ${q.sol ? 'Lời giải chi tiết' : 'Đáp án mẫu (hướng dẫn chấm)'}</div>${q.ans || '<p class="muted">Tài liệu không có hướng dẫn cho câu này.</p>'}</div>` : '') + gvAnswers(q);
         else if (!r) body = guideBox + `<textarea class="inp hsg-ta" data-q="${q.id}" rows="6" placeholder="Viết bài làm của em theo dàn ý: mỗi ý một dòng, bắt đầu bằng dấu “-”…">${esc(store.get(KEY + '-draft-' + q.id) || '')}</textarea>
           <div class="row" style="justify-content:space-between;gap:8px;margin-top:8px"><span class="muted hsg-cnt" style="font-size:12px">${minOf(q) > 1 ? `Viết ít nhất ${minOf(q)} kí tự để nộp` : 'Ghi đáp án của em rồi bấm nộp'}</span><button class="btn pri" data-sub="${q.id}" disabled>${ic('lock')} Nộp bài & mở đáp án mẫu</button></div>`;
         else body = `<div class="hsg-mine"><div class="hsg-ans-h">${ic('pen')} Bài làm của em <span class="muted" style="font-weight:400">· ${dfull(r.ts)}</span></div><div class="hsg-mine-t">${esc(r.t || '').replace(/\n/g, '<br>')}</div></div>
-          <div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} Đáp án mẫu (hướng dẫn chấm)</div>${q.ans}</div>
+          <div class="hsg-ans"><div class="hsg-ans-h">${ic('check')} ${q.sol ? 'Lời giải chi tiết' : 'Đáp án mẫu (hướng dẫn chấm)'}</div>${q.ans}</div>
           <div class="row hsg-self" style="gap:8px;margin-top:10px;align-items:center"><span class="muted" style="font-size:12.5px">Em tự đánh giá:</span>${Object.entries(SELF).map(([k2, [t, p]]) => `<button class="btn sm ${r.self === k2 ? 'pri' : ''}" data-self="${k2}" data-q="${q.id}">${t}</button>`).join('')}<button class="btn sm" data-redo="${q.id}" style="margin-left:auto">${ic('repeat')} Làm lại</button></div>`;
       }
       return `<article class="card hsg-q" id="q-${q.id}">${stem}${body}</article>`;
@@ -307,7 +307,7 @@ const nice = m => { if (!(m > 0)) return 1; const p = 10 ** Math.floor(Math.log1
 const T_ = (x, y, t, o = '') => `<text x="${x}" y="${y}" ${o}>${t}</text>`;
 function figSvg(f) {
   const W = 680, H = 330, L = 62, R = f.type === 'kethop' ? 62 : f.type === 'duong' ? 46 : 18, T = 26, B = 40, pw = W - L - R, ph = H - T - B; let g = '';
-  const yAx = (max, unit, side = 'L') => { let o = ''; for (let k = 0; k <= 5; k++) { const v = max / 5 * k, yy = T + ph - ph * k / 5; o += side === 'L' ? `<path d="M${L} ${yy}H${W - R}" stroke="#ece7da"/>` + T_(L - 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : 1), 'text-anchor="end" font-size="11" fill="#6b6552"') : T_(W - R + 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : (Math.round(v * 10) === v * 10 ? 1 : 2)), 'font-size="11" fill="#6b6552"'); } return o + T_(side === 'L' ? Math.max(L, 40) : Math.min(W - R, W - 40), T - 12, esc(unit), 'font-size="11" font-weight="700" fill="#26323a" text-anchor="middle"'); };
+  const yAx = (max, unit, side = 'L') => { let o = ''; const nk = f.k || 5; for (let k = 0; k <= nk; k++) { const v = max / nk * k, yy = T + ph - ph * k / nk; o += side === 'L' ? `<path d="M${L} ${yy}H${W - R}" stroke="#ece7da"/>` + T_(L - 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : 1), 'text-anchor="end" font-size="11" fill="#6b6552"') : T_(W - R + 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : (Math.round(v * 10) === v * 10 ? 1 : 2)), 'font-size="11" fill="#6b6552"'); } return o + T_(side === 'L' ? Math.max(L, 40) : Math.min(W - R, W - 40), T - 12, esc(unit), 'font-size="11" font-weight="700" fill="#26323a" text-anchor="middle"'); };
   const axes = `<path d="M${L} ${T}V${T + ph}H${W - R}" stroke="#7d7768" fill="none"/>` + (f.type === 'kethop' ? `<path d="M${W - R} ${T}V${T + ph}" stroke="#7d7768"/>` : '');
   if (f.type === 'tron') {
     const n = f.pies.length, cw = W / n, r = Math.min(cw / 2 - 26, 112), cy = 140, H2 = 300;
@@ -320,7 +320,7 @@ function figSvg(f) {
       g += T_(cx, cy + r + 30, esc(p.n), 'text-anchor="middle" font-size="12.5" font-weight="700" fill="#26323a"'); });
     return `<svg viewBox="0 0 ${W} ${H2}" class="hsg-fig">${g}</svg>`;
   }
-  const yr = f.x, prop = ['duong', 'mien', 'kethop'].includes(f.type), pad = f.type === 'mien' ? 0 : f.type === 'kethop' ? 46 : 22;
+  const yr = f.x, prop = f.prop || ['duong', 'mien', 'kethop'].includes(f.type), pad = f.prop ? 60 : f.type === 'mien' ? 0 : f.type === 'kethop' ? 46 : 22;
   const X = j => prop ? L + pad + (yr[j] - yr[0]) / (yr[yr.length - 1] - yr[0]) * (pw - 2 * pad) : L + pw / yr.length * (j + .5);
   yr.forEach((t, j) => { const close = j > 0 && X(j) - X(j - 1) < 36; g += T_(X(j), T + ph + 18 + (close ? 13 : 0), t, 'text-anchor="middle" font-size="11.5" fill="#26323a"'); });
   if (f.type === 'cot' || f.type === 'cotchong') {

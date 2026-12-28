@@ -1,7 +1,7 @@
 // 3D-16 · Bài 16 – Thực hành: Phân tích phân bố đất và sinh vật trên thế giới
-import { THREE, latLonToVec3, makeGlobe, starfield } from '../core.js?v=20261225l';
-import { earthTexture } from '../earth.js?v=20261225l';
-import { ribbon } from '../gfx.js?v=20261225l';
+import { THREE, latLonToVec3, makeGlobe, starfield } from '../core.js?v=20261228a';
+import { earthTexture } from '../earth.js?v=20261228a';
+import { ribbon } from '../gfx.js?v=20261228a';
 
 // Các kiểu thảm thực vật chính và nhóm đất tương ứng (sơ đồ khái quát theo SGK)
 const Z = [
