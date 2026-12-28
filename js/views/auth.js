@@ -1,10 +1,10 @@
 // Đăng nhập, đăng kí, bắt đầu (tạo lớp / vào lớp)
-import * as D from '../core/data.js?v=20261228b';
-import { $, esc, toast, initials } from '../core/util.js?v=20261228b';
-import { ic, LOGO } from '../core/icons.js?v=20261228b';
-import { DEMO } from '../core/seed.js?v=20261228b';
-import { access } from '../core/access.js?v=20261228b';
-import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261228b';
+import * as D from '../core/data.js?v=20261228c';
+import { $, esc, toast, initials } from '../core/util.js?v=20261228c';
+import { ic, LOGO } from '../core/icons.js?v=20261228c';
+import { DEMO } from '../core/seed.js?v=20261228c';
+import { access } from '../core/access.js?v=20261228c';
+import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261228c';
 
 // Thẻ đăng nhập / đăng kí: nằm ngay đầu trang giới thiệu (js/views/landing.js)
 const login = {

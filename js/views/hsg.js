@@ -1,9 +1,9 @@
 // Ôn thi học sinh giỏi Địa lí – kiến thức trọng tâm, mô hình 3D, hình minh hoạ và toàn bộ câu hỏi theo từng bài.
 // HS phải nộp bài làm (tự luận) hoặc chọn đáp án (trắc nghiệm) thì mới xem được đáp án mẫu. GV xem được đáp án và bài làm của HS.
-import * as D from '../core/data.js?v=20261228b';
-import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261228b';
-import { ic } from '../core/icons.js?v=20261228b';
-import { MOD } from '../core/qbank.js?v=20261228b';
+import * as D from '../core/data.js?v=20261228c';
+import { $, $$, esc, toast, store, modal, dfull, rel, saveFile } from '../core/util.js?v=20261228c';
+import { ic } from '../core/icons.js?v=20261228c';
+import { MOD } from '../core/qbank.js?v=20261228c';
 
 const V = new URL(import.meta.url).searchParams.get('v') || '';
 const GRADES = { 9: 'Địa lí 9', 10: 'Địa lí 10', 11: 'Địa lí 11', 12: 'Địa lí 12' };
@@ -310,11 +310,11 @@ function figSvg(f) {
   const yAx = (max, unit, side = 'L') => { let o = ''; const nk = f.k || 5; for (let k = 0; k <= nk; k++) { const v = max / nk * k, yy = T + ph - ph * k / nk; o += side === 'L' ? `<path d="M${L} ${yy}H${W - R}" stroke="#ece7da"/>` + T_(L - 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : 1), 'text-anchor="end" font-size="11" fill="#6b6552"') : T_(W - R + 6, yy + 4, fmt(v, Number.isInteger(Math.round(v * 1000) / 1000) ? 0 : (Math.round(v * 10) === v * 10 ? 1 : 2)), 'font-size="11" fill="#6b6552"'); } return o + T_(side === 'L' ? Math.max(L, 40) : Math.min(W - R, W - 40), T - 12, esc(unit), 'font-size="11" font-weight="700" fill="#26323a" text-anchor="middle"'); };
   const axes = `<path d="M${L} ${T}V${T + ph}H${W - R}" stroke="#7d7768" fill="none"/>` + (f.type === 'kethop' ? `<path d="M${W - R} ${T}V${T + ph}" stroke="#7d7768"/>` : '');
   if (f.type === 'tron') {
-    const n = f.pies.length, cw = W / n, r = Math.min(cw / 2 - 26, 112), cy = 140, H2 = 300;
-    f.pies.forEach((p, i) => { const cx = cw * i + cw / 2; let a0 = -Math.PI / 2;
+    const n = f.pies.length, cw = W / n, r0 = Math.min(cw / 2 - 26, 112), rm = Math.max(...f.pies.map(p => p.r || 1)), cy = 140, H2 = 300;
+    f.pies.forEach((p, i) => { const cx = cw * i + cw / 2, r = r0 * (p.r || 1) / rm; let a0 = -Math.PI / 2;
       p.v.forEach((v, j) => { if (!v) return; const a1 = a0 + v / 100 * 2 * Math.PI, big = a1 - a0 > Math.PI ? 1 : 0, P = a => [cx + r * Math.cos(a), cy + r * Math.sin(a)], [x0, y0] = P(a0), [x1, y1] = P(a1);
         g += `<path d="M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 ${big} 1 ${x1} ${y1}Z" fill="${PAL[j]}" stroke="#fff" stroke-width="1.2"><title>${esc(f.parts[j])}: ${fmt(v)}%</title></path>`;
-        const am = (a0 + a1) / 2, inside = v >= 6, ca = Math.cos(am), sa = Math.sin(am);
+        const am = (a0 + a1) / 2, inside = v * r / r0 >= 6, ca = Math.cos(am), sa = Math.sin(am);
         if (inside) g += T_(cx + r * .62 * ca, cy + r * .62 * sa + 4, fmt(v, decOf(p.v)), 'text-anchor="middle" font-size="12" font-weight="700" fill="#fff"');
         else { const ex = cx + (r + 10) * ca, ey = cy + (r + 10) * sa, side = ca >= 0 ? 1 : -1, lx = ex + side * 10; g += `<path d="M${cx + r * ca} ${cy + r * sa}L${ex} ${ey}H${lx}" stroke="#7d7768" fill="none"/>` + T_(lx + side * 3, ey + 4, fmt(v, decOf(p.v)), `text-anchor="${side > 0 ? 'start' : 'end'}" font-size="10.5" font-weight="700" fill="#26323a"`); } a0 = a1; });
       g += T_(cx, cy + r + 30, esc(p.n), 'text-anchor="middle" font-size="12.5" font-weight="700" fill="#26323a"'); });
@@ -327,13 +327,13 @@ function figSvg(f) {
     const st = f.type === 'cotchong', max = nice(Math.max(...yr.map((_, j) => st ? f.s.reduce((a, x) => a + x.v[j], 0) : Math.max(...f.s.map(x => x.v[j])))) * 1.06), lo0 = st ? 0 : Math.min(0, ...f.s.flatMap(x => x.v)), stp = lo0 < 0 ? nice(Math.max(max, -lo0) / 4) : 0, hi = stp ? Math.ceil(max / 1.06 / stp) * stp : max, lo = stp ? -Math.ceil(-lo0 * 1.04 / stp) * stp : 0, y = v => T + ph - (v - lo) / (hi - lo) * ph, gw = pw / yr.length;
     if (stp) { let o = ''; for (let v = lo; v <= hi + 1e-9; v += stp) o += `<path d="M${L} ${y(v)}H${W - R}" stroke="${Math.abs(v) < 1e-9 ? '#7d7768' : '#ece7da'}"/>` + T_(L - 6, y(v) + 4, fmt(v, Number.isInteger(stp) ? 0 : 1), 'text-anchor="end" font-size="11" fill="#6b6552"'); g = o + T_(L, T - 12, esc(f.unit), 'font-size="11" font-weight="700" fill="#26323a" text-anchor="middle"') + g; }
     else g = yAx(max, f.unit) + g;
-    yr.forEach((_, j) => { if (st) { let acc = 0; const bw = gw * .46; f.s.forEach((x, i) => { const v = x.v[j]; const d = decOf(f.s.flatMap(z => z.v)); g += `<rect x="${X(j) - bw / 2}" y="${y(acc + v)}" width="${bw}" height="${y(acc) - y(acc + v)}" fill="${PAL[i]}"><title>${esc(x.n)}: ${fmt(v, d)}</title></rect>` + T_(X(j), y(acc + v / 2) + 4, fmt(v, d), 'text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700"'); acc += v; }); g += T_(X(j), y(acc) - 5, fmt(acc, decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10.5" fill="#26323a" font-weight="700"'); }
+    yr.forEach((_, j) => { if (st) { let acc = 0; const bw = gw * .46; f.s.forEach((x, i) => { const v = x.v[j]; const d = decOf(f.s.flatMap(z => z.v)); g += `<rect x="${X(j) - bw / 2}" y="${y(acc + v)}" width="${bw}" height="${y(acc) - y(acc + v)}" fill="${PAL[i]}"><title>${esc(x.n)}: ${fmt(v, d)}</title></rect>` + (y(acc) - y(acc + v) < 13 ? T_(X(j) + bw / 2 + 4, y(acc + v / 2) + 4, fmt(v, d), `font-size="10.5" fill="${PAL[i]}" font-weight="700"`) : T_(X(j), y(acc + v / 2) + 4, fmt(v, d), 'text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700"')); acc += v; }); g += T_(X(j), y(acc) - 5, fmt(acc, decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10.5" fill="#26323a" font-weight="700"'); }
       else { const bw = Math.min(gw * .74 / f.s.length, 46), x0 = X(j) - bw * f.s.length / 2; f.s.forEach((x, i) => { const v = x.v[j]; const d = decOf(f.s.flatMap(z => z.v)); g += `<rect x="${x0 + bw * i + 1}" y="${y(Math.max(v, 0))}" width="${bw - 2}" height="${Math.abs(y(0) - y(v))}" fill="${PAL[i]}"><title>${esc(x.n)}: ${fmt(v, d)}</title></rect>` + T_(x0 + bw * i + bw / 2, v < 0 ? y(v) + 12 : y(v) - 4, fmt(v, d), 'text-anchor="middle" font-size="9.5" fill="#26323a"'); }); } });
   } else if (f.type === 'duong') {
     const max = nice(Math.max(...f.s.flatMap(x => x.v)) * 1.08), y = v => T + ph - v / max * ph; g = yAx(max, f.unit) + g;
     const d = decOf(f.s.flatMap(z => z.v));
     f.s.forEach((x, i) => { g += `<path d="${x.v.map((v, j) => (j ? 'L' : 'M') + X(j) + ' ' + y(v)).join('')}" fill="none" stroke="${PAL[i]}" stroke-width="2.4"/>`; x.v.forEach((v, j) => { g += `<circle cx="${X(j)}" cy="${y(v)}" r="3.6" fill="${PAL[i]}"><title>${esc(x.n)}: ${fmt(v, d)}</title></circle>`; }); });
-    yr.forEach((_, j) => { const pts = []; f.s.forEach((x, i) => { const v = x.v[j]; const same = pts.find(p => p.v === v); if (same) same.c = '#26323a'; else pts.push({ v, c: PAL[i] }); });
+    if (!f.nolab) yr.forEach((_, j) => { const pts = []; f.s.forEach((x, i) => { const v = x.v[j]; const same = pts.find(p => p.v === v); if (same) same.c = '#26323a'; else pts.push({ v, c: PAL[i] }); });
       pts.sort((a, b) => b.v - a.v); const last = j === yr.length - 1;
       if (last) { const ys = spread(pts.map(p => y(p.v) + 4)); pts.forEach((p, k) => { g += T_(X(j) + 8, ys[k], fmt(p.v, d), `font-size="10.5" fill="${p.c}" font-weight="700" ${HALO}`); }); return; }
       const up = pts.length > 1 ? pts.slice(0, -1) : pts, dn = pts.length > 1 ? [pts[pts.length - 1]] : [];
@@ -346,17 +346,17 @@ function figSvg(f) {
       yr.forEach((_, j) => { const hh = y(base[j]) - y(top[j]); if (hh <= 13) lab += T_(X(j) + (j === 0 ? 16 : j === yr.length - 1 ? -16 : 0), y(top[j]) - 3, fmt(x.v[j], decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10" font-weight="700" fill="#26323a" stroke="#fff" stroke-width="2.5" paint-order="stroke"'); else lab += T_(X(j) + (j === 0 ? 16 : j === yr.length - 1 ? -16 : 0), y((base[j] + top[j]) / 2) + 4, fmt(x.v[j], decOf(f.s.flatMap(z => z.v))), 'text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff"'); });
       base = top; }); g += lab;
   } else if (f.type === 'kethop') {
-    const mb = nice(Math.max(...f.bar.v) * 1.1), ml = nice(Math.max(...f.line.v) * 1.15), yb = v => T + ph - v / mb * ph, yl = v => T + ph - v / ml * ph, bw = Math.min(30, Math.min(...yr.slice(1).map((_, j) => X(j + 1) - X(j))) * .8);
-    g = yAx(mb, f.bar.unit) + yAx(ml, f.line.unit, 'R') + g;
-    f.bar.v.forEach((v, j) => { const d = decOf(f.bar.v); g += `<rect x="${X(j) - bw / 2}" y="${yb(v)}" width="${bw}" height="${yb(0) - yb(v)}" fill="${PAL[0]}"><title>${esc(f.bar.n)}: ${fmt(v, d)}</title></rect>` + `<text x="${X(j)}" y="${yb(0) - 6}" transform="rotate(-90 ${X(j)} ${yb(0) - 6})" text-anchor="start" dominant-baseline="middle" font-size="10" fill="#fff" font-weight="700">${fmt(v, d)}</text>`; });
-    g += `<path d="${f.line.v.map((v, j) => (j ? 'L' : 'M') + X(j) + ' ' + yl(v)).join('')}" fill="none" stroke="${PAL[1]}" stroke-width="2.4"/>`;
-    f.line.v.forEach((v, j) => { const d = decOf(f.line.v); g += `<circle cx="${X(j)}" cy="${yl(v)}" r="4" fill="${PAL[1]}" stroke="#fff"><title>${esc(f.line.n)}: ${fmt(v, d)}</title></circle>` + T_(X(j) + bw / 2 + 3, yl(v) - 7, fmt(v, d), `text-anchor="start" font-size="10.5" font-weight="700" fill="${PAL[1]}" ${HALO}`); });
+    const bars = f.bars || [f.bar], nb = bars.length, mb = nice(Math.max(...bars.flatMap(b => b.v)) * 1.1), ml = nice(Math.max(...f.line.v) * 1.15), yb = v => T + ph - v / mb * ph, yl = v => T + ph - v / ml * ph, bw = Math.min(30, Math.min(...yr.slice(1).map((_, j) => X(j + 1) - X(j))) * .8 / nb), LC = nb > 1 ? '#8e2f7a' : PAL[1];
+    g = yAx(mb, bars[0].unit) + yAx(ml, f.line.unit, 'R') + g;
+    bars.forEach((b, q) => b.v.forEach((v, j) => { const d = decOf(b.v), cx = X(j) + (q - (nb - 1) / 2) * bw, thin = yb(0) - yb(v) < 46; g += `<rect x="${cx - bw / 2}" y="${yb(v)}" width="${bw}" height="${yb(0) - yb(v)}" fill="${PAL[q]}"><title>${esc(b.n)}: ${fmt(v, d)}</title></rect>` + (thin ? T_(cx, yb(v) - 4, fmt(v, d), `text-anchor="middle" font-size="10" fill="${PAL[q]}" font-weight="700" ${HALO}`) : `<text x="${cx}" y="${yb(0) - 6}" transform="rotate(-90 ${cx} ${yb(0) - 6})" text-anchor="start" dominant-baseline="middle" font-size="10" fill="#fff" font-weight="700">${fmt(v, d)}</text>`); }));
+    g += `<path d="${f.line.v.map((v, j) => (j ? 'L' : 'M') + X(j) + ' ' + yl(v)).join('')}" fill="none" stroke="${LC}" stroke-width="2.4"/>`;
+    f.line.v.forEach((v, j) => { const d = decOf(f.line.v); g += `<circle cx="${X(j)}" cy="${yl(v)}" r="4" fill="${LC}" stroke="#fff"><title>${esc(f.line.n)}: ${fmt(v, d)}</title></circle>` + T_(nb > 1 ? X(j) : X(j) + bw / 2 + 3, yl(v) - (nb > 1 ? 11 : 7), fmt(v, d), `text-anchor="${nb > 1 ? 'middle' : 'start'}" font-size="10.5" font-weight="700" fill="${LC}" ${HALO}`); });
   }
   return `<svg viewBox="0 0 ${W} ${H}" class="hsg-fig">${g}${axes}</svg>`;
 }
 function figLeg(f) {
   if (f.type === 'tron') return f.parts.map((n, i) => `<span><i style="background:${PAL[i]}"></i>${esc(n)}</span>`).join('');
-  if (f.type === 'kethop') return `<span><i style="background:${PAL[0]}"></i>${esc(f.bar.n)} (${esc(f.bar.unit)})</span><span><i style="background:${PAL[1]};height:3px;margin-bottom:4px"></i>${esc(f.line.n)} (${esc(f.line.unit)})</span>`;
+  if (f.type === 'kethop') return (f.bars || [f.bar]).map((b, i) => `<span><i style="background:${PAL[i]}"></i>${esc(b.n)} (${esc(b.unit)})</span>`).join('') + `<span><i style="background:${f.bars ? '#8e2f7a' : PAL[1]};height:3px;margin-bottom:4px"></i>${esc(f.line.n)} (${esc(f.line.unit)})</span>`;
   return f.s.map((x, i) => `<span><i style="background:${PAL[i]}${f.type === 'duong' ? ';height:3px;margin-bottom:4px' : ''}"></i>${esc(x.n)}</span>`).join('');
 }
 const figBox = f => `<div class="cd-fig">${f.title ? `<div class="hsg-fig-t">${esc(f.title)}</div>` : ''}${figSvg(f)}<div class="hsg-leg">${figLeg(f)}</div>${f.note ? `<div class="muted" style="font-size:12px">${esc(f.note)}</div>` : ''}</div>`;
