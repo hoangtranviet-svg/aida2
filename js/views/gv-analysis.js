@@ -1,11 +1,11 @@
 // GV · Phân tích bài kiểm tra
-import * as D from '../core/data.js?v=20261228d';
-import { $, esc, n1, n2, pct, dd, toast, getSample, avg } from '../core/util.js?v=20261228d';
-import { ic } from '../core/icons.js?v=20261228d';
-import { MOD, OBJ, ERR, TYPE_NAME } from '../core/qbank.js?v=20261228d';
-import { testResults, itemStats, objectiveScores, diffLabel, discLabel, remedies } from '../core/insight.js?v=20261228d';
-import { histogram, hbars } from '../core/charts.js?v=20261228d';
-import { objChip, lvChip, L } from './parts.js?v=20261228d';
+import * as D from '../core/data.js?v=20261231a';
+import { $, esc, n1, n2, pct, dd, toast, getSample, avg } from '../core/util.js?v=20261231a';
+import { ic } from '../core/icons.js?v=20261231a';
+import { MOD, OBJ, ERR, TYPE_NAME } from '../core/qbank.js?v=20261231a';
+import { testResults, itemStats, objectiveScores, diffLabel, discLabel, remedies } from '../core/insight.js?v=20261231a';
+import { histogram, hbars } from '../core/charts.js?v=20261231a';
+import { objChip, lvChip, L } from './parts.js?v=20261231a';
 
 export default {
   title: 'Phân tích bài kiểm tra',

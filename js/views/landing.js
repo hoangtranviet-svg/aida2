@@ -1,21 +1,21 @@
 // Trang đầu: giới thiệu và đăng nhập / đăng kí trên cùng một trang (#gioi-thieu, #dang-nhap, #dang-ki)
-import { $, esc } from '../core/util.js?v=20261228d';
-import { ic, duo, LOGO } from '../core/icons.js?v=20261228d';
-import { MODULES, OBJ } from '../core/qbank.js?v=20261228d';
+import { $, esc } from '../core/util.js?v=20261231a';
+import { ic, duo, LOGO, BRAND } from '../core/icons.js?v=20261231a';
+import { MODULES, OBJ } from '../core/qbank.js?v=20261231a';
 const ALLQ = 1512; // số câu trong ngân hàng chung khối 10, 11, 12 (ngân hàng 12 chỉ nạp khi cần)
-import { mountGlobe } from '../core/globe.js?v=20261228d';
-import { reveal } from '../core/motion.js?v=20261228d';
-import { PRICES, vnd } from '../core/access.js?v=20261228d';
-import { mountHero } from '../core/hero3d.js?v=20261228d';
-import { authCard } from './auth.js?v=20261228d';
-import * as D from '../core/data.js?v=20261228d';
+import { mountGlobe } from '../core/globe.js?v=20261231a';
+import { reveal } from '../core/motion.js?v=20261231a';
+import { PRICES, vnd } from '../core/access.js?v=20261231a';
+import { mountHero } from '../core/hero3d.js?v=20261231a';
+import { authCard } from './auth.js?v=20261231a';
+import * as D from '../core/data.js?v=20261231a';
 
 export default {
   bare: true, title: 'Giới thiệu',
   render(el, ctx) {
     const u = D.me(), mode = !u && location.hash === '#dang-ki' ? 'dang-ki' : 'dang-nhap';
     el.innerHTML = `<div class="land">
-    <div class="land-nav"><div class="bar"><a class="logo" href="#gioi-thieu" data-to="dau-trang">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a>
+    <div class="land-nav"><div class="bar"><a class="logo" href="#gioi-thieu" data-to="dau-trang">${LOGO}<span>${BRAND}<small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a>
       <nav class="links"><a href="#gioi-thieu" data-to="tinh-nang">Tính năng</a><a href="#gioi-thieu" data-to="quy-trinh">Cách dùng</a><a href="#gioi-thieu" data-to="hoc-lieu">Học liệu 3D</a><a href="#gioi-thieu" data-to="bang-gia">Bảng giá</a></nav>
       ${u ? `<a class="btn pri" href="#">${ic('arrowR')} Vào lớp học</a>` : `<a class="btn ghost" href="#dang-nhap">Đăng nhập</a><a class="btn pri" href="#dang-ki">Đăng kí</a>`}</div></div>
 

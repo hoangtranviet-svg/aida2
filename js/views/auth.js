@@ -1,10 +1,10 @@
 // Đăng nhập, đăng kí, bắt đầu (tạo lớp / vào lớp)
-import * as D from '../core/data.js?v=20261228d';
-import { $, esc, toast, initials } from '../core/util.js?v=20261228d';
-import { ic, LOGO } from '../core/icons.js?v=20261228d';
-import { DEMO } from '../core/seed.js?v=20261228d';
-import { access } from '../core/access.js?v=20261228d';
-import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261228d';
+import * as D from '../core/data.js?v=20261231a';
+import { $, esc, toast, initials } from '../core/util.js?v=20261231a';
+import { ic, LOGO, BRAND } from '../core/icons.js?v=20261231a';
+import { DEMO } from '../core/seed.js?v=20261231a';
+import { access } from '../core/access.js?v=20261231a';
+import { codeBox, codeFromUrl, clearUrlCode } from './join-ui.js?v=20261231a';
 
 // Thẻ đăng nhập / đăng kí: nằm ngay đầu trang giới thiệu (js/views/landing.js)
 const login = {
@@ -100,7 +100,7 @@ const waiting = {
   render(el) {
     const u = D.me();
     el.innerHTML = `<div class="auth-form" style="min-height:100vh"><div class="auth-card card" style="padding:28px">
-      <a class="logo" href="#">${LOGO}<span><b>AIDA 2.0</b><small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a>
+      <a class="logo" href="#">${LOGO}<span>${BRAND}<small>ĐỊA LÍ · LỚP HỌC SỐ</small></span></a>
       ${u.rejected ? `<div class="note sun">${ic('alert')}<div><b>Tài khoản giáo viên chưa được chấp thuận.</b> Thầy/cô liên hệ quản trị viên của trường để được hỗ trợ.</div></div>`
         : `<div><span class="pill p-warn">Đang chờ phê duyệt</span><h2 style="margin-top:12px">Tài khoản giáo viên đã được tạo</h2></div>
       <p class="muted">Để bảo vệ dữ liệu học sinh, mỗi tài khoản giáo viên cần quản trị viên phê duyệt trước khi tạo lớp. Trang này tự chuyển sang lớp học ngay khi tài khoản được duyệt, không cần tải lại.</p>`}

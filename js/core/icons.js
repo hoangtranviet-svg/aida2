@@ -63,7 +63,8 @@ const P = {
 export const ic = (n, cls = '') => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="${cls}">${P[n] || P.info}</svg>`;
 
 // Biểu trưng AIDA: Trái Đất với kinh tuyến và một điểm toạ độ
-export const LOGO = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#0064d6"/><g fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.3"><ellipse cx="20" cy="20" rx="7.5" ry="18"/><path d="M2 20h36M5 11h30M5 29h30"/></g><path d="M11 14c3-2 6 1 8-1s5-1 6 2-3 4-1 7-3 5-6 3-2-4-5-5-4-4-2-6z" fill="var(--land)" opacity=".95"/><circle cx="27.5" cy="12.5" r="3.2" fill="var(--sun)" stroke="var(--surface)" stroke-width="1.5"/></svg>`;
+export const LOGO = `<img src="img/logo-144.webp" width="42" height="42" alt="">`;
+export const BRAND = `<b>AIDA <em>2.0</em></b>`;
 
 // Biểu tượng hai tông dùng ở trang giới thiệu (xanh đậm, xanh dương, xanh lá, vàng, san hô)
 const DUO = {
