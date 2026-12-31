@@ -1,13 +1,13 @@
 // Mặt tiền lớp dữ liệu: chọn máy chủ thật (Firebase) nếu có cấu hình, ngược lại chạy thử trên trình duyệt.
 // Giao diện chỉ gọi các hàm trong tệp này nên không phụ thuộc máy chủ.
-import { ALL_MODULES } from './qbank.js?v=20261231a';
+import { ALL_MODULES } from './qbank.js?v=20261231b';
 let B = null;
 export let MODE = 'demo';
 export let CAN = { reset: true, files: 'local' };
 
 export async function init() {
-  let cfg = null, admins = []; try { const K = await import('../config.js?v=20261231a'); cfg = K.FIREBASE; admins = K.ADMINS || []; } catch (e) { cfg = null; }
-  B = cfg ? await import('./data-fb.js?v=20261231a') : await import('./data-demo.js?v=20261231a');
+  let cfg = null, admins = []; try { const K = await import('../config.js?v=20261231b'); cfg = K.FIREBASE; admins = K.ADMINS || []; } catch (e) { cfg = null; }
+  B = cfg ? await import('./data-fb.js?v=20261231b') : await import('./data-demo.js?v=20261231b');
   MODE = B.MODE; CAN = B.CAN;
   B.subscribe((why, local) => subs.forEach(fn => fn(why, local)));
   return B.init(cfg, admins);

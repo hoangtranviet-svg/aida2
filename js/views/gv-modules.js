@@ -1,11 +1,11 @@
 // GV · Module & lịch mở (thời gian thực)
-import * as D from '../core/data.js?v=20261231a';
-import { esc, dd, toast, modal, DAY } from '../core/util.js?v=20261231a';
-import { ic } from '../core/icons.js?v=20261231a';
-import { modsOf, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20261231a';
-import { progress } from '../core/insight.js?v=20261231a';
-import { statePill, modIcon } from './parts.js?v=20261231a';
-import { moduleDetail } from './module-detail.js?v=20261231a';
+import * as D from '../core/data.js?v=20261231b';
+import { esc, dd, toast, modal, DAY } from '../core/util.js?v=20261231b';
+import { ic } from '../core/icons.js?v=20261231b';
+import { modsOf, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20261231b';
+import { progress } from '../core/insight.js?v=20261231b';
+import { statePill, modIcon } from './parts.js?v=20261231b';
+import { moduleDetail } from './module-detail.js?v=20261231b';
 
 const toLocal = ts => { const d = new Date(ts - new Date().getTimezoneOffset() * 6e4); return d.toISOString().slice(0, 16); };
 
@@ -26,7 +26,7 @@ export default {
           <div class="row" style="gap:8px">${md.state !== 'locked' ? `<label class="row" style="gap:6px;font-size:12.5px;color:var(--muted)">Hạn <input class="inp sm" type="datetime-local" data-due="${m.code}" value="${md.due ? toLocal(md.due) : ''}" style="width:auto"></label>` : ''}
             <div class="seg" data-code="${m.code}">${['locked', 'open', 'review'].map(s => `<button type="button" data-v="${s}" class="${md.state === s ? 'on' : ''}">${{ locked: 'Khoá', open: 'Mở', review: 'Ôn tập' }[s]}</button>`).join('')}</div>
             ${(m.tdecks || []).map(([id, lb]) => `<span class="row td-btn" style="gap:0"><button class="btn sm" data-view="deck.html?embed=1&d=${id}#${id}" data-vt="Bài giảng của thầy · ${esc(lb)}" data-tip="Xem bài giảng của thầy – ${esc(lb)}">${ic('slides')} Slide của thầy · ${esc(lb.split(' – ')[0])}</button><a class="btn sm ghost" href="deck.html?mode=present#${id}" target="_blank" rel="noopener" data-tip="Trình chiếu ${esc(lb)} toàn màn hình">${ic('arrowR')}</a></span>`).join('')}
-            ${EXT_LINK[m.code] ? `<a class="btn sm" href="${EXT_LINK[m.code].url}" target="_blank" rel="noopener" data-tip="${esc(EXT_LINK[m.code].tip)}">${ic('globe')} ${EXT_LINK[m.code].name}</a>` : ''}
+            ${EXT_LINK[m.code] ? `<span class="row td-btn" style="gap:0"><button class="btn sm" data-view="${EXT_LINK[m.code].url}" data-vt="${m.bai} · ${EXT_LINK[m.code].name}" data-tip="${esc(EXT_LINK[m.code].tip)}">${ic('globe')} ${EXT_LINK[m.code].name}</button><a class="btn sm ghost" href="${EXT_LINK[m.code].url.replace('?embed=1', '')}" target="_blank" rel="noopener" aria-label="Mở toàn màn hình" data-tip="Mở toàn màn hình để dạy trên lớp">${ic('arrowR')}</a></span>` : ''}
             ${m.code === 'DL10.B18' ? `<button class="btn sm" data-b18 data-tip="Thảo luận của học sinh, chấm rubric, điểm trò chơi Phá án 4 hồ sơ">${ic('comment')} Thảo luận & trò chơi</button>` : ''}
             <button class="btn sm ghost" data-detail="${m.code}" data-tip="Dữ liệu học tập của học sinh">${ic('chart')}</button>${deckOf(m) ? `<button class="btn sm" data-view="${matOf(m).url}" data-vt="${m.bai} · Mô hình 3D" data-tip="Mở mô hình 3D">${ic('cube')} Mô hình 3D</button><button class="btn sm" data-view="${deckOf(m).url}" data-vt="${m.bai} · Slide bài giảng" data-tip="Mở slide bài giảng">${ic('slides')} Slide</button>` : ''}${matOf(m) ? `${deckOf(m) ? '' : `<button class="btn sm ghost" data-view="${matOf(m).url}" data-tip="Xem trước ${matOf(m).name}">${ic('eye')}</button>`}${m.deck ? `<a class="btn sm ghost" href="deck.html?mode=present#${m.deck}" target="_blank" rel="noopener" data-tip="Trình chiếu toàn màn hình trên lớp">${ic('slides')}</a>${/^(9|10|11|12)-\d\d$/.test(m.deck) ? `<a class="btn sm ghost" href="deck.html?ppt=1#${m.deck}" target="_blank" rel="noopener" data-tip="Tải bài giảng về máy dạng PowerPoint">${ic('download')} PPT</a>` : ''}` : ''}` : `<span class="pill p-lock plain" data-tip="Bài này chưa có học liệu số">Chưa có học liệu</span>`}${m.tt17 ? `<span class="pill p-warn plain" data-tip="${esc(m.tt17)}">TT 17/2025</span>` : ''}</div></div>`; }).join('')}</div></div>`).join('')}`;
     el.querySelectorAll('.seg[data-code]').forEach(sg => sg.querySelectorAll('button').forEach(b => (b.onclick = () => {
@@ -38,6 +38,6 @@ export default {
     el.querySelectorAll('[data-due]').forEach(i => (i.onchange = () => { const t = new Date(i.value).getTime(); if (!isNaN(t)) { D.act.setModule(i.dataset.due, { due: t }); toast('Đã đặt hạn ' + dd(t), 'clock'); } }));
     el.querySelector('[data-b18]')?.addEventListener('click', () => ctx.go('gv-b18'));
     el.querySelectorAll('[data-detail]').forEach(b => (b.onclick = () => moduleDetail(c, b.dataset.detail)));
-    el.querySelectorAll('[data-view]').forEach(b => (b.onclick = () => modal({ title: b.dataset.vt || 'Xem trước học liệu', wide: true, body: `<iframe src="${b.dataset.view}" style="width:100%;height:70vh;border:0;border-radius:12px;background:#0b1320" title="Xem trước học liệu" allow="fullscreen"></iframe>` })));
+    el.querySelectorAll('[data-view]').forEach(b => (b.onclick = () => modal({ title: b.dataset.vt || 'Xem trước học liệu', wide: true, body: `<iframe src="${b.dataset.view}" style="width:100%;height:70vh;border:0;border-radius:12px;background:#0b1320" title="Xem trước học liệu" allow="fullscreen; camera"></iframe>` })));
   },
 };

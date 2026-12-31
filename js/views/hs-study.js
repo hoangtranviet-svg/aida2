@@ -1,10 +1,10 @@
 // HS · Học module: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
-import * as D from '../core/data.js?v=20261231a';
-import { $, $$, esc, toast } from '../core/util.js?v=20261231a';
-import { ic } from '../core/icons.js?v=20261231a';
-import { allQ, MOD, ERR, OBJ, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20261231a';
-import { moduleProgress } from '../core/insight.js?v=20261231a';
-import { statePill, objChip, L, stemHTML } from './parts.js?v=20261231a';
+import * as D from '../core/data.js?v=20261231b';
+import { $, $$, esc, toast } from '../core/util.js?v=20261231b';
+import { ic } from '../core/icons.js?v=20261231b';
+import { allQ, MOD, ERR, OBJ, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20261231b';
+import { moduleProgress } from '../core/insight.js?v=20261231b';
+import { statePill, objChip, L, stemHTML } from './parts.js?v=20261231b';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -15,7 +15,7 @@ const XT = code => code === 'DL10.B18' ? [['b18game', 'Trò chơi: Phá án 4 h�
 const TD = m => (m.tdecks || []).map(([id, lb]) => [`td:${id}`, `Bài giảng của thầy · ${lb.split(' – ')[0]}`, 'slides', lb]);
 function tabs(m, mat, code) {
   const A = ACTS(m), T = TD(m), X = XT(code), D2 = deckOf(m); if (!A.length && !T.length && !X.length && !D2) return '';
-  return `<div class="seg mod-tabs" role="tablist" style="margin-bottom:10px;flex-wrap:wrap">${mat ? `<button class="on" data-act-tab="mat" role="tab">${ic(mat.kind === 'deck' ? 'slides' : 'cube')} ${mat.kind === 'deck' ? (T.length ? 'Bài giảng AIDA' : 'Bài giảng') : 'Mô hình 3D'}</button>` : ''}${D2 ? `<button data-act-tab="sl" role="tab">${ic('slides')} Slide bài giảng</button>` : ''}${T.map(([k, t, i, lb]) => `<button data-act-tab="${k}" role="tab" title="${esc(lb)}">${ic(i)} ${esc(t)}</button>`).join('')}${A.map(([k, t, i], n) => `<button data-act-tab="${k}" role="tab" class="${!mat && n === 0 ? 'on' : ''}">${ic(i)} ${t}</button>`).join('')}${X.map(([k, t, i]) => `<button data-act-tab="${k}" role="tab" class="b18-tab">${ic(i)} ${t}</button>`).join('')}</div>`;
+  return `<div class="seg mod-tabs" role="tablist" style="margin-bottom:10px;flex-wrap:wrap">${mat ? `<button class="on" data-act-tab="mat" role="tab">${ic(mat.kind === 'deck' ? 'slides' : 'cube')} ${mat.kind === 'deck' ? (T.length ? 'Bài giảng AIDA' : 'Bài giảng') : 'Mô hình 3D'}</button>` : ''}${D2 ? `<button data-act-tab="sl" role="tab">${ic('slides')} Slide bài giảng</button>` : ''}${EXT_LINK[code]?.hs ? `<button data-act-tab="ext" role="tab">${ic('globe')} ${EXT_LINK[code].name}</button>` : ''}${T.map(([k, t, i, lb]) => `<button data-act-tab="${k}" role="tab" title="${esc(lb)}">${ic(i)} ${esc(t)}</button>`).join('')}${A.map(([k, t, i], n) => `<button data-act-tab="${k}" role="tab" class="${!mat && n === 0 ? 'on' : ''}">${ic(i)} ${t}</button>`).join('')}${X.map(([k, t, i]) => `<button data-act-tab="${k}" role="tab" class="b18-tab">${ic(i)} ${t}</button>`).join('')}</div>`;
 }
 const hsgBtn = m => m.links?.hsg ? `<div class="row" style="gap:8px;margin:6px 2px 0"><span class="muted" style="font-size:12.5px">Ôn sâu hơn:</span><button class="btn sm" data-go="on-thi-hsg" data-p='${JSON.stringify({ g: 11, u: m.links.hsg })}'>${ic('flame')} Ôn thi HSG phần này</button></div>` : '';
 export default {
@@ -30,8 +30,8 @@ export default {
     const pool = allQ(c).filter(q => q.t === 'mc' && (p.o ? q.o === p.o : q.m === code)); const mat = matOf(m), sl = deckOf(m);
     el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="back">${ic('arrowL')} ${p.o ? 'Việc cần làm' : 'Lộ trình'}</button>${statePill(st)}<span class="mono muted" style="font-size:12px">${code}</span>
       ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" id="fullLink" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
-      <div class="study${pool.length ? '' : ' solo'}"><div style="min-width:0">${tabs(m, mat, code)}<div id="actPane" hidden></div>${sl ? `<div class="mod-pick" id="pick"><p>Em muốn bắt đầu với phần nào? Đổi qua lại lúc nào cũng được bằng các nút phía trên.</p><div><button type="button" data-pick="mat"><img src="deck/img/lab10/${m.lab}-1.webp" alt="" loading="lazy"><span><b>${ic('cube')} Mô hình 3D</b><i>Tự xoay, phóng to, làm nhiệm vụ khám phá</i></span></button><button type="button" data-pick="sl"><img src="deck/img/cover10/${m.lab}.webp" alt="" loading="lazy"><span><b>${ic('slides')} Slide bài giảng</b><i>Học đủ kiến thức SGK, trò chơi, ghi bài</i></span></button></div></div>` : ''}<div id="matPane"${sl ? ' hidden' : ''}>${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" ${sl ? '' : `src="${mat.url}"`} allow="fullscreen"></iframe>
-        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>${m.soon ? 'Nội dung module đang được cập nhật' : 'Bài này chưa có học liệu số'}</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}${EXT_LINK[code]?.hs ? `<div class="row" style="gap:8px;margin:6px 2px 0"><a class="btn sm" href="${EXT_LINK[code].url}" target="_blank" rel="noopener">${ic('globe')} ${EXT_LINK[code].name}</a></div>` : ''}</div>${hsgBtn(m)}</div>
+      <div class="study${pool.length ? '' : ' solo'}"><div style="min-width:0">${tabs(m, mat, code)}<div id="actPane" hidden></div>${sl ? `<div class="mod-pick" id="pick"><p>Em muốn bắt đầu với phần nào? Đổi qua lại lúc nào cũng được bằng các nút phía trên.</p><div><button type="button" data-pick="mat"><img src="deck/img/lab10/${m.lab}-1.webp" alt="" loading="lazy"><span><b>${ic('cube')} Mô hình 3D</b><i>Tự xoay, phóng to, làm nhiệm vụ khám phá</i></span></button><button type="button" data-pick="sl"><img src="deck/img/cover10/${m.lab}.webp" alt="" loading="lazy"><span><b>${ic('slides')} Slide bài giảng</b><i>Học đủ kiến thức SGK, trò chơi, ghi bài</i></span></button>${EXT_LINK[code]?.hs ? `<button type="button" data-pick="ext"><img src="${EXT_LINK[code].img}" alt="" loading="lazy"><span><b>${ic('globe')} ${EXT_LINK[code].name}</b><i>${EXT_LINK[code].desc}</i></span></button>` : ''}</div></div>` : ''}<div id="matPane"${sl ? ' hidden' : ''}>${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" ${sl ? '' : `src="${mat.url}"`} allow="fullscreen; camera"></iframe>
+        <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>${m.soon ? 'Nội dung module đang được cập nhật' : 'Bài này chưa có học liệu số'}</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>${hsgBtn(m)}</div>
         ${pool.length || p.o ? '<div class="card qpanel" id="quiz"></div>' : ''}</div>`;
     $('#back').onclick = () => ctx.go(p.o ? 'hs-viec-can-lam' : 'hs-lo-trinh');
     $$('[data-go]', el).forEach(b => (b.onclick = () => ctx.go(b.dataset.go, JSON.parse(b.dataset.p))));
@@ -41,19 +41,20 @@ export default {
       $$('[data-act-tab]', el).forEach(b => b.classList.toggle('on', b.dataset.actTab === k));
       const mp = $('#matPane', el), ap = $('#actPane', el); if (!ap) return; $('#pick', el)?.remove();
       xClean?.(); xClean = null;
-      el.querySelector('.study')?.classList.toggle('b18-wide', k.startsWith('b18')); // trò chơi, thảo luận: dùng cả chiều ngang
+      el.querySelector('.study')?.classList.toggle('b18-wide', k.startsWith('b18') || k === 'ext'); // trò chơi, thảo luận, hành trình 3D: dùng cả chiều ngang
       if (k.startsWith('b18')) {
         mp.hidden = true; ap.hidden = false; const vq = new URL(import.meta.url).search || '';
         if (k === 'b18game') { const { mountGame } = await import('./b18-game.js' + vq); xClean = mountGame(ap); }
         else { const { mountTalk } = await import('./b18-talk.js' + vq); xClean = mountTalk(ap); D.act.logEvent({ m: code, type: 'activity_open', payload: { kind: 'talk' } }); }
         return;
       }
-      if (k === 'mat' || k === 'sl' || k.startsWith('td:')) {
-        mp.hidden = false; ap.hidden = true; const fr = $('#lab', el); const url = k === 'mat' ? mat.url : k === 'sl' ? sl.url : `deck.html?embed=1&d=${k.slice(3)}#${k.slice(3)}`;
+      if (k === 'mat' || k === 'sl' || k === 'ext' || k.startsWith('td:')) {
+        mp.hidden = false; ap.hidden = true; const fr = $('#lab', el); const url = k === 'mat' ? mat.url : k === 'sl' ? sl.url : k === 'ext' ? EXT_LINK[code].url : `deck.html?embed=1&d=${k.slice(3)}#${k.slice(3)}`;
         if (fr && fr.getAttribute('src') !== url) fr.setAttribute('src', url);
         const fl = $('#fullLink', el); if (fl) fl.href = url.replace('embed=1&', '').replace('?embed=1', '');
-        if (fl) fl.innerHTML = `${ic('arrowR')} Mở ${k === 'mat' ? mat.name : k === 'sl' ? sl.name : 'bài giảng'} toàn màn hình`;
+        if (fl) fl.innerHTML = `${ic('arrowR')} Mở ${k === 'mat' ? mat.name : k === 'sl' ? sl.name : k === 'ext' ? 'hành trình' : 'bài giảng'} toàn màn hình`;
         if (k === 'sl') D.act.logEvent({ m: code, type: 'activity_open', payload: { kind: 'deck' } });
+        else if (k === 'ext') D.act.logEvent({ m: code, type: 'activity_open', payload: { kind: 'diadoi' } });
         else if (k !== 'mat') D.act.logEvent({ m: code, type: 'activity_open', payload: { kind: 'teacher_deck', deck: k.slice(3) } });
         return;
       }
