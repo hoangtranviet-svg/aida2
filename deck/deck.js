@@ -11,7 +11,8 @@ export async function runDeck(id) {
   if (embedded) document.body.classList.add('embed');
   let present = q.get('mode') === 'present' && !embedded;
   let def;
-  try { def = (await import(`./decks/${id}.js?v=20261231b`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
+  try { def = (await import(`./decks/${id}.js?v=20270101a`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
+  if (def.css) await new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = def.css; l.onload = l.onerror = ok; document.head.append(l); });   // kiểu riêng của bài
   document.title = def.title + ' – AIDA 2.0';
   $('#bar h1').textContent = def.title;
   if (def.pptx && !embedded) { const a = document.createElement('a'); a.className = 'btn'; a.href = def.pptx; a.download = ''; a.textContent = 'Tải PPTX'; a.title = 'Tải tệp PowerPoint gốc'; $('#fullBtn').before(a); if (q.has('ppt')) setTimeout(() => a.click(), 900); } $('#bar .code').textContent = def.code;
@@ -39,19 +40,21 @@ export async function runDeck(id) {
   const els = S.map((s, i) => { const el = make(s, i); sc.append(el); return el; });
   els.forEach((el, i) => { const s = S[i]; MOUNT[s.kind]?.(el, s, i, api); s.mount?.(el, api, i); });
   $('#loading')?.remove();
+  (def.links || []).forEach(([tx, href]) => { const a = document.createElement('a'); a.className = 'btn'; a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = tx; (embedded ? $('#nav #count') : $('#fullBtn')).before(a); });
   // tải bài giảng về máy dạng PowerPoint (tạo ngay trên trình duyệt)
   if (!def.pptx && !embedded && S.some(s => s.kind === 'eu')) {
     const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.id = 'pptBtn'; b.textContent = 'Tải PowerPoint'; b.title = 'Tải bài giảng về máy (.pptx), chữ và bảng sửa được'; $('#fullBtn').before(b);
-    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20261231b')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
+    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20270101a')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
     if (q.has('ppt')) setTimeout(() => b.click(), 900);
   }
 
   // ---------- điều hướng ----------
   const frags = i => [...els[i].querySelectorAll('.frag')];
   function show(i, f = 0) {
-    document.querySelectorAll('video.vid').forEach(v => { v.pause(); });
+    document.querySelectorAll('video').forEach(v => { v.pause(); }); const was = els[cur], from = cur;
     cur = Math.max(0, Math.min(N - 1, i)); frag = f;
     els.forEach((el, k) => el.classList.toggle('on', k === cur));
+    if (def.fx && was !== els[cur] && ready) trans(was, els[cur], S[Math.max(from, cur)].fx, cur < from);
     frags(cur).forEach((x, k) => x.classList.toggle('shown', !present || k < frag));
     $('#count').textContent = `${cur + 1}/${N}`; $('#prog').style.width = ((cur + 1) / N * 100) + '%';
     $('#prev').disabled = cur === 0 && frag === 0; $('#next').disabled = cur === N - 1 && (!present || frag >= frags(cur).length);
@@ -63,6 +66,9 @@ export async function runDeck(id) {
     paintDots(); checkDone();
     if (!embedded) history.replaceState(null, '', location.pathname + location.search + '#' + def.id + (cur ? '/' + (cur + 1) : ''));
   }
+  // hiệu ứng chuyển cảnh: slide cũ nằm lại bên dưới trong lúc slide mới đi vào
+  const FX = ['truot', 'mo', 'phong', 'rem', 'lat']; let ready = false, txq = 0;
+  function trans(a, b, fx, back) { if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; clearTimeout(txq); els.forEach(e => e.classList.remove('bye')); a.classList.add('bye'); sc.dataset.fx = ''; void sc.offsetWidth; sc.dataset.fx = fx || FX[cur % FX.length]; sc.classList.toggle('back', back); txq = setTimeout(() => { a.classList.remove('bye'); sc.dataset.fx = ''; }, 900); }
   function next() { const fs = frags(cur); if (present && frag < fs.length) { frag++; fs.forEach((x, k) => x.classList.toggle('shown', k < frag)); $('#next').disabled = cur === N - 1 && frag >= fs.length; $('#prev').disabled = false; return; } if (cur < N - 1) show(cur + 1, 0); }
   function prev() { if (present && frag > 0) { frag--; frags(cur).forEach((x, k) => x.classList.toggle('shown', k < frag)); return; } if (cur > 0) show(cur - 1, present ? frags(cur - 1).length : 0); }
   const quizIdx = S.map((s, i) => (s.kind === 'quiz' || s.kind === 'truefalse' || s.quiz) ? i : -1).filter(i => i >= 0);
@@ -102,7 +108,7 @@ export async function runDeck(id) {
   addEventListener('resize', fit); new ResizeObserver(fit).observe($('#stage')); fit();
   track('open', { mode: present ? 'present' : 'study' });
   const start = +(location.hash.split('/')[1] || 1) - 1;
-  setMode(present); show(start || 0);
+  setMode(present); show(start || 0); ready = true;
   window.AIDA_DECK = { show, next, prev, setMode, def };
 }
 

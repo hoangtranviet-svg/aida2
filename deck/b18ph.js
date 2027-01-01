@@ -1,0 +1,20 @@
+// Ảnh Wikimedia Commons của Bài 18 lớp 10: mã → [md5, tên tệp, tác giả, giấy phép, chú thích, cỡ lớn nhất]
+export const CM18 = {
+  "x-amazon": ["d0", "Aerial view of the Amazon Rainforest.jpg", "lubasi", "CC BY-SA 2.0", "Rừng mưa nhiệt đới A-ma-dôn nhìn từ trên cao"],
+  "x-tara": ["5a", "Tarangire-Natpark800600.jpg", "ProfessorX", "Phạm vi công cộng", "Xa van ở Tan-da-ni-a", 960],
+  "x-beech": ["6e", "Primeval beech forest, Badínsky prales.jpg", "Fagus pudica", "CC BY-SA 4.0", "Rừng lá rộng ôn đới ở Xlô-va-ki-a"],
+  "x-tundra": ["17", "Greenland scoresby-sydkapp2 hg.jpg", "Hannes Grobe, AWI", "CC BY-SA 2.5", "Đài nguyên ở Grơn-len"],
+  "x-arctic": ["68", "Arctic ice.jpg", "Patrick Kelley", "CC BY 2.0", "Băng trên Bắc Băng Dương"],
+  "x-kili": ["6c", "Kilimanjaro from Amboseli.jpg", "Sergey Pesterev", "CC BY-SA 4.0", "Núi Ki-li-man-gia-rô nhìn từ xa van Am-bô-xê-li"],
+  "x-takla": ["7c", "Taklamakan desert.jpg", "Pravit", "CC BY-SA 4.0", "Hoang mạc Tác-la-ma-can, khoảng 39°B", 960],
+  "x-nm": ["9d", "Inner Mongolia grassland (2005).jpg", "用心阁", "CC BY-SA 3.0", "Thảo nguyên Nội Mông, Trung Quốc"],
+  "x-lao": ["dc", "Laoshan.jpg", "风之清扬", "CC BY-SA 3.0", "Núi Lao Sơn ven biển Sơn Đông, Trung Quốc"],
+  "x-sapa": ["62", "Sa Pa ngày tuyết 2.jpg", "Hoang Giang Hai", "CC BY 2.0", "Sa Pa ngày tuyết rơi, tháng 12/2013", 960],
+  "x-dalat": ["a2", "Xuan Huong Lake 11.jpg", "Diane Selwyn", "CC BY-SA 3.0", "Hồ Xuân Hương, Đà Lạt"],
+  "x-rau": ["46", "Vegetable-terraces, Da Lat 01.jpg", "Diane Selwyn", "Phạm vi công cộng", "Ruộng rau ôn đới ở Đà Lạt"],
+  "x-gobi": ["79", "Gobi Desert.jpg", "Wikimedia Commons", "CC BY-SA 3.0", "Hoang mạc Gô-bi"],
+  "x-konza": ["64", "Konza1.jpg", "Kgwo1972", "Phạm vi công cộng", "Thảo nguyên cỏ cao ở bang Can-dớt, Hoa Kỳ"],
+  "x-chimbo": ["be", "Chimborazo, aspecto norte, Ecuador. (26354503702).jpg", "Dick Culbert", "CC BY 2.0", "Núi Chim-bô-ra-xô (Ê-cu-a-đo), dãy An-đét", 960],
+  "x-rust": ["6e", "Rusty machinery at Hatfield Broad Oak Essex England.jpg", "Acabashi", "CC BY-SA 4.0", "Máy móc bị hoen gỉ"],
+  "x-muoi": ["48", "Aedes aegypti biting human.jpg", "Bộ Nông nghiệp Hoa Kỳ", "Phạm vi công cộng", "Muỗi vằn, vật truyền bệnh sốt xuất huyết"],
+};
