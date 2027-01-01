@@ -1,8 +1,8 @@
 // Bài 18 lớp 10 – bộ công cụ trên lớp: đồng hồ đếm giờ, sơ đồ 4 nhóm, bảng phá án, trình phát video theo từng tin, đấu trường tính điểm.
 // Mọi lựa chọn của thầy (tên HS, thẻ giơ, điểm) chỉ lưu trên máy đang trình chiếu.
-import { vidURL } from './vid.js?v=20270101b';
-import * as K0 from './kit.js?v=20270101b';
-import { WORLD, ASIA } from './b18geo.js?v=20270101b';
+import { vidURL } from './vid.js?v=20270101c';
+import * as K0 from './kit.js?v=20270101c';
+import { WORLD, ASIA } from './b18geo.js?v=20270101c';
 const X = K0.X, ico = K0.ico;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -82,7 +82,7 @@ function roster(api) {
   const T = g => o.querySelector(`[data-g="${g}"]`), get = g => T(g).value.split('\n').map(s => s.trim()).filter(Boolean), deal = L => { const B = [[], [], [], []]; L.forEach((n, i) => B[i % 4].push(n)); B.forEach((b, i) => { T(i + 1).value = b.join('\n'); }); };
   const mix = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   o.onclick = async e => { const a = e.target.closest('[data-r]')?.dataset.r; if (e.target === o || a === 'x') return o.remove(); if (a === 'clr') [1, 2, 3, 4].forEach(g => { T(g).value = ''; }); if (a === 'mix') { const L = [1, 2, 3, 4].flatMap(get); if (!L.length) return api.toast('Chưa có tên để chia'); deal(mix(L)); }
-    if (a === 'aida') { const b = e.target; b.disabled = true; b.textContent = 'Đang lấy danh sách…'; try { const D = await import('../js/core/data.js?v=20270101b'); await D.init(); let L = [], n = 0; while (!L.length && n++ < 24) { if (D.me()?.role === 'hs') throw 0; L = D.cls() ? D.students().map(s => s.name) : []; if (!L.length) await new Promise(r => setTimeout(r, 300)); } if (!L.length) throw 0; deal(mix(L)); api.toast(`Đã lấy ${L.length} bạn lớp ${D.cls().name || ''}`); } catch (x) { api.toast('Chưa lấy được. Thầy/cô hãy đăng nhập AIDA và chọn lớp trước.'); } b.disabled = false; b.textContent = 'Lấy danh sách lớp trên AIDA'; }
+    if (a === 'aida') { const b = e.target; b.disabled = true; b.textContent = 'Đang lấy danh sách…'; try { const D = await import('../js/core/data.js?v=20270101c'); await D.init(); let L = [], n = 0; while (!L.length && n++ < 24) { if (D.me()?.role === 'hs') throw 0; L = D.cls() ? D.students().map(s => s.name) : []; if (!L.length) await new Promise(r => setTimeout(r, 300)); } if (!L.length) throw 0; deal(mix(L)); api.toast(`Đã lấy ${L.length} bạn lớp ${D.cls().name || ''}`); } catch (x) { api.toast('Chưa lấy được. Thầy/cô hãy đăng nhập AIDA và chọn lớp trước.'); } b.disabled = false; b.textContent = 'Lấy danh sách lớp trên AIDA'; }
     if (a === 'ok') { [1, 2, 3, 4].forEach(g => { ST.r[g] = get(g).slice(0, 8); }); save(); o.remove(); api.toast('Đã lưu sơ đồ lớp'); } };
   o.addEventListener('keydown', e => e.stopPropagation()); document.body.append(o);
 }
@@ -142,7 +142,7 @@ function wireArena(el, api, i, RD) {
 // ---------- gắn sự kiện chung cho mọi slide ----------
 const wired = new WeakSet();
 export function wire(el, api, i, s) {
-  el.querySelectorAll('[data-lat]').forEach(b => (b.onclick = () => { const p = el.querySelector('[data-da]'), on = p.dataset.da === '0'; p.dataset.da = on ? 1 : 0; b.textContent = on ? 'Xem lại phiếu trắng' : 'Xem đáp án mặt sau'; }));
+  el.querySelectorAll('[data-lat]').forEach(b => (b.onclick = () => { const p = el.querySelector('[data-da]'), on = p.dataset.da === '0'; p.dataset.da = on ? 1 : 0; b.textContent = on ? 'Xem phiếu trắng' : 'Xem đáp án'; }));
   el.dataset.fit = '1'; el.style.setProperty('--f', '1'); if (wired.has(el)) return; wired.add(el);
   el.addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (c) { ctl(c.closest('[data-ck]').dataset.ck, c.dataset.c); c.blur(); return; } const r = e.target.closest('[data-roster]'); if (r) return roster(api); const nw = e.target.closest('[data-new]'); if (nw) { if (nw.dataset.sure) { ST.v = {}; ST.ar = {}; ST.pa = {}; ST.p = {}; save(); Object.values(CK).forEach(k => { k.el = 0; k.ex = 0; k.run = false; paint(k); }); nw.textContent = 'Bắt đầu lớp mới'; delete nw.dataset.sure; api.toast('Đã xoá điểm, thẻ giơ và đặt lại đồng hồ'); } else { nw.dataset.sure = 1; nw.textContent = 'Bấm lần nữa để xoá điểm cũ'; setTimeout(() => { if (nw.dataset.sure) { delete nw.dataset.sure; nw.textContent = 'Bắt đầu lớp mới'; } }, 4000); } return; }
     const vb = e.target.closest('[data-v] button[data-g]'); if (vb) { const h = vb.closest('[data-v]').dataset.v, g = vb.dataset.g, L = ['r', 'g', 'b', '']; const v = (ST.v[h] ||= {}); v[g] = L[(L.indexOf(v[g] || '') + 1) % 4]; save(); return; }
