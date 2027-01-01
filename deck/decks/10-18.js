@@ -1,8 +1,8 @@
 // Bài 18 – SGK Địa lí 10 (KNTT): tr. 53 – 54. Tiến trình theo giáo án “Phá án 4 hồ sơ” của thầy Trần Việt Hoàng, tổ chức 4 nhóm.
-import * as K from '../kit10.js?v=20270101a';
-import { pic } from '../games.js?v=20270101a';
-import { CM18 } from '../b18ph.js?v=20270101a';
-import { P, N4, THE, VAI, ST, defClock, clock, seats, gallery, votes, cards3, ph, im3, mapNhiet, mapA, nui, KILI, HLS, video, arena, wire } from '../b18kit.js?v=20270101a';
+import * as K from '../kit10.js?v=20270101b';
+import { pic } from '../games.js?v=20270101b';
+import { CM18 } from '../b18ph.js?v=20270101b';
+import { P, N4, THE, VAI, ST, defClock, clock, seats, gallery, votes, cards3, ph, im3, mapNhiet, mapA, nui, KILI, HLS, video, arena, wire } from '../b18kit.js?v=20270101b';
 K.addPhotos(CM18);
 const V = new URL(import.meta.url).search, SG = 'SGK Địa lí 10 (KNTT), tr. ', ico = K.ico;
 const li = (a, f = 1) => `<ul class="l18">${a.map(x => `<li class="${f ? 'frag' : ''}">${x}</li>`).join('')}</ul>`;

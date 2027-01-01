@@ -11,7 +11,7 @@ export async function runDeck(id) {
   if (embedded) document.body.classList.add('embed');
   let present = q.get('mode') === 'present' && !embedded;
   let def;
-  try { def = (await import(`./decks/${id}.js?v=20270101a`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
+  try { def = (await import(`./decks/${id}.js?v=20270101b`)).default; } catch (e) { $('#loading').textContent = 'Không tìm thấy bài giảng “' + id + '”.'; return; }
   if (def.css) await new Promise(ok => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = def.css; l.onload = l.onerror = ok; document.head.append(l); });   // kiểu riêng của bài
   document.title = def.title + ' – AIDA 2.0';
   $('#bar h1').textContent = def.title;
@@ -44,7 +44,7 @@ export async function runDeck(id) {
   // tải bài giảng về máy dạng PowerPoint (tạo ngay trên trình duyệt)
   if (!def.pptx && !embedded && S.some(s => s.kind === 'eu')) {
     const b = document.createElement('button'); b.className = 'btn'; b.type = 'button'; b.id = 'pptBtn'; b.textContent = 'Tải PowerPoint'; b.title = 'Tải bài giảng về máy (.pptx), chữ và bảng sửa được'; $('#fullBtn').before(b);
-    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20270101a')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
+    b.onclick = async () => { b.disabled = true; try { await (await import('./pptx.js?v=20270101b')).exportPptx(def, { make, fit: fitText, toast, host: sc }); } catch (e) { toast('Chưa tải được, thử lại nhé'); } b.disabled = false; };
     if (q.has('ppt')) setTimeout(() => b.click(), 900);
   }
 
@@ -130,9 +130,10 @@ function fillGaps(el) {
 // ---------- các kiểu slide ----------
 const head = s => `${s.kicker ? `<div class="s-kick">${s.kicker}</div>` : ''}${s.title ? `<h2 class="s-h">${s.title}</h2>` : ''}`;
 const bullets = (b, frag = true) => `<ul class="b">${b.map(x => Array.isArray(x) ? `<li class="${frag ? 'frag' : ''}">${x[0]}<ul>${x.slice(1).map(y => `<li>${y}</li>`).join('')}</ul></li>` : `<li class="${frag ? 'frag' : ''}">${x}</li>`).join('')}</ul>`;
+window.phatVideo = b => import('./vid.js?v=20270101b').then(m => m.playBtn(b));
 const KIND = {
   eu: s => (s.bg || '') + (s.bare ? s.body : `<div class="in">${s.kick ? `<div class="k">${s.kick}</div>` : ''}<h2>${s.title}</h2><div class="bd">${s.body}</div></div>`),
-  img: (s, i) => `<img class="full" src="${s.src}" alt="${esc(s.alt || '')}" ${i > 2 ? 'loading="lazy"' : ''} draggable="false">${s.video ? `<button class="vbtn" type="button" onclick="const v=this.nextElementSibling;v.hidden=false;this.hidden=true;v.play()">▶ Xem video</button><video class="vid" src="${s.video}" controls preload="none" playsinline hidden></video>` : ''}`,
+  img: (s, i) => `<img class="full" src="${s.src}" alt="${esc(s.alt || '')}" ${i > 2 ? 'loading="lazy"' : ''} draggable="false">${s.video ? `<button class="vbtn" type="button" onclick="phatVideo(this)">▶ Xem video</button><video class="vid" data-src="${s.video}" controls preload="none" playsinline hidden></video>` : ''}`,
   cover: (s, i, d) => `${s.art || ''}<div class="in"><div class="s-kick">${s.kicker || ''}</div><h1>${s.title}</h1><div class="sub">${s.sub || ''}</div></div><div class="meta">${s.meta || ''}</div>`,
   goals: s => `<div class="in">${head(s)}<div class="s-body">${bullets(s.items, false)}${s.codes ? `<div style="align-self:end">${s.codes.map(c => `<span class="tag">${c}</span>`).join('')}</div>` : ''}</div></div>`,
   content: s => `<div class="in">${head(s)}<div class="s-body ${s.fig ? (s.layout || 'split') : ''}"><div>${s.bullets ? bullets(s.bullets) : ''}${s.after || ''}</div>${s.fig ? `<div style="min-height:0;display:flex;flex-direction:column">${s.fig}</div>` : ''}</div></div>`,
