@@ -1,10 +1,10 @@
 // HS · Học module: mô hình 3D + luyện tập theo mục tiêu (ghi dấu vết để phân tích)
-import * as D from '../core/data.js?v=20270101c';
-import { $, $$, esc, toast } from '../core/util.js?v=20270101c';
-import { ic } from '../core/icons.js?v=20270101c';
-import { allQ, MOD, ERR, OBJ, matOf, deckOf, EXT_LINK } from '../core/qbank.js?v=20270101c';
-import { moduleProgress } from '../core/insight.js?v=20270101c';
-import { statePill, objChip, L, stemHTML } from './parts.js?v=20270101c';
+import * as D from '../core/data.js?v=20270102a';
+import { $, $$, esc, toast } from '../core/util.js?v=20270102a';
+import { ic } from '../core/icons.js?v=20270102a';
+import { allQ, MOD, ERR, OBJ, matOf, deckOf, EXT_LINK, phieuOf } from '../core/qbank.js?v=20270102a';
+import { moduleProgress } from '../core/insight.js?v=20270102a';
+import { statePill, objChip, L, stemHTML } from './parts.js?v=20270102a';
 
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -29,7 +29,7 @@ export default {
     if (st === 'locked' && !p.o) { el.innerHTML = `<div class="empty">${ic('lock')}<b>Module đang khoá</b><span>Thầy/cô sẽ mở module này theo lịch học.</span><a class="btn" href="#hs-lo-trinh">Về lộ trình</a></div>`; return; }
     const pool = allQ(c).filter(q => q.t === 'mc' && (p.o ? q.o === p.o : q.m === code)); const mat = matOf(m), sl = deckOf(m);
     el.innerHTML = `<div class="row" style="margin-bottom:12px"><button class="btn ghost sm" id="back">${ic('arrowL')} ${p.o ? 'Việc cần làm' : 'Lộ trình'}</button>${statePill(st)}<span class="mono muted" style="font-size:12px">${code}</span>
-      ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${mat ? `<a class="btn sm" id="fullLink" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
+      ${p.o ? `${objChip(p.o)}<span class="muted" style="font-size:12.5px">${esc((OBJ[p.o] || '').slice(0, 90))}…</span>` : ''}<span class="sp"></span>${phieuOf(m) ? `<a class="btn sm" href="${phieuOf(m)[0]}" target="_blank" rel="noopener" download="Phieu-hoc-tap-${m.deck}.pdf">${ic('download')} Tải phiếu học tập</a>` : ''}${mat ? `<a class="btn sm" id="fullLink" href="${mat.url}" target="_blank" rel="noopener">${ic('arrowR')} Mở ${mat.name} toàn màn hình</a>` : ''}</div>
       <div class="study${pool.length ? '' : ' solo'}"><div style="min-width:0">${tabs(m, mat, code)}<div id="actPane" hidden></div>${sl ? `<div class="mod-pick" id="pick"><p>Em muốn bắt đầu với phần nào? Đổi qua lại lúc nào cũng được bằng các nút phía trên.</p><div><button type="button" data-pick="mat"><img src="deck/img/lab10/${m.lab}-1.webp" alt="" loading="lazy"><span><b>${ic('cube')} Mô hình 3D</b><i>Tự xoay, phóng to, làm nhiệm vụ khám phá</i></span></button><button type="button" data-pick="sl"><img src="deck/img/cover10/${m.lab}.webp" alt="" loading="lazy"><span><b>${ic('slides')} Slide bài giảng</b><i>Học đủ kiến thức SGK, trò chơi, ghi bài</i></span></button>${EXT_LINK[code]?.hs ? `<button type="button" data-pick="ext"><img src="${EXT_LINK[code].img}" alt="" loading="lazy"><span><b>${ic('globe')} ${EXT_LINK[code].name}</b><i>${EXT_LINK[code].desc}</i></span></button>` : ''}</div></div>` : ''}<div id="matPane"${sl ? ' hidden' : ''}>${mat ? `<iframe id="lab" title="${esc(mat.name)} ${esc(m.title)}" ${sl ? '' : `src="${mat.url}"`} allow="fullscreen; camera"></iframe>
         <p class="muted" style="font-size:12.5px;margin:8px 2px">${mat.kind === 'deck' ? 'Các trang em đã xem và câu trả lời nhanh' : 'Các bước em khám phá và câu trả lời'} được ghi lại để gợi ý cách học phù hợp với em.</p>` : ACTS(m).length ? '' : `<div class="empty">${ic('book')}<b>${m.soon ? 'Nội dung module đang được cập nhật' : 'Bài này chưa có học liệu số'}</b><span>Em học theo SGK và hướng dẫn của thầy/cô trên lớp.</span></div>`}</div>${hsgBtn(m)}</div>
         ${pool.length || p.o ? '<div class="card qpanel" id="quiz"></div>' : ''}</div>`;

@@ -25,3 +25,15 @@
 .ph-o .tr:nth-child(3) h5{padding-right:2.7em}.ph-o .tr:nth-child(4) h5{padding-left:2.7em}
 .ph-o .nw{white-space:nowrap}
 .ph-o .tr h5{min-height:2em}
+/* phần thêm cho phiếu dùng chung */
+.ph-o .hd2{display:flex;gap:1em;align-items:flex-start}.ph-o .h-l{flex:1;min-width:0}.ph-o .tr0{font-size:.85em;color:#4b5d65}.ph-o .hd2 h1{display:flex;align-items:center;gap:.25em;margin:.1em 0 0;font:700 1.7em/1.05 Mali,cursive;color:var(--d)}.ph-o .hd2 h1 svg{font-size:.62em}.ph-o .hs{font-size:1.16em;line-height:1.15;margin-top:.1em}.ph-o .nm2{display:flex;align-items:flex-end;gap:.35em;margin-top:.15em}.ph-o .h-r{text-align:center;flex:none}.ph-o .h-r p{font-size:.78em;line-height:1.1}
+.ph-o .ts2{display:flex;align-items:center;gap:.5em}.ph-o .ts2 h1{margin:0;font:700 1.42em/1.1 Mali,cursive;color:#23404f}.ph-o .ts2 p{color:#1c3fa8}
+.ph-o .t1x td:first-child{line-height:1.12}.ph-o .dien{line-height:1.5}.ph-o .tq td{height:1.95em}.ph-o .tq .dau,.ph-o .tq th:first-child{background:#eef3f4}
+.ph-o .o3h{margin-top:.3em}.ph-o .o3h .bd{border:.09em solid #9fb0b7;border-radius:.4em;padding:.2em;display:block;height:auto;flex:none;background:#fff}.ph-o .o3h svg{width:100%;height:auto;display:block;max-height:14.5em}.ph-o .o3h svg text{font-family:'Patrick Hand',cursive}
+.ph-o .t7 .h3{background:#e2f5e9}.ph-o .t7 .h4{background:#fff4cf}.ph-o .t7 tr.h1 td{height:1.6em;background:#fff}.ph-o .t7 tr.h2 td{height:2.5em;background:#fff}.ph-o .t7 tr.h3 td{height:3.5em;background:#fff}.ph-o .t7 tr td:first-child{background:#eef3f4!important}
+.ph-o .df{align-items:center;flex-wrap:nowrap;gap:.5em}.ph-o .df span{flex:1;white-space:normal;line-height:1.15}.ph-o .df em{flex:none;font-style:normal}.ph-o .k4.dung{background:#1c3fa8;color:#fff;border-color:#1c3fa8}
+/* biểu đồ trong phiếu: chữ to, đọc được khi in */
+.ph-o .o3h .mpw{position:relative;width:100%;height:100%;display:flex}.ph-o .o3h svg.mp{width:100%;height:100%;display:block}.ph-o .o3h .mp-c{stroke:#7d5a4a;stroke-width:1.1;stroke-linejoin:round}.ph-o .o3h .mp-r{fill:none;stroke:#2f83c9;stroke-linecap:round;stroke-linejoin:round;opacity:.9}.ph-o .o3h .mp-t{font-family:'Patrick Hand',cursive;font-weight:700;fill:#1c2436;paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-linejoin:round}.ph-o .o3h .mp-t.w{fill:#125a9c;font-style:italic;font-weight:600}.ph-o .o3h .mp-t.m{fill:#6b3d12;font-style:italic}.ph-o .o3h .mp-t.r{fill:#1467b3;font-style:italic;font-weight:600}.ph-o .o3h .mp-t.v{fill:#c8141e}.ph-o .o3h .mp-t.n{fill:#fff;stroke:rgba(0,40,120,.75)}
+.ph-o .o3h .ct text{font-size:25px}.ph-o .o3h .ct .ct-t{font-size:29px;fill:#23404f}.ph-o .o3h .ct .ct-a,.ph-o .o3h .ct .ct-l{font-size:25px}.ph-o .o3h .ct .ct-u{font-size:22px}.ph-o .o3h .ct .ct-p{font-size:28px;fill:currentColor}.ph-o .o3h .ct .ct-p[fill="#fff"]{fill:#fff}.ph-o .o3h .ct .ct-p[fill="#14213d"]{fill:#14213d}.ph-o .o3h .mp text{font-family:'Patrick Hand',cursive}
+
+.ph-o.pg .o3h .bd.bando{display:none!important}.pg .o3h:has(.bando):not(:has(.bd:not(.bando)))::after{content:'Bản đồ: xem trên slide, trong SGK hoặc Atlas Địa lí Việt Nam';display:block;font-size:.92em;color:#56707b;padding:.1em .2em}

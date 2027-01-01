@@ -1,13 +1,13 @@
 // AIDA 2.0 – bộ khung slide lớp 11 theo mẫu bài “Liên minh châu Âu”: nền trắng, xanh đậm – vàng,
 // thẻ số liệu, lược đồ, biểu đồ, phiếu học tập, trò chơi, ghi bài, vận dụng, tự đánh giá.
 // Mỗi hàm trả về một slide (kind:'eu') cho deck.js. Nội dung viết gọn trong deck/decks/11-XX.js.
-import { ICON } from './icons.js?v=20270101c';
-import { themeOf } from './theme.js?v=20270101c';
-import { PH, CR, SET } from './photos.js?v=20270101c';
-import { CORE } from './core11.js?v=20270101c';
-import { ANS } from './answers11.js?v=20270101c';
-import { makeGame } from './games.js?v=20270101c';
-import { CM } from './commons.js?v=20270101c';
+import { ICON } from './icons.js?v=20270102a';
+import { themeOf } from './theme.js?v=20270102a';
+import { PH, CR, SET } from './photos.js?v=20270102a';
+import { CORE } from './core11.js?v=20270102a';
+import { ANS } from './answers11.js?v=20270102a';
+import { makeGame } from './games.js?v=20270102a';
+import { CM } from './commons.js?v=20270102a';
 
 const A = x => (Array.isArray(x) ? x : x == null ? [] : [x]);
 export const vi = (v, d) => { const n = Number(v); return (d == null ? n.toLocaleString('vi-VN', { maximumFractionDigits: 2 }) : n.toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d })).replace(/\./g, ' '); };
@@ -15,52 +15,77 @@ export const ico = (n, c = '') => `<svg class="ic ${c}" viewBox="0 0 24 24" fill
 const disc = (n, y = 0) => `<span class="disc ${y ? 'y' : ''}">${ico(n)}</span>`;
 const li = (a, f = 1) => `<ul class="e">${A(a).map(x => `<li class="${f ? 'frag' : ''}">${x}</li>`).join('')}</ul>`;
 const S = (kick, title, body, o = {}) => ({ kind: 'eu', kick, title, body, ...o });
+const goc = (k, z, s) => { s.raw ||= [k, ...z]; return s; };   // dữ liệu gốc, để dựng phiếu học tập
 const pal = ['#003399', '#ffcc00', '#5b8def', '#e07a2f', '#2f9e6e', '#9b6bd3', '#c0392b', '#8a97ad', '#17a2b8', '#b98b2f'];
 
 // ---------- khung ----------
 export const cover = (tiet, title, art = '', o = {}) => S('', title, `<div class="cv-l"><div class="cv-k">${tiet}</div><h1>${title}</h1><p>Địa lí 11 · Kết nối tri thức với cuộc sống</p></div><div class="cv-r">${art}</div>`, { cls: 'navy cover2', bare: 1, ...o });
-export const problem = (title, qs, lead, art = '', o = {}) => S('Đặt vấn đề', title, `<div class="g2"><div class="col"><div class="art">${art}</div><div class="lead">${lead}</div></div><div class="col">${qs.map(([i, t]) => `<div class="card row frag">${disc(i)}<b>${t}</b></div>`).join('')}</div></div>`, o);
-export const goals = (items, codes, o = {}) => S('Mục tiêu cần đạt', 'Sau bài học, em sẽ', `<div class="gn n${items.length}">${items.map(([t, a], i) => `<div class="card tall"><span class="num">${i + 1}</span><b class="nv">${t}</b><div class="adv"><i>Nâng cao: ${a}</i></div></div>`).join('')}</div>`, { codes, ...o });
-export const journey = (mins, steps, o = {}) => S(`Tiến trình bài dạy · ${mins} phút`, 'Hành trình hôm nay', `<div class="jr n${steps.length}">${steps.map(([m, i, t, d]) => `<div class="st"><span class="pill y">${m}'</span>${disc(i)}<div class="card"><b class="nv">${t}</b><p>${d}</p></div></div>`).join('')}</div>`, o);
-export const section = (n, title, art = '', o = {}) => S('', title, `<div class="sec-l"><div class="rom">${n}</div><h2>${title}</h2></div><div class="sec-r">${art}</div>`, { cls: 'navy', bare: 1, ...o });
-export const task = (kick, title, basic, adv, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card"><span class="pill n">Nhiệm vụ cơ bản</span>${li(basic, 0)}</div><div class="card dk"><span class="pill y">Nhiệm vụ nâng cao</span>${li(adv, 0)}</div></div>`, o);
-export const stations = (kick, title, st, o = {}) => S(kick, title, `<div class="gn n${st.length} fill">${st.map(([t, lv, d, i], k) => `<div class="card tall">${disc(i || ['flag', 'chart-pie', 'trophy', 'users'][k], k === st.length - 1)}<b class="nv up">${t}</b><span class="pill ${/cao/i.test(lv) ? 'y' : 'l'}">${lv}</span><p>${d}</p></div>`).join('')}</div>`, o);
+export const problem = (...z) => goc('problem', z, _problem(...z));
+const _problem = (title, qs, lead, art = '', o = {}) => S('Đặt vấn đề', title, `<div class="g2"><div class="col"><div class="art">${art}</div><div class="lead">${lead}</div></div><div class="col">${qs.map(([i, t]) => `<div class="card row frag">${disc(i)}<b>${t}</b></div>`).join('')}</div></div>`, o);
+export const goals = (...z) => goc('goals', z, _goals(...z));
+const _goals = (items, codes, o = {}) => S('Mục tiêu cần đạt', 'Sau bài học, em sẽ', `<div class="gn n${items.length}">${items.map(([t, a], i) => `<div class="card tall"><span class="num">${i + 1}</span><b class="nv">${t}</b><div class="adv"><i>Nâng cao: ${a}</i></div></div>`).join('')}</div>`, { codes, ...o });
+export const journey = (...z) => goc('journey', z, _journey(...z));
+const _journey = (mins, steps, o = {}) => S(`Tiến trình bài dạy · ${mins} phút`, 'Hành trình hôm nay', `<div class="jr n${steps.length}">${steps.map(([m, i, t, d]) => `<div class="st"><span class="pill y">${m}'</span>${disc(i)}<div class="card"><b class="nv">${t}</b><p>${d}</p></div></div>`).join('')}</div>`, o);
+export const section = (...z) => goc('section', z, _section(...z));
+const _section = (n, title, art = '', o = {}) => S('', title, `<div class="sec-l"><div class="rom">${n}</div><h2>${title}</h2></div><div class="sec-r">${art}</div>`, { cls: 'navy', bare: 1, ...o });
+export const task = (...z) => goc('task', z, _task(...z));
+const _task = (kick, title, basic, adv, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card"><span class="pill n">Nhiệm vụ cơ bản</span>${li(basic, 0)}</div><div class="card dk"><span class="pill y">Nhiệm vụ nâng cao</span>${li(adv, 0)}</div></div>`, o);
+export const stations = (...z) => goc('stations', z, _stations(...z));
+const _stations = (kick, title, st, o = {}) => S(kick, title, `<div class="gn n${st.length} fill">${st.map(([t, lv, d, i], k) => `<div class="card tall">${disc(i || ['flag', 'chart-pie', 'trophy', 'users'][k], k === st.length - 1)}<b class="nv up">${t}</b><span class="pill ${/cao/i.test(lv) ? 'y' : 'l'}">${lv}</span><p>${d}</p></div>`).join('')}</div>`, o);
 
 // slide đáp án đặt ngay sau slide nhiệm vụ: A = {b, a} hoặc mảng theo trạm
 const ansOf = (t, A) => { const k = `Đáp án · ${String(t.kick).split(' · ')[0]}`; if (!Array.isArray(A)) return S(k, t.title, `<div class="g2 fill an"><div class="card"><span class="pill n">Đáp án phần cơ bản</span>${li(A.b)}</div><div class="card dk"><span class="pill y">Đáp án phần nâng cao</span>${li(A.a)}</div></div>`, { an: 1 });
   const H = [...t.body.matchAll(/<b class="nv up">([\s\S]*?)<\/b><span class="pill (.)">/g)]; return S(k, t.title, `<div class="gn n${A.length} fill an">${A.map((a, i) => `<div class="card tall"><b class="nv up">${H[i]?.[1] || `Trạm ${i + 1}`}</b><span class="pill ${H[i]?.[2] || 'l'}">Đáp án</span>${li(a)}</div>`).join('')}</div>`, { an: 1 }); };
 
 // ---------- nội dung ----------
-export const stats = (kick, title, arr, o = {}) => S(kick, title, `<div class="gst c${arr.length > 4 ? 3 : 2}">${arr.map(([v, t, i], k) => `<div class="card sta frag ${k === 0 && !o.flat ? 'dk' : ''}"><div class="v">${v}</div><p>${t}</p>${i ? disc(i, k === 0 && !o.flat) : ''}</div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
-export const cards = (kick, title, arr, o = {}) => S(kick, title, `${o.lead ? `<p class="ld">${o.lead}</p>` : ''}<div class="gc c${o.c || (arr.length > 4 ? 3 : 2)}">${arr.map(([i, t, d]) => `<div class="card row frag">${disc(i)}<div><b class="nv">${t}</b>${d ? `<p>${d}</p>` : ''}</div></div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
-export const cols = (kick, title, cs, o = {}) => S(kick, title, `${o.lead ? `<p class="ld">${o.lead}</p>` : ''}<div class="gn n${cs.length} fill">${cs.map(([h, items, y]) => `<div class="cl"><span class="pill ${y ? 'y' : 'n'}">${h}</span>${items.map(x => Array.isArray(x) ? `<div class="card row frag">${disc(x[0], y)}<div>${x[1]}</div></div>` : `<div class="card frag">${x}</div>`).join('')}</div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
+export const stats = (...z) => goc('stats', z, _stats(...z));
+const _stats = (kick, title, arr, o = {}) => S(kick, title, `<div class="gst c${arr.length > 4 ? 3 : 2}">${arr.map(([v, t, i], k) => `<div class="card sta frag ${k === 0 && !o.flat ? 'dk' : ''}"><div class="v">${v}</div><p>${t}</p>${i ? disc(i, k === 0 && !o.flat) : ''}</div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
+export const cards = (...z) => goc('cards', z, _cards(...z));
+const _cards = (kick, title, arr, o = {}) => S(kick, title, `${o.lead ? `<p class="ld">${o.lead}</p>` : ''}<div class="gc c${o.c || (arr.length > 4 ? 3 : 2)}">${arr.map(([i, t, d]) => `<div class="card row frag">${disc(i)}<div><b class="nv">${t}</b>${d ? `<p>${d}</p>` : ''}</div></div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
+export const cols = (...z) => goc('cols', z, _cols(...z));
+const _cols = (kick, title, cs, o = {}) => S(kick, title, `${o.lead ? `<p class="ld">${o.lead}</p>` : ''}<div class="gn n${cs.length} fill">${cs.map(([h, items, y]) => `<div class="cl"><span class="pill ${y ? 'y' : 'n'}">${h}</span>${items.map(x => Array.isArray(x) ? `<div class="card row frag">${disc(x[0], y)}<div>${x[1]}</div></div>` : `<div class="card frag">${x}</div>`).join('')}</div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
 export const split = (kick, title, left, right, o = {}) => S(kick, title, `<div class="g2 ${o.r || 'r64'} fill"><div class="figc">${left}</div><div class="pan">${o.h ? `<b class="nv">${o.h}</b>` : ''}${Array.isArray(right) ? li(right) : right}</div></div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
-export const mapS = (kick, title, map, st, read, o = {}) => S(kick, title, `<div class="g2 r55 fill"><div class="figc map">${map}</div><div class="col"><div class="gst c2 sm">${st.map(([v, t]) => `<div class="card sta"><div class="v">${v}</div><p>${t}</p></div>`).join('')}</div><div class="pan gr"><b class="nv">Đọc lược đồ</b>${Array.isArray(read) ? li(read) : `<p>${read}</p>`}</div></div></div>`, o);
+export const mapS = (...z) => goc('mapS', z, _mapS(...z));
+const _mapS = (kick, title, map, st, read, o = {}) => S(kick, title, `<div class="g2 r55 fill"><div class="figc map">${map}</div><div class="col"><div class="gst c2 sm">${st.map(([v, t]) => `<div class="card sta"><div class="v">${v}</div><p>${t}</p></div>`).join('')}</div><div class="pan gr"><b class="nv">Đọc lược đồ</b>${Array.isArray(read) ? li(read) : `<p>${read}</p>`}</div></div></div>`, o);
 export const kv = rows => `<div class="kvl">${rows.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`;
-export const mapW = (kick, title, map, nts, o = {}) => S(kick, title, `<div class="wide"><div class="figc map">${map}</div><div class="nts n${nts.length}">${nts.map(x => `<div class="frag">${x}</div>`).join('')}</div></div>`, o);
-export const mapF = (kick, title, map, notes, o = {}) => S(kick, title, `<div class="g2 r64 fill"><div class="figc map">${map}</div><div class="pan">${o.h ? `<b class="nv">${o.h}</b>` : '<b class="nv">Khai thác lược đồ</b>'}${li(notes)}</div></div>`, o);
-export const chart = (kick, title, fig, notes, o = {}) => split(kick, title, fig, notes, { h: 'Nhận xét', ...o });
+export const mapW = (...z) => goc('mapW', z, _mapW(...z));
+const _mapW = (kick, title, map, nts, o = {}) => S(kick, title, `<div class="wide"><div class="figc map">${map}</div><div class="nts n${nts.length}">${nts.map(x => `<div class="frag">${x}</div>`).join('')}</div></div>`, o);
+export const mapF = (...z) => goc('mapF', z, _mapF(...z));
+const _mapF = (kick, title, map, notes, o = {}) => S(kick, title, `<div class="g2 r64 fill"><div class="figc map">${map}</div><div class="pan">${o.h ? `<b class="nv">${o.h}</b>` : '<b class="nv">Khai thác lược đồ</b>'}${li(notes)}</div></div>`, o);
+export const chart = (...z) => goc('chart', z, _chart(...z));
+const _chart = (kick, title, fig, notes, o = {}) => split(kick, title, fig, notes, { h: 'Nhận xét', ...o });
 export const charts = (kick, title, figs, foot, o = {}) => S(kick, title, `<div class="gn n${figs.length} fill">${figs.map(f => `<div class="figc">${f}</div>`).join('')}</div>${foot ? `<div class="bar2">${foot}</div>` : ''}`, o);
-export const table = (kick, title, hd, rows, o = {}) => S(kick, title, `<table class="tb ${o.sm ? 'sm' : ''}"><thead><tr>${hd.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${o.nofrag ? '' : 'frag'}">${r.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
-export const timeline = (kick, title, ev, o = {}) => S(kick, title, `<div class="tl" style="--c:${ev.length}">${ev.map(([y, t], i) => `<div class="ev ${i % 2 ? 'dn' : 'up'} frag" style="--i:${i}"><div class="card"><b class="nv">${y}</b><p>${t}</p></div><i class="${i >= ev.length - (o.hot ?? 1) ? 'hot' : ''}"></i></div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
-export const pillars = (kick, title, roof, ps, notes, o = {}) => S(kick, title, `<div class="g2 r64 fill"><div class="tem"><div class="rf"><span>${roof}</span></div><div class="ps n${ps.length}">${ps.map(([i, t, a]) => `<div class="pl frag">${disc(i)}<b class="nv">${t}</b>${li(a, 0)}</div>`).join('')}</div><div class="bs"></div></div><div class="pan">${o.h ? `<b class="nv">${o.h}</b>` : ''}${li(notes)}</div></div>`, o);
-export const flow = (kick, title, steps, o = {}) => S(kick, title, `${o.lead ? `<p class="ld">${o.lead}</p>` : ''}<div class="fl n${steps.length}">${steps.map(([i, t, d]) => `<div class="card frag">${disc(i)}<b class="nv">${t}</b><p>${d}</p></div>`).join('<span class="ar">→</span>')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
-export const proscons = (kick, title, good, bad, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card pc ok"><span class="pill g">${o.g || 'Thuận lợi'}</span>${li(good)}</div><div class="card pc no"><span class="pill r">${o.b || 'Khó khăn'}</span>${li(bad)}</div></div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
-export const caseS = (kick, title, story, q, ans, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card dk"><span class="pill y">Tình huống</span><p class="big">${story}</p><p class="big yl">${q}</p></div><div class="card"><span class="pill n">Gợi ý giải quyết</span>${li(ans)}</div></div>`, o);
-export const know = (kick, title, term, def, ex, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card dk ct"><span class="pill y">Khái niệm</span><h3>${term}</h3><p class="big">${def}</p></div><div class="col">${ex.map(([i, t, d]) => `<div class="card row frag">${disc(i)}<div><b class="nv">${t}</b><p>${d}</p></div></div>`).join('')}</div></div>`, o);
-export const note = (sec, title, blocks, o = {}) => S(`Ghi bài · ${sec} · HS chép vào vở`, 'Ghi bài', `<div class="nb"><div class="pg"><h3>${title}</h3>${blocks.map(([h, t]) => `<b>${h}</b><p>${t}</p>`).join('')}</div><div class="nb-s">${disc('pencil')}<i>Chép ngắn gọn, đủ ý chính. Gạch chân từ khoá.</i></div></div>`, { cls: 'notebk', ...o });
+export const table = (...z) => goc('table', z, _table(...z));
+const _table = (kick, title, hd, rows, o = {}) => S(kick, title, `<table class="tb ${o.sm ? 'sm' : ''}"><thead><tr>${hd.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr class="${o.nofrag ? '' : 'frag'}">${r.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
+export const timeline = (...z) => goc('timeline', z, _timeline(...z));
+const _timeline = (kick, title, ev, o = {}) => S(kick, title, `<div class="tl" style="--c:${ev.length}">${ev.map(([y, t], i) => `<div class="ev ${i % 2 ? 'dn' : 'up'} frag" style="--i:${i}"><div class="card"><b class="nv">${y}</b><p>${t}</p></div><i class="${i >= ev.length - (o.hot ?? 1) ? 'hot' : ''}"></i></div>`).join('')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
+export const pillars = (...z) => goc('pillars', z, _pillars(...z));
+const _pillars = (kick, title, roof, ps, notes, o = {}) => S(kick, title, `<div class="g2 r64 fill"><div class="tem"><div class="rf"><span>${roof}</span></div><div class="ps n${ps.length}">${ps.map(([i, t, a]) => `<div class="pl frag">${disc(i)}<b class="nv">${t}</b>${li(a, 0)}</div>`).join('')}</div><div class="bs"></div></div><div class="pan">${o.h ? `<b class="nv">${o.h}</b>` : ''}${li(notes)}</div></div>`, o);
+export const flow = (...z) => goc('flow', z, _flow(...z));
+const _flow = (kick, title, steps, o = {}) => S(kick, title, `${o.lead ? `<p class="ld">${o.lead}</p>` : ''}<div class="fl n${steps.length}">${steps.map(([i, t, d]) => `<div class="card frag">${disc(i)}<b class="nv">${t}</b><p>${d}</p></div>`).join('<span class="ar">→</span>')}</div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
+export const proscons = (...z) => goc('proscons', z, _proscons(...z));
+const _proscons = (kick, title, good, bad, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card pc ok"><span class="pill g">${o.g || 'Thuận lợi'}</span>${li(good)}</div><div class="card pc no"><span class="pill r">${o.b || 'Khó khăn'}</span>${li(bad)}</div></div>${o.foot ? `<div class="bar2">${o.foot}</div>` : ''}`, o);
+export const caseS = (...z) => goc('caseS', z, _caseS(...z));
+const _caseS = (kick, title, story, q, ans, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card dk"><span class="pill y">Tình huống</span><p class="big">${story}</p><p class="big yl">${q}</p></div><div class="card"><span class="pill n">Gợi ý giải quyết</span>${li(ans)}</div></div>`, o);
+export const know = (...z) => goc('know', z, _know(...z));
+const _know = (kick, title, term, def, ex, o = {}) => S(kick, title, `<div class="g2 fill"><div class="card dk ct"><span class="pill y">Khái niệm</span><h3>${term}</h3><p class="big">${def}</p></div><div class="col">${ex.map(([i, t, d]) => `<div class="card row frag">${disc(i)}<div><b class="nv">${t}</b><p>${d}</p></div></div>`).join('')}</div></div>`, o);
+export const note = (...z) => goc('note', z, _note(...z));
+const _note = (sec, title, blocks, o = {}) => S(`Ghi bài · ${sec} · HS chép vào vở`, 'Ghi bài', `<div class="nb"><div class="pg"><h3>${title}</h3>${blocks.map(([h, t]) => `<b>${h}</b><p>${t}</p>`).join('')}</div><div class="nb-s">${disc('pencil')}<i>Chép ngắn gọn, đủ ý chính. Gạch chân từ khoá.</i></div></div>`, { cls: 'notebk', ...o });
 export const vn = (title, fig, pts, o = {}) => split('Liên hệ Việt Nam', title, fig, pts, { h: 'Liên hệ', ...o });
 
-export const core = (muc, title, bl, o = {}) => S(/^[IVX]/.test(muc) ? `Kiến thức SGK · Mục ${muc}` : muc, title, `<div class="gn n${bl.length > 4 ? 3 : bl.length === 4 ? 2 : bl.length} core">${bl.map(([i, h, a]) => `<div class="card co frag"><div class="hh">${disc(i)}<b class="nv">${h}</b></div>${li(a, 0)}</div>`).join('')}</div>`, { co: 1, ...o });
+export const core = (...z) => goc('core', z, _core(...z));
+const _core = (muc, title, bl, o = {}) => S(/^[IVX]/.test(muc) ? `Kiến thức SGK · Mục ${muc}` : muc, title, `<div class="gn n${bl.length > 4 ? 3 : bl.length === 4 ? 2 : bl.length} core">${bl.map(([i, h, a]) => `<div class="card co frag"><div class="hh">${disc(i)}<b class="nv">${h}</b></div>${li(a, 0)}</div>`).join('')}</div>`, { co: 1, ...o });
 
 // ---------- tương tác ----------
-export const tf = (kick, title, items, o = {}) => ({ ...S(kick, title, `<div class="tfs c${items.length > 4 ? 2 : 1}">${items.map(([t, ok, why], k) => `<div class="card tfr" data-k="${k}"><span class="num s">${k + 1}</span><div class="tx">${t}<div class="why">${ok ? '✔ Đúng' : '✘ Sai'} – ${why}</div></div><button type="button" data-v="1">Đ</button><button type="button" data-v="0">S</button></div>`).join('')}</div><div class="act"><button type="button" class="bt" data-a="check">Kiểm tra</button><button type="button" class="bt gh" data-a="show">Hiện đáp án</button><span class="sc"></span></div>`, o), quiz: 1, mount(el, api, i) {
+export const tf = (...z) => goc('tf', z, _tf(...z));
+const _tf = (kick, title, items, o = {}) => ({ ...S(kick, title, `<div class="tfs c${items.length > 4 ? 2 : 1}">${items.map(([t, ok, why], k) => `<div class="card tfr" data-k="${k}"><span class="num s">${k + 1}</span><div class="tx">${t}<div class="why">${ok ? '✔ Đúng' : '✘ Sai'} – ${why}</div></div><button type="button" data-v="1">Đ</button><button type="button" data-v="0">S</button></div>`).join('')}</div><div class="act"><button type="button" class="bt" data-a="check">Kiểm tra</button><button type="button" class="bt gh" data-a="show">Hiện đáp án</button><span class="sc"></span></div>`, o), quiz: 1, mount(el, api, i) {
   const R = [...el.querySelectorAll('.tfr')], pick = {}; const show = grade => { let n = 0; R.forEach((r, k) => { const ok = pick[k] === (items[k][1] ? 1 : 0); if (ok) n++; r.classList.add('dn', grade ? (ok ? 'ok' : 'no') : 'ok'); r.querySelectorAll('button').forEach(b => { b.disabled = true; if (+b.dataset.v === (items[k][1] ? 1 : 0)) b.classList.add('tr'); }); }); api.refit?.(el); return n; };
   R.forEach((r, k) => r.querySelectorAll('button').forEach(b => (b.onclick = () => { pick[k] = +b.dataset.v; r.querySelectorAll('button').forEach(q => q.classList.toggle('on', q === b)); })));
   el.querySelector('[data-a=check]').onclick = e => { if (Object.keys(pick).length < items.length) return api.toast('Chọn Đ hoặc S cho tất cả các ý'); const n = show(1); el.querySelector('.sc').textContent = `Đúng ${n}/${items.length} ý`; e.target.disabled = true; api.answer(i, n === items.length, { nOk: n, n: items.length }); };
   el.querySelector('[data-a=show]').onclick = () => show(0); } });
 const shuf = (n, s) => { const a = [...Array(n).keys()]; let r = s * 9301 + 49297; for (let i = n - 1; i > 0; i--) { r = (r * 233 + 97) % 7919; const j = r % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } if (a.every((x, i) => x === i) && n > 1) [a[0], a[1]] = [a[1], a[0]]; return a; };
-export const match = (kick, title, pairs, o = {}) => ({ ...S(kick, title, `<div class="mt"><div class="ml">${pairs.map((p, k) => `<button type="button" class="card" data-l="${k}"><span class="num s">${k + 1}</span><b class="nv">${p[0]}</b><em></em></button>`).join('')}</div><div class="mr">${shuf(pairs.length, pairs.length + title.length).map((k, j) => `<button type="button" class="card" data-r="${k}"><span class="num s y">${String.fromCharCode(65 + j)}</span><span>${pairs[k][1]}</span></button>`).join('')}</div></div><div class="act"><span class="hint">Bấm một ô bên trái rồi bấm ô phù hợp bên phải.</span><button type="button" class="bt gh" data-a="show">Hiện đáp án</button><span class="sc"></span></div>`, o), quiz: 1, mount(el, api, i) {
+export const match = (...z) => goc('match', z, _match(...z));
+const _match = (kick, title, pairs, o = {}) => ({ ...S(kick, title, `<div class="mt"><div class="ml">${pairs.map((p, k) => `<button type="button" class="card" data-l="${k}"><span class="num s">${k + 1}</span><b class="nv">${p[0]}</b><em></em></button>`).join('')}</div><div class="mr">${shuf(pairs.length, pairs.length + title.length).map((k, j) => `<button type="button" class="card" data-r="${k}"><span class="num s y">${String.fromCharCode(65 + j)}</span><span>${pairs[k][1]}</span></button>`).join('')}</div></div><div class="act"><span class="hint">Bấm một ô bên trái rồi bấm ô phù hợp bên phải.</span><button type="button" class="bt gh" data-a="show">Hiện đáp án</button><span class="sc"></span></div>`, o), quiz: 1, mount(el, api, i) {
   let cur = null, n = 0, wrong = 0; const Ls = [...el.querySelectorAll('[data-l]')], Rs = [...el.querySelectorAll('[data-r]')]; const lock = (l, r) => { l.classList.add('ok'); r.classList.add('ok'); l.disabled = r.disabled = true; l.querySelector('em').textContent = r.querySelector('.num').textContent; };
   Ls.forEach(l => (l.onclick = () => { Ls.forEach(q => q.classList.toggle('on', q === l)); cur = l; }));
   Rs.forEach(r => (r.onclick = () => { if (!cur) return api.toast('Chọn một ô bên trái trước'); if (cur.dataset.l === r.dataset.r) { lock(cur, r); cur.classList.remove('on'); cur = null; if (++n === pairs.length) { el.querySelector('.sc').textContent = wrong ? `Hoàn thành, sai ${wrong} lần` : 'Hoàn thành, đúng tất cả!'; api.answer(i, wrong === 0, { nOk: n, n, wrong }); } } else { wrong++; r.classList.add('no'); setTimeout(() => r.classList.remove('no'), 600); } }));
@@ -80,7 +105,8 @@ export const quiz = (items, o = {}) => ({ ...S(o.kick || 'Luyện tập', o.titl
   G.forEach((g, j) => (g.onclick = () => go(j))); el.querySelector('[data-a=next]').onclick = () => go(cur + 1); el.querySelector('[data-a=show]').onclick = () => reveal(cur, -1); go(0); } });
 
 // ---------- kết thúc bài ----------
-export const apply = (title, task, frame, crit, o = {}) => S('Vận dụng · Về nhà', title, `<div class="lead">${task}</div><div class="g2 fill"><div class="card"><span class="pill n">Cấu trúc sản phẩm</span>${li(frame, 0)}</div><div class="card"><span class="pill y">Tiêu chí đánh giá</span>${li(crit, 0)}</div></div>`, o);
+export const apply = (...z) => goc('apply', z, _apply(...z));
+const _apply = (title, task, frame, crit, o = {}) => S('Vận dụng · Về nhà', title, `<div class="lead">${task}</div><div class="g2 fill"><div class="card"><span class="pill n">Cấu trúc sản phẩm</span>${li(frame, 0)}</div><div class="card"><span class="pill y">Tiêu chí đánh giá</span>${li(crit, 0)}</div></div>`, o);
 export const rubric = (rows, o = {}) => table('Tự đánh giá', 'Em đạt mức nào?', ['Tiêu chí', 'Đạt', 'Xuất sắc'], rows, { nofrag: 1, ...o });
 export const r321 = (q, o = {}) => S('Suy ngẫm', 'Kĩ thuật 3 – 2 – 1', `<div class="gn n3 fill">${[[3, 'điều em học được', q[0]], [2, 'điều em thấy thú vị', q[1]], [1, 'câu hỏi em còn băn khoăn', q[2]]].map(([n, h, t], k) => `<div class="card tall ct"><div class="big321 ${k === 2 ? 'y' : ''}">${n}</div><b class="nv">${h}</b><p>${t}</p></div>`).join('')}</div>`, o);
 export const bye = (todo, next, o = {}) => S('', 'Dặn dò', `<div class="sec-l wide"><h2>Dặn dò</h2>${li(todo, 0)}</div><div class="nx"><span class="pill y">Bài tiếp theo</span><b>${next}</b></div>`, { cls: 'navy', bare: 1, ...o });

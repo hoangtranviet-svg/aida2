@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu học tập – AIDA 2.0</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="deck/b18o.css?v=20270102a">
+<link rel="stylesheet" href="deck/phieu.css?v=20270102a">
+</head>
+<body>
+<header id="thanh">
+  <a href="./" class="ve" onclick="if(history.length>1){history.back();return false}">← Quay lại</a>
+  <b id="ten">Phiếu học tập</b>
+  <span id="chon"></span>
+  <button type="button" id="in">In phiếu</button>
+  <a id="tai" download>Tải PDF</a>
+</header>
+<p id="loi">Đang tải phiếu học tập…</p>
+<main id="to"></main>
+<script type="module">
+import { dung } from './deck/phieu-in.js?v=20270102a';
+dung(); addEventListener('hashchange', () => location.reload());
+</script>
+</body>
+</html>
