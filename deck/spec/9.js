@@ -538,7 +538,7 @@ T Điện, khai khoáng|sông dốc, nắng gió, bô-xít|81,2 tỉ kWh; Tân R
 - Số dân gần [21 triệu] người, mật độ [749] người/km² (2024).
 - Tỉ lệ dân thành thị tăng từ [51,0%] (1999) lên [62,8%] (2024), cao nhất cả nước. ~c2
 - Ghi tác động của đô thị hoá: = |^Tích cực|Tiêu cực // tạo việc làm, tăng thu nhập, đổi mới lối sống|sức ép nhà ở, trường học, kẹt xe, ô nhiễm
-+ Vì sao Đông Nam Bộ hút nhiều người nhập cư? = Nhiều nhà máy, dịch vụ, việc làm; thu nhập cao nhất cả nước (6,9 triệu đồng/người/tháng); cơ hội học tập, y tế tốt hơn.
++ Vì sao Đông Nam Bộ hút nhiều người nhập cư? = Nhiều nhà máy, dịch vụ, việc làm; thu nhập cao nhất cả nước; cơ hội học tập, y tế tốt hơn.
 ! Người nhập cư gặp khó khăn gì? Thành phố nên giúp họ thế nào? = Thuê nhà đắt, con khó xin học, xa gia đình. Cần nhà ở xã hội, trường công, nhà trẻ ở khu công nghiệp.
 3 Công nghiệp, cây công nghiệp | factory | 4,4a,4c | mục 4a, 4c
 - Công nghiệp của vùng chiếm [34,9%] giá trị sản xuất công nghiệp cả nước.
@@ -683,6 +683,6 @@ T Đời sống|thiếu nước ngọt, mất đất, di cư|trữ nước, quy 
 T Ngành kinh tế biển|Tiềm năng|Hướng phát triển
 T Du lịch biển, đảo|bãi biển đẹp, đảo, vịnh|ưu tiên hàng đầu, chất lượng cao
 T Giao thông vận tải biển|vũng vịnh sâu, gần tuyến quốc tế|cảng nước sâu, đội tàu hiện đại
-T Khoáng sản, hải sản|dầu khí, ti-tan; hơn 2 000 loài cá|chế biến sâu; đánh bắt xa bờ, nuôi công nghệ cao
+T Khoáng sản, hải sản|dầu khí, ti-tan; nhiều loài cá|chế biến sâu; đánh bắt xa bờ, nuôi công nghệ cao
 `,
 };

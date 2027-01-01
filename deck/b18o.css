@@ -37,3 +37,5 @@
 .ph-o .o3h .ct text{font-size:25px}.ph-o .o3h .ct .ct-t{font-size:29px;fill:#23404f}.ph-o .o3h .ct .ct-a,.ph-o .o3h .ct .ct-l{font-size:25px}.ph-o .o3h .ct .ct-u{font-size:22px}.ph-o .o3h .ct .ct-p{font-size:28px;fill:currentColor}.ph-o .o3h .ct .ct-p[fill="#fff"]{fill:#fff}.ph-o .o3h .ct .ct-p[fill="#14213d"]{fill:#14213d}.ph-o .o3h .mp text{font-family:'Patrick Hand',cursive}
 
 .ph-o.pg .o3h .bd.bando{display:none!important}.pg .o3h:has(.bando):not(:has(.bd:not(.bando)))::after{content:'Bản đồ: xem trên slide, trong SGK hoặc Atlas Địa lí Việt Nam';display:block;font-size:.92em;color:#56707b;padding:.1em .2em}
+
+.ph-o .cohinh .cs{flex-wrap:wrap}.ph-o .cohinh .cs .oo{min-width:5.4em}

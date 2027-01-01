@@ -282,3 +282,5 @@ body.embed #nav a.btn{text-decoration:none}
 
 .o7w .oz,.o7w .oz>div{width:100%}.sd-v li{grid-template-columns:72px 1fr!important}.sd-v li i{white-space:nowrap}
 .ov18:not(.pt) .ov-g h4 span{font-size:inherit;margin:0;font-weight:700;color:inherit}.ov18 .steps18 i{padding:9px 7px;font-size:15.5px;letter-spacing:-.01em}.ov18 .steps18 i .nn{width:24px;height:24px;margin-right:5px}.ov18 .steps18 i span{white-space:nowrap}
+
+.anhn{position:absolute;inset:0;z-index:4;pointer-events:none}.anhn>*{pointer-events:auto}

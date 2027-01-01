@@ -1,8 +1,8 @@
 // 3D-10 · Bài 10 – Thực hành: Đọc bản đồ các đới và kiểu khí hậu, phân tích biểu đồ khí hậu
-import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20270102a';
-import { earthTexture, CLIMATE_ZONES } from '../earth.js?v=20270102a';
-import { sunlight } from '../gfx.js?v=20270102a';
-import { rbox } from '../kit.js?v=20270102a';
+import { THREE, makeGlobe, latLonToVec3, starfield } from '../core.js?v=20270102b';
+import { earthTexture, CLIMATE_ZONES } from '../earth.js?v=20270102b';
+import { sunlight } from '../gfx.js?v=20270102b';
+import { rbox } from '../kit.js?v=20270102b';
 
 const ZONE_INFO = {
   'Đới khí hậu xích đạo': 'Nóng ẩm quanh năm, nhiệt độ trung bình trên 25 °C, biên độ nhiệt năm rất nhỏ; mưa nhiều quanh năm (thường trên 2 000 mm/năm).',

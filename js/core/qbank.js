@@ -1,11 +1,11 @@
 // Ngân hàng câu hỏi hợp nhất + chấm điểm + sinh đề theo ma trận (CV 7991)
-import { BANK, ERR as ERR10, MODULES as M10 } from '../../app/bank.js?v=20270102a';
-import { BANK11, ERR11 } from '../../app/bank11.js?v=20270102a';
-import { MODULES_9, MODULES_11, MODULES_12, OBJ_11_12, GRADES } from '../../app/curriculum.js?v=20270102a';
-import { EXTRA, LEVEL, LEVEL_NAME, TYPE_NAME } from '../../app/bank2.js?v=20270102a';
-import { OBJ as OBJ10, CHAP } from '../../app/objectives.js?v=20270102a';
-import { OBJ12, ERR12 } from '../../app/obj12.js?v=20270102a';
-import { toNum } from './util.js?v=20270102a';
+import { BANK, ERR as ERR10, MODULES as M10 } from '../../app/bank.js?v=20270102b';
+import { BANK11, ERR11 } from '../../app/bank11.js?v=20270102b';
+import { MODULES_9, MODULES_11, MODULES_12, OBJ_11_12, GRADES } from '../../app/curriculum.js?v=20270102b';
+import { EXTRA, LEVEL, LEVEL_NAME, TYPE_NAME } from '../../app/bank2.js?v=20270102b';
+import { OBJ as OBJ10, CHAP } from '../../app/objectives.js?v=20270102b';
+import { OBJ12, ERR12 } from '../../app/obj12.js?v=20270102b';
+import { toNum } from './util.js?v=20270102b';
 // Module theo khối lớp. MODULES giữ nguyên là lớp 10 (dữ liệu mẫu, trang giới thiệu).
 const MODULES = M10.map(m => ({ ...m, grade: 10 }));
 export const ALL_MODULES = [...MODULES_9, ...MODULES, ...MODULES_11, ...MODULES_12];
@@ -25,7 +25,7 @@ const BASE = [...BANK.map(q => ({ ...q, t: 'mc', lv: LEVEL[q.id], src: 'bank' })
 let p12 = null, ok12 = false;
 export function loadBank(g) {
   if (+g !== 12 || ok12) return null;
-  return (p12 ||= import('../../app/bank12.js?v=20270102a').then(m => { BASE.push(...m.BANK12.map(q => ({ ...q, src: 'bank' }))); ok12 = true; cacheKey = null; }).catch(e => { p12 = null; console.error(e); }));
+  return (p12 ||= import('../../app/bank12.js?v=20270102b').then(m => { BASE.push(...m.BANK12.map(q => ({ ...q, src: 'bank' }))); ok12 = true; cacheKey = null; }).catch(e => { p12 = null; console.error(e); }));
 }
 let cacheKey = null, cache = null;
 // Danh sách câu hỏi của một lớp = ngân hàng chung + câu GV tự thêm, áp mức độ GV chỉnh
@@ -136,6 +136,6 @@ export function makeVariants(items, n = 4, seed = 7991) {
 
 // Học liệu ngoài web, mở bằng đường dẫn. hs: true khi thầy đã bật chia sẻ công khai (chưa bật thì học sinh mở sẽ báo không có quyền)
 // phiếu học tập để in của từng bài: [phiếu cả 4 nhóm, đáp án, trang xem và in]
-const PH_KHOI = [9], PV = '?v=20270102a';
+const PH_KHOI = [9, 10, 11, 12], PV = '?v=20270102b';
 export const phieuOf = m => { const d = m?.deck || ''; if (d === '10-18') return ['deck/files/10-18-phieu-hoc-tap.pdf' + PV, 'deck/files/10-18-phieu-dap-an.pdf' + PV, 'deck/files/10-18-phieu-hoc-tap.pdf' + PV]; return /^\d+-\d\d$/.test(d) && PH_KHOI.includes(+d.split('-')[0]) ? [`deck/files/${d}-phieu-hoc-tap.pdf${PV}`, `deck/files/${d}-dap-an.pdf${PV}`, `phieu.html${PV}#${d}`] : null; };
 export const EXT_LINK = { 'DL10.B18': { url: 'diadoi/?embed=1', img: 'diadoi/bia.webp', name: 'Hành trình địa đới 3D', desc: 'Xoay Trái Đất, đi từ biển vào đất liền, leo núi, điều khiển bằng tay qua camera', tip: 'Mô hình lớn để dạy trên lớp: xoay, phóng to, đi hành trình từ biển vào đất liền, từ chân lên đỉnh núi; điều khiển bằng cử chỉ tay qua camera (Chrome trên máy tính).', hs: true } };

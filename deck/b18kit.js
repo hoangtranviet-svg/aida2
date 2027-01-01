@@ -1,8 +1,8 @@
 // Bài 18 lớp 10 – bộ công cụ trên lớp: đồng hồ đếm giờ, sơ đồ 4 nhóm, bảng phá án, trình phát video theo từng tin, đấu trường tính điểm.
 // Mọi lựa chọn của thầy (tên HS, thẻ giơ, điểm) chỉ lưu trên máy đang trình chiếu.
-import { vidURL } from './vid.js?v=20270102a';
-import * as K0 from './kit.js?v=20270102a';
-import { WORLD, ASIA } from './b18geo.js?v=20270102a';
+import { vidURL } from './vid.js?v=20270102b';
+import * as K0 from './kit.js?v=20270102b';
+import { WORLD, ASIA } from './b18geo.js?v=20270102b';
 const X = K0.X, ico = K0.ico;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -82,7 +82,7 @@ function roster(api) {
   const T = g => o.querySelector(`[data-g="${g}"]`), get = g => T(g).value.split('\n').map(s => s.trim()).filter(Boolean), deal = L => { const B = [[], [], [], []]; L.forEach((n, i) => B[i % 4].push(n)); B.forEach((b, i) => { T(i + 1).value = b.join('\n'); }); };
   const mix = L => { const a = [...L]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   o.onclick = async e => { const a = e.target.closest('[data-r]')?.dataset.r; if (e.target === o || a === 'x') return o.remove(); if (a === 'clr') [1, 2, 3, 4].forEach(g => { T(g).value = ''; }); if (a === 'mix') { const L = [1, 2, 3, 4].flatMap(get); if (!L.length) return api.toast('Chưa có tên để chia'); deal(mix(L)); }
-    if (a === 'aida') { const b = e.target; b.disabled = true; b.textContent = 'Đang lấy danh sách…'; try { const D = await import('../js/core/data.js?v=20270102a'); await D.init(); let L = [], n = 0; while (!L.length && n++ < 24) { if (D.me()?.role === 'hs') throw 0; L = D.cls() ? D.students().map(s => s.name) : []; if (!L.length) await new Promise(r => setTimeout(r, 300)); } if (!L.length) throw 0; deal(mix(L)); api.toast(`Đã lấy ${L.length} bạn lớp ${D.cls().name || ''}`); } catch (x) { api.toast('Chưa lấy được. Thầy/cô hãy đăng nhập AIDA và chọn lớp trước.'); } b.disabled = false; b.textContent = 'Lấy danh sách lớp trên AIDA'; }
+    if (a === 'aida') { const b = e.target; b.disabled = true; b.textContent = 'Đang lấy danh sách…'; try { const D = await import('../js/core/data.js?v=20270102b'); await D.init(); let L = [], n = 0; while (!L.length && n++ < 24) { if (D.me()?.role === 'hs') throw 0; L = D.cls() ? D.students().map(s => s.name) : []; if (!L.length) await new Promise(r => setTimeout(r, 300)); } if (!L.length) throw 0; deal(mix(L)); api.toast(`Đã lấy ${L.length} bạn lớp ${D.cls().name || ''}`); } catch (x) { api.toast('Chưa lấy được. Thầy/cô hãy đăng nhập AIDA và chọn lớp trước.'); } b.disabled = false; b.textContent = 'Lấy danh sách lớp trên AIDA'; }
     if (a === 'ok') { [1, 2, 3, 4].forEach(g => { ST.r[g] = get(g).slice(0, 8); }); save(); o.remove(); api.toast('Đã lưu sơ đồ lớp'); } };
   o.addEventListener('keydown', e => e.stopPropagation()); document.body.append(o);
 }
